@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Papers · Chengzhu Zhang</title>
+<meta name="description" content="Three first-author manuscripts about GPU memory, tensor pipelines and compute–communication interference on Grace–Blackwell.">
+<link rel="stylesheet" href="reader.css">
+</head>
+<body>
+<aside id="index">
+<a class="back" href="./">← Chengzhu Zhang</a>
+<h1>Papers<span>.</span></h1>
+<div class="meta">First-author manuscripts · 2026</div>
+<nav aria-label="Select a paper">
+<a href="#translation"><small>01 / Address translation</small><b>The 16 GiB Translation Cliff</b><p>Why does a slightly larger table nearly halve GPU throughput?</p></a>
+<a href="#tensor"><small>02 / Tensor memory</small><b>Blackwell Ultra’s Tensor Memory Pipeline</b><p>When do independent reads and writes slow each other down?</p></a>
+<a href="#overlap"><small>03 / Communication</small><b>Beyond SM Isolation</b><p>Why does copying data slow down a matrix multiply on separate hardware?</p></a>
+</nav>
+</aside>
+<main>
+<div class="mobile"><button id="browse">☰　All papers</button><span id="count"></span></div>
+<article id="translation" tabindex="-1">
+<small>01 / Grace–Blackwell　·　Memory systems</small>
+<h2>The 16 GiB Translation Cliff</h2>
+<p class="lead">Adding just 256 MiB to a 16 GiB table nearly halved random gather throughput. The key variable was how much memory the GPU could address through cached translations.</p>
+<div class="links"><a href="https://github.com/ChaseZhang-ai/grace-blackwell-ats-tlb-page-walk-regimes/blob/main/paper/paper.pdf">Read PDF ↗</a><a href="https://github.com/ChaseZhang-ai/grace-blackwell-ats-tlb-page-walk-regimes">Code &amp; data ↗</a><a href="https://github.com/ChaseZhang-ai/grace-blackwell-ats-tlb-page-walk-regimes/blob/main/docs/reproduce.md">Reproduce ↗</a></div>
+<h3>Why 16 GiB matters</h3>
+<p>A GPU gathering random entries from a table has to translate virtual addresses into physical locations. A translation lookaside buffer (TLB) caches recent mappings. When the table spans more pages than the cache can cover, misses trigger extra work to find the mappings.</p>
+<p>At 64 KiB per page, 16 GiB spans 262,144 pages. I swept the table size across this boundary on Grace–Blackwell and compared several ways to map host memory. Throughput dropped near the same size for ordinary mappings, registered buffers and CUDA host allocations.</p>
+<figure data-labels="16.125 GiB|16.25 GiB|16.5 GiB|17 GiB|20 GiB|64 GiB|96 GiB" data-values="3.508|1.863|0.940|0.437|0.124|0.0324|0.0290" data-unit=" Gops/s" data-initial="1">
+<figcaption>Random gather throughput</figcaption><p>Select a table size to compare measured rates with 64 KiB pages. Each step is a sampled size.</p>
+</figure>
+<h3>From a performance drop to a model</h3>
+<p>For uniformly random accesses to a table of size <i>W</i> GiB above the boundary, the model estimates the translation miss probability as <strong>1 − 16/W</strong>. At 20 GiB that is one miss in five. Multiplying the observed 124 million operations per second by 0.20 gives roughly 24.8 million page walks per second.</p>
+<p>Across eight sizes from 20 to 96 GiB, the estimated walk rate averaged 24.68 million per second. The model’s mean absolute percentage error was 1.27% on those same eight points. That measures fit quality on the calibration sweep.</p>
+<h3>What changes with larger pages?</h3>
+<p>At 96 GiB, switching from 64 KiB pages to 512 MiB transparent huge pages increased throughput from 0.0290 to 3.7339 billion operations per second. Each cached mapping now covers far more of the table.</p>
+<div class="note"><b>How to use this result</b><p>For an embedding lookup that slows down as a table grows, sweep the working set and page size before attributing the drop to memory bandwidth. The 16 GiB reach is inferred from timing on the tested system. The experiment does not establish a physical TLB entry count or a universal threshold for other access patterns.</p></div>
+</article>
+<article id="tensor" tabindex="-1" hidden>
+<small>02 / Blackwell Ultra　·　GPU microarchitecture</small>
+<h2>Blackwell Ultra’s Tensor Memory Pipeline</h2>
+<p class="lead">A tensor core can write one half of tensor memory while other threads read the other half. Even with disjoint addresses, the reads took longer. Changing where one matrix operand lived reduced that penalty.</p>
+<div class="links"><a href="https://github.com/ChaseZhang-ai/blackwell-ctap/blob/main/docs/paper.pdf">Read PDF ↗</a><a href="https://github.com/ChaseZhang-ai/blackwell-ctap">Code &amp; data ↗</a><a href="https://github.com/ChaseZhang-ai/blackwell-ctap/blob/main/docs/experiments.md">Reproduce ↗</a></div>
+<h3>Two ways a pipeline can stall</h3>
+<p>Blackwell’s tensor memory (TMEM) stores data used by tensor cores. A matrix multiply-accumulate instruction can run asynchronously while groups of GPU threads called warps read earlier results. The operations can overlap in time, but they still compete for access to shared hardware.</p>
+<p>I used inline PTX microbenchmarks on two GB300 trays to measure operations alone and together. For the comparison below, four consumer warps issued x32 loads while the matrix instruction used N = 128. I changed the source of operand A and compared the additional cycles for loads against their solo timing.</p>
+<figure data-labels="Shared memory|Tensor memory" data-values="33.80|9.72" data-unit="%" data-initial="1">
+<figcaption>Extra cycles for TMEM loads</figcaption><p>Switch the source of operand A. A smaller percentage means less slowdown during overlap.</p>
+</figure>
+<h3>Why a delay can spread to a partner</h3>
+<p>In two-block cooperative execution, both thread blocks must be ready to proceed. If each block independently stalls with probability <i>p</i>, the chance that at least one stalls is <strong>2p − p²</strong>. With a 10% stall probability per block, the pair waits 19% of the time in this example.</p>
+<p>For a fixed delay Δ, the extra expected waiting cost relative to one block is <strong>p(1 − p)Δ</strong>. Cooperation helps when its advantage without stalls exceeds this extra cost. The CTAP model combines that effect with the contention measured inside the pipeline.</p>
+<h3>How accurate was CTAP?</h3>
+<p>For the one-block versus two-block cycle ratio, mean absolute percentage error was 0.468% and 0.562% on the two trays, each with 18 delayed cases. Those figures describe the ratio. The largest individual held-out load prediction error reached 19.242%.</p>
+<div class="note"><b>What a kernel designer can test</b><p>Benchmark operand placement under overlap, then vary the delay between cooperating blocks. The model takes measured solo timings as inputs. The 33.80% and 9.72% figures describe extra load cycles for one configuration, so they cannot be read directly as whole-kernel speedups.</p></div>
+</article>
+<article id="overlap" tabindex="-1" hidden>
+<small>03 / Four GB300 GPUs　·　Performance modeling</small>
+<h2>Beyond SM Isolation</h2>
+<p class="lead">A GPU copy engine can move data without using the streaming multiprocessors that run a matrix multiply. The multiply still slows down, and the direction of the transfer matters.</p>
+<div class="links"><a href="https://github.com/ChaseZhang-ai/gb300-sm-isolation/blob/main/paper/gb300-sm-isolation-coupling-v03.pdf">Read PDF ↗</a><a href="https://github.com/ChaseZhang-ai/gb300-sm-isolation">Code &amp; data ↗</a><a href="https://github.com/ChaseZhang-ai/gb300-sm-isolation/blob/main/docs/hardware.md">Reproduce ↗</a></div>
+<h3>What still gets shared?</h3>
+<p>A streaming multiprocessor (SM) runs groups of GPU threads. Moving communication onto dedicated copy engines frees those SMs for computation. Both operations still use parts of the memory system and share the module’s power budget.</p>
+<p>Across more than 2,800 trials on four GB300 GPUs, I varied traffic direction, working set size and placement across the two dies. I tracked both cycle counts and clock frequency to distinguish extra work from slower clock speeds.</p>
+<h3>Three comparisons that isolate the effect</h3>
+<ul><li><b>Direction.</b> In a cold-cache NVFP4 matrix multiply at M = 256, receiving data added 13.64% more cycles versus 3.04% when sending at matched bandwidth.</li>
+<li><b>Cache capacity.</b> With receive traffic, effective bandwidth dropped roughly 16.6 MiB earlier in the working-set sweep. A fixed workload can cross that boundary when communication starts.</li>
+<li><b>Placement.</b> With 48 SMs, the measured gap between balanced and skewed placement rose from 0.92% in isolation to 7.55% under concurrent copies.</li></ul>
+<figure data-labels="Linear HBM|C4 v1|C4 v2" data-values="10.09|4.26|2.11" data-unit="%" data-initial="2">
+<figcaption>Runtime prediction error</figcaption><p>Compare mean absolute percentage error on 60 held-out matrix multiplications. Lower is better.</p>
+</figure>
+<h3>Does better prediction improve execution?</h3>
+<p>In a separate four-way tensor-parallel layer experiment, the C4 policy achieved a geometric mean speedup of 1.350× over a naïve copy-engine baseline across 15 combinations of precision and batch size. Against unpartitioned NCCL the ratio was 1.012×, and against NVLink Switch overlap it was 1.003×.</p>
+<div class="note"><b>Why the baseline matters</b><p>Choosing a stronger communication path accounts for most of the observed gain. The 2.11% figure measures prediction error. The small margin over NVLink Switch overlap shows why a good runtime predictor and a faster deployment are separate questions.</p></div>
+</article>
+<footer><button id="prev">← Previous</button><button id="top">Back to top ↑</button><button id="next">Next →</button></footer>
+</main>
+<script src="reader.js"></script>
+</body></html>

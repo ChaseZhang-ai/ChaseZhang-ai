@@ -5,29 +5,19 @@
 <title>Chengzhu Zhang — GPU architecture & AI systems</title>
 <meta name="description" content="Explore Chengzhu Zhang’s experiments on Grace–Blackwell GPUs, systems research and work at two AI startups.">
 <link rel="stylesheet" href="style.css?v=4">
-<header class="wrap"><a class="logo" href="#">CZ<b>.</b></a><nav><a href="#papers">Papers</a><a href="#systems">Projects</a><a href="#ventures">Startups</a><a href="#about">About</a></nav><a class="mono acid" href="mailto:chase.z.zhang@gmail.com">Contact ↗</a></header>
+<script>
+if(['#papers','#translation','#tensor','#overlap'].includes(location.hash))
+ location.replace('papers.html'+(location.hash==='#papers'?'':location.hash));
+</script>
+<header class="wrap"><a class="logo" href="#">CZ<b>.</b></a><nav><a href="papers.html">Papers</a><a href="#systems">Projects</a><a href="#ventures">Startups</a><a href="#about">About</a></nav><a class="mono acid" href="mailto:chase.z.zhang@gmail.com">Contact ↗</a></header>
 <figure><canvas aria-hidden="true"></canvas><figcaption><button id="shape">Reshape ↻</button><button id="pause">Pause</button></figcaption></figure>
 <main>
 <section id="home"><div class="wrap">
 <div class="field">GPU architecture　/　AI systems</div>
 <h1>Chengzhu<br>Zhang</h1>
 <p>I measure how memory and communication affect GPU performance on NVIDIA Grace–Blackwell.</p>
-<div class="actions"><a class="primary" href="#papers">3 papers ↓</a><a href="#systems">3 projects ↓</a><a href="#ventures">2 startups ↓</a></div>
+<div class="actions"><a class="primary" href="papers.html">3 papers ↗</a><a href="#systems">3 projects ↓</a><a href="#ventures">2 startups ↓</a></div>
 </div></section>
-<section id="papers"><div class="wrap"><h2>Papers</h2><small>First-author manuscripts · 2026</small>
-<div class="study" id="translation">
-<div class="summary"><div><a href="https://github.com/ChaseZhang-ai/grace-blackwell-ats-tlb-page-walk-regimes/blob/main/paper/paper.pdf" class="papername">The 16 GiB Translation Cliff</a><p>With 64 KiB pages, random gather throughput fell 29× as the table grew from 16 to 20 GiB.</p></div>
-<div class="actions"><a class="read" aria-label="Read The 16 GiB Translation Cliff PDF" href="https://github.com/ChaseZhang-ai/grace-blackwell-ats-tlb-page-walk-regimes/blob/main/paper/paper.pdf">Read PDF ↗</a><button aria-expanded="false" aria-controls="experiment">View data +</button><a href="https://github.com/ChaseZhang-ai/grace-blackwell-ats-tlb-page-walk-regimes">Code ↗</a></div></div></div>
-<div class="study" id="tensor">
-<div class="summary"><div><a href="https://github.com/ChaseZhang-ai/blackwell-ctap/blob/main/docs/paper.pdf" class="papername">Blackwell Ultra’s Tensor Memory Pipeline</a><p>Moving operand A to tensor memory cut extra load cycles from 33.8% to 9.7% in a four-warp test.</p></div>
-<div class="actions"><a class="read" aria-label="Read Blackwell Ultra’s Tensor Memory Pipeline PDF" href="https://github.com/ChaseZhang-ai/blackwell-ctap/blob/main/docs/paper.pdf">Read PDF ↗</a><button aria-expanded="false" aria-controls="experiment">View data +</button><a href="https://github.com/ChaseZhang-ai/blackwell-ctap">Code ↗</a></div></div></div>
-<div class="study" id="overlap">
-<div class="summary"><div><a href="https://github.com/ChaseZhang-ai/gb300-sm-isolation/blob/main/paper/gb300-sm-isolation-coupling-v03.pdf" class="papername">Beyond SM Isolation</a><p>My model achieved 2.11% mean absolute percentage error on 60 held-out matrix multiplication runtimes.</p></div>
-<div class="actions"><a class="read" aria-label="Read Beyond SM Isolation PDF" href="https://github.com/ChaseZhang-ai/gb300-sm-isolation/blob/main/paper/gb300-sm-isolation-coupling-v03.pdf">Read PDF ↗</a><button aria-expanded="false" aria-controls="experiment">View data +</button><a href="https://github.com/ChaseZhang-ai/gb300-sm-isolation">Code ↗</a></div></div></div>
-
-<div id="experiment" hidden>
-<div class="plot"><div class="mono" id="metric"></div><strong id="value"></strong><div class="scale"><div></div></div><label for="select" id="choice"></label><input type="range" id="select" min="0" step="1"><div class="ticks"></div></div>
-<p id="description"></p></div></div></section>
 <section id="systems"><div class="wrap"><h2>Projects <sup>(03)</sup></h2>
 <details open><summary><span>GPU kernels</span>RSI-Kernel-Tune</summary><p>I split long key/value sequences across thread blocks and merged partial results with two warps. Across 48 GB300 decode workloads, geometric mean latency fell from 25.02 to 15.99 μs against the AKO4X seed. <a href="https://github.com/ChaseZhang-ai/RSI-Kernel-Tune">Explore the kernels ↗</a></p></details>
 <details><summary><span>PKU-DAIR Lab</span>DynaMOPD</summary><p>In Prof. Xupeng Miao’s group at Peking University, I co-developed a distributed distillation system. The student starts training on completed samples while other GPUs continue generating and scoring responses.</p></details>
@@ -37,4 +27,4 @@
 <article><small>CTO / 2023–24</small><h3>Beijing Jiegou Weilai Technology</h3><p>I connected embedded controllers in plush toys to cloud language models and a WeChat Mini Program. We launched more than 20 interactive characters.</p><strong>30,000</strong><small>Mini Program users</small></article></div></div></section>
 <section id="about"><div class="wrap"><h2>About me</h2><div class="duo"><p>I studied accounting at Central University of Finance and Economics and minored in economics at Peking University. I completed NYU Tandon’s nondegree Computer Science Bridge Program in 2026.</p><p>For my PhD, I want to explore how memory hierarchies and optical interconnects can support multi-die AI accelerators.</p><p>On the track, I won the 400 m and 800 m at three consecutive CUFE meets.</p><div class="actions"><a class="primary" href="mailto:chase.z.zhang@gmail.com">Email me ↗</a><a href="https://github.com/ChaseZhang-ai">GitHub ↗</a></div></div></div></section>
 </main><footer class="wrap"><a class="acid" href="mailto:chase.z.zhang@gmail.com">chase.z.zhang@gmail.com ↗</a><a href="https://github.com/ChaseZhang-ai">GitHub ↗</a><a href="#home">Top ↑</a></footer>
-<script src="app.js?v=4"></script></html>
+<script src="app.js?v=5"></script></html>
