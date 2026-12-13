@@ -6,7 +6,7 @@
 
 <a href="https://chasezhang-ai.github.io/ChaseZhang-ai/#ventures"><img width="100%" src="panels/startups.svg" alt="STARTUPS · Hunan Equity Exchange board approval  /  iFLYTEK funding"></a>
 
-<a href="https://chasezhang-ai.github.io/ChaseZhang-ai/#systems"><img width="100%" src="panels/projects.svg" alt="PROJECTS · RSI-Kernel-Tune  /  GPU performance"></a>
+<a href="https://chasezhang-ai.github.io/ChaseZhang-ai/work.html"><img width="100%" src="panels/projects.svg" alt="PROJECTS · GPU kernels  /  Chip design  /  ML systems"></a>
 
 <a href="https://github.com/ChaseZhang-ai?tab=repositories"><img width="100%" src="panels/repositories.svg" alt="REPOSITORIES · Browse all public GitHub repositories"></a>
 

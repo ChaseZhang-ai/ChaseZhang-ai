@@ -136,3 +136,13 @@ footer{overflow-wrap:anywhere}
  #home{position:relative;min-height:max(840px,100svh);padding-bottom:calc(min(80vw,39svh) + 90px)}
  body[data-part=home] figure{top:max(465px,56svh);width:min(79vw,36svh)}
 }
+
+.case{display:inline-block;margin-top:18px;color:var(--acid);border-bottom:1px solid currentColor;padding-bottom:4px;font-weight:bold}
+.case:hover{color:var(--iris)}
+.question{display:block;margin-top:30px}
+.directions{margin-top:24px;border-bottom:1px solid var(--rule)}
+.directions summary{font-size:clamp(19px,1.6vw,25px);padding-right:24px}
+.directions a{display:inline-block;margin-top:10px}
+
+.mobile-cv{display:none}
+@media(max-width:950px){.mobile-cv{display:block;font-size:12px;color:var(--iris);padding:5px 0;white-space:nowrap}}

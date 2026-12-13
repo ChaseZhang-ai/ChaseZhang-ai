@@ -4,20 +4,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Chengzhu Zhang — GPU architecture & AI systems</title>
 <meta name="description" content="Explore Chengzhu Zhang’s experiments on Grace–Blackwell GPUs, systems research and work at two AI startups.">
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=8">
 <script>
 if(['#papers','#translation','#tensor','#overlap'].includes(location.hash))
  location.replace('papers.html'+(location.hash==='#papers'?'':location.hash));
 </script>
-<header class="wrap"><a class="logo" href="#home" aria-label="Home">CZ<b>.</b></a>
+<header class="wrap"><div class="brand"><a class="logo" href="#home" aria-label="Home">CZ<b>.</b></a><a class="mobile-cv" href="cv.html">CV ↗</a></div>
 <nav aria-label="Portfolio"><a href="papers.html">Papers</a><a href="#experience">Experience</a><a href="#systems">Projects</a><a href="#ventures">Startups</a><a href="#about">About</a><a class="acid" href="https://github.com/ChaseZhang-ai?tab=repositories">Repositories ↗</a></nav>
-<a class="mono acid" href="mailto:zhangchengzhucufe@gmail.com">Email ↗</a></header>
+<a class="mono acid" href="cv.html">CV ↗</a></header>
 <figure><canvas aria-hidden="true"></canvas><figcaption><button id="shape">Reshape ↻</button><button id="pause">Pause</button></figcaption></figure>
 <main>
 <section id="home"><div class="wrap">
 <div class="field">GPU architecture　/　AI systems</div>
 <h1>Chengzhu<br>Zhang</h1>
-<p>I measure how memory and communication affect GPU performance on NVIDIA Grace–Blackwell.</p>
+<p>I study why GPUs slow down. I build microbenchmarks and performance models on NVIDIA Grace–Blackwell.</p>
 <div class="actions"><a class="primary" href="papers.html">3 papers ↗</a><a href="#experience">Experience ↓</a><a href="https://github.com/ChaseZhang-ai?tab=repositories">Repositories ↗</a></div>
 <a class="venture-link" href="#ventures"><span>Co-founder &amp; CTO · Zhulu AI Marketing</span><b>Hunan Equity Exchange · Board admission ↘</b></a>
 </div></section>
@@ -28,12 +28,14 @@ if(['#papers','#translation','#tensor','#overlap'].includes(location.hash))
 <p>I independently designed and implemented <b>agentEDA</b> for the team’s 7 nm chip project. It lets AI agents use industrial design tools from architecture specification through RTL simulation.</p>
 <p>I built a generator that turns hierarchical specifications into SystemVerilog modules and testbenches. I integrated Cadence Xcelium compilation and simulation with regression tests and waveform analysis.</p>
 <p>Each run records the exact RTL and testbench inputs in a persistent log so agents can flag stale results across sessions.</p>
+<a class="case" href="work.html#eda">Follow a simulation run ↗</a>
 </article>
 <article id="research">
 <small>Academic research　/　Sep 2026 – Present</small>
 <h3>Peking University · PKU-DAIR Lab</h3><div class="role">AI infrastructure &amp; ML systems · <a href="https://hsword.github.io/">Prof. Xupeng Miao ↗</a></div>
 <p>I co-developed <b>DynaMOPD</b>, a distributed system for multi-teacher on-policy distillation. It overlaps SGLang inference, teacher scoring and FSDP2 gradient accumulation so training can begin while generation continues.</p>
 <p>At chunk boundaries, the scheduler moves unfinished requests between GPU groups to free resources for scoring or training. All requests in a round use the same student weights until one synchronized update.</p>
+<a class="case" href="work.html#distillation">Explore the training schedule ↗</a>
 </article></div></section>
 <section id="systems"><div class="wrap"><h2>Projects</h2>
 <article><small>GPU performance engineering</small><h3>RSI-Kernel-Tune</h3>
@@ -41,10 +43,10 @@ if(['#papers','#translation','#tensor','#overlap'].includes(location.hash))
 <p>For paged grouped-query attention on Blackwell, I wrote Triton kernels that split long key/value sequences across blocks during decoding. Two warps merge 16 partial results per tile. For causal prefill, I grouped query heads to reuse keys and values.</p>
 <div class="stats"><div><b>−36.1%</b>GB300 decode</div><div><b>−33.6%</b>GB300 prefill</div><div><b>0.9701</b>B200 SOL-ExecBench</div></div>
 <p>Across 48 FlashInfer-Bench decode workloads, geometric mean latency fell from 25.02 μs with the AKO4X seed to 15.99 μs. Across 38 prefill workloads, it fell from 12.36 μs with direct launch to 8.21 μs. All 86 workloads passed output and log-sum-exp checks in paired cold-cache tests.</p>
-<p>On NVIDIA B200, the paged causal prefill kernel for multi-head latent attention passed all 38 workloads and earned a verified SOL-ExecBench score of 0.9701 (submission 107558).</p>
-<div class="actions"><a class="primary" href="https://github.com/ChaseZhang-ai/RSI-Kernel-Tune">View code ↗</a><a href="https://github.com/ChaseZhang-ai?tab=repositories">All repositories ↗</a></div>
+<p>On NVIDIA B200, the paged causal prefill kernel for multi-head latent attention passed all 38 workloads and earned a SOL-ExecBench score of 0.9701 (submission 107558).</p>
+<div class="actions"><a class="primary" href="work.html#kernels">Compare results ↗</a><a href="https://github.com/ChaseZhang-ai/RSI-Kernel-Tune">View code ↗</a><a href="https://github.com/ChaseZhang-ai?tab=repositories">All repositories ↗</a></div>
 </article>
-<div class="actions"><a href="#internship">agentEDA ↑</a><a href="#research">DynaMOPD ↑</a></div>
+<div class="actions"><a href="work.html#eda">agentEDA ↗</a><a href="work.html#distillation">DynaMOPD ↗</a></div>
 </div></section>
 <section id="ventures"><div class="wrap"><h2>Startups</h2>
 <article><small>Co-founder &amp; CTO　/　May 2025 – May 2026</small><h3>Zhulu AI Marketing</h3>
@@ -57,16 +59,24 @@ if(['#papers','#translation','#tensor','#overlap'].includes(location.hash))
 <div class="stats"><div><b>RMB 1M+</b>Annual revenue</div><div><b>Month 5</b>First profit</div><div><b>10+</b>Enterprise clients</div></div>
 <p>As co-founder and CTO, I built workflows using open-source language models to analyze market trends and customer reviews in real time. Merchants used them to select products, generate listings and distribute content.</p>
 <p>Combining image and video generation with virtual presenters cut shoppable video production costs by <b>96%</b>.</p>
+<a class="case" href="work.html#zhulu">Product workflow &amp; milestones ↗</a>
 </article>
 <article><small>Chief Technology Officer　/　Dec 2023 – Jul 2024</small><h3>Beijing Jiegou Weilai Technology Co., Ltd.</h3>
 <div class="stats funding"><div><b>RMB 1.5M</b>Raised by the company from iFLYTEK</div><div><b>30,000</b>Mini Program users</div></div>
 <p>I led the integration of embedded controllers, cloud-hosted language models and a WeChat Mini Program for conversational plush toys. I designed and launched more than 20 interactive characters.</p>
+<a class="case" href="work.html#toys">Explore the product architecture ↗</a>
 </article>
 </div></section>
 <section id="about"><div class="wrap"><h2>About me</h2>
-<small>Research interests</small>
+<small>My path into architecture</small>
+<p>While studying accounting and economics, I led engineering teams building AI products. Today I work at two levels of the same problem. At PKU-DAIR, I study how to keep GPUs busy across a training round. In my architecture work, I measure what happens inside a GPU when several operations compete for the same hardware.</p>
+<small class="question">Research interests</small>
 <p>I study GPU microarchitecture and hardware–software co-design for AI accelerators. For my PhD, I want to explore how memory architectures, silicon photonics and optical interconnects can support chiplets and 3D integration.</p>
-<div class="actions"><a href="#education">Education ↓</a><a href="#skills">Skills ↓</a><a href="#athletics">Athletics ↓</a></div>
+<details class="directions"><summary>Questions I want to pursue</summary>
+<p><b>When does faster communication stop helping?</b> I want to measure how much of a faster link’s bandwidth an AI workload can use before shared caches or memory controllers become the bottleneck.</p>
+<p><b>Where should a multi-die accelerator place work?</b> I want to compare the cost of moving a task closer to its data with the cost of transferring that data across dies, especially when communication overlaps with computation.</p>
+<a href="papers.html#overlap">Related work · Beyond SM Isolation ↗</a></details>
+<div class="actions"><a href="cv.html">View CV ↗</a><a href="#education">Education ↓</a><a href="#skills">Skills ↓</a><a href="#athletics">Athletics ↓</a></div>
 <article id="education"><small>Education　/　Jun – Nov 2026</small><h3>New York University</h3>
 <p>Tandon School of Engineering · Computer Science Bridge Program (nondegree). Overall grade <b>96.37%</b>.</p>
 <div class="role">Unit exam scores</div><dl class="grades"><dt>Data Structures</dt><dd>99%</dd><dt>Networking and Operating Systems</dt><dd>97.03%</dd><dt>Discrete Mathematics</dt><dd>95.46%</dd><dt>C++ Programming</dt><dd>94%</dd></dl>
@@ -85,5 +95,5 @@ if(['#papers','#translation','#tensor','#overlap'].includes(location.hash))
 </article>
 </div></section>
 </main>
-<footer class="wrap"><a class="acid" href="mailto:zhangchengzhucufe@gmail.com">zhangchengzhucufe@gmail.com ↗</a><a href="https://github.com/ChaseZhang-ai?tab=repositories">All repositories ↗</a><a href="#home">Top ↑</a></footer>
+<footer class="wrap"><a class="acid" href="mailto:zhangchengzhucufe@gmail.com">zhangchengzhucufe@gmail.com ↗</a><a href="https://github.com/ChaseZhang-ai?tab=repositories">All repositories ↗</a><a href="cv.html">CV ↗</a><a href="#home">Top ↑</a></footer>
 <script src="app.js?v=6"></script></html>
