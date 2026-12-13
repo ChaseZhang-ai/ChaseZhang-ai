@@ -1,91 +1,53 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Papers · Chengzhu Zhang</title>
-<meta name="description" content="Three first-author manuscripts about GPU memory, tensor pipelines and compute–communication interference on Grace–Blackwell.">
-<link rel="stylesheet" href="reader.css?v=6">
-</head>
-<body>
-<aside id="index">
-<a class="back" href="./">← Chengzhu Zhang</a>
-<h1>Papers<span>.</span></h1>
-<div class="meta">First-author manuscripts · 2026</div>
-<nav aria-label="Select a paper">
-<a href="#translation"><small>01 / Address translation</small><b>The 16 GiB Translation Cliff</b><p>Why does a slightly larger table nearly halve GPU throughput?</p></a>
-<a href="#tensor"><small>02 / Tensor memory</small><b>Blackwell Ultra’s Tensor Memory Pipeline</b><p>When do independent reads and writes slow each other down?</p></a>
-<a href="#overlap"><small>03 / Communication</small><b>Beyond SM Isolation</b><p>Why does copying data slow down a matrix multiply on separate hardware?</p></a>
-</nav>
-<a class="back" href="work.html">Explore engineering projects ↗</a><br>
-<a class="back" href="https://github.com/ChaseZhang-ai?tab=repositories">All repositories ↗</a>
-</aside>
-<main>
-<div class="mobile"><button id="browse">☰　All papers</button><span id="count"></span></div>
-<article id="translation" tabindex="-1">
-<small>01 / Grace–Blackwell　·　Memory systems</small>
-<h2>The 16 GiB Translation Cliff</h2>
-<p class="lead">Adding just 256 MiB to a 16 GiB table nearly halved random gather throughput. The key variable was how much memory the GPU could address through cached translations.</p>
-<div class="links"><a href="16-GiB-Translation-Cliff.pdf" download="16-GiB-Translation-Cliff.pdf">Download PDF ↓</a><a href="https://github.com/ChaseZhang-ai/grace-blackwell-ats-tlb-page-walk-regimes">Code &amp; data ↗</a><a href="https://github.com/ChaseZhang-ai/grace-blackwell-ats-tlb-page-walk-regimes/blob/main/docs/reproduce.md">Reproduce ↗</a></div>
-<details><summary>Full manuscript title</summary><p>The 16 GiB Translation Cliff: Dissecting ATS vs. GMMU Reach, 64 KB/512 MB Page Regimes, and the Translation Roofline on Grace-Blackwell</p></details>
-<h3>Why 16 GiB matters</h3>
-<p>A GPU gathering random entries from a table has to translate virtual addresses into physical locations. A translation lookaside buffer (TLB) caches recent mappings. When the table spans more pages than the cache can cover, misses trigger extra work to find the mappings.</p>
-<p>At 64 KiB per page, 16 GiB spans 262,144 pages. I swept the table size across this boundary on Grace–Blackwell and compared several ways to map host memory. Throughput dropped near the same size for ordinary mappings, registered buffers and CUDA host allocations.</p>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>论文精读 · Chengzhu Zhang</title><meta name="description" content="2026 年 · 三篇第一作者手稿">
+<link rel="stylesheet" href="reader.css?v=9"></head><body>
+<aside id="index"><a class="back" href="./">← 返回主页</a><h1>论文精读<span>.</span></h1>
+<div class="meta">2026 年 · 三篇第一作者手稿</div><nav aria-label="选择论文精读"><a href="#translation"><small>01 / 地址翻译</small><b>16 GiB 的性能断崖</b><p>数据表只增加 256 MiB，随机读取吞吐为何接近减半？</p></a><a href="#tensor"><small>02 / 张量存储器</small><b>Blackwell Ultra 异步流水线</b><p>读写不同区域，为什么仍会相互拖慢？</p></a><a href="#overlap"><small>03 / 计算与通信</small><b>隔离 SM 之后的干扰</b><p>拷贝引擎不占用计算单元，矩阵乘法为何仍会变慢？</p></a></nav>
+<a class="back" href="work.html">浏览项目 ↗</a><br><a class="back" href="https://github.com/ChaseZhang-ai?tab=repositories">全部仓库 ↗</a>　<a class="back" href="cv.html">简历 ↗</a></aside>
+<main><div class="mobile"><button id="browse">☰　论文精读目录</button><span id="count"></span></div><article id="translation" tabindex="-1"><small>01 / Grace–Blackwell · 存储体系结构</small>
+<h2>16 GiB 之后，地址翻译如何限制 GPU 吞吐</h2>
+<p class="lead">在 GB300 上使用 64 KiB 页时，随机读取的数据表从 16 GiB 增至 16.25 GiB，吞吐就接近减半。增至 20 GiB 时，吞吐降至原来的约 1/29。我用地址翻译缓存的有效覆盖范围和页表遍历速率解释这段陡降。</p>
+<div class="links"><a download="16-GiB-Translation-Cliff.pdf" href="16-GiB-Translation-Cliff.pdf">下载英文原文 ↓</a><a href="https://github.com/ChaseZhang-ai/grace-blackwell-ats-tlb-page-walk-regimes">代码与数据 ↗</a><a href="https://github.com/ChaseZhang-ai/grace-blackwell-ats-tlb-page-walk-regimes/blob/main/docs/reproduce.md">复现说明 ↗</a></div><details><summary>查看英文原题</summary><p>The 16 GiB Translation Cliff: Dissecting ATS vs. GMMU Reach, 64 KB/512 MB Page Regimes, and the Translation Roofline on Grace-Blackwell</p></details>
+<h3>为什么拐点出现在 16 GiB？</h3>
+<p>GPU 随机读取一张表时，先要把虚拟地址转换为物理地址。地址翻译缓存（TLB）保存近期用过的映射。如果访问的页太多，缓存装不下，更多请求就需要遍历页表。</p>
+<p>使用 64 KiB 页时，16 GiB 对应 262,144 个虚拟页。我在拐点附近逐步增加工作集，并对比普通内存映射、注册过的主机缓冲区以及 CUDA 分配的主机内存。几种映射方式都在相近位置出现吞吐下降，但越过拐点后的表现并不完全相同。</p>
 <figure data-labels="16.125 GiB|16.25 GiB|16.5 GiB|17 GiB|20 GiB|64 GiB|96 GiB" data-values="3.508|1.863|0.940|0.437|0.124|0.0324|0.0290" data-unit=" Gops/s" data-initial="1">
-<figcaption>Random gather throughput</figcaption><p>Select a table size to compare measured rates with 64 KiB pages. Each step is a sampled size.</p>
-</figure>
-<h3>From a performance drop to a model</h3>
-<p>For uniformly random accesses to a table of size <i>W</i> GiB above the boundary, the model estimates the translation miss probability as <strong>1 − 16/W</strong>. At 20 GiB that is one miss in five. Multiplying the observed 124 million operations per second by 0.20 gives roughly 24.8 million page walks per second.</p>
-<p>Across eight sizes from 20 to 96 GiB, the estimated walk rate averaged 24.68 million per second. The model’s mean absolute percentage error was 1.27% on those same eight points. That measures fit quality on the calibration sweep.</p>
-<h3>What changes with larger pages?</h3>
-<p>At 96 GiB, switching from 64 KiB pages to 512 MiB transparent huge pages increased throughput from 0.0290 to 3.7339 billion operations per second. Each cached mapping now covers far more of the table.</p>
-<h3>Scaling beyond one GPU</h3>
-<p>With 64 KiB pages, random gather throughput fell 29× as the working set grew from 16 to 20 GiB. With 512 MiB pages it stayed near 3.75 billion operations per second. At 64 GiB with 64 KiB pages, two GPUs on one socket delivered 1.99× the throughput of a single GPU.</p>
-<p>At 32 GiB, switching from 64 KiB to 512 MiB pages yielded speedups ranging from 16.6× to 33.9× across the tested embedding, graph aggregation and reranking workloads.</p>
-<div class="note"><b>How to use this result</b><p>For an embedding lookup that slows down as a table grows, sweep the working set and page size before attributing the drop to memory bandwidth. The 16 GiB reach is inferred from timing on the tested system. The experiment does not establish a physical TLB entry count or a universal threshold for other access patterns.</p></div>
-</article>
-<article id="tensor" tabindex="-1" hidden>
-<small>02 / Blackwell Ultra　·　GPU microarchitecture</small>
-<h2>Blackwell Ultra’s Tensor Memory Pipeline</h2>
-<p class="lead">A tensor core can write one half of tensor memory while other threads read the other half. Even with disjoint addresses, the reads took longer. Changing where one matrix operand lived reduced that penalty.</p>
-<div class="links"><a href="Blackwell-Tensor-Memory-Pipeline.pdf" download="Blackwell-Tensor-Memory-Pipeline.pdf">Download PDF ↓</a><a href="https://github.com/ChaseZhang-ai/blackwell-ctap">Code &amp; data ↗</a><a href="https://github.com/ChaseZhang-ai/blackwell-ctap/blob/main/docs/experiments.md">Reproduce ↗</a></div>
-<details><summary>Full manuscript title</summary><p>Anatomy of Blackwell Ultra’s Asynchronous Tensor Memory Pipeline: Modeling TMEM Port Contention and 2-CTA Cooperative Stall Amplification</p></details>
-<h3>Two ways a pipeline can stall</h3>
-<p>Blackwell’s tensor memory (TMEM) stores data used by tensor cores. A matrix multiply-accumulate instruction can run asynchronously while groups of GPU threads called warps read earlier results. The operations can overlap in time, but they still compete for access to shared hardware.</p>
-<p>I used inline PTX microbenchmarks on two GB300 trays to measure operations alone and together. For the comparison below, four consumer warps issued x32 loads while the matrix instruction used N = 128. I changed the source of operand A and compared the additional cycles for loads against their solo timing.</p>
-<figure data-labels="Shared memory|Tensor memory" data-values="33.80|9.72" data-unit="%" data-initial="1">
-<figcaption>Extra cycles for TMEM loads</figcaption><p>Switch the source of operand A. A smaller percentage means less slowdown during overlap.</p>
-</figure>
-<h3>Why a delay can spread to a partner</h3>
-<p>In two-block cooperative execution, both thread blocks must be ready to proceed. If each block independently stalls with probability <i>p</i>, the chance that at least one stalls is <strong>2p − p²</strong>. With a 10% stall probability per block, the pair waits 19% of the time in this example.</p>
-<p>For a fixed delay Δ, the extra expected waiting cost relative to one block is <strong>p(1 − p)Δ</strong>. Cooperation helps when its advantage without stalls exceeds this extra cost. I developed the Coupled TMEM–tcgen05 Asynchronous Pipeline (CTAP) model to combine that effect with the contention measured inside the pipeline.</p>
-<h3>How accurate was CTAP?</h3>
-<p>For the one-block versus two-block per-tile cycle ratio, mean absolute percentage error was 0.468% and 0.562% on the two trays, each with 18 delayed cases. Those figures describe the ratio. The largest individual held-out load prediction error reached 19.242%.</p>
-<p>On a 152-SM attention proxy at x32, increasing consumer warps from four to eight improved throughput by 40%. This was a separate test of the full-GPU proxy.</p>
-<div class="note"><b>What a kernel designer can test</b><p>Benchmark operand placement under overlap, then vary the delay between cooperating blocks. The model takes measured solo timings as inputs. The 33.80% and 9.72% figures describe extra load cycles for one configuration, so they cannot be read directly as whole-kernel speedups.</p></div>
-</article>
-<article id="overlap" tabindex="-1" hidden>
-<small>03 / Four GB300 GPUs　·　Performance modeling</small>
-<h2>Beyond SM Isolation</h2>
-<p class="lead">A GPU copy engine can move data without using the streaming multiprocessors that run a matrix multiply. The multiply still slows down, and the direction of the transfer matters.</p>
-<div class="links"><a href="Beyond-SM-Isolation.pdf" download="Beyond-SM-Isolation.pdf">Download PDF ↓</a><a href="https://github.com/ChaseZhang-ai/gb300-sm-isolation">Code &amp; data ↗</a><a href="https://github.com/ChaseZhang-ai/gb300-sm-isolation/blob/main/docs/hardware.md">Reproduce ↗</a></div>
-<details><summary>Full manuscript title</summary><p>Beyond SM Isolation: Dissecting Non-SM Compute–Communication Interference Across Memory, L2 Cache, Dual-Die Topology, and Module Power on 4× NVIDIA GB300</p></details>
-<h3>What still gets shared?</h3>
-<p>A streaming multiprocessor (SM) runs groups of GPU threads. Moving communication onto dedicated copy engines frees those SMs for computation. Both operations still use parts of the memory system and share the module’s power budget.</p>
-<p>Across more than 2,800 trials on four GB300 GPUs, I varied traffic direction, working set size and placement across the two dies. I tracked both cycle counts and clock frequency to distinguish extra work from slower clock speeds.</p>
-<h3>Three comparisons that isolate the effect</h3>
-<ul><li><b>Direction.</b> In a cold-cache NVFP4 matrix multiply at M = 256, receiving data added 13.64% more cycles versus 3.04% when sending at matched bandwidth.</li>
-<li><b>Cache capacity.</b> With receive traffic, effective bandwidth dropped roughly 16.6 MiB earlier in the working-set sweep. A fixed workload can cross that boundary when communication starts.</li>
-<li><b>Placement.</b> With 48 SMs, the measured gap between balanced and skewed placement rose from 0.92% in isolation to 7.55% under concurrent copies.</li></ul>
-<figure data-labels="Linear HBM|C4 v1|C4 v2" data-values="10.09|4.26|2.11" data-unit="%" data-initial="2">
-<figcaption>Runtime prediction error</figcaption><p>Compare mean absolute percentage error on 60 held-out matrix multiplications. Lower is better.</p>
-</figure>
-<p>I developed C4-Roofline to predict runtime for LLM matrix multiplications under concurrent communication. On 60 held-out configurations, mean absolute percentage error fell from 10.09% with a linear memory bandwidth model to 2.11% with C4 v2.</p>
-<h3>Does better prediction improve execution?</h3>
-<p>In a separate four-way tensor-parallel layer experiment, the C4 policy achieved a geometric mean speedup of 1.350× over a naïve copy-engine baseline across 15 combinations of precision and batch size. Against unpartitioned NCCL the ratio was 1.012×, and against NVLink Switch overlap it was 1.003×.</p>
-<div class="note"><b>Why the baseline matters</b><p>Choosing a stronger communication path accounts for most of the observed gain. The 2.11% figure measures prediction error. The small margin over NVLink Switch overlap shows why a good runtime predictor and a faster deployment are separate questions.</p></div>
-</article>
-<footer><button id="prev">← Previous</button><button id="top">Back to top ↑</button><button id="next">Next →</button></footer>
-</main>
-<script src="reader.js"></script>
-</body></html>
+<figcaption>64 KiB 页上的随机读取吞吐</figcaption><p>点击表容量，对比各实测点。1 Gops/s 表示每秒十亿次操作。</p></figure>
+<h3>如何从吞吐反推页表遍历上限？</h3>
+<p>假设请求均匀随机分布在容量为 W GiB 的表中。当 W 大于 16 时，模型估计翻译缓存未命中率约为 <b>1 − 16/W</b>。以 20 GiB 为例，大约每五次访问就有一次未命中。把实测的每秒 1.24 亿次操作乘以 20%，得到每秒约 2,480 万次页表遍历。</p>
+<p>在 20 至 96 GiB 的八个测量点上，估计的平均遍历速率为每秒 2,468 万次。以此建立的地址翻译屋顶线模型在这八个拟合点上的平均绝对百分比误差为 1.27%。</p>
+<h3>换页大小和增加 GPU，分别改变了什么？</h3>
+<p>使用 512 MiB 透明大页后，每条缓存映射能覆盖更多数据，随机读取吞吐维持在每秒约 37.5 亿次。96 GiB 时，吞吐从 0.0290 提高到 3.7339 Gops/s。32 GiB 时，嵌入查询、图聚合和重排序三类负载获得 16.6 至 33.9 倍加速。</p>
+<p>另一组实验固定 64 GiB 工作集和 64 KiB 页，同一处理器插槽上的两块 GPU 达到单卡吞吐的 1.99 倍。这项对比关注多卡扩展，和改变页大小的实验分开进行。</p>
+<div class="note"><b>对系统设计的启示</b><p>排查大表查询的性能突降时，可以先联合扫描表容量和页大小，检查拐点是否随映射覆盖范围改变。16 GiB 是从这台机器的时延与吞吐推断出的有效范围，不能据此确定物理 TLB 的条目数。</p></div></article><article id="tensor" tabindex="-1" hidden><small>02 / Blackwell Ultra · GPU 微架构</small>
+<h2>张量存储器的端口竞争，如何放大协作停顿</h2>
+<p class="lead">我在两套 GB300 计算托盘上编写内联 PTX 微基准，发现张量核心与消费线程束即使读写不同区域，仍然会相互干扰。只改变矩阵操作数 A 的来源，就能把一组测试中的额外读取周期从 33.80% 降至 9.72%。</p>
+<div class="links"><a download="Blackwell-Tensor-Memory-Pipeline.pdf" href="Blackwell-Tensor-Memory-Pipeline.pdf">下载英文原文 ↓</a><a href="https://github.com/ChaseZhang-ai/blackwell-ctap">代码与数据 ↗</a><a href="https://github.com/ChaseZhang-ai/blackwell-ctap/blob/main/docs/experiments.md">复现说明 ↗</a></div><details><summary>查看英文原题</summary><p>Anatomy of Blackwell Ultra’s Asynchronous Tensor Memory Pipeline: Modeling TMEM Port Contention and 2-CTA Cooperative Stall Amplification</p></details>
+<h3>把地址冲突与共享资源竞争分开</h3>
+<p>Blackwell 的张量存储器（TMEM）用于承载张量核心运算中的数据。矩阵乘加指令可以异步执行，消费线程束同时读取上一批结果。即使两者使用不同的存储区域，访存路径仍可能竞争共享资源。</p>
+<p>我先测量各操作单独执行的周期，再测并发执行的周期。下图固定四个消费线程束、N = 128 和 x32 读取配置，仅切换操作数 A 来自共享内存还是 TMEM。</p>
+<figure data-labels="共享内存|张量存储器" data-values="33.80|9.72" data-unit="%" data-initial="1">
+<figcaption>并发执行时，TMEM 读取多花了多少周期？</figcaption><p>点击操作数 A 的来源。数值为相对独立读取增加的周期比例，越低越好。</p></figure>
+<h3>一个线程块的延迟，为什么会传给另一个？</h3>
+<p>两个线程块协作执行时，双方都就绪才能继续。假设每个线程块独立地以概率 p 遇到一次停顿，至少一方停顿的概率就是 <b>2p − p²</b>。例如，每个线程块的停顿概率为 10%，两者协作后，整对等待的概率就达到 19%。</p>
+<p>若每次延迟固定为 Δ，配对引入的额外期望等待为 <b>p(1 − p)Δ</b>。当这项代价超过无停顿时的协作收益，增加协作就可能适得其反。我建立的 CTAP 模型把这类停顿放大与流水线内部的资源竞争放在一起分析。</p>
+<h3>模型预测与全卡实验</h3>
+<p>两套托盘各测了 18 个引入延迟的配置。单线程块与双线程块每分块周期比的平均绝对百分比误差分别为 0.468% 和 0.562%。单次读取预测则更难，留出测试中最大的读取误差为 19.242%。</p>
+<p>在使用 152 个流式多处理器的全卡注意力代理负载上，固定 x32 配置，把消费线程束从 4 个增至 8 个，吞吐提高了 40%。</p>
+<div class="note"><b>如何用这些结果调整内核</b><p>先测操作数放置对并发读取的影响，再测协作双方就绪时间不一致的代价。CTAP 使用独立执行时的实测周期作为输入。图中的 33.80% 和 9.72% 描述读取开销，整卡吞吐提升来自另一组实验。</p></div></article><article id="overlap" tabindex="-1" hidden><small>03 / 四块 NVIDIA GB300 · 性能建模</small>
+<h2>拷贝引擎不占用 SM，矩阵乘法为什么仍会变慢？</h2>
+<p class="lead">我在四块 GB300 上开展了 2,800 多次实验。即使通信交给专用拷贝引擎，在带宽匹配的条件下，仅改变传输方向，矩阵乘法的额外周期就从 3.04% 变成了 13.64%。</p>
+<div class="links"><a download="Beyond-SM-Isolation.pdf" href="Beyond-SM-Isolation.pdf">下载英文原文 ↓</a><a href="https://github.com/ChaseZhang-ai/gb300-sm-isolation">代码与数据 ↗</a><a href="https://github.com/ChaseZhang-ai/gb300-sm-isolation/blob/main/docs/hardware.md">复现说明 ↗</a></div><details><summary>查看英文原题</summary><p>Beyond SM Isolation: Dissecting Non-SM Compute–Communication Interference Across Memory, L2 Cache, Dual-Die Topology, and Module Power on 4× NVIDIA GB300</p></details>
+<h3>计算资源隔离后，还有哪些资源被共享？</h3>
+<p>流式多处理器（SM）负责运行计算线程。拷贝引擎能独立搬运数据，但通信仍会改变内存读写流量、二级缓存可用容量和模组功耗。我把周期数和时钟频率分开记录，以区分执行需要更多周期和时钟变慢这两种影响。</p>
+<h3>四组对照实验</h3>
+<ul><li><b>传输方向。</b>在 M = 256 的冷缓存 NVFP4 矩阵乘法中，接收流量增加了 13.64% 的周期，发送流量增加了 3.04%。仅用总带宽解释不了这 10.6 个百分点的差距。</li>
+<li><b>缓存容量。</b>有接收流量时，有效带宽的下降拐点提前了约 16.6 MiB。即使计算任务自身的工作集不变，通信也可能把它推过容量边界。</li>
+<li><b>双芯粒放置。</b>使用 48 个 SM 时，均衡与偏置放置的性能差距从单独执行时的 0.92% 增至并发拷贝时的 7.55%。</li>
+<li><b>模组功耗。</b>并发拷贝期间，在一侧对 72 个 Grace CPU 核心施加负载，观察到同模组 GPU 时钟下降 4.58%，另一模组变化为 0.09%。</li></ul>
+<figure data-labels="线性带宽模型|C4 v1|C4 v2" data-values="10.09|4.26|2.11" data-unit="%" data-initial="2">
+<figcaption>运行时间预测误差</figcaption><p>点击模型，对比 60 个留出矩阵乘法配置的平均绝对百分比误差，越低越好。</p></figure>
+<p>我开发了 C4-Roofline，用来估计并发通信下大语言模型矩阵乘法的运行时间。相较线性显存带宽模型，C4 v2 将平均绝对百分比误差从 10.09% 降至 2.11%。</p>
+<h3>预测更准，实际运行能快多少？</h3>
+<p>在另一组四路张量并行层实验中，按 15 种精度与批量组合取几何平均，C4 策略相对朴素拷贝引擎基线加速 1.350 倍，相对未分区 NCCL 加速 1.012 倍，相对 NVLink Switch 重叠方案加速 1.003 倍。</p>
+<div class="note"><b>为什么必须同时看三个基线</b><p>大部分实际收益来自选对通信路径。对比已经采用 NVLink Switch 重叠的方案，新增收益很小。2.11% 衡量预测误差，不能当作应用提速。</p></div></article><footer><button id="prev">← 上一篇</button><button id="top">回到顶部 ↑</button><button id="next">下一篇 →</button></footer></main><script src="reader.js?v=9"></script></body></html>

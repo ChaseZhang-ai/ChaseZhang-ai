@@ -61,3 +61,13 @@ article details{margin-top:18px;color:#635298}
 article summary{cursor:pointer;font-weight:bold}
 article details p{font-size:16px}
 aside nav+.back{display:inline-block;margin-top:12px;border:1px solid #555;border-radius:30px;padding:12px 16px}
+
+article{scroll-margin-top:5vw}body{font-family:Arial,"Microsoft YaHei","PingFang SC",sans-serif}
+h1,h2,h3,nav b,.lead{letter-spacing:0;line-height:1.28}
+h2{font-size:clamp(30px,3.25vw,56px);text-wrap:pretty}
+.lead{font-size:clamp(18px,1.43vw,25px);line-height:1.68}
+article p,li{line-height:1.85}
+nav b{line-height:1.36}
+small{letter-spacing:.02em}
+a,button,p,h2,h3{overflow-wrap:anywhere}
+@media(max-width:450px){figure button{grid-template-columns:78px 1fr 100px}figure{padding:13px}}

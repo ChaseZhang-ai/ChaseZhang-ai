@@ -146,3 +146,12 @@ footer{overflow-wrap:anywhere}
 
 .mobile-cv{display:none}
 @media(max-width:950px){.mobile-cv{display:block;font-size:12px;color:var(--iris);padding:5px 0;white-space:nowrap}}
+
+body{font-family:Arial,"Microsoft YaHei","PingFang SC",sans-serif}
+h2,#experience h2{font-family:inherit;font-weight:800;font-size:clamp(34px,4.7vw,78px);letter-spacing:-.04em;line-height:1.22}
+h3,summary,.recognition h4{letter-spacing:0;line-height:1.35}
+p{letter-spacing:0;line-height:1.76;font-size:clamp(16px,1.23vw,23px)}
+#home p{line-height:1.5;max-width:31em}
+.venture-link b{line-height:1.5}
+.stats b{letter-spacing:-.03em;font-size:clamp(20px,2vw,42px)}
+@media(max-width:760px){body[data-part=home] figure{top:max(500px,59svh);width:min(76vw,34svh)}#home{min-height:max(860px,100svh)}}

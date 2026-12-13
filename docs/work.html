@@ -1,115 +1,70 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Selected work · Chengzhu Zhang</title>
-<meta name="description" content="Technical case studies in GPU performance, verification, distributed training and AI product engineering.">
-<link rel="stylesheet" href="reader.css?v=8">
-<link rel="stylesheet" href="work.css">
-</head>
-<body>
-<aside id="index">
-<a class="back" href="./">← Chengzhu Zhang</a>
-<h1>Work<span>.</span></h1>
-<div class="meta">Research, engineering &amp; ventures</div>
-<nav aria-label="Select a case study">
-<a href="#kernels"><small>01 / GPU performance</small><b>RSI-Kernel-Tune</b><p>Splitting work and reusing data in attention kernels.</p></a>
-<a href="#eda"><small>02 / Verda AI Lab</small><b>agentEDA</b><p>Tracing a simulation result back to a design.</p></a>
-<a href="#distillation"><small>03 / PKU-DAIR Lab</small><b>DynaMOPD</b><p>Training while generation is still running.</p></a>
-<a href="#zhulu"><small>04 / Co-founder &amp; CTO</small><b>Zhulu AI Marketing</b><p>From customer reviews to shoppable video.</p></a>
-<a href="#toys"><small>05 / CTO</small><b>Conversational toys</b><p>Connecting a physical product to a language model.</p></a>
-</nav>
-<a class="back" href="papers.html">Read the manuscripts ↗</a>
-</aside>
-<main>
-<div class="mobile"><button id="browse">☰　All projects</button><span id="count"></span></div>
-<article id="kernels" tabindex="-1">
-<small>01 / Blackwell · Triton · FlashInfer-Bench</small>
-<h2>Two stages of attention, two different bottlenecks</h2>
-<p class="lead">During decoding, I split a long sequence across GPU blocks. During prefill, I grouped query heads so they could share reads. Each change addressed a different source of wasted work.</p>
-<div class="links"><a href="https://github.com/ChaseZhang-ai/RSI-Kernel-Tune">Source code ↗</a><a href="https://github.com/ChaseZhang-ai/RSI-Kernel-Tune/blob/main/flashinfer-bench/b200-scores/README.md">B200 results ↗</a><a href="https://github.com/ChaseZhang-ai/RSI-Kernel-Tune/blob/main/flashinfer-bench/rsi-preservation/operator-handoffs-2026-12-08.md">Operator records ↗</a></div>
-<h3>Decode · divide a long sequence</h3>
-<p>When a model generates one token at a time, a small number of queries may need to read a long history of keys and values. Assigning the entire history to one block limits the number of blocks that can help. Dividing it creates parallel work, but introduces a second cost. Partial attention results must be combined with the correct normalization.</p>
-<p>I used two warps to merge 16 partial results per decode tile. A faster first stage can lose its advantage if the merge becomes too expensive, so the trade-off is how much parallel work to create.</p>
-<h3>Prefill · share the same reads</h3>
-<p>Grouped-query attention lets several query heads use the same keys and values. I grouped heads in the causal prefill kernel so one block could reuse those values. The implementation still needs to respect each query’s causal boundary.</p>
-<div class="bench">
-<small>GB300 · geometric mean latency</small>
-<div class="switch"><button aria-pressed="true">Decode</button><button aria-pressed="false">Prefill</button></div>
-<div class="benchmarks" aria-live="polite">
-<div class="bar"><span>AKO4X seed</span><b>25.02 μs</b></div><div class="bar optimized"><span>Tuned kernel</span><b>15.99 μs</b></div>
-<p>36.1% lower latency across 48 workloads.</p></div>
-</div>
-<h3>How I evaluated candidates</h3>
-<p>I built a Python tuning pipeline that times competing baselines, uses the fastest as a latency target, checks numerical accuracy and saves checkpoints. In paired cold-cache tests, all 48 decode and 38 prefill workloads passed both the output and log-sum-exp checks. The second check tests the attention normalization alongside the final output.</p>
-<div class="note"><b>Reading the B200 score</b><p>Operator 019 is a separate paged causal prefill kernel for multi-head latent attention. The project’s SOL-ExecBench ledger records 0.970082 for submission 107558, with 38 of 38 workloads timed. This is an individual operator score, separate from both GB300 latency reductions.</p></div>
-</article>
-<article id="eda" tabindex="-1" hidden>
-<small>02 / Verda AI Lab · AI Lab Intern · Sep 2026 – Present</small>
-<h2>Which design did this simulation test?</h2>
-<p class="lead">I independently designed and implemented agentEDA, a framework for AI agents working with industrial chip design tools on the team’s 7 nm project.</p>
-<h3>The problem with a passing result</h3>
-<p>A simulation can pass and still tell you little about the current design. An agent might have changed a SystemVerilog module since the last run. Another session might be using a different testbench. A useful result must identify both the design under test and the checks that ran against it.</p>
-<h3>From specification to evidence</h3>
-<ol class="steps">
-<li><b>Generate the design and its tests.</b><p>I built a generator that turns hierarchical architecture specifications into SystemVerilog modules and testbenches. The former describe the hardware. The latter drive inputs and check behavior.</p></li>
-<li><b>Compile and simulate.</b><p>I connected Cadence Xcelium to the workflow for compilation, simulation, regression testing and waveform analysis. Waveforms expose how signals change over time when a test fails.</p></li>
-<li><b>Keep the result tied to its inputs.</b><p>I linked runs to their RTL and testbench inputs in a persistent log. An agent returning in a later session can identify results that predate relevant changes.</p></li>
-</ol>
-<div class="note"><b>Example · a testbench changes</b><p>Suppose the RTL is identical but a testbench adds a new boundary case. A previous pass still describes the earlier test. The run history gives the agent a way to flag that gap before relying on the result.</p></div>
-<h3>My scope</h3><p>My work covered the automation layer from specification through register-transfer level simulation. The 7 nm process refers to the team’s chip project.</p>
-</article>
-<article id="distillation" tabindex="-1" hidden>
-<small>03 / Peking University · PKU-DAIR · Sep 2026 – Present</small>
-<h2>Training before the last response finishes</h2>
-<p class="lead">In Prof. Xupeng Miao’s group, I co-developed DynaMOPD, a distributed system for multi-teacher on-policy distillation. The challenge is to keep GPUs productive while preserving one student model version throughout a round.</p>
-<div class="links"><a href="https://hsword.github.io/">Research group lead ↗</a><a href="./#research">My role ↗</a></div>
-<h3>Where the waiting comes from</h3>
-<p>A student model generates responses and teacher models score them. Responses vary in length. If the system waits for the longest one before beginning scoring and training, completed responses sit unused while a few requests continue generating.</p>
-<h3>Follow one training round</h3>
-<div class="timeline">
-<small>Illustrative schedule · no timing scale</small>
-<div><b>Generate</b><span style="grid-column:3/10">SGLang</span></div>
-<div><b>Score</b><span style="grid-column:5/11">Teachers</span></div>
-<div><b>Accumulate</b><span style="grid-column:7/12">FSDP2</span></div>
-<div><b>Update</b><span style="grid-column:12/13" aria-label="One synchronized update">1</span></div>
-</div>
-<p>As SGLang finishes samples, teachers can score them. The training workers can then accumulate gradients with FSDP2 while other samples are still being generated. At chunk boundaries, the scheduler can move unfinished requests to other GPU groups, making an entire group available for scoring or training.</p>
-<h3>Why the update waits</h3>
-<p>Accumulating a gradient and changing the student’s weights are distinct operations. The system can do the first early. It defers the second until a synchronized update at the end of the round. This keeps early and late responses tied to the same student weights.</p>
-<div class="note"><b>What I would measure next</b><p>Compare round time and GPU idle time with and without migration, then account for the cost of moving unfinished requests. That comparison would show when the time recovered by overlap outweighs migration overhead.</p></div>
-</article>
-<article id="zhulu" tabindex="-1" hidden>
-<small>04 / Zhulu AI Marketing · May 2025 – May 2026</small>
-<h2>From customer reviews to product videos</h2>
-<p class="lead">As co-founder and CTO, I built workflows that helped e-commerce merchants decide what to sell and produce the content needed to sell it.</p>
-<h3>What I built</h3>
-<ol class="steps">
-<li><b>Product selection</b><p>I used open-source language models to analyze market trends and customer reviews in real time. Merchants could use those findings to inform product selection.</p></li>
-<li><b>Listing and distribution</b><p>I connected product selection to workflows for generating listings and distributing content. This let a merchant carry a product decision into the production process.</p></li>
-<li><b>Video production</b><p>I integrated image and video generation with virtual presenters. The resulting workflow cut shoppable video production costs by 96%. This figure applies to video production alone.</p></li>
-</ol>
-<h3>Company milestones</h3>
-<p>Zhulu served more than ten enterprise clients, turned a profit in its fifth month and surpassed RMB 1 million in annual revenue.</p>
-<div class="note"><b>Hunan Equity Exchange · 310045HN</b><p>On June 4, 2025, the exchange approved Zhulu’s parent company, Changsha Wangcheng District Zhuxinyue Technology Co., Ltd., for display on its University Student Innovation and Entrepreneurship Board.</p><p>Reference · Notice of Admission to the Board, 2025, No. 40.</p></div>
-</article>
-<article id="toys" tabindex="-1" hidden>
-<small>05 / Beijing Jiegou Weilai Technology · Dec 2023 – Jul 2024</small>
-<h2>A conversational character across three systems</h2>
-<p class="lead">As CTO, I led the integration of embedded controllers, cloud-hosted language models and a WeChat Mini Program for conversational plush toys.</p>
-<h3>How the parts fit together</h3>
-<ol class="steps">
-<li><b>Physical toy</b><p>Embedded controllers provided the device side of the experience.</p></li>
-<li><b>Cloud model</b><p>Cloud-hosted language models supplied the conversational capability. This placed the language model on a separate system from the device controller.</p></li>
-<li><b>WeChat Mini Program</b><p>The Mini Program provided a companion interface and reached 30,000 users. This figure measures the audience of the companion software.</p></li>
-</ol>
-<h3>My role and the company’s outcome</h3>
-<p>Alongside leading integration, I designed and launched more than 20 interactive characters. The company raised RMB 1.5 million from iFLYTEK.</p>
-<div class="links"><a href="work.html#zhulu">My next company ↗</a><a href="./#ventures">Both ventures ↗</a></div>
-</article>
-<footer><button id="prev">← Previous</button><button id="top">Back to top ↑</button><button id="next">Next →</button></footer>
-</main>
-<script src="reader.js"></script>
-<script src="work.js"></script>
-</body></html>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>项目详解 · Chengzhu Zhang</title><meta name="description" content="科研、工程与创业实践">
+<link rel="stylesheet" href="reader.css?v=9"><link rel="stylesheet" href="work.css?v=9"></head><body>
+<aside id="index"><a class="back" href="./">← 返回主页</a><h1>项目详解<span>.</span></h1>
+<div class="meta">科研、工程与创业实践</div><nav aria-label="选择项目详解"><a href="#kernels"><small>01 / GPU 性能工程</small><b>RSI-Kernel-Tune</b><p>解码和预填充，为什么要用两种不同的并行策略？</p></a><a href="#eda"><small>02 / Verda AI Lab</small><b>agentEDA</b><p>为 7 nm 芯片项目打通架构规格、RTL 生成与工业仿真。</p></a><a href="#distillation"><small>03 / 北京大学 PKU-DAIR</small><b>DynaMOPD</b><p>学生模型还在生成回答，训练怎样提前开始？</p></a><a href="work.html#chip"><small>04 / 开源芯片设计</small><b>AME-Chip</b><p>从 25 次矩阵向量运算到门级仿真，逐层检查解码结果。</p></a><a href="work.html#zhulu"><small>05 / 联合创始人兼首席技术官</small><b>逐鹿 AI 营销</b><p>从商品评论到带货视频，如何降低内容生产成本？</p></a><a href="#toys"><small>06 / 首席技术官</small><b>对话式毛绒玩具</b><p>把嵌入式硬件、云端模型和微信小程序接入同一产品。</p></a></nav>
+<a class="back" href="papers.html">阅读论文 ↗</a><br><a class="back" href="https://github.com/ChaseZhang-ai?tab=repositories">全部仓库 ↗</a>　<a class="back" href="cv.html">简历 ↗</a></aside>
+<main><div class="mobile"><button id="browse">☰　项目详解目录</button><span id="count"></span></div><article id="kernels" tabindex="-1"><small>01 / NVIDIA Blackwell · Triton · FlashInfer-Bench</small>
+<h2>把长序列拆开算，让多个查询头共享数据</h2>
+<p class="lead">我在 GB300 上优化了分页分组查询注意力。解码时，我把一条长序列交给多个线程块并行处理，几何平均延迟降低 36.1%。预填充时，我把共享数据的查询头放在一起，延迟降低 33.6%。</p>
+<div class="links"><a href="https://github.com/ChaseZhang-ai/RSI-Kernel-Tune">源代码 ↗</a><a href="https://github.com/ChaseZhang-ai/RSI-Kernel-Tune/blob/main/flashinfer-bench/b200-scores/README.md">B200 评测记录 ↗</a><a href="https://github.com/ChaseZhang-ai/RSI-Kernel-Tune/blob/main/flashinfer-bench/rsi-preservation/operator-handoffs-2026-12-08.md">各算子实验档案 ↗</a></div>
+<div class="bench"><small>GB300 · 几何平均延迟，越低越好</small><div class="switch"><button aria-pressed="true">解码</button><button aria-pressed="false">预填充</button></div>
+<div class="benchmarks" aria-live="polite"><div class="bar"><span>AKO4X 初始内核</span><b>25.02 μs</b></div><div class="bar optimized"><span>优化后</span><b>15.99 μs</b></div><p>48 个负载，延迟降低 36.1%。</p></div></div>
+<h3>解码的关键在于合并成本</h3>
+<p>逐词生成时，查询数量少，单个查询却可能要遍历很长的键值缓存。把整段历史交给一个线程块，能同时工作的线程块就很少。拆开历史序列可以提高并行度，但也会产生需要重新归一化的局部结果。</p>
+<p>我让两个线程束（warp）合并每个解码分块的 16 份局部结果。这里的取舍是，增加序列分块能够让更多计算单元参与，但分块越多，第二阶段需要读取和合并的中间结果也越多。</p>
+<h3>预填充的机会来自数据复用</h3><p>分组查询注意力允许多个查询头共用同一组键和值。如果分别处理这些查询头，多个线程块可能重复读取相同数据。我把共享键值的查询头组织在一起，在块内复用数据，同时为每个查询保留正确的因果可见范围。</p>
+<h3>性能结果如何验收</h3><p>我搭建的 Python 调优流程先测量候选基线，以最快基线设定目标，再对候选实现进行计时、精度检查和断点保存。两组实验采用配对冷缓存测试，48 个解码负载和 38 个预填充负载均通过输出及 log-sum-exp 校验。后者还能检查注意力计算的归一化项。</p>
+<div class="note"><b>另一项独立评测 · B200</b><p>多头潜在注意力的分页因果预填充内核在 SOL-ExecBench 记录中对应算子 019、提交 107558。38 个负载全部完成计时，单算子得分为 0.970082。这个分数与上面的 GB300 延迟降幅使用不同硬件和评测指标。</p></div></article><article id="eda" tabindex="-1" hidden><small>02 / Verda AI Lab · AI 实验室实习生 · 2026 年 9 月至今</small>
+<h2>agentEDA：面向 7 nm 芯片设计的智能体验证框架</h2>
+<p class="lead">我独立设计并实现了 agentEDA。智能体可以从分层架构规格生成 SystemVerilog 设计与测试代码，调用 Cadence Xcelium 完成仿真，并在后续会话中追溯每次验证使用的设计版本和测试条件。</p>
+<div class="note"><b>我负责的核心设计</b><p>我把设计生成和结果追踪放在同一条流程中。向前，从架构规格生成待测模块与测试平台。向后，从一次仿真结果追溯当时使用的两组输入。即使设计和测试分别更新，接手的智能体也能判断一次“通过”究竟覆盖了什么。</p></div>
+<h3>一次验证如何执行</h3>
+<ol class="steps"><li><b>从分层规格生成设计和测试平台</b><p>我编写了代码生成器，把架构规格转换为 SystemVerilog 模块及配套测试平台。设计模块描述电路行为，测试平台负责施加输入和检查响应。两者都决定一次仿真究竟验证了什么。</p></li>
+<li><b>让智能体调用工业级仿真工具</b><p>我接入 Cadence Xcelium 的编译与仿真流程，并整合回归测试和波形分析。回归结果用来识别哪些用例受到改动影响，波形则能将失败现象定位到具体时刻的信号变化。</p></li>
+<li><b>跨会话保留验证依据</b><p>我为每次运行建立持久化记录，将结果与当时使用的 RTL 和测试平台输入关联起来。后续智能体可以根据这条记录，识别已经不适用于当前设计的旧结果。</p></li></ol>
+<h3>为什么只记录 RTL 版本还不够？</h3>
+<p>假设某个模块的 RTL 完全没变，但验证工程师给测试平台新增了一个边界用例。上一次回归全部通过，也无法证明新用例已经通过。反过来，测试平台不变、RTL 修改后，旧波形同样无法说明新电路的时序行为。</p>
+<p>这就是我把测试平台与 RTL 一起纳入运行记录的原因。智能体在新会话中可以查出哪次测试使用了哪组输入，再判断哪些结论仍然有效、哪些测试需要重新执行。</p>
+<div class="links"><a href="./#internship">查看实习经历 ↗</a><a href="work.html#chip">独立开源案例 · AME-Chip ↗</a></div></article><article id="distillation" tabindex="-1" hidden><small>03 / 北京大学 PKU-DAIR · 2026 年 9 月至今</small>
+<h2>让短回答先进入训练，长回答继续生成</h2>
+<p class="lead">我在 Xupeng Miao 老师的课题组参与开发 DynaMOPD。多教师在线策略蒸馏要同时解决两个问题：减少不同长度回答引起的 GPU 空等，并让同一轮样本始终由同一版本的学生模型生成。</p>
+<div class="links"><a href="https://hsword.github.io/">导师主页 ↗</a><a href="./#research">科研经历 ↗</a></div>
+<h3>为什么会出现整组 GPU 等待？</h3>
+<p>学生模型生成回答，多个教师模型为样本评分，训练进程再利用评分信号计算梯度。回答长短不同。如果所有阶段之间都设置全局同步点，一条长回答就可能推迟整轮评分和训练。</p>
+<div class="timeline"><small>一轮任务的执行示意 · 横向表示先后，不代表实测耗时</small>
+<div><b>生成</b><span style="grid-column:3/10">SGLang</span></div>
+<div><b>评分</b><span style="grid-column:5/11">教师模型</span></div>
+<div><b>梯度累积</b><span style="grid-column:7/12">FSDP2</span></div>
+<div><b>统一更新</b><span style="grid-column:12/13" aria-label="一次更新">1</span></div></div>
+<h3>调度单位从整轮变成已完成的样本</h3>
+<p>SGLang 完成一批样本后，教师模型就可以开始评分。获得评分的样本随后进入 FSDP2 梯度累积阶段。此时其他 GPU 仍在生成较长的回答。</p>
+<p>仅仅让任务提前就绪还不够。如果每组 GPU 都被少量未结束请求占用，评分任务仍然拿不到完整的计算资源。调度器在分块边界迁移未完成请求，把零散任务集中起来，从而腾出整组 GPU。</p>
+<h3>提前计算梯度，为什么不会改变采样策略？</h3>
+<p>梯度累积与参数更新可以分开。前者随样本逐步完成，后者推迟至轮末统一执行。这样，先完成和后完成的请求都使用相同的学生权重，避免一次训练轮次混入不同版本的生成策略。</p>
+<div class="note"><b>下一步想验证的取舍</b><p>我希望按回答长度分布比较开启与关闭迁移时的整轮耗时、GPU 空闲时间和请求迁移开销，找出迁移收益开始超过搬运代价的条件。</p></div></article><article id="chip" tabindex="-1" hidden><small>04 / 开源硬件 · SkyWater 130 nm · AI 智能体协作</small>
+<h2>AME-Chip：让一轮 Transformer 解码跑通到门级网表</h2>
+<p class="lead">这个公开项目把五级流水线 RV32IM 处理器、16 路 INT8 乘加引擎、二维 DMA 和键值缓存控制器集成在一块 4.524 mm² 的候选版图中。验证工作贯穿算术单元、指令执行、整芯片 RTL 与综合后网表。</p>
+<div class="links"><a href="https://github.com/ChaseZhang-ai/chipDesign">项目与版图 ↗</a><a href="https://github.com/ChaseZhang-ai/chipDesign/blob/main/docs/PROCESS.md">设计过程 ↗</a><a href="https://github.com/ChaseZhang-ai/chipDesign/blob/main/reports/SIGNOFF_REPORT.md">时序报告 ↗</a></div>
+<h3>一次解码如何穿过整颗芯片</h3>
+<p>处理器通过自定义指令调度矩阵引擎。DMA 分块搬运权重，矩阵引擎执行 INT8 乘加、INT32 饱和累加与逐通道定点重量化。键值缓存控制器处理注意力所需的缓存读写。两层 miniGPT 的单步解码包含 25 次矩阵向量运算，最终结果经串口输出。</p>
+<h3>用同一条输出链检查不同层次</h3>
+<ol class="steps"><li><b>算术单元与处理器</b><p>矩阵引擎在三种仿真配置中逐位通过 74 个参考用例。处理器与独立指令集模拟器对照执行 6,946 条随机指令，记录中未出现差异。</p></li>
+<li><b>全芯片 RTL</b><p>从启动、权重搬运、矩阵运算到键值缓存读写，三个输出词元均与参考序列逐位一致。</p></li>
+<li><b>综合后网表</b><p>相同程序在门级仿真中输出 46 字节串口数据，与 RTL 结果的 MD5 及运行周期数均一致。该测试覆盖这条程序路径，完整形式等价验证仍是后续目标。</p></li></ol>
+<h3>智能体如何分工</h3><p>项目记录了 10 轮、19 个智能体会话。预先约定接口后，五个 RTL 会话可并行工作，验证由独立会话承担。后端检查还发现了启动 ROM 回归和 SRAM 总线位序问题，并逐位检查了 1,263 个宏单元连接。</p>
+<div class="note"><b>结果的适用范围</b><p>公开报告给出的设计签核频率为 94.78 MHz，时序余量为 0.40 ns。100 MHz 目标仍有 7 个端点未达标。这些数据来自开源 130 nm 设计流程及仿真，与 Verda 的 7 nm 实习项目分开，未作为实体芯片实测结果。</p></div></article><article id="zhulu" tabindex="-1" hidden><small>05 / 逐鹿 AI 营销 · 联合创始人兼首席技术官 · 2025 年 5 月至 2026 年 5 月</small>
+<h2>从消费者评论到带货视频，制作成本降低 96%</h2>
+<p class="lead">我负责把市场分析、商品内容生成和视频制作连成商家可以连续使用的工作流程。逐鹿服务了 10 多家企业客户，在第 5 个月实现盈利，年营收超过 100 万元。</p>
+<h3>我主导的三段产品流程</h3>
+<ol class="steps"><li><b>把评论变成选品依据</b><p>我用开源语言模型实时处理市场趋势和消费者评论，让商家在选择商品时能同时参考市场变化和实际用户反馈。</p></li>
+<li><b>把选品结果转成可分发的商品内容</b><p>我将商品文案生成和内容分发接入同一工作流程，让商家从分析结果继续完成商品上架所需的内容制作。</p></li>
+<li><b>把视频生产纳入同一套系统</b><p>我将图像生成、视频生成与虚拟主播整合到带货视频制作中。96% 的成本降幅对应这一制作环节。</p></li></ol>
+<div class="note"><b>湖南股权交易所 · 股权代码 310045HN</b><p>2025 年 6 月 4 日，湖南股权交易所审核同意逐鹿 AI 母公司长沙望城区竹昕岳科技有限公司进入大学生创新创业专板展示。</p><p>文件依据：《入板通知书》，湖南股交所大创板〔2025〕40 号。</p></div></article><article id="toys" tabindex="-1" hidden><small>06 / Beijing Jiegou Weilai Technology Co., Ltd. · 首席技术官 · 2023 年 12 月至 2024 年 7 月</small>
+<h2>把云端语言模型做进可对话的毛绒玩具</h2>
+<p class="lead">我主导嵌入式控制器、云端语言模型和微信小程序的系统集成，设计并上线了 20 多个交互角色。配套小程序累计触达 3 万名用户，公司获得科大讯飞 150 万元投资。</p>
+<h3>一个角色，三个运行环境</h3>
+<ol class="steps"><li><b>设备端：把交互带到实物上</b><p>玩具中的嵌入式控制器承担设备侧交互。我的工作包括将这部分硬件能力与云端对话系统衔接，使角色能够通过实体玩具与用户互动。</p></li>
+<li><b>云端：把语言能力接到设备上</b><p>语言模型运行在云端，设备控制器运行在玩具内。集成的关键是让一次对话能够跨越这两个运行环境，从设备发起，再把模型响应带回实体交互。</p></li>
+<li><b>应用端：让角色进入用户手中</b><p>微信小程序提供配套软件入口。我同时负责角色设计与上线，把同一套软硬件能力用于 20 多个不同角色。3 万人指小程序用户规模。</p></li></ol>
+<div class="links"><a href="work.html#zhulu">下一段创业经历 ↗</a><a href="./#ventures">创业概览 ↗</a></div></article><footer><button id="prev">← 上一篇</button><button id="top">回到顶部 ↑</button><button id="next">下一篇 →</button></footer></main><script src="reader.js?v=9"></script><script src="work.js?v=9"></script></body></html>

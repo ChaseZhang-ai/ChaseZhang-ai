@@ -41,6 +41,8 @@ select('#top').onclick=()=>read(active,true);
 select('#browse').onclick=()=>{window.scrollTo(0,0);entries[active].focus({preventScroll:true})};
 history.scrollRestoration='manual';
 window.addEventListener('popstate',route);
+window.addEventListener('hashchange',route);
+window.addEventListener('load',()=>{if(location.hash)requestAnimationFrame(route)});
 mobile.addEventListener('change',()=>read(active,true));
 document.querySelectorAll('figure').forEach((fig,i)=>{
   const {labels,values,unit,initial}=fig.dataset;
@@ -55,9 +57,9 @@ document.querySelectorAll('figure').forEach((fig,i)=>{
     track.append(fill);bar.append(track,value);fig.append(bar);
     bar.onclick=()=>{
       bars.forEach((b,k)=>b.setAttribute('aria-pressed',j===k));
-      result.textContent=j===0?'Reference · '+name+' at '+nums[j]+unit:
-        i===0?name+' delivers '+(100*nums[j]/nums[0]).toFixed(2)+'% of the rate at '+names[0]+'.':
-        name+' reduces '+(i===1?'the load penalty':'prediction error')+' by '+(nums[0]-nums[j]).toFixed(2)+' percentage points versus '+names[0].toLowerCase().replace('hbm','HBM')+'.';
+      result.textContent=j===0?'基准为 '+name+'，测量值为 '+nums[j]+unit+'。':
+        i===0?name+' 的吞吐为 '+names[0]+' 时的 '+(100*nums[j]/nums[0]).toFixed(2)+'%。':
+        '相较'+names[0]+'，'+name+'的'+(i===1?'额外读取开销':'预测误差')+'降低了 '+(nums[0]-nums[j]).toFixed(2)+' 个百分点。';
     };
     return bar;
   });

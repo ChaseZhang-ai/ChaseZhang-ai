@@ -1,61 +1,59 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Chengzhu Zhang · Curriculum Vitae</title>
+<title>Chengzhu Zhang · 学术简历</title>
 <style>
 *{box-sizing:border-box}body{background:#efefec;color:#19191b;font:16px/1.45 Arial,sans-serif;margin:0}nav,main{max-width:900px;margin:auto}nav,header,div{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}nav{padding:22px}main{background:white}section{padding:6%}section+section{border-top:1px solid #ccc}a{color:#46347c;text-decoration:none}a:hover{text-decoration:underline}.pdf{background:#18181b;color:#c2ff39;border:none;padding:12px 16px;font-weight:bold;border-radius:24px;cursor:pointer}
 h1,h3,p{margin:0}h1{font-size:2.4em;letter-spacing:-.055em}h2{font-size:1.06em;letter-spacing:.06em;text-transform:uppercase;color:#45357f;border-bottom:1px solid #ada7c0;margin:1.6em 0 .7em;padding-bottom:.2em}h3{font-size:1.06em;letter-spacing:-.02em}div{margin-top:1em}p{margin-top:.35em}small{font-size:.9em;color:#4b4a52}header a{overflow-wrap:anywhere}
 @page{size:A4;margin:17mm 18mm}
 @media print{nav{display:none}body{background:white;font:10.5pt/1.36 Arial,sans-serif}section{padding:0}section+section{break-before:page;border:none}a{color:#342264}h2{margin-top:1.35em}p,div{break-inside:avoid}div{break-after:avoid}}
-</style></head>
-<body>
-<nav><a href="./">← Portfolio</a><a href="papers.html">Papers</a><a href="work.html">Projects</a><a class="pdf" href="Chengzhu-Zhang-CV.pdf" download>Download PDF ↓</a></nav>
-<main>
-<section>
+
+body{font-family:Arial,"Microsoft YaHei",sans-serif;line-height:1.65}
+h3{letter-spacing:0}nav{gap:12px}
+@media print{body{font-size:10pt;line-height:1.52}div{margin-top:.8em}h2{margin-top:1.12em}}
+</style></head><body>
+<nav><a href="./">← 主页</a><a href="papers.html">论文</a><a href="work.html">项目</a><a class="pdf" href="Chengzhu-Zhang-CV.pdf" download>下载中文简历 ↓</a></nav>
+<main><section>
 <header><h1>Chengzhu Zhang</h1><a href="mailto:zhangchengzhucufe@gmail.com">zhangchengzhucufe@gmail.com</a></header>
-<a href="https://github.com/ChaseZhang-ai">github.com/ChaseZhang-ai</a>　·　<a href="https://chasezhang-ai.github.io/ChaseZhang-ai/">Research portfolio ↗</a>
-<h2>Research interests</h2>
-<p>GPU microarchitecture and hardware–software co-design for AI accelerators. Memory systems, chiplets and 3D integration. Silicon photonics and optical interconnects.</p>
-<h2>Selected first-author manuscripts · 2026</h2>
-<h3><a href="https://chasezhang-ai.github.io/ChaseZhang-ai/papers.html#translation">The 16 GiB Translation Cliff</a></h3>
-<p>Measured a 29× drop in random gather throughput from 16 to 20 GiB with 64 KiB pages on GB300. Fitted a translation roofline to eight working sets with 1.27% mean absolute percentage error. At 32 GiB, 512 MiB pages sped up the tested embedding, graph aggregation and reranking workloads by 16.6–33.9×.</p>
-<div><h3><a href="https://chasezhang-ai.github.io/ChaseZhang-ai/papers.html#tensor">Anatomy of Blackwell Ultra’s Asynchronous Tensor Memory Pipeline</a></h3></div>
-<p>Built inline PTX microbenchmarks on two GB300 trays. Moving operand A into tensor memory reduced extra load cycles from 33.8% to 9.7% in a four-warp test. Developed CTAP to model contention and cooperative stalls. The per-tile cycle ratio error averaged 0.47% and 0.56% on the two trays.</p>
-<div><h3><a href="https://chasezhang-ai.github.io/ChaseZhang-ai/papers.html#overlap">Beyond SM Isolation</a></h3></div>
-<p>Ran over 2,800 trials on four GB300 GPUs to study compute–communication interference across memory, cache, die placement and module power. C4-Roofline reduced mean absolute percentage error from 10.09% to 2.11% on 60 held-out matrix multiplication configurations.</p>
-<h2>Research &amp; industry experience</h2>
-<div><h3><a href="https://chasezhang-ai.github.io/ChaseZhang-ai/work.html#eda">Verda AI Lab · AI Lab Intern</a></h3><small>Sep 2026 – Present</small></div>
-<p>Independently designed and implemented agentEDA for a 7 nm chip project. Built a generator for SystemVerilog modules and testbenches and integrated Cadence Xcelium simulation, regression tests and waveform analysis. Linked each run to its inputs so agents could flag stale results.</p>
-<div><h3><a href="https://chasezhang-ai.github.io/ChaseZhang-ai/work.html#distillation">Peking University · PKU-DAIR Lab</a></h3><small>Sep 2026 – Present</small></div>
-<p>Co-developed DynaMOPD in Prof. Xupeng Miao’s group. The system overlaps SGLang inference, teacher scoring and FSDP2 gradient accumulation. It moves unfinished requests between GPU groups at chunk boundaries and preserves one student version until the synchronized update.</p>
-<h2>GPU performance engineering</h2>
-<h3><a href="https://chasezhang-ai.github.io/ChaseZhang-ai/work.html#kernels">RSI-Kernel-Tune · Automated GPU kernel optimization</a></h3>
-<p>Built a Python benchmarking and tuning pipeline. Optimized Triton kernels for paged grouped-query attention on GB300. Geometric mean decode latency fell from 25.02 to 15.99 μs across 48 workloads. Prefill fell from 12.36 to 8.21 μs across 38 workloads. All 86 passed output and log-sum-exp checks.</p>
-<p>On B200, the project’s multi-head latent attention prefill kernel achieved a SOL-ExecBench score of 0.9701 across 38 workloads (submission 107558).</p>
+<a href="https://github.com/ChaseZhang-ai">github.com/ChaseZhang-ai</a>　·　<a href="https://chasezhang-ai.github.io/ChaseZhang-ai/">个人研究主页 ↗</a>
+<h2>研究兴趣</h2>
+<p>GPU 微架构、AI 加速器软硬件协同设计、存储体系结构、芯粒与三维集成、硅光子和光互连。</p>
+<h2>第一作者研究手稿 · 2026</h2>
+<h3><a href="https://chasezhang-ai.github.io/ChaseZhang-ai/papers.html#translation">Grace–Blackwell 上的 16 GiB 地址翻译性能断崖</a></h3>
+<p>在 GB300 上，使用 64 KiB 页时，工作集从 16 增至 20 GiB，随机读取吞吐降至约 1/29。建立地址翻译屋顶线模型，在八个拟合点上的平均绝对百分比误差为 1.27%。在 32 GiB 工作集上，512 MiB 页使嵌入查询、图聚合和重排序加速 16.6 至 33.9 倍。</p>
+<div><h3><a href="https://chasezhang-ai.github.io/ChaseZhang-ai/papers.html#tensor">Blackwell Ultra 张量存储器的端口竞争与双线程块协作停顿</a></h3></div>
+<p>在两套 GB300 计算托盘上构建内联 PTX 微基准。四个消费线程束下，改变操作数 A 的来源使额外读取周期从 33.8% 降至 9.7%。建立 CTAP 模型预测协作停顿，两套托盘上的分块周期比平均绝对百分比误差为 0.47% 和 0.56%。</p>
+<div><h3><a href="https://chasezhang-ai.github.io/ChaseZhang-ai/papers.html#overlap">隔离 SM 之后的计算与通信干扰</a></h3></div>
+<p>在四块 GB300 上进行 2,800 多次实验，分析内存流量、二级缓存、双芯粒放置及功耗的影响。开发 C4-Roofline，将 60 个留出矩阵乘法配置的运行时间预测误差从 10.09% 降至 2.11%。</p>
+<h2>科研与产业实习</h2>
+<div><h3><a href="https://chasezhang-ai.github.io/ChaseZhang-ai/work.html#eda">Verda AI Lab · AI 实验室实习生</a></h3><small>2026 年 9 月至今</small></div>
+<p>面向团队 7 nm 芯片项目，独立设计并实现 agentEDA。开发从分层架构规格生成 SystemVerilog 模块与测试平台的工具，集成 Cadence Xcelium 编译、仿真、回归测试与波形分析。将运行结果与 RTL 及测试平台输入关联，支持跨会话识别过期验证结果。</p>
+<div><h3><a href="https://chasezhang-ai.github.io/ChaseZhang-ai/work.html#distillation">北京大学 PKU-DAIR 实验室 · AI 基础设施与机器学习系统</a></h3><small>2026 年 9 月至今</small></div>
+<p>在 Xupeng Miao 老师课题组参与开发多教师在线策略蒸馏系统 DynaMOPD，重叠执行 SGLang 生成、教师评分及 FSDP2 梯度累积。调度器在分块边界迁移请求，轮末同步更新学生模型权重。</p>
+<h2>GPU 性能工程</h2>
+<h3><a href="https://chasezhang-ai.github.io/ChaseZhang-ai/work.html#kernels">RSI-Kernel-Tune · 自动化 GPU 内核调优</a></h3>
+<p>搭建 Python 性能评测与调优流程，优化 GB300 上的 Triton 分页分组查询注意力。48 个解码负载的几何平均延迟从 25.02 降至 15.99 微秒，38 个预填充负载从 12.36 降至 8.21 微秒，全部通过输出与归一化项校验。</p>
+<p>B200 多头潜在注意力预填充内核通过 38 个负载，SOL-ExecBench 单算子得分 0.9701，提交编号 107558。</p>
 </section>
-<section>
-<header><h3>Chengzhu Zhang</h3><small>Curriculum vitae　/　02</small></header>
-<h2>Technical leadership</h2>
-<div><h3><a href="https://chasezhang-ai.github.io/ChaseZhang-ai/work.html#zhulu">Zhulu AI Marketing · Co-founder &amp; CTO</a></h3><small>May 2025 – May 2026</small></div>
-<p>Developed language-model workflows for product selection, listings and distribution. Integrated image and video generation with virtual presenters, reducing shoppable video production costs by 96%.</p>
-<p>Zhulu served more than ten enterprise clients, passed RMB 1 million in annual revenue and turned a profit in month five. On June 4, 2025, the Hunan Equity Exchange approved its parent company, Zhuxinyue, for display on the University Student Innovation and Entrepreneurship Board (310045HN).</p>
-<div><h3><a href="https://chasezhang-ai.github.io/ChaseZhang-ai/work.html#toys">Beijing Jiegou Weilai Technology Co., Ltd. · CTO</a></h3><small>Dec 2023 – Jul 2024</small></div>
-<p>Led integration of embedded controllers, cloud-hosted language models and a WeChat Mini Program for conversational plush toys. Designed and launched more than 20 interactive characters. The Mini Program reached 30,000 users. The company raised RMB 1.5 million from iFLYTEK.</p>
-<h2>Education</h2>
-<div><h3>New York University · Tandon School of Engineering</h3><small>Jun – Nov 2026</small></div>
-<p>Computer Science Bridge Program (nondegree) · Overall grade 96.37%</p>
-<p>Unit exams included Data Structures (99%), Networking and Operating Systems (97.03%), Discrete Mathematics (95.46%) and C++ Programming (94%).</p>
-<div><h3>Central University of Finance and Economics</h3><small>Sep 2022 – Jun 2026</small></div>
-<p>Bachelor of Management · Accounting major</p>
-<div><h3>Peking University</h3><small>Sep 2023 – Jun 2026</small></div>
-<p>Minor in Economics</p>
-<h2>Technical skills</h2>
-<p><b>Languages &amp; tools</b>　C++, Python, CUDA, Triton, PyTorch, Verilog, SystemVerilog</p>
-<p><b>Architecture</b>　GPU microarchitecture, memory hierarchy analysis, performance modeling</p>
-<p><b>Performance</b>　PTX microbenchmarks, SASS inspection, Nsight Compute, roofline modeling</p>
-<p><b>Verification</b>　RTL simulation, SystemVerilog testbenches, waveform analysis, Cadence Xcelium</p>
-<h2>Athletics</h2>
-<p>Won the 400 m and 800 m at three consecutive CUFE meets (2022–2025). Placed first in the 400 m and third in the 100 m at Peking University in both 2024 and 2025. I also compete in triathlons and rock climb at 5.10a.</p>
-</section>
-</main></body></html>
+<section><header><h3>Chengzhu Zhang</h3><small>学术简历　/　02</small></header>
+<h2>技术领导与创业</h2>
+<div><h3><a href="https://chasezhang-ai.github.io/ChaseZhang-ai/work.html#zhulu">逐鹿 AI 营销 · 联合创始人兼首席技术官</a></h3><small>2025 年 5 月至 2026 年 5 月</small></div>
+<p>使用开源语言模型分析市场趋势与消费者评论，将选品、商品文案生成和内容分发接入同一流程。整合图像生成、视频生成和虚拟主播，使带货视频制作成本降低 96%。</p>
+<p>服务超过 10 家企业客户，年营收突破 100 万元，运营第 5 个月实现盈利。2025 年 6 月 4 日，母公司竹昕岳获湖南股权交易所批准进入大学生创新创业专板展示，股权代码 310045HN。</p>
+<div><h3><a href="https://chasezhang-ai.github.io/ChaseZhang-ai/work.html#toys">Beijing Jiegou Weilai Technology Co., Ltd. · 首席技术官</a></h3><small>2023 年 12 月至 2024 年 7 月</small></div>
+<p>主导嵌入式控制器、云端语言模型与微信小程序集成，设计并上线 20 多个毛绒玩具交互角色。微信小程序用户达到 3 万人，公司获得科大讯飞 150 万元投资。</p>
+<h2>教育经历</h2>
+<div><h3>纽约大学坦登工程学院</h3><small>2026 年 6 月至 11 月</small></div>
+<p>计算机科学桥梁课程（非学位项目），总评 96.37%。</p>
+<p>单元考试成绩为数据结构 99%、计算机网络与操作系统 97.03%、离散数学 95.46%、C++ 程序设计 94%。</p>
+<div><h3>中央财经大学</h3><small>2022 年 9 月至 2026 年 6 月</small></div><p>会计学专业 · 管理学学士</p>
+<div><h3>北京大学</h3><small>2023 年 9 月至 2026 年 6 月</small></div><p>经济学辅修</p>
+<h2>技术能力</h2>
+<p><b>语言与工具</b>　C++、Python、CUDA、Triton、PyTorch、Verilog、SystemVerilog</p>
+<p><b>体系结构</b>　GPU 微架构、存储层次分析、性能建模</p>
+<p><b>性能分析</b>　PTX 微基准、SASS 指令分析、Nsight Compute、屋顶线模型</p>
+<p><b>硬件验证</b>　RTL 仿真、SystemVerilog 测试平台、波形分析、Cadence Xcelium</p>
+<h2>竞技体育</h2>
+<p>2022 至 2025 年间连续三届获中央财经大学运动会 400 米及 800 米冠军。2024、2025 年均获北京大学运动会 400 米冠军和 100 米季军。参加铁人三项比赛，攀岩难度 5.10a。</p>
+</section></main></body></html>
