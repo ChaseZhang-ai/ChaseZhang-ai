@@ -25,7 +25,7 @@
 <small>01 / Grace–Blackwell　·　Memory systems</small>
 <h2>The 16 GiB Translation Cliff</h2>
 <p class="lead">Adding just 256 MiB to a 16 GiB table nearly halved random gather throughput. The key variable was how much memory the GPU could address through cached translations.</p>
-<div class="links"><a href="https://github.com/ChaseZhang-ai/grace-blackwell-ats-tlb-page-walk-regimes/blob/main/paper/paper.pdf">Read PDF ↗</a><a href="https://github.com/ChaseZhang-ai/grace-blackwell-ats-tlb-page-walk-regimes">Code &amp; data ↗</a><a href="https://github.com/ChaseZhang-ai/grace-blackwell-ats-tlb-page-walk-regimes/blob/main/docs/reproduce.md">Reproduce ↗</a></div>
+<div class="links"><a href="16-GiB-Translation-Cliff.pdf" download="16-GiB-Translation-Cliff.pdf">Download PDF ↓</a><a href="https://github.com/ChaseZhang-ai/grace-blackwell-ats-tlb-page-walk-regimes">Code &amp; data ↗</a><a href="https://github.com/ChaseZhang-ai/grace-blackwell-ats-tlb-page-walk-regimes/blob/main/docs/reproduce.md">Reproduce ↗</a></div>
 <details><summary>Full manuscript title</summary><p>The 16 GiB Translation Cliff: Dissecting ATS vs. GMMU Reach, 64 KB/512 MB Page Regimes, and the Translation Roofline on Grace-Blackwell</p></details>
 <h3>Why 16 GiB matters</h3>
 <p>A GPU gathering random entries from a table has to translate virtual addresses into physical locations. A translation lookaside buffer (TLB) caches recent mappings. When the table spans more pages than the cache can cover, misses trigger extra work to find the mappings.</p>
@@ -47,7 +47,7 @@
 <small>02 / Blackwell Ultra　·　GPU microarchitecture</small>
 <h2>Blackwell Ultra’s Tensor Memory Pipeline</h2>
 <p class="lead">A tensor core can write one half of tensor memory while other threads read the other half. Even with disjoint addresses, the reads took longer. Changing where one matrix operand lived reduced that penalty.</p>
-<div class="links"><a href="https://github.com/ChaseZhang-ai/blackwell-ctap/blob/main/docs/paper.pdf">Read PDF ↗</a><a href="https://github.com/ChaseZhang-ai/blackwell-ctap">Code &amp; data ↗</a><a href="https://github.com/ChaseZhang-ai/blackwell-ctap/blob/main/docs/experiments.md">Reproduce ↗</a></div>
+<div class="links"><a href="Blackwell-Tensor-Memory-Pipeline.pdf" download="Blackwell-Tensor-Memory-Pipeline.pdf">Download PDF ↓</a><a href="https://github.com/ChaseZhang-ai/blackwell-ctap">Code &amp; data ↗</a><a href="https://github.com/ChaseZhang-ai/blackwell-ctap/blob/main/docs/experiments.md">Reproduce ↗</a></div>
 <details><summary>Full manuscript title</summary><p>Anatomy of Blackwell Ultra’s Asynchronous Tensor Memory Pipeline: Modeling TMEM Port Contention and 2-CTA Cooperative Stall Amplification</p></details>
 <h3>Two ways a pipeline can stall</h3>
 <p>Blackwell’s tensor memory (TMEM) stores data used by tensor cores. A matrix multiply-accumulate instruction can run asynchronously while groups of GPU threads called warps read earlier results. The operations can overlap in time, but they still compete for access to shared hardware.</p>
@@ -67,7 +67,7 @@
 <small>03 / Four GB300 GPUs　·　Performance modeling</small>
 <h2>Beyond SM Isolation</h2>
 <p class="lead">A GPU copy engine can move data without using the streaming multiprocessors that run a matrix multiply. The multiply still slows down, and the direction of the transfer matters.</p>
-<div class="links"><a href="https://github.com/ChaseZhang-ai/gb300-sm-isolation/blob/main/paper/gb300-sm-isolation-coupling-v03.pdf">Read PDF ↗</a><a href="https://github.com/ChaseZhang-ai/gb300-sm-isolation">Code &amp; data ↗</a><a href="https://github.com/ChaseZhang-ai/gb300-sm-isolation/blob/main/docs/hardware.md">Reproduce ↗</a></div>
+<div class="links"><a href="Beyond-SM-Isolation.pdf" download="Beyond-SM-Isolation.pdf">Download PDF ↓</a><a href="https://github.com/ChaseZhang-ai/gb300-sm-isolation">Code &amp; data ↗</a><a href="https://github.com/ChaseZhang-ai/gb300-sm-isolation/blob/main/docs/hardware.md">Reproduce ↗</a></div>
 <details><summary>Full manuscript title</summary><p>Beyond SM Isolation: Dissecting Non-SM Compute–Communication Interference Across Memory, L2 Cache, Dual-Die Topology, and Module Power on 4× NVIDIA GB300</p></details>
 <h3>What still gets shared?</h3>
 <p>A streaming multiprocessor (SM) runs groups of GPU threads. Moving communication onto dedicated copy engines frees those SMs for computation. Both operations still use parts of the memory system and share the module’s power budget.</p>
