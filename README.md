@@ -2,10 +2,14 @@
 
 <a href="https://chasezhang-ai.github.io/ChaseZhang-ai/papers.html"><img width="100%" src="panels/papers.svg" alt="Explore three first-author manuscripts"></a>
 
-<a href="https://chasezhang-ai.github.io/ChaseZhang-ai/#systems"><img width="100%" src="panels/projects.svg" alt="PROJECTS · GPU kernels  /  PKU-DAIR  /  Verda AI Lab"></a>
+<a href="https://chasezhang-ai.github.io/ChaseZhang-ai/#experience"><img width="100%" src="panels/experience.svg" alt="EXPERIENCE · Verda AI Lab internship  /  PKU-DAIR"></a>
+
+<a href="https://chasezhang-ai.github.io/ChaseZhang-ai/#systems"><img width="100%" src="panels/projects.svg" alt="PROJECTS · RSI-Kernel-Tune  /  GPU performance"></a>
+
+<a href="https://github.com/ChaseZhang-ai?tab=repositories"><img width="100%" src="panels/repositories.svg" alt="REPOSITORIES · Browse all public GitHub repositories"></a>
 
 <a href="https://chasezhang-ai.github.io/ChaseZhang-ai/#ventures"><img width="100%" src="panels/startups.svg" alt="STARTUPS · AI marketing  /  Conversational toys"></a>
 
-<a href="https://chasezhang-ai.github.io/ChaseZhang-ai/#about"><img width="100%" src="panels/about.svg" alt="ABOUT ME · Education  /  Research interests  /  Athletics"></a>
+<a href="https://chasezhang-ai.github.io/ChaseZhang-ai/#about"><img width="100%" src="panels/about.svg" alt="ABOUT ME · Education  /  Skills  /  Athletics"></a>
 
-<a href="mailto:chase.z.zhang@gmail.com"><img width="100%" src="panels/contact.svg" alt="CONTACT · chase.z.zhang@gmail.com"></a>
+<a href="mailto:zhangchengzhucufe@gmail.com"><img width="100%" src="panels/contact.svg" alt="CONTACT · zhangchengzhucufe@gmail.com"></a>

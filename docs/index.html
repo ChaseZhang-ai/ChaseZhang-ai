@@ -4,27 +4,77 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Chengzhu Zhang — GPU architecture & AI systems</title>
 <meta name="description" content="Explore Chengzhu Zhang’s experiments on Grace–Blackwell GPUs, systems research and work at two AI startups.">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=6">
 <script>
 if(['#papers','#translation','#tensor','#overlap'].includes(location.hash))
  location.replace('papers.html'+(location.hash==='#papers'?'':location.hash));
 </script>
-<header class="wrap"><a class="logo" href="#">CZ<b>.</b></a><nav><a href="papers.html">Papers</a><a href="#systems">Projects</a><a href="#ventures">Startups</a><a href="#about">About</a></nav><a class="mono acid" href="mailto:chase.z.zhang@gmail.com">Contact ↗</a></header>
+<header class="wrap"><a class="logo" href="#home" aria-label="Home">CZ<b>.</b></a>
+<nav aria-label="Portfolio"><a href="papers.html">Papers</a><a href="#experience">Experience</a><a href="#systems">Projects</a><a href="#ventures">Startups</a><a href="#about">About</a><a class="acid" href="https://github.com/ChaseZhang-ai?tab=repositories">Repositories ↗</a></nav>
+<a class="mono acid" href="mailto:zhangchengzhucufe@gmail.com">Email ↗</a></header>
 <figure><canvas aria-hidden="true"></canvas><figcaption><button id="shape">Reshape ↻</button><button id="pause">Pause</button></figcaption></figure>
 <main>
 <section id="home"><div class="wrap">
 <div class="field">GPU architecture　/　AI systems</div>
 <h1>Chengzhu<br>Zhang</h1>
 <p>I measure how memory and communication affect GPU performance on NVIDIA Grace–Blackwell.</p>
-<div class="actions"><a class="primary" href="papers.html">3 papers ↗</a><a href="#systems">3 projects ↓</a><a href="#ventures">2 startups ↓</a></div>
+<div class="actions"><a class="primary" href="papers.html">3 papers ↗</a><a href="#experience">Experience ↓</a><a href="https://github.com/ChaseZhang-ai?tab=repositories">Repositories ↗</a></div>
 </div></section>
-<section id="systems"><div class="wrap"><h2>Projects <sup>(03)</sup></h2>
-<details open><summary><span>GPU kernels</span>RSI-Kernel-Tune</summary><p>I split long key/value sequences across thread blocks and merged partial results with two warps. Across 48 GB300 decode workloads, geometric mean latency fell from 25.02 to 15.99 μs against the AKO4X seed. <a href="https://github.com/ChaseZhang-ai/RSI-Kernel-Tune">Explore the kernels ↗</a></p></details>
-<details><summary><span>PKU-DAIR Lab</span>DynaMOPD</summary><p>In Prof. Xupeng Miao’s group at Peking University, I co-developed a distributed distillation system. The student starts training on completed samples while other GPUs continue generating and scoring responses.</p></details>
-<details><summary><span>Verda AI Lab</span>agentEDA</summary><p>As an intern, I built a framework that generates SystemVerilog modules and testbenches from hierarchical specifications. It connects each simulation to its inputs so agents can flag stale results after a design change.</p></details></div></section>
-<section id="ventures"><div class="wrap"><h2>Startups <sup>(02)</sup></h2><div class="duo">
-<article><small>Co-founder &amp; CTO / 2025–26</small><h3>Zhulu AI Marketing</h3><p>I built tools that turned customer reviews into product listings and shoppable videos for 10+ enterprise clients. We reached profitability in month five.</p><strong>−96%</strong><small>Video production cost with virtual presenters</small></article>
-<article><small>CTO / 2023–24</small><h3>Beijing Jiegou Weilai Technology</h3><p>I connected embedded controllers in plush toys to cloud language models and a WeChat Mini Program. We launched more than 20 interactive characters.</p><strong>30,000</strong><small>Mini Program users</small></article></div></div></section>
-<section id="about"><div class="wrap"><h2>About me</h2><div class="duo"><p>I studied accounting at Central University of Finance and Economics and minored in economics at Peking University. I completed NYU Tandon’s nondegree Computer Science Bridge Program in 2026.</p><p>For my PhD, I want to explore how memory hierarchies and optical interconnects can support multi-die AI accelerators.</p><p>On the track, I won the 400 m and 800 m at three consecutive CUFE meets.</p><div class="actions"><a class="primary" href="mailto:chase.z.zhang@gmail.com">Email me ↗</a><a href="https://github.com/ChaseZhang-ai">GitHub ↗</a></div></div></div></section>
-</main><footer class="wrap"><a class="acid" href="mailto:chase.z.zhang@gmail.com">chase.z.zhang@gmail.com ↗</a><a href="https://github.com/ChaseZhang-ai">GitHub ↗</a><a href="#home">Top ↑</a></footer>
-<script src="app.js?v=5"></script></html>
+<section id="experience"><div class="wrap"><h2>Experience</h2>
+<article id="internship">
+<small>Industry internship　/　Sep 2026 – Present</small>
+<h3>Verda AI Lab</h3><div class="role">AI Lab Intern · Chip design automation</div>
+<p>I independently designed and implemented <b>agentEDA</b> for the team’s 7 nm chip project. It lets AI agents use industrial design tools from architecture specification through RTL simulation.</p>
+<p>I built a generator that turns hierarchical specifications into SystemVerilog modules and testbenches. I integrated Cadence Xcelium compilation and simulation with regression tests and waveform analysis.</p>
+<p>Each run records the exact RTL and testbench inputs in a persistent log so agents can flag stale results across sessions.</p>
+</article>
+<article id="research">
+<small>Academic research　/　Sep 2026 – Present</small>
+<h3>Peking University · PKU-DAIR Lab</h3><div class="role">AI infrastructure &amp; ML systems · <a href="https://hsword.github.io/">Prof. Xupeng Miao ↗</a></div>
+<p>I co-developed <b>DynaMOPD</b>, a distributed system for multi-teacher on-policy distillation. It overlaps SGLang inference, teacher scoring and FSDP2 gradient accumulation so training can begin while generation continues.</p>
+<p>At chunk boundaries, the scheduler moves unfinished requests between GPU groups to free resources for scoring or training. All requests in a round use the same student weights until one synchronized update.</p>
+</article></div></section>
+<section id="systems"><div class="wrap"><h2>Projects</h2>
+<article><small>GPU performance engineering</small><h3>RSI-Kernel-Tune</h3>
+<p>I built a Python pipeline that benchmarks candidate kernels, sets latency targets from the fastest baseline, checks numerical accuracy and resumes tuning from checkpoints.</p>
+<p>For paged grouped-query attention on Blackwell, I wrote Triton kernels that split long key/value sequences across blocks during decoding. Two warps merge 16 partial results per tile. For causal prefill, I grouped query heads to reuse keys and values.</p>
+<div class="stats"><div><b>−36.1%</b>GB300 decode</div><div><b>−33.6%</b>GB300 prefill</div><div><b>0.9701</b>B200 SOL-ExecBench</div></div>
+<p>Across 48 FlashInfer-Bench decode workloads, geometric mean latency fell from 25.02 μs with the AKO4X seed to 15.99 μs. Across 38 prefill workloads, it fell from 12.36 μs with direct launch to 8.21 μs. All 86 workloads passed output and log-sum-exp checks in paired cold-cache tests.</p>
+<p>On NVIDIA B200, the paged causal prefill kernel for multi-head latent attention passed all 38 workloads and earned a verified SOL-ExecBench score of 0.9701 (submission 107558).</p>
+<div class="actions"><a class="primary" href="https://github.com/ChaseZhang-ai/RSI-Kernel-Tune">View code ↗</a><a href="https://github.com/ChaseZhang-ai?tab=repositories">All repositories ↗</a></div>
+</article>
+<div class="actions"><a href="#internship">agentEDA ↑</a><a href="#research">DynaMOPD ↑</a></div>
+</div></section>
+<section id="ventures"><div class="wrap"><h2>Startups</h2>
+<article><small>Co-founder &amp; CTO　/　May 2025 – May 2026</small><h3>Zhulu AI Marketing</h3>
+<p>I built workflows using open-source language models to analyze market trends and customer reviews in real time. Merchants used them to select products, generate listings and distribute content.</p>
+<p>Combining image and video generation with virtual presenters cut shoppable video production costs by <b>96%</b>. Zhulu served over 10 enterprise clients, exceeded <b>RMB 1 million in annual revenue</b> and turned a profit in month five.</p>
+<p>On June 4, 2025, the Hunan Equity Exchange admitted Zhulu’s parent company, Zhuxinyue, to its University Student Innovation and Entrepreneurship Board (listing code 310045HN).</p></article>
+<article><small>Chief Technology Officer　/　Dec 2023 – Jul 2024</small><h3>Beijing Jiegou Weilai Technology Co., Ltd.</h3>
+<p>I led the integration of embedded controllers, cloud-hosted language models and a WeChat Mini Program for conversational plush toys. I designed and launched more than 20 interactive characters.</p>
+<p>The Mini Program reached <b>30,000 users</b>. The company raised <b>RMB 1.5 million</b> from iFLYTEK.</p></article>
+</div></section>
+<section id="about"><div class="wrap"><h2>About me</h2>
+<small>Research interests</small>
+<p>I study GPU microarchitecture and hardware–software co-design for AI accelerators. For my PhD, I want to explore how memory architectures, silicon photonics and optical interconnects can support chiplets and 3D integration.</p>
+<div class="actions"><a href="#education">Education ↓</a><a href="#skills">Skills ↓</a><a href="#athletics">Athletics ↓</a></div>
+<article id="education"><small>Education　/　Jun – Nov 2026</small><h3>New York University</h3>
+<p>Tandon School of Engineering · Computer Science Bridge Program (nondegree). Overall grade <b>96.37%</b>.</p>
+<div class="role">Unit exam scores</div><dl class="grades"><dt>Data Structures</dt><dd>99%</dd><dt>Networking and Operating Systems</dt><dd>97.03%</dd><dt>Discrete Mathematics</dt><dd>95.46%</dd><dt>C++ Programming</dt><dd>94%</dd></dl>
+</article>
+<article><small>Sep 2022 – Jun 2026</small><h3>Central University of Finance and Economics</h3><p>Bachelor of Management · Accounting major</p></article>
+<article><small>Sep 2023 – Jun 2026</small><h3>Peking University</h3><p>Minor in Economics</p></article>
+<article id="skills"><h3>Technical skills</h3>
+<dl class="skillset"><dt>Languages &amp; tools</dt><dd>C++, Python, CUDA, Triton, PyTorch, Verilog, SystemVerilog</dd>
+<dt>Architecture</dt><dd>GPU microarchitecture, memory hierarchy analysis, performance modeling</dd>
+<dt>Performance analysis</dt><dd>PTX microbenchmarks, SASS inspection, Nsight Compute, roofline modeling</dd>
+<dt>Hardware verification</dt><dd>RTL simulation, SystemVerilog testbenches, waveform analysis, Cadence Xcelium</dd></dl>
+</article>
+<article id="athletics"><h3>Athletics &amp; interests</h3>
+<p>At CUFE I won both the 400 m and 800 m at three consecutive meets between 2022 and 2025. At Peking University I placed first in the 400 m and third in the 100 m in both 2024 and 2025.</p>
+<p>I also rock climb (5.10a) and compete in triathlons.</p>
+</article>
+</div></section>
+</main>
+<footer class="wrap"><a class="acid" href="mailto:zhangchengzhucufe@gmail.com">zhangchengzhucufe@gmail.com ↗</a><a href="https://github.com/ChaseZhang-ai?tab=repositories">All repositories ↗</a><a href="#home">Top ↑</a></footer>
+<script src="app.js?v=6"></script></html>

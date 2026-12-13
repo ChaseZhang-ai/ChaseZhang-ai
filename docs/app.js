@@ -20,7 +20,7 @@ let active=-1;
 function track(){
  const i=Math.max(0,sections.findLastIndex(el=>el.getBoundingClientRect().top<=innerHeight*.43));
  if(i===active)return;
- active=i;target=i?i+1:0;requestDraw();
+ active=i;target=i%5;requestDraw();
  nav.forEach((a,j)=>a.classList.toggle('current',a.hash==='#'+sections[i].id));
  document.body.dataset.part=sections[i].id;
 }

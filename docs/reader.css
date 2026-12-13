@@ -57,3 +57,7 @@ footer{justify-content:space-between;margin-top:48px}
  figure button b{font-size:12px}
 }
 @media(max-width:380px){.links a,footer button{font-size:12px;padding:12px 7px}}
+article details{margin-top:18px;color:#635298}
+article summary{cursor:pointer;font-weight:bold}
+article details p{font-size:16px}
+aside nav+.back{display:inline-block;margin-top:12px;border:1px solid #555;border-radius:30px;padding:12px 16px}
