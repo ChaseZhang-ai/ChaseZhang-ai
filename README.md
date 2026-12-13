@@ -1,26 +1,24 @@
 <a href="https://chasezhang-ai.github.io/ChaseZhang-ai/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="still.png"><img src="motion.gif" width="100%" alt="Chengzhu Zhang · GPU architecture and AI systems · Open interactive portfolio"></picture></a>
 
-<p align="center"><a href="https://chasezhang-ai.github.io/ChaseZhang-ai/"><b>Interactive portfolio ↗</b></a>　 /　 <a href="https://chasezhang-ai.github.io/ChaseZhang-ai/#papers">Experiments</a>　 /　 <a href="https://chasezhang-ai.github.io/ChaseZhang-ai/#ventures">Ventures</a>　 /　 <a href="mailto:chase.z.zhang@gmail.com">Email</a></p>
+I measure how memory access and communication slow down GPU workloads on NVIDIA Grace–Blackwell, then build models to predict performance.
 
-**I’m Chengzhu Zhang.** I study GPU microarchitecture and memory systems. I’ve led engineering at two AI startups, and I’m interested in how memory and interconnects should evolve as accelerators span multiple dies.
+[**Interactive research page ↗**](https://chasezhang-ai.github.io/ChaseZhang-ai/)　·　[Projects](#projects)　·　[Startups](#startups)　·　[About](https://chasezhang-ai.github.io/ChaseZhang-ai/#about)　·　[Email](mailto:chase.z.zhang@gmail.com)
 
-## 01　Papers
+### First-author manuscripts · 2026
 
-Selected first-author manuscripts　·　2026　·　[Explore the measurements ↗](https://chasezhang-ai.github.io/ChaseZhang-ai/#papers)
+**[The 16 GiB Translation Cliff ↗](https://github.com/ChaseZhang-ai/grace-blackwell-ats-tlb-page-walk-regimes/blob/main/paper/paper.pdf)**  
+With 64 KiB pages, random gather throughput fell 29× as the table grew from 16 to 20 GiB.  
+[Read PDF](https://github.com/ChaseZhang-ai/grace-blackwell-ats-tlb-page-walk-regimes/blob/main/paper/paper.pdf)　·　[Interactive data](https://chasezhang-ai.github.io/ChaseZhang-ai/#translation)　·　[Code](https://github.com/ChaseZhang-ai/grace-blackwell-ats-tlb-page-walk-regimes)
 
-**[The 16 GiB Translation Cliff](https://github.com/ChaseZhang-ai/grace-blackwell-ats-tlb-page-walk-regimes/blob/main/paper/paper.pdf)**　[Code & data ↗](https://github.com/ChaseZhang-ai/grace-blackwell-ats-tlb-page-walk-regimes)
+**[Blackwell Ultra’s Tensor Memory Pipeline ↗](https://github.com/ChaseZhang-ai/blackwell-ctap/blob/main/docs/paper.pdf)**  
+Moving operand A to tensor memory cut extra load cycles from 33.8% to 9.7% in a four-warp test.  
+[Read PDF](https://github.com/ChaseZhang-ai/blackwell-ctap/blob/main/docs/paper.pdf)　·　[Interactive data](https://chasezhang-ai.github.io/ChaseZhang-ai/#tensor)　·　[Code](https://github.com/ChaseZhang-ai/blackwell-ctap)
 
-Adding 256 MiB to a 16 GiB table nearly halved random gather throughput on Grace–Blackwell with 64 KiB pages.
+**[Beyond SM Isolation ↗](https://github.com/ChaseZhang-ai/gb300-sm-isolation/blob/main/paper/gb300-sm-isolation-coupling-v03.pdf)**  
+My model achieved 2.11% mean absolute percentage error on 60 held-out matrix multiplication runtimes.  
+[Read PDF](https://github.com/ChaseZhang-ai/gb300-sm-isolation/blob/main/paper/gb300-sm-isolation-coupling-v03.pdf)　·　[Interactive data](https://chasezhang-ai.github.io/ChaseZhang-ai/#overlap)　·　[Code](https://github.com/ChaseZhang-ai/gb300-sm-isolation)
 
-**[Anatomy of Blackwell Ultra’s Asynchronous Tensor Memory Pipeline](https://github.com/ChaseZhang-ai/blackwell-ctap/blob/main/docs/paper.pdf)**　[Code & data ↗](https://github.com/ChaseZhang-ai/blackwell-ctap)
-
-With four consumer warps, moving operand A into tensor memory cut the extra load cycles from 33.80% to 9.72% at N = 128 and x32.
-
-**[Beyond SM Isolation](https://github.com/ChaseZhang-ai/gb300-sm-isolation/blob/main/paper/gb300-sm-isolation-coupling-v03.pdf)**　[Code & data ↗](https://github.com/ChaseZhang-ai/gb300-sm-isolation)
-
-I studied compute and communication interference across four GB300 GPUs. My model predicted runtimes with 2.11% mean absolute percentage error on 60 held-out configurations.
-
-## 02　Systems
+### Projects
 
 <details><summary><b>RSI-Kernel-Tune　/　GPU kernel optimization</b></summary>
 
@@ -40,7 +38,7 @@ As an intern, I built agentEDA to turn hierarchical specifications into SystemVe
 
 </details>
 
-## 03　Ventures
+### Startups
 
 **Zhulu AI Marketing**　/　Co-founder & CTO · 2025–26
 
