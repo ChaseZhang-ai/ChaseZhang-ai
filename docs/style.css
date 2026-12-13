@@ -116,3 +116,23 @@ footer{overflow-wrap:anywhere}
  article{scroll-margin-top:90px}
 }
 @media(max-width:365px){header{gap:10px}nav{font-size:12px;gap:0 6px}#home .actions>*{font-size:11.5px;padding:11px 6px}}
+
+.venture-link{display:inline-grid;gap:5px;margin-top:24px;border-left:3px solid var(--iris);padding:3px 0 3px 15px;font-size:clamp(15px,1.24vw,23px);line-height:1.3}
+.venture-link span{color:var(--muted);font-size:.88em}
+.venture-link b{color:var(--iris)}
+.venture-link:hover b{color:var(--acid)}
+.recognition{background:#1c1a24;border:1px solid #464056;border-radius:18px;margin-top:22px;padding:clamp(18px,2vw,32px)}
+.recognition small{color:var(--iris);letter-spacing:.02em}
+.recognition h4{font-size:clamp(25px,2.4vw,46px);margin:10px 0;letter-spacing:-.04em}
+.recognition p{margin:0}
+.proof{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:20px;font-size:14px}
+.proof b{font:700 18px Consolas,monospace;color:var(--acid)}
+.proof span{margin-left:auto;color:var(--muted)}
+.stats.funding{grid-template-columns:1.2fr 1fr}
+.funding b{color:var(--iris)}
+@media(max-width:760px){
+ .venture-link{margin-top:17px;padding-left:10px;font-size:clamp(13px,3.5vw,17px)}
+ .proof span{margin-left:0}
+ #home{position:relative;min-height:max(840px,100svh);padding-bottom:calc(min(80vw,39svh) + 90px)}
+ body[data-part=home] figure{top:max(465px,56svh);width:min(79vw,36svh)}
+}
