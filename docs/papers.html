@@ -1,6 +1,6 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>论文精读 · Chengzhu Zhang</title><meta name="description" content="2026 年 · 三篇第一作者手稿">
-<link rel="stylesheet" href="reader.css?v=9"><link rel="stylesheet" href="diagrams.css"></head><body>
+<link rel="stylesheet" href="reader.css?v=9"><link rel="stylesheet" href="diagrams.css?v=2"></head><body>
 <aside id="index"><a class="back" href="./">← 返回主页</a><h1>论文精读<span>.</span></h1>
 <div class="meta">2026 年 · 三篇第一作者手稿</div><nav aria-label="选择论文精读"><a href="#translation"><small>01 / 地址翻译</small><b>16 GiB 的性能断崖</b><p>数据表只增加 256 MiB，随机读取吞吐为何接近减半？</p></a><a href="#tensor"><small>02 / 张量存储器</small><b>Blackwell Ultra 异步流水线</b><p>读写不同区域，为什么仍会相互拖慢？</p></a><a href="#overlap"><small>03 / 计算与通信</small><b>隔离 SM 之后的干扰</b><p>拷贝引擎不占用计算单元，矩阵乘法为何仍会变慢？</p></a></nav>
 <a class="back" href="work.html">浏览项目 ↗</a><br><a class="back" href="https://github.com/ChaseZhang-ai?tab=repositories">全部仓库 ↗</a>　<a class="back" href="cv.html">简历 ↗</a></aside>
@@ -50,4 +50,4 @@
 <p>我开发了 C4-Roofline，用来估计并发通信下大语言模型矩阵乘法的运行时间。相较线性显存带宽模型，C4 v2 将平均绝对百分比误差从 10.09% 降至 2.11%。</p>
 <h3>预测更准，实际运行能快多少？</h3>
 <p>在另一组四路张量并行层实验中，按 15 种精度与批量组合取几何平均，C4 策略相对朴素拷贝引擎基线加速 1.350 倍，相对未分区 NCCL 加速 1.012 倍，相对 NVLink Switch 重叠方案加速 1.003 倍。</p>
-<div class="note"><b>为什么必须同时看三个基线</b><p>大部分实际收益来自选对通信路径。对比已经采用 NVLink Switch 重叠的方案，新增收益很小。2.11% 衡量预测误差，不能当作应用提速。</p></div></article><footer><button id="prev">← 上一篇</button><button id="top">回到顶部 ↑</button><button id="next">下一篇 →</button></footer></main><script src="reader.js?v=9"></script><script src="diagrams.js"></script></body></html>
+<div class="note"><b>为什么必须同时看三个基线</b><p>大部分实际收益来自选对通信路径。对比已经采用 NVLink Switch 重叠的方案，新增收益很小。2.11% 衡量预测误差，不能当作应用提速。</p></div></article><footer><button id="prev">← 上一篇</button><button id="top">回到顶部 ↑</button><button id="next">下一篇 →</button></footer></main><script src="reader.js?v=9"></script><script src="diagrams.js?v=2"></script></body></html>

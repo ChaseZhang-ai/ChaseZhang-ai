@@ -2,22 +2,24 @@
 (() => {
 const green='#c1fa48',purple='#c3b0ff',white='#f5f6f5',muted='#afb1bf',dark='#111217',line='#41434e',cyan='#82e5ec';
 const cut=x=>Math.min(1,Math.max(0,x));
+// Each scene gives the result first, then the change responsible for it.
 const entries={
- kernels:['GPU 解码','长序列分块，并行计算后合并','GB300 · 48 个负载','25.02 → 15.99 μs','几何平均延迟降低 36.1%','把键值序列分给多个线程块。两个线程束合并 16 份局部结果，恢复统一的归一化输出。'],
- prefill:['GPU 预填充','让多个查询头复用一次读取','GB300 · 38 个负载','12.36 → 8.21 μs','几何平均延迟降低 33.6%','同组查询头共享键和值。把它们放在一起处理，减少对同一份数据的重复读取。'],
- eda:['agentEDA','新增测试后，旧结果还有效吗？','Verda AI Lab','7 nm 芯片项目','验证记录跨会话可追溯','示例中 RTL 未变，但测试新增了边界用例。旧记录只覆盖测试 A，新组合需要重新仿真。'],
- distillation:['DynaMOPD','短回答先训练，长回答继续生成','分布式蒸馏','轮末统一更新','同一轮使用相同学生权重','先完成的样本先评分、累积梯度。未完成请求可在分块边界迁移，腾出整组 GPU。'],
- chip:['AME-Chip','一次解码如何穿过芯片','开源设计 · 门级仿真','46 字节一致','串口输出与 RTL 的 MD5 相同','控制器下发指令，DMA 分块搬运权重，矩阵引擎执行计算。最后对比 RTL 与门级仿真输出。'],
- zhulu:['逐鹿 AI','从市场反馈到带货视频','逐鹿 AI · 制作环节','制作成本降低 96%','按原成本 100 归一化','开源模型辅助选品和文案生成，图像与视频生成结合虚拟主播，形成可分发的带货视频。'],
- toys:['对话式玩具','一次对话如何往返云端','产品覆盖','20+ 个角色','微信小程序用户 3 万人','嵌入式控制器把交互接入云端模型，再将响应带回玩具。微信小程序提供配套入口。'],
- translation:['地址翻译','相同地址范围，需要多少条映射？','96 GiB · 随机读取','0.0290 → 3.7339 Gops/s','64 KiB 页与 512 MiB 页','上图以 512 MiB 地址范围为例，一个大页覆盖 8,192 个小页。相同的随机访问范围需要更少的地址映射，从而减轻页表遍历压力。'],
- tensor:['张量存储器','改变操作数 A 的来源','四个消费线程束 · x32','33.80% → 9.72%','额外读取周期占比','矩阵乘加与消费线程束同时访问 TMEM。切换 A 的来源后，实测读取开销下降。图中连线表示逻辑访问。'],
- overlap:['计算与通信','同样的带宽，不同的传输方向','冷缓存 NVFP4 · M = 256','13.64% 与 3.04%','接收与发送的额外周期占比','通信使用独立拷贝引擎，仍与计算共享缓存和显存。等带宽接收比发送带来的额外周期多 10.6 个百分点。']
+ kernels:['GB300 · 48 组负载','−36.1%','解码延迟（几何平均）','长序列拆成 16 份并行处理，再用两个线程束合并。','AKO4X 基线','25.02 μs','优化后','15.99 μs'],
+ prefill:['GB300 · 38 组负载','−33.6%','预填充延迟（几何平均）','把使用相同数据的查询头放在一起，减少重复读取。','直接启动','12.36 μs','优化后','8.21 μs'],
+ eda:['Verda AI Lab · agentEDA','识别过期结果','测试变更后，保留原始记录','每次仿真都记录设计和测试版本。新增用例 B 后，旧结果只能证明 A 通过。'],
+ distillation:['DynaMOPD · 多教师蒸馏','边生成，边训练','短回答不用等长回答','完成一批就评分、累积梯度，所有样本仍在轮末一起更新权重。'],
+ chip:['AME-Chip · 门级仿真','46 字节','RTL 与门级仿真输出一致','把同一程序交给 RTL 和综合后网表执行，对比输出摘要与周期数。'],
+ zhulu:['逐鹿 AI · 带货视频','−96%','带货视频制作成本','用生成式图像、视频和虚拟主播制作带货内容。','原制作成本','100','新流程','4'],
+ toys:['对话式玩具 · 微信小程序','3 万人','小程序用户','玩具把请求发给云端，模型生成回答后传回玩具。共上线 20 多个交互角色。'],
+ translation:['地址翻译 · 512 MiB 地址范围','8,192 → 1','所需页映射条数','一个 512 MiB 大页覆盖 8,192 个 64 KiB 小页，减少地址翻译缓存的压力。'],
+ tensor:['张量存储器 · 四个消费线程束','33.80% → 9.72%','读取的额外周期开销','只改变矩阵操作数 A 的来源，读取等待就明显减少。'],
+ overlap:['计算与通信 · 相同带宽','10.6 个百分点','接收比发送多出的周期开销','同样的流量，传输方向不同，对矩阵乘法的干扰也不同。']
 };
 const ns='http://www.w3.org/2000/svg';
 function draw(root,id){
  const svg=root.querySelector('svg'), anim=[];
  svg.replaceChildren();
+ svg.setAttribute('viewBox','0 0 560 '+(id==='zhulu'?217:id==='kernels'?307:328));
  function el(name,attrs,content){
   const node=document.createElementNS(ns,name);
   for(const k in attrs)node.setAttribute(k,attrs[k]);
@@ -56,9 +58,9 @@ function draw(root,id){
   }));
  }
  function split(){rect(14,159,532,1,line,0)}
- function title(y,label,c=purple){text(16,y,label,c,20,'start')}
+ function title(y,label,c=purple){text(16,y,label,c,23,'start')}
  function bar(x,y,w,h,c,a,b){
-  rect(x,y,w,h,c+'21',5);const r=rect(x,y,0,h,c,5);
+  rect(x,y,w,h,c+'47',5);const r=rect(x,y,0,h,c,5);
   at(a,b,t=>r.setAttribute('width',t*w));
  }
  function order(x,y,labels,c,a,b){
@@ -70,53 +72,65 @@ function draw(root,id){
   })
  }
  switch(id){
- case 'kernels':
-  title(25,'单块处理 · 顺序示意');
-  for(let i=0;i<16;i++)bar(18+i*30,66,24,39,purple,.04+i*.052,.092+i*.052);
-  text(254,130,'同一条键值序列 · 16 个分块',muted,18);
-  wire([[492,86],[542,86]],.85,.97,purple);
-  title(187,'拆分后 · 多个线程块同时工作',green);
+ case 'kernels': {
+  title(21,'顺序处理',purple);
+  text(540,21,'一次处理一块',muted,20,'end');
+  for(let i=0;i<16;i++)bar(18+i*33,54,28,36,purple,.025+i*.056,.081+i*.056);
+  title(139,'分块并行',green);
+  text(540,139,'同时处理多块',muted,20,'end');
   for(let j=0;j<4;j++){
-   for(let i=0;i<4;i++)bar(18+i*40,216+j*24,34,17,green,.06+i*.078,.138+i*.078);
-   wire([[181,224+j*24],[285,242+Math.floor(j/2)*40]],.36,.57,green);
+   for(let i=0;i<4;i++)bar(18+i*65,176+j*32,59,25,green,.025+i*.084,.109+i*.084);
+   wire([[276,188+j*32],[364,236]],.36,.56,green);
   }
-  for(let j=0;j<2;j++){
-   block(285,225+j*40,111,'线程束 '+(j+1),cyan,.52,34);
-   wire([[396,242+j*40],[472,261]],.57,.74,cyan)
-  }
-  block(472,238,74,'合并',green,.72);break;
+  block(364,205,78,'合并',green,.51,62);
+  wire([[442,236],[485,236]],.54,.68,green);
+  block(485,205,65,'结果',white,.65,62);
+  break;
+ }
  case 'prefill':
   for(let row=0;row<2;row++){
    const y=row*161,c=row?green:purple;
-   title(y+21,row?'查询头分组 · 块内复用':'各自读取 · 重复访问',c);
-   block(16,y+75,104,'键 / 值',c,0);
-   if(row){wire([[120,y+98],[211,y+98]],.04,.39,c);block(211,y+75,115,'共享数据',cyan,.34)}
+   title(y+19,row?'分组复用':'重复读取',c);
+   text(540,y+19,row?'一份数据，多头共用':'每个头单独取数',muted,20,'end');
+   block(16,y+75,110,'键 / 值',c,0);
+   if(row){wire([[126,y+98],[217,y+98]],.03,.32,c);block(217,y+75,115,'块内复用',green,.29)}
    for(let j=0;j<3;j++){
     const yy=y+56+41*j;
-    wire([[row?326:120,y+98],[429,yy]],row?.39:.04+j*.18,row?.74:.56+j*.18,c);
-    block(429,yy-17,115,'查询头 '+(j+1),c,row?.7:.5+j*.18,34)
+    wire([[row?332:126,y+98],[429,yy]],row?.30:.02+j*.21,row?.64:.53+j*.21,c);
+    block(429,yy-17,115,'查询头 '+(j+1),c,row?.6:.48+j*.21,34)
    }
-  }split();break;
+  }break;
  case 'distillation':
   for(let j=0;j<2;j++){
    const y=161*j;
-   title(y+18,j?'分批推进 · 先完成先训练':'逐阶段同步 · 等待最长回答',j?green:purple);
-   const ranges=j?[[0,.48],[.17,.56],[.31,.69],[.69,.75]]:[[0,.48],[.48,.67],[.67,.88],[.88,.94]];
+   title(y+17,j?'分批重叠':'逐步串行',j?green:purple);
+   text(540,y+17,j?'先完成的先训练':'全部生成后才评分',muted,20,'end');
+   const ranges=j?[[0,.44],[.16,.36],[.28,.50],[.73,.79]]:[[0,.44],[.44,.64],[.64,.86],[.86,.92]];
+   const row=(k,a,b,c)=>{
+    const yy=y+45+k*29;
+    bar(111+a*425,yy,(b-a)*425,18,c,a,b);
+   };
    ranges.forEach(([a,b],k)=>{
-    const yy=y+43+k*29;
-    text(15,yy+9,['生成','评分','梯度累积','更新'][k],white,18,'start');
-    rect(113,yy,425,18,'#252731',4);
-    bar(113+a*425,yy,(b-a)*425,18,[purple,cyan,green,white][k],a,b)
+    const yy=y+45+k*29;
+    text(15,yy+9,['生成','评分','梯度累积','更新'][k],white,19,'start');
+    rect(111,yy,425,18,'#252731',4);
+    const color=[purple,cyan,green,white][k];
+    if(k===3)row(k,a,b,color);
+    else if(j){
+     const starts=[[0,.16,.30],[.16,.30,.44],[.27,.41,.55]][k];
+     const ends=[[.15,.29,.44],[.27,.41,.55],[.4,.54,.73]][k];
+     starts.forEach((v,n)=>row(k,v,ends[n],color))
+    }else row(k,a,b,color)
    });
-   const cursor=rect(113,y+38,2,118,white,1);at(0,1,t=>cursor.setAttribute('x',113+425*t))
+   const cursor=rect(111,y+41,2,114,white,1);at(0,1,t=>cursor.setAttribute('x',111+425*t))
   }split();break;
  case 'eda':
-  title(23,'第一次运行 · 旧结果只覆盖原输入');
+  title(23,'原测试：只检查 A');
   order(16,56,['RTL + 测试 A','Xcelium','通过 · A'],purple,.01,.41);
-  text(280,130,'测试新增边界用例 B',white,19);
-  split();title(189,'下一次会话 · 比对输入再决定是否重跑',green);
+  text(280,130,'↓　加入新用例 B',white,19);
+  split();title(189,'新增 B：先核对版本，再重新验证',green);
   order(16,219,['RTL + A、B','标记旧结果','重新仿真'],green,.41,.99);
-  text(280,298,'保留两次验证记录，分别关联设计与测试',muted,18);break;
+  text(280,298,'旧记录不能证明新用例 B 通过',muted,18);break;
  case 'chip':
   title(24,'从权重搬运到矩阵计算',green);
   block(16,59,129,'RV32IM',purple,0);block(16,142,129,'二维 DMA',cyan,.05);
@@ -130,7 +144,7 @@ function draw(root,id){
   wire([[385,266],[240,266]],.78,.96,green);
   block(16,243,224,'RTL 与门级结果比对',purple,.9);break;
  case 'zhulu':
-  title(23,'商家工作流程',green);
+  title(23,'从选品到成片',green);
   order(16,54,['评论与趋势','选品与文案','商品内容'],purple,0,.49);
   wire([[466,100],[466,154]],.34,.55,green);
   block(386,154,158,'图像与视频',green,.5);
@@ -138,12 +152,7 @@ function draw(root,id){
   block(187,154,133,'虚拟主播',green,.65);
   wire([[187,177],[128,177]],.68,.87,green);
   block(16,154,112,'分发',green,.81);
-  text(16,239,'单项制作成本 · 归一化对比',white,19,'start');
-  for(let i=0;i<2;i++){
-   const y=262+i*32;text(16,y+9,i?'优化后':'原成本',muted,17,'start');
-   bar(103,y,i?16:380,17,i?green:purple,0,.5);
-   text(537,y+8,i?'4':'100',i?green:purple,19,'end')
-  }break;
+  break;
  case 'toys':
   title(24,'对话请求与响应',green);
   for(const x of [50,142]){el('circle',{cx:x,cy:87,r:27,fill:'#39324b',stroke:purple})}
@@ -196,7 +205,7 @@ const players=[];
 function player(host,key){
  const root=document.createElement('div');
  root.className='viz';
- root.innerHTML='<div class="vizrow"><span class="vizname"></span><span>流程示意 · 非实测时长</span></div><div class="viztitle"></div><svg viewBox="0 0 560 328" role="img"></svg><div class="vizdesc"></div><div class="vizmetric"><div></div><div></div></div><div class="vizfoot"><button class="vizplay"></button><input type="range" min="0" max="1000" aria-label="演示进度"><button class="vizreset">重播 ↻</button></div>';
+ root.innerHTML='<div class="vizrow"><span class="vizname"></span><span class="viztag"></span></div><div class="headline"><strong></strong><span></span></div><div class="compare"></div><div class="vizdesc"></div><svg role="img"></svg><div class="vizfoot"><button class="vizplay"></button><input type="range" min="0" max="1000" aria-label="演示进度"><button class="vizreset">重播 ↻</button></div>';
  const q=s=>root.querySelector(s);
  const slider=q('input'),button=q('.vizplay');
  host.append(root);
@@ -216,20 +225,40 @@ function player(host,key){
  function set(next){
   if(next===id)return;
   id=next;root.dataset.scene=id;
-  const [name,title,source,metric,detail,description]=entries[id];
-  q('.vizname').textContent=name;q('.viztitle').textContent=title;
-  q('svg').setAttribute('aria-label',title+'。'+description);
+  const [name,result,meaning,description,...pair]=entries[id];
+  const nameSlot=q('.vizname');
+  nameSlot.textContent=name;
+  if(home){
+   const a=document.createElement('a');
+   a.href=['translation','tensor','overlap'].includes(id)?'papers.html#'+id:'work.html#'+(id==='prefill'?'kernels':id);
+   a.textContent=name+' ↗';a.setAttribute('aria-label','查看项目详解 · '+name);
+   nameSlot.replaceChildren(a)
+  }
+  q('.viztag').textContent=id==='zhulu'?'成本按 100 归一化':pair.length?'几何平均延迟':'';
+  q('.headline strong').textContent=result;
+  q('.headline span').textContent=meaning;
+  q('svg').setAttribute('aria-label',meaning+'。'+description+' 以下为原理示意，动画时长不代表实测耗时。');
   q('.vizdesc').textContent=description;
-  q('.vizmetric').innerHTML='<div><b>'+metric+'</b><span>'+source+'</span></div><div>'+detail+'</div>';
-  q('.mode')?.remove();
+  const comparison=q('.compare');
+  comparison.replaceChildren();
+  if(pair.length){
+   const ratio=parseFloat(pair[3])/parseFloat(pair[1]);
+   pair.forEach((_,i)=>{
+    if(i%2)return;
+    const row=document.createElement('div');
+    row.innerHTML='<span>'+pair[i]+'</span><div><i style="width:'+(i?ratio*100:100)+'%"></i></div><b>'+pair[i+1]+'</b>';
+    comparison.append(row);
+   });
+  }
+
   if(['kernels','prefill'].includes(id)){
    const modes=document.createElement('div');modes.className='mode';
    ['kernels','prefill'].forEach((mode,i)=>{
     const b=document.createElement('button');b.textContent=i?'预填充':'解码';b.setAttribute('aria-pressed',mode===id);
-    b.onclick=()=>{const peer=document.querySelectorAll('.switch button')[i];if(peer)peer.click();else set(mode)};
+    b.onclick=()=>{set(mode)};
     modes.append(b)
    });
-   q('.viztitle').after(modes);
+   q('.viztag').replaceChildren(modes);
   }
   progress=playing ? .08 : 1;last=0;render=draw(root,id);paint();play(playing)
  }
@@ -244,7 +273,7 @@ function player(host,key){
  return set
 }
 if(home){
- const groups=[...document.querySelectorAll('main section')];
+
  const index=[['home','kernels'],['internship','eda'],['research','distillation'],['kernels','kernels'],['chip','chip'],['zhulu','zhulu'],['toys','toys'],['about','translation']];
  const anchors=index.map(([id])=>document.getElementById(id));
  const dock=document.createElement('div');dock.className='dock';document.body.append(dock);
@@ -289,8 +318,9 @@ if(home){
   const slot=document.createElement('div');slot.className='in-reader';
   const old=a.querySelector('.timeline');
   if(old)old.replaceWith(slot);else (a.querySelector('.links')?.previousElementSibling?.classList.contains('lead')?a.querySelector('.links'):a.querySelector('.lead')).after(slot);
-  const change=player(slot,a.id);
-  if(a.id==='kernels')a.querySelectorAll('.switch button').forEach((b,j)=>b.addEventListener('click',()=>change(j?'prefill':'kernels')));
+  player(slot,a.id);
+
+
  })
 }
 })();
