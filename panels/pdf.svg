@@ -1,0 +1,3 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="150" height="134" viewBox="0 0 150 134" font-family="Arial,Helvetica,sans-serif"><title>PDF link</title>
+<style>@keyframes drift{to{transform:translateY(10px)}}@media(prefers-reduced-motion:no-preference){.pulse{animation:drift 2s ease-in-out infinite alternate}}</style>
+<rect width="100%" height="100%" fill="#0c0c0e"/><rect x="6" y="37" width="132" height="60" rx="30" fill="#c2ff39" stroke="#c2ff39" stroke-width="2"/><text x="25" y="77" font-size="28" font-weight="700" fill="#0c0c0e">PDF</text><path d="M94 78l24 -24m-23 0h23v23" fill="none" stroke="#0c0c0e" stroke-width="4"/></svg>
