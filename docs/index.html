@@ -10,10 +10,11 @@ if(['#papers','#translation','#tensor','#overlap'].includes(location.hash))
  location.replace('papers.html'+(location.hash==='#papers'?'':location.hash));
 </script>
 
+<link rel="stylesheet" href="diagrams.css">
 <header><div class="brand"><a class="logo" href="#home" aria-label="首页">CZ<b>.</b></a><a class="mobile-cv" href="cv.html">简历 ↗</a></div>
 <nav aria-label="主页导航"><a href="papers.html">论文</a><a href="#experience">科研与实习</a><a href="#systems">项目</a><a href="#ventures">创业</a><a href="#about">关于我</a><a class="acid" href="https://github.com/ChaseZhang-ai?tab=repositories">代码仓库 ↗</a></nav>
 <a class="mono acid" href="cv.html">简历 ↗</a></header>
-<figure><canvas aria-hidden="true"></canvas><figcaption><button id="shape">切换形态 ↻</button><button id="pause">暂停</button></figcaption></figure>
+
 <main>
 <section id="home"><div class="wrap">
 <div class="field">计算机体系结构　/　人工智能系统</div>
@@ -34,25 +35,25 @@ if(['#papers','#translation','#tensor','#overlap'].includes(location.hash))
 <p>调度器在分块边界迁移未完成的请求，腾出整组 GPU 用于评分或训练。同一轮内学生模型权重保持不变，轮末统一更新，兼顾设备利用与采样策略一致性。</p>
 <a class="case" href="work.html#distillation">查看一轮蒸馏任务如何调度 ↗</a></article></div></section>
 <section id="systems"><div class="wrap"><h2>工程项目</h2>
-<article><small>GPU 性能工程　/　Triton</small><h3>RSI-Kernel-Tune</h3>
+<article id="kernels"><small>GPU 性能工程　/　Triton</small><h3>RSI-Kernel-Tune</h3>
 <p>我搭建了从基线测试、候选内核计时到数值校验和断点续跑的 Python 调优流程。针对分页分组查询注意力，我在解码时把长序列分给多个线程块，在预填充时让多个查询头复用同一组键和值。</p>
 <div class="stats"><div><b>−36.1%</b>GB300 解码延迟</div><div><b>−33.6%</b>GB300 预填充延迟</div><div><b>0.9701</b>B200 单算子得分</div></div>
 <p>48 个解码负载的几何平均延迟由 25.02 降至 15.99 微秒，38 个预填充负载由 12.36 降至 8.21 微秒。全部 86 个负载均通过配对冷缓存测试中的输出与对数归一化项校验。</p>
 <div class="actions"><a class="primary" href="work.html#kernels">对比实测数据 ↗</a><a href="https://github.com/ChaseZhang-ai/RSI-Kernel-Tune">查看代码 ↗</a></div></article>
-<article><small>开源芯片设计　/　SkyWater 130 nm</small><h3>AME-Chip</h3>
+<article id="chip"><small>开源芯片设计　/　SkyWater 130 nm</small><h3>AME-Chip</h3>
 <p>这个开源项目用 AI 智能体协作设计 Transformer 解码加速器，把 RISC-V 处理器、INT8 矩阵引擎与片上缓存集成到同一版图。公开记录覆盖从 RTL 到候选 GDS 版图的设计与验证过程。</p>
 <a class="case" href="work.html#chip">查看版图、时序与门级验证 ↗</a></article>
 <div class="actions"><a href="work.html#eda">agentEDA ↗</a><a href="work.html#distillation">DynaMOPD ↗</a><a href="https://github.com/ChaseZhang-ai?tab=repositories">全部仓库 ↗</a></div>
 </div></section>
 <section id="ventures"><div class="wrap"><h2>创业经历</h2>
-<article><small>联合创始人兼首席技术官　/　2025 年 5 月至 2026 年 5 月</small><h3>逐鹿 AI 营销</h3>
+<article id="zhulu"><small>联合创始人兼首席技术官　/　2025 年 5 月至 2026 年 5 月</small><h3>逐鹿 AI 营销</h3>
 <div class="recognition"><small>2025 年 6 月 4 日　/　入板获批</small><h4>湖南股权交易所</h4>
 <p>逐鹿 AI 母公司长沙望城区竹昕岳科技有限公司获准进入<b>大学生创新创业专板</b>展示。</p>
 <div class="proof">股权代码 <b>310045HN</b><span>湖南股交所大创板〔2025〕40 号</span></div></div>
 <div class="stats"><div><b>超 100 万元</b>年营收</div><div><b>第 5 个月</b>实现盈利</div><div><b>超 10 家</b>企业客户</div></div>
 <p>我用开源语言模型实时分析市场趋势和消费者评论，把选品、商品文案生成与内容分发连成一套工作流程。通过整合图像生成、视频生成与虚拟主播，带货视频制作成本降低了 <b>96%</b>。</p>
 <a class="case" href="work.html#zhulu">查看产品流程与商业里程碑 ↗</a></article>
-<article><small>首席技术官　/　2023 年 12 月至 2024 年 7 月</small><h3>Beijing Jiegou Weilai Technology Co., Ltd.</h3>
+<article id="toys"><small>首席技术官　/　2023 年 12 月至 2024 年 7 月</small><h3>Beijing Jiegou Weilai Technology Co., Ltd.</h3>
 <div class="stats funding"><div><b>150 万元</b>公司获科大讯飞投资</div><div><b>3 万人</b>微信小程序用户</div></div>
 <p>我主导嵌入式控制器、云端语言模型和微信小程序的系统集成，面向可对话毛绒玩具设计并上线了 20 多个交互角色。</p>
 <a class="case" href="work.html#toys">查看软硬件协作方式 ↗</a></article></div></section>
@@ -78,4 +79,4 @@ if(['#papers','#translation','#tensor','#overlap'].includes(location.hash))
 <article id="athletics"><h3>竞技体育与爱好</h3><p>2022 至 2025 年间，我连续三届获得中央财经大学运动会 400 米和 800 米双项冠军。2024、2025 年在北京大学运动会上，两次获得 400 米冠军及 100 米季军。</p><p>我也参加铁人三项比赛，攀岩难度达到 5.10a。</p></article>
 </div></section></main>
 <footer><a class="acid" href="mailto:zhangchengzhucufe@gmail.com">zhangchengzhucufe@gmail.com ↗</a><a href="https://github.com/ChaseZhang-ai?tab=repositories">代码仓库 ↗</a><a href="cv.html">简历 ↗</a><a href="#home">回到顶部 ↑</a></footer>
-<script src="app.js?v=9"></script></html>
+<script src="diagrams.js"></script></body></html>
