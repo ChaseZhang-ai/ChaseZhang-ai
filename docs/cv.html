@@ -11,14 +11,19 @@ h1,h3,p{margin:0}h1{font-size:2.4em;letter-spacing:-.055em}h2{font-size:1.06em;l
 
 body{font-family:Arial,"Microsoft YaHei",sans-serif;line-height:1.65}
 h3{letter-spacing:0}nav{gap:12px}
-@media print{body{font-size:10pt;line-height:1.52}div{margin-top:.8em}h2{margin-top:1.12em}}
+@media print{body{font-size:10.5pt;line-height:1.56}div{margin-top:.8em}h2{margin-top:1.12em}}
+.school-line{align-items:center;display:grid;grid-template-columns:auto 1fr auto;column-gap:14px}
+.school-line img{object-fit:contain}.school-line img[src="nyu.png"]{border-radius:8px}
+a:focus-visible{outline:2px solid #6a44bb;outline-offset:4px}
+@media(max-width:660px){.school-line{grid-template-columns:auto 1fr;row-gap:0}.school-line img{grid-row:1/3}.school-line small{grid-column:2}h1{font-size:clamp(28px,7vw,37px)}p,small,a{overflow-wrap:anywhere}.cs-refs a{display:block}}
+@media print{.school-line img{width:23px;height:23px}.cs-refs{display:block}}
+.cv-grades{display:flex;gap:.3em 1.3em;flex-wrap:wrap}.cv-grades span{display:inline-block}.cv-grades b{color:#512087}
+@media print{.cv-grades{font-size:9.5pt}.cv-grades b{color:#342264} h3{break-after:avoid}}
 </style></head><body>
 <nav><a href="./">← 主页</a><a href="papers.html">论文</a><a href="work.html">项目</a><a class="pdf" href="Chengzhu-Zhang-CV.pdf" download>下载中文简历 ↓</a></nav>
 <main><section>
 <header><h1>Chengzhu Zhang</h1><a href="mailto:zhangchengzhucufe@gmail.com">zhangchengzhucufe@gmail.com</a></header>
 <a href="https://github.com/ChaseZhang-ai">github.com/ChaseZhang-ai</a>　·　<a href="https://chasezhang-ai.github.io/ChaseZhang-ai/">个人研究主页 ↗</a>
-<h2>研究兴趣</h2>
-<p>GPU 微架构、AI 加速器软硬件协同设计、存储体系结构、芯粒与三维集成、硅光子和光互连。</p>
 <h2>第一作者研究手稿 · 2026</h2>
 <h3><a href="https://chasezhang-ai.github.io/ChaseZhang-ai/papers.html#translation">Grace–Blackwell 上的 16 GiB 地址翻译性能断崖</a></h3>
 <p>在 GB300 上，使用 64 KiB 页时，工作集从 16 增至 20 GiB，随机读取吞吐降至约 1/29。建立地址翻译屋顶线模型，在八个拟合点上的平均绝对百分比误差为 1.27%。在 32 GiB 工作集上，512 MiB 页使嵌入查询、图聚合和重排序加速 16.6 至 33.9 倍。</p>
@@ -26,6 +31,9 @@ h3{letter-spacing:0}nav{gap:12px}
 <p>在两套 GB300 计算托盘上构建内联 PTX 微基准。四个消费线程束下，改变操作数 A 的来源使额外读取周期从 33.8% 降至 9.7%。建立 CTAP 模型预测协作停顿，两套托盘上的分块周期比平均绝对百分比误差为 0.47% 和 0.56%。</p>
 <div><h3><a href="https://chasezhang-ai.github.io/ChaseZhang-ai/papers.html#overlap">隔离 SM 之后的计算与通信干扰</a></h3></div>
 <p>在四块 GB300 上进行 2,800 多次实验，分析内存流量、二级缓存、双芯粒放置及功耗的影响。开发 C4-Roofline，将 60 个留出矩阵乘法配置的运行时间预测误差从 10.09% 降至 2.11%。</p>
+<div class="cs-refs"><h3>大模型推理与持续学习</h3></div>
+<p>通过干预 Qwen3 的注意力头，分析模型怎样从推理过程读出答案。在持续强化学习中，分别考察优化器如何影响旧任务表现，以及单一任务训练如何改变模型在其他任务上的探索能力。</p>
+<p class="cs-refs"><a href="papers.html#readout">两种推理模式如何读出答案 ↗</a>　<a href="papers.html#optimizer">优化器与旧任务遗忘 ↗</a>　<a href="papers.html#isothermal">等熵策略梯度与探索能力 ↗</a></p>
 <h2>科研与产业实习</h2>
 <div><h3><a href="https://chasezhang-ai.github.io/ChaseZhang-ai/work.html#eda">Verda AI Lab · AI 实验室实习生</a></h3><small>2026 年 9 月至今</small></div>
 <p>面向团队 7 nm 芯片项目，独立设计并实现 agentEDA。开发从分层架构规格生成 SystemVerilog 模块与测试平台的工具，集成 Cadence Xcelium 编译、仿真、回归测试与波形分析。将运行结果与 RTL 及测试平台输入关联，支持跨会话识别过期验证结果。</p>
@@ -33,22 +41,22 @@ h3{letter-spacing:0}nav{gap:12px}
 <p>在 Xupeng Miao 老师课题组参与开发多教师在线策略蒸馏系统 DynaMOPD，重叠执行 SGLang 生成、教师评分及 FSDP2 梯度累积。调度器在分块边界迁移请求，轮末同步更新学生模型权重。</p>
 <h2>GPU 性能工程</h2>
 <h3><a href="https://chasezhang-ai.github.io/ChaseZhang-ai/work.html#kernels">RSI-Kernel-Tune · 自动化 GPU 内核调优</a></h3>
-<p>搭建 Python 性能评测与调优流程，优化 GB300 上的 Triton 分页分组查询注意力。48 个解码负载的几何平均延迟从 25.02 降至 15.99 微秒，38 个预填充负载从 12.36 降至 8.21 微秒，全部通过输出与归一化项校验。</p>
-<p>B200 多头潜在注意力预填充内核通过 38 个负载，SOL-ExecBench 单算子得分 0.9701，提交编号 107558。</p>
+<p>搭建 Python 性能评测与调优流程，优化 GB300 上的 Triton 分页分组查询注意力。48 个解码负载的几何平均延迟从 25.02 降至 15.99 微秒，38 个预填充负载从 12.36 降至 8.21 微秒。86 项均通过精度校验。</p>
+<p>B200 多头潜在注意力预填充内核完成 38 个负载，SOL-ExecBench 得分 0.9701（提交 107558）。</p>
 </section>
 <section><header><h3>Chengzhu Zhang</h3><small>学术简历　/　02</small></header>
 <h2>技术领导与创业</h2>
 <div><h3><a href="https://chasezhang-ai.github.io/ChaseZhang-ai/work.html#zhulu">逐鹿 AI 营销 · 联合创始人兼首席技术官</a></h3><small>2025 年 5 月至 2026 年 5 月</small></div>
 <p>使用开源语言模型分析市场趋势与消费者评论，将选品、商品文案生成和内容分发接入同一流程。整合图像生成、视频生成和虚拟主播，使带货视频制作成本降低 96%。</p>
-<p>服务超过 10 家企业客户，年营收突破 100 万元，运营第 5 个月实现盈利。2025 年 6 月 4 日，母公司竹昕岳获湖南股权交易所批准进入大学生创新创业专板展示，股权代码 310045HN。</p>
-<div><h3><a href="https://chasezhang-ai.github.io/ChaseZhang-ai/work.html#toys">Beijing Jiegou Weilai Technology Co., Ltd. · 首席技术官</a></h3><small>2023 年 12 月至 2024 年 7 月</small></div>
-<p>主导嵌入式控制器、云端语言模型与微信小程序集成，设计并上线 20 多个毛绒玩具交互角色。微信小程序用户达到 3 万人，公司获得科大讯飞 150 万元投资。</p>
+<p>服务超过 10 家企业客户，年营收突破 100 万元，运营第 5 个月实现盈利。2025 年 6 月 4 日，母公司竹昕岳获湖南股权交易所批准进入大学生创新创业专板展示，股权代码为 310045HN。</p><p><a href="hunan-notice.jpg">《入板通知书》中文原件 ↗</a>　<a href="hunan-notice-en.png" lang="en">English translation ↗</a></p>
+<div><h3><a href="https://chasezhang-ai.github.io/ChaseZhang-ai/work.html#toys">Beijing Jiegou Weilai Technology Co., Ltd. · 联合创始人兼首席技术官</a></h3><small>2023 年 12 月至 2024 年 7 月</small></div>
+<p>为“超级崽崽”集成嵌入式控制器、云端千代大模型和微信小程序，设计并上线 20 多个玩具角色。微信小程序用户达到 3 万人，公司获得<a href="work.html#toys">科大讯飞 150 万元投资 ↗</a>。</p>
 <h2>教育经历</h2>
-<div><h3>纽约大学坦登工程学院</h3><small>2026 年 6 月至 11 月</small></div>
+<div class="school-line"><img width="46" height="46" src="nyu.png" alt=""><h3>纽约大学坦登工程学院</h3><small>2026 年 6 月至 11 月</small></div>
 <p>计算机科学桥梁课程（非学位项目），总评 96.37%。</p>
-<p>单元考试成绩为数据结构 99%、计算机网络与操作系统 97.03%、离散数学 95.46%、C++ 程序设计 94%。</p>
-<div><h3>中央财经大学</h3><small>2022 年 9 月至 2026 年 6 月</small></div><p>会计学专业 · 管理学学士</p>
-<div><h3>北京大学</h3><small>2023 年 9 月至 2026 年 6 月</small></div><p>经济学辅修</p>
+<p class="cv-grades" aria-label="单元考试成绩"><span>数据结构 <b>99%</b></span><span>计算机网络与操作系统 <b>97.03%</b></span><span>离散数学 <b>95.46%</b></span><span>C++ 程序设计 <b>94%</b></span></p>
+<div class="school-line"><img width="46" height="46" src="cufe.jpg" alt=""><h3>中央财经大学</h3><small>2022 年 9 月至 2026 年 6 月</small></div><p>会计学专业 · 管理学学士</p>
+<div class="school-line"><img width="46" height="46" src="pku.png" alt=""><h3>北京大学</h3><small>2023 年 9 月至 2026 年 6 月</small></div><p>经济学辅修</p>
 <h2>技术能力</h2>
 <p><b>语言与工具</b>　C++、Python、CUDA、Triton、PyTorch、Verilog、SystemVerilog</p>
 <p><b>体系结构</b>　GPU 微架构、存储层次分析、性能建模</p>

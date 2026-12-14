@@ -4,13 +4,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Chengzhu Zhang — GPU 架构与人工智能系统</title>
 <meta name="description" content="Chengzhu Zhang 的研究主页，涵盖 GPU 微架构、大模型推理机制、持续强化学习与创业经历。">
-<link rel="stylesheet" href="style.css?v=12">
+<link rel="stylesheet" href="style.css?v=14">
 <script>
 if(['#papers','#translation','#tensor','#overlap','#readout','#optimizer','#isothermal'].includes(location.hash))
  location.replace('papers.html'+(location.hash==='#papers'?'':location.hash));
 </script>
 
 <link rel="stylesheet" href="diagrams.css?v=2">
+<link rel="stylesheet" href="evidence.css?v=3">
+<link rel="stylesheet" href="zai.css?v=1">
+<script src="zai.js?v=1" defer></script>
 <header><div class="brand"><a class="logo" href="#home" aria-label="首页">CZ<b>.</b></a><a class="mobile-cv" href="cv.html">简历 ↗</a></div>
 <nav aria-label="主页导航"><a href="papers.html">论文</a><a href="#experience">科研与实习</a><a href="#systems">项目</a><a href="#ventures">创业</a><a href="#about">关于我</a><a class="acid" href="https://github.com/ChaseZhang-ai?tab=repositories">代码仓库 ↗</a></nav>
 <a class="mono acid" href="cv.html">简历 ↗</a></header>
@@ -19,42 +22,40 @@ if(['#papers','#translation','#tensor','#overlap','#readout','#optimizer','#isot
 <section id="home"><div class="wrap">
 <div class="field">计算机体系结构　/　人工智能系统</div>
 <h1>Chengzhu<br>Zhang<span>.</span></h1>
-<p>我研究 GPU 在运行大模型时为什么会等待数据，也研究模型在学习新任务时如何保留已有能力。</p>
+<p>我为大模型编写 GPU 算子，开发分布式训练系统，也为芯片团队开发电路验证工具。本科期间，我参与创办了两家 AI 公司。</p>
 <div class="actions"><a class="primary" href="#experience">科研与实习 ↓</a><a href="work.html">项目详解 ↗</a><a href="cv.html">中文简历 ↗</a></div>
-<div class="milestones"><a href="#zhulu"><span>逐鹿 AI 营销</span><b>母公司获湖南股权交易所入板批准 ↘</b></a><a href="#toys"><span>对话式毛绒玩具</span><b>公司获科大讯飞 150 万元投资 ↘</b></a></div>
+<div class="milestones"><a href="#research"><span>北京大学 PKU-DAIR</span><b>让短回答先进入训练，长回答继续生成 ↘</b></a><a href="#internship"><span>Verda AI Lab</span><b>为 7 nm 芯片项目开发自动验证工具 ↘</b></a><a href="#zhulu"><span>逐鹿 AI 营销</span><b>母公司获湖南股权交易所批准入板展示 ↘</b></a><a href="#toys"><span>超级崽崽 · 对话玩具</span><b>公司获科大讯飞 150 万元投资 ↘</b></a></div>
 </div>
 <aside class="reading" aria-label="论文精读">
-<div class="readhead"><b>论文精读</b><span>2026 · 第一作者手稿</span></div>
-<div class="topics"><h2>大模型推理与持续学习</h2><a href="papers.html#readout">直接回答和先推理再回答，模型用同一组注意力头吗？<span aria-hidden="true">↗</span></a>
-<a href="papers.html#optimizer">学新任务时，AdamW 为什么会让模型忘记旧任务？<span aria-hidden="true">↗</span></a>
-<a href="papers.html#isothermal">如何让模型在强化学习中保留探索能力？<span aria-hidden="true">↗</span></a></div>
+<div class="readhead"><b>论文精读</b><span>2026 · 6 篇第一作者手稿</span></div>
+<div class="topics"><h2>大模型推理与持续学习</h2><a href="papers.html#readout">直接回答和先推理再回答，模型怎样读出答案？<span aria-hidden="true">↗</span></a>
+<a href="papers.html#optimizer">为什么新任务学得很好，旧任务却退步了？<span aria-hidden="true">↗</span></a>
+<a href="papers.html#isothermal">练习数学题，会让模型写代码时也更少尝试新答案吗？<span aria-hidden="true">↗</span></a></div>
 <div class="topics"><h2>GPU 体系结构</h2><a href="papers.html#translation">数据表刚超过 16 GiB，读取速度为何骤降？<span aria-hidden="true">↗</span></a>
-<a href="papers.html#tensor">读写不同的张量存储区域，为什么还会互相拖慢？<span aria-hidden="true">↗</span></a>
+<a href="papers.html#tensor">读写不同的存储区域，为什么还会互相拖慢？<span aria-hidden="true">↗</span></a>
 <a href="papers.html#overlap">通信不占用计算单元，为什么还会拖慢矩阵乘法？<span aria-hidden="true">↗</span></a></div>
 </aside></section>
 <section id="experience"><div class="wrap"><h2>科研与实习</h2>
-<article id="internship" class="project"><div class="copy"><small>产业实习　/　2026 年 9 月至今</small><h3>agentEDA · 自动生成和验证芯片设计</h3>
+<article id="internship" class="project"><div class="copy"><small>产业实习　/　2026 年 9 月至今</small><h3>agentEDA · 用 AI 编写和验证芯片电路</h3>
 <div class="role">Verda AI Lab · AI 实验室实习生</div><div class="distinction">独立开发 · 用于团队的 7 nm 芯片项目</div>
-<p>芯片设计改了一次，之前通过的测试还算数吗？在 Verda 的 <b>7 nm 芯片项目</b>中，我独立开发了 agentEDA，让 AI 智能体能根据架构规格编写电路代码、生成配套测试，并查明每次测试验证了哪一版设计。</p>
-<p>我编写了 SystemVerilog 代码生成器，接入 Cadence Xcelium 做编译、仿真和波形分析。每次运行都同时记录电路和测试代码。即使只新增了一个测试用例，下一次接手的智能体也能识别出旧结果没有覆盖它。</p>
-<a class="case" href="work.html#eda">查看从架构规格到 RTL 验证的完整流程 ↗</a></div><div class="project-visual" data-project="eda"></div></article>
+<p>芯片制造前，工程师需要先在电脑上验证电路。我独立开发了 <b>agentEDA</b>，让 AI 智能体根据设计规格生成 SystemVerilog 电路和测试代码，再调用 Cadence Xcelium 运行仿真。</p>
+<p>我把每次仿真结果和对应的电路、测试代码一起保存。即使只新增了一个测试用例，下一次接手的智能体也知道哪些结论需要重新验证。遇到错误，还能从波形中定位异常信号。</p>
+<a class="case" href="work.html#eda">查看验证流程与波形示例 ↗</a></div><figure class="silicon"><img src="wafer-rgb.jpg" alt="硅晶圆特写，表面可见重复排列的电路" width="1280" height="853" loading="lazy">
+<figcaption><b>制造之前，先在软件里验证电路</b>
+<ol><li>架构规格</li><li>生成电路与测试</li><li>仿真与波形分析</li></ol>
+<div>公开晶圆示意图 · <a href="https://commons.wikimedia.org/wiki/File:IMaGe_30988_%E2%80%93_Silicon_Wafer.jpg">Silicon Wafer · .RGB.</a> · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></div></figcaption></figure></article>
 <article id="research" class="project"><div class="copy"><small>学术研究　/　2026 年 9 月至今</small>
-<h3>DynaMOPD · 让多个教师模型并行指导训练</h3><div class="role">北京大学 PKU-DAIR 实验室 · <a href="https://hsword.github.io/">Xupeng Miao 老师课题组 ↗</a></div><div class="distinction">共同开发 · 在多组 GPU 上并行生成、评分和训练</div>
-<p>学生模型同时回答一批问题时，有的只需写几行，有的需要长篇推理。我参与开发的多教师蒸馏系统让教师模型先给已完成的回答打分，学生模型随即利用这些评分计算梯度，无需等最长的回答写完。</p>
-<p>系统把还在生成的请求集中到部分 GPU，腾出整组设备做评分和训练。SGLang 负责生成，FSDP2 负责累积梯度，等整轮结束才统一更新参数。这样，同一批回答始终来自同一版学生模型。</p>
+<h3>DynaMOPD · 用多个教师模型训练学生模型</h3><div class="role">北京大学 PKU-DAIR 实验室 · <a href="https://hsword.github.io/">Xupeng Miao 老师课题组 ↗</a></div><div class="distinction">共同开发 · 在多组 GPU 上并行生成、评分和训练</div>
+<p>学生模型同时回答一批问题时，有的只需写几行，有的需要长篇推理。如果等所有回答写完才开始训练，负责评分的 GPU 就会闲着。</p>
+<p>我参与开发的 <b>DynaMOPD</b> 把还没写完的回答集中到部分 GPU。腾出的 GPU 上，多个教师模型先给写完的回答打分，学生模型随即利用评分计算梯度。等这一轮全部写完，再统一更新模型参数。</p>
 <a class="case" href="work.html#distillation">查看一轮蒸馏任务如何调度 ↗</a></div><div class="project-visual" data-project="distillation"></div></article></div></section>
 <section id="systems"><div class="wrap"><h2>工程项目</h2>
 <article id="kernels" class="project"><div class="copy"><small>GPU 性能工程　/　Triton</small><h3>RSI-Kernel-Tune · 加速大模型的注意力计算</h3>
 <p>大模型处理提示词和逐字生成回答时，读取历史信息的方式不同。我为这两个阶段分别编写了 Triton 算子，优化 GB300 上的分页分组查询注意力。</p>
 <p><b>读入提示词时（预填充）</b>，我让多个查询头共用已经读入的键和值，减少重复访存。<b>生成回答时（解码）</b>，我把长上下文切成多段，交给多个线程块同时计算，再合并局部结果。</p>
-<div class="stats"><div><b>−36.1%</b>GB300 解码延迟</div><div><b>−33.6%</b>GB300 预填充延迟</div><div><b>0.9701</b>B200 单算子得分</div></div>
-<p>我搭建了 Python 调优流程，自动计时、校验结果并保存进度。在 GB300 上，48 个解码负载的几何平均延迟由 25.02 降至 15.99 微秒，38 个预填充负载由 12.36 降至 8.21 微秒。全部 86 个负载均通过配对冷缓存测试中的输出与对数归一化项校验。B200 的得分来自另一项独立评测。</p>
+<div class="stats"><div><b>−36.1%</b>GB300 解码延迟</div><div><b>−33.6%</b>GB300 预填充延迟</div><div><b>86 / 86</b>GB300 校验通过的负载</div></div>
+<p>我搭建的 Python 调优流程会自动计时并校验计算结果。GB300 上的降幅分别取自 48 个解码负载和 38 个预填充负载的几何平均延迟。</p><p>在 B200 上，我为另一种注意力机制开发的预填充算子获得 <a class="inline-proof" href="https://github.com/ChaseZhang-ai/RSI-Kernel-Tune/blob/main/flashinfer-bench/b200-scores/README.md">SOL-ExecBench 评分 0.9701 ↗</a>。</p>
 <div class="actions"><a class="primary" href="work.html#kernels">对比实测数据 ↗</a><a href="https://github.com/ChaseZhang-ai/RSI-Kernel-Tune">查看代码 ↗</a></div></div><div class="project-visual" data-project="kernels"></div></article>
-<article id="chip" class="project"><div class="copy"><small>开源芯片设计　/　SkyWater 130 nm</small><h3>AME-Chip · 为语言模型设计解码加速器</h3>
-<p>这个开源项目要验证专用芯片能否跑完小型语言模型生成下一个词元所需的计算。多个 AI 智能体分工设计电路，再由独立的智能体进行验证。</p>
-<p>RISC-V 处理器调度矩阵引擎，片上缓存保存历史信息。两层 miniGPT 每生成一个词元就要做 25 次矩阵向量运算。在整芯片仿真中，三个输出词元都与参考结果逐位一致。项目已生成 <b>4.524 mm² 的候选版图</b>，目前的数据来自仿真。</p>
-<a class="case" href="work.html#chip">查看版图、时序与门级验证 ↗</a></div><div class="project-visual" data-project="chip"></div></article>
-<div class="actions"><a href="work.html#eda">agentEDA ↗</a><a href="work.html#distillation">DynaMOPD ↗</a><a href="https://github.com/ChaseZhang-ai?tab=repositories">全部仓库 ↗</a></div>
 </div></section>
 <section id="ventures"><div class="wrap"><h2>创业经历</h2>
 <article id="zhulu" class="project"><div class="copy"><small>联合创始人兼首席技术官　/　2025 年 5 月至 2026 年 5 月</small><h3>逐鹿 AI · 为商家选品、写文案、制作带货视频</h3>
@@ -63,29 +64,60 @@ if(['#papers','#translation','#tensor','#overlap','#readout','#optimizer','#isot
 <p>我负责把开源语言模型的评论分析、选品、内容生成和分发接入同一套系统。采用这套流程后，<b>带货视频制作成本降低了 96%</b>。</p>
 <div class="stats"><div><b>超 100 万元</b>年营收</div><div><b>第 5 个月</b>实现盈利</div><div><b>超 10 家</b>企业客户</div></div>
 
-<a class="case" href="work.html#zhulu">查看视频制作流程演示 ↗</a></div><a class="notice-scan" href="hunan-notice.jpg" target="_blank" rel="noopener"><img src="hunan-notice.jpg" width="1330" height="1669" loading="lazy" alt="湖南股权交易所发给长沙望城区竹昕岳科技有限公司的入板通知书，股权代码 310045HN"><span>《入板通知书》原件扫描图　放大查看 ↗</span></a></article>
-<article id="toys" class="project"><div class="copy"><small>联合创始人兼首席技术官　/　2023 年 12 月至 2024 年 7 月</small><h3>对话式毛绒玩具 · 让角色开口回答问题</h3>
+<a class="case" href="work.html#zhulu">查看视频制作流程演示 ↗</a></div><div class="exchange-doc" role="group" aria-label="湖南股权交易所入板通知书">
+<input type="radio" name="notice-lang" id="notice-cn" checked><label for="notice-cn">中文原件</label>
+<input type="radio" name="notice-lang" id="notice-en"><label for="notice-en" lang="en">English translation</label>
+<a class="notice-scan version-cn" href="hunan-notice.jpg" target="_blank" rel="noopener"><img src="hunan-notice.jpg" width="1330" height="1669" loading="lazy" alt="湖南股权交易所入板通知书，竹昕岳获准在大学生创新创业专板展示，股权代码 310045HN"><span>放大查看《入板通知书》↗</span></a>
+<a class="notice-scan version-en" href="hunan-notice-en.png" target="_blank" rel="noopener" lang="en"><img src="hunan-notice-en.png" width="1440" height="2036" loading="lazy" alt="English translation of the Hunan Equity Exchange notice dated June 4, 2025, approving Zhuxinyue for display on the University Student Innovation and Entrepreneurship Board, equity code 310045HN"><span>View full English translation ↗</span></a>
+</div></article>
+<article id="toys" class="project"><div class="copy"><small>联合创始人兼首席技术官　/　2023 年 12 月至 2024 年 7 月</small><h3>超级崽崽 · 能和人对话的毛绒玩具</h3>
 <div class="role">Beijing Jiegou Weilai Technology Co., Ltd.</div>
-<p>用户和玩具说话时，玩具内的控制器负责与用户互动，云端语言模型生成回复，再由玩具把回答传达给用户。微信小程序提供配套的角色互动入口。</p>
-<p>我主导了嵌入式控制器、云端服务和小程序的集成，并负责设计和上线不同角色。</p>
-<div class="stats funding"><div><b>20 多个</b>已上线交互角色</div><div><b>3 万人</b>微信小程序用户</div></div>
-<a class="case" href="work.html#toys">查看玩具与云端的交互演示 ↗</a></div><div class="investment"><img src="iflytek.svg" width="168" height="33" alt="iFLYTEK"><div>公司获科大讯飞投资</div><strong>150 <span>万元人民币</span></strong></div></article></div></section>
-<section id="about"><div class="wrap"><h2>关于我</h2>
-<small>从产品工程到体系结构</small>
-<p>本科期间，我主修会计学、辅修经济学，先后在两家 AI 创业公司担任首席技术官。现在我从两个尺度研究计算效率。在分布式训练中，我关注如何减少 GPU 等待。在芯片内部，我研究多个任务同时争用存储和互连资源时，性能会怎样变化。</p>
-<small class="question">研究兴趣</small><p>GPU 微架构、AI 加速器软硬件协同设计、存储体系结构、硅光子与光互连、芯粒及三维集成。</p>
-<div class="actions"><a href="cv.html">中文简历 ↗</a><a href="#education">教育 ↓</a><a href="#skills">技能 ↓</a><a href="#athletics">运动 ↓</a></div>
-</div><div class="background"><article id="education"><small>教育经历　/　2026 年 6 月至 11 月</small><h3>纽约大学坦登工程学院</h3>
-<p>计算机科学桥梁课程（非学位项目） · 总评 <b>96.37%</b></p>
-<div class="role">单元考试成绩</div><dl class="grades"><dt>数据结构</dt><dd>99%</dd><dt>计算机网络与操作系统</dt><dd>97.03%</dd><dt>离散数学</dt><dd>95.46%</dd><dt>C++ 程序设计</dt><dd>94%</dd></dl></article>
-<article><small>2022 年 9 月至 2026 年 6 月</small><h3>中央财经大学</h3><p>会计学专业 · 管理学学士</p></article>
-<article><small>2023 年 9 月至 2026 年 6 月</small><h3>北京大学</h3><p>经济学辅修</p></article>
-<article id="skills"><h3>技术能力</h3><dl class="skillset">
-<dt>语言与工具</dt><dd>C++、Python、CUDA、Triton、PyTorch、Verilog、SystemVerilog</dd>
-<dt>体系结构</dt><dd>GPU 微架构、存储层次分析、性能建模</dd>
-<dt>性能分析</dt><dd>PTX 微基准、SASS 指令分析、Nsight Compute、屋顶线模型</dd>
-<dt>硬件验证</dt><dd>RTL 仿真、SystemVerilog 测试平台、波形分析、Cadence Xcelium</dd></dl></article>
-<article id="athletics"><h3>竞技体育与爱好</h3><p>2022 至 2025 年间，我连续三届获得中央财经大学运动会 400 米和 800 米双项冠军。2024、2025 年在北京大学运动会上，两次获得 400 米冠军及 100 米季军。</p><p>我也参加铁人三项比赛，攀岩难度达到 5.10a。</p></article>
-</div></section></main>
+<p>用户在微信小程序选好角色，就能直接和毛绒玩具聊天。玩具里的控制器把问题送到云端，由团队自研的千代大模型生成回答，再通过玩具说出来。</p>
+<p>我主导了硬件、云端模型和微信小程序的集成，并负责对话角色的设计与上线。</p>
+<div class="stats funding"><div><b>20 多个</b>已上线交互角色</div><div><b>3 万人</b>微信小程序用户</div><div><a href="#iflytek"><b>150 万元</b>科大讯飞投资 ↓</a></div></div>
+<a class="case" href="work.html#toys">查看产品设计与融资经历 ↗</a></div>
+<div data-zai id="super-zaizai" role="group"></div>
+<div class="investment" id="iflytek" role="group" aria-label="投资与投资方简介">
+<div><img src="iflytek.svg" width="168" height="33" alt="iFLYTEK">
+<div class="fund-title">超级崽崽所属公司获科大讯飞投资</div>
+<strong>150 <span>万元人民币</span></strong></div>
+<div class="investor"><p>科大讯飞是深交所上市的人工智能公司（002230），研发语音识别和语音合成技术，让设备能把语音转成文字，再把文字读出来。其开放平台已汇聚超过 1,000 万个开发者团队。</p>
+<p class="valuation">截至 <time datetime="2026-12-11">2026 年 12 月 11 日</time>收盘，科大讯飞总市值约 <b>844 亿元</b>。</p>
+<div class="source-links"><a href="https://challenge.xfyun.cn/about">讯飞开放平台数据 ↗</a><a href="https://finance.sina.com.cn/money/fund/aiassistant/zcgyd/2026-12-11/doc-inkctvit6381062.shtml">收盘市值出处 ↗</a></div></div>
+</div></article></div></section>
+<section id="about">
+<div class="wrap">
+<h2>关于我</h2>
+<p>我在中央财经大学主修会计学，在北京大学辅修经济学。本科期间，我先后参与创办两家 AI 公司，带队做过能与人对话的毛绒玩具，也为商家开发过自动制作带货视频的系统。</p>
+<p>现在，我在北京大学 PKU-DAIR 实验室参与大模型训练系统的开发，同时在 Verda AI Lab 做芯片设计自动化。两项工作分别关注如何减少 GPU 等待，以及如何验证 AI 生成的电路。</p>
+<div class="actions"><a class="primary" href="cv.html">中文简历 ↗</a><a href="#education">教育经历</a><a href="#skills">技术能力</a><a href="#athletics">运动</a></div>
+</div>
+<article id="education"><h3>教育经历</h3>
+<div class="school">
+<a class="campus" href="https://engineering.nyu.edu/" aria-label="纽约大学坦登工程学院官网"><img width="88" height="88" src="nyu.png" alt=""></a>
+<div class="course"><div class="dates">2026 年 6 月至 11 月</div><h4>纽约大学坦登工程学院</h4><p>计算机科学桥梁课程（非学位）</p><div class="overall">课程总评 <b>96.37%</b></div></div>
+<dl class="grades" aria-label="NYU 四门单元考试成绩"><div><dt>数据结构</dt><dd>99%</dd></div><div><dt>计算机网络与操作系统</dt><dd>97.03%</dd></div><div><dt>离散数学</dt><dd>95.46%</dd></div><div><dt>C++ 程序设计</dt><dd>94%</dd></div></dl>
+</div>
+<div class="school">
+<a class="campus" href="https://www.cufe.edu.cn/" aria-label="中央财经大学官网"><img width="88" height="88" src="cufe.jpg" alt=""></a>
+<div class="course"><div class="dates">2022 年 9 月至 2026 年 6 月</div><h4>中央财经大学</h4><p>会计学专业 · 管理学学士</p></div>
+</div>
+<div class="school">
+<a class="campus" href="https://www.pku.edu.cn/" aria-label="北京大学官网"><img width="88" height="88" src="pku.png" alt=""></a>
+<div class="course"><div class="dates">2023 年 9 月至 2026 年 6 月</div><h4>北京大学</h4><p>经济学辅修</p></div>
+</div>
+</article>
+<article id="skills"><h3>技术能力</h3>
+<dl class="skillset">
+<dt><a href="work.html#kernels">GPU 性能优化 ↗</a></dt><dd>用 Python、C++、Triton 和 CUDA 开发算子，结合 Nsight Compute、PTX 和 SASS 分析性能瓶颈。</dd>
+<dt><a href="work.html#eda">芯片设计与验证 ↗</a></dt><dd>用 Verilog 和 SystemVerilog 描述电路，编写测试平台，通过 Cadence Xcelium 仿真并分析波形。</dd>
+<dt><a href="work.html#distillation">分布式训练 ↗</a></dt><dd>用 PyTorch、SGLang 和 FSDP2 协调模型生成、评分和训练，让多组 GPU 并行工作。</dd>
+</dl>
+</article>
+<article id="athletics"><h3>竞技体育与爱好</h3>
+<div class="races"><div><b>连续三届双冠</b><span>中央财经大学运动会 · 2022 至 2025 年</span>400 米、800 米均获冠军</div>
+<div><b>连续两年夺冠</b><span>北京大学运动会 · 2024、2025 年</span>两年均获 400 米冠军、100 米季军</div></div>
+<p>我也参加铁人三项比赛，攀岩难度达到 5.10a。</p></article>
+</section></main>
 <footer><a class="acid" href="mailto:zhangchengzhucufe@gmail.com">zhangchengzhucufe@gmail.com ↗</a><a href="https://github.com/ChaseZhang-ai?tab=repositories">代码仓库 ↗</a><a href="cv.html">简历 ↗</a><a href="#home">回到顶部 ↑</a></footer>
-<script src="diagrams.js?v=3"></script></body></html>
+<script src="diagrams.js?v=5"></script></body></html>

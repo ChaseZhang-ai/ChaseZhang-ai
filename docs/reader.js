@@ -44,7 +44,7 @@ window.addEventListener('popstate',route);
 window.addEventListener('hashchange',route);
 window.addEventListener('load',()=>{if(location.hash)requestAnimationFrame(route)});
 mobile.addEventListener('change',()=>read(active,true));
-document.querySelectorAll('figure').forEach((fig,i)=>{
+document.querySelectorAll('figure[data-labels][data-values]').forEach((fig,i)=>{
   const {labels,values,unit,initial}=fig.dataset;
   const nums=values.split('|'),names=labels.split('|');
   const hints=fig.dataset.hints?.split('|');
