@@ -10,15 +10,36 @@
 .race-heading h3{font-size:clamp(32px,3.05vw,60px);letter-spacing:-.04em}
 .race-heading>span{font-size:clamp(15px,1.22vw,26px);color:var(--muted)}
 .race-heading b{color:var(--acid)}
-.race-copy{grid-area:results;display:flex;flex-direction:column;justify-content:space-between}
-.results{flex:1;display:grid;grid-template-rows:1fr 1fr;margin-top:clamp(14px,1.4vw,32px);line-height:1.5}
-.results>div{display:flex;justify-content:center;flex-direction:column;padding:clamp(16px,1.4vw,30px) 0;border-top:1px solid var(--rule)}
-.results dt{display:flex;justify-content:space-between;align-items:baseline;gap:3px 14px;flex-wrap:wrap;color:var(--ink);font-size:clamp(17px,1.35vw,27px);font-weight:bold}
-.results dt span{font-size:clamp(14px,1.04vw,21px);font-weight:400;color:var(--muted)}
-.results dd,.race-copy p{font-size:clamp(16px,1.16vw,23px);line-height:1.6;text-wrap:pretty}
-.results dd strong{display:block;font-size:clamp(24px,2.18vw,44px);letter-spacing:-.03em;color:var(--acid);line-height:1.35;margin:.25em 0 .12em}
+.race-copy{grid-area:results;container:meet / inline-size;display:flex;flex-direction:column;justify-content:space-between}
+.results{flex:1;display:grid;grid-template-rows:1fr 1fr;margin-top:clamp(14px,1.4vw,32px);line-height:1.4;font-variant-numeric:tabular-nums}
+.results>div{
+  display:grid;grid-template-columns:46% minmax(0,1fr);align-content:center;
+  padding:clamp(18px,3.6cqi,30px) 0;border-top:1px solid var(--rule)
+}
+.results dt{color:var(--ink);font-size:clamp(14px,3.45cqi,27px);font-weight:700}
+.streak{font-size:clamp(13px,2.75cqi,21px);color:var(--muted)}
+.streak strong{display:block;color:var(--acid);font-size:clamp(19px,5.45cqi,44px);line-height:1.3;letter-spacing:-.03em;margin:.22em 0}
 .results>div+div strong{color:var(--iris)}
-.race-copy p{margin:0;padding-top:clamp(14px,1.35vw,28px);border-top:1px solid var(--rule)}
+.placings{
+  grid-column:2;grid-row:1/3;align-self:center;display:grid;gap:clamp(12px,2.7cqi,22px);
+  padding-left:5cqi;border-left:1px solid var(--rule)
+}
+.race-result{display:flex;align-items:center;gap:1.65cqi;white-space:nowrap;color:#ffda72;font-size:clamp(13px,3.25cqi,25px);font-weight:700}
+.race-result.bronze{color:#f5ac7c}
+.race-result b{color:var(--ink);font-size:clamp(15px,4.15cqi,34px);letter-spacing:-.02em}
+.medals{margin-left:auto;display:flex;align-items:center;gap:.8cqi}
+.medals svg{display:block;width:clamp(17px,5.35cqi,46px);height:auto;aspect-ratio:4/5}
+@container meet (max-width:400px){
+ .placings{padding-left:3cqi}
+ .results dt{font-size:clamp(13px,4.4cqi,16px)}
+ .streak strong{font-size:clamp(18px,6.15cqi,23px)}
+ .medals svg{width:6cqi}
+}
+@container meet (max-width:328px){
+ .placings{padding-left:1.5cqi;border-left:none}
+ .race-result{gap:1.35cqi}
+}
+.race-copy p{font-size:clamp(16px,1.16vw,23px);line-height:1.6;text-wrap:pretty;margin:0;padding-top:clamp(14px,1.35vw,28px);border-top:1px solid var(--rule)}
 .race-strip{grid-area:strip;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--race-gap);margin-top:clamp(22px,2.16vw,44px)}
 .race-shot{display:block;position:relative;cursor:zoom-in}
 .race-shot .frame{display:block;width:100%;overflow:hidden;background:#19191e;border-radius:clamp(10px,1vw,20px)}
@@ -39,9 +60,8 @@
  #athletics{grid-template-columns:1fr;grid-template-areas:"heading" "photo" "results" "strip";grid-template-rows:auto}
  #skills{padding-bottom:28px}
  .race-heading{margin-bottom:16px}
- .results{display:grid;grid-template:1fr/1fr 1fr;column-gap:26px;margin-top:6px}
- .results>div{border:0;justify-content:flex-start}
- .results dt span{width:100%}
+ .results{margin-top:3px}
+ .results>div:first-child{border-top:0}
  .finish:before{padding-top:55%}
  .race-copy p{max-width:none}
 }
@@ -51,11 +71,6 @@
  .thumb .frame{aspect-ratio:1.4}
  .race-heading h3{font-size:clamp(25px,7vw,32px)}
  .race-heading>span{font-size:14px}
- .results{display:block;margin-top:2px}
- .results dt span{width:auto;font-size:13px}
- .results dt{font-size:16px}
- .results>div+div{border-top:1px solid var(--rule)}
- .results dd strong{font-size:23px}
  .finish:before{padding-top:65%}
  .finish .shot-label{padding:.4em .78em;bottom:10px;right:10px;font-size:12px}
 }
