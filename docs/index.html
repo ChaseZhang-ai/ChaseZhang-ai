@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Chengzhu Zhang | Computer Architecture and AI Systems</title>
 <meta name="description" content="Chengzhu Zhang’s work on GPU architecture, language models, distributed training, chip verification and AI products.">
-<link rel="stylesheet" href="style.css?v=en1">
+<link rel="stylesheet" href="style.css?v=labs1">
 <script>
 if(['#papers','#translation','#tensor','#overlap','#readout','#optimizer','#isothermal'].includes(location.hash))
  location.replace('papers.html'+(location.hash==='#papers'?'':location.hash));
@@ -65,8 +65,9 @@ if(['#papers','#translation','#tensor','#overlap','#readout','#optimizer','#isot
 <div class="actions"><a class="primary" href="work.html#kernels">Explore the benchmarks ↗</a><a href="https://github.com/ChaseZhang-ai/RSI-Kernel-Tune">Source code ↗</a></div></div><div class="project-visual" data-project="kernels"></div></article>
 </div></section>
 <section id="experience"><div class="wrap"><h2>Research &amp; industry</h2>
-<article id="internship" class="project"><div class="copy eda-intro"><small>Industry internship / Sep 2026–present</small><h3>agentEDA · From chip specifications to simulation</h3>
-<div class="role">AI Lab Intern · Verda AI Lab</div><div class="distinction">Built independently for the team’s 7 nm chip project</div>
+<article id="internship" class="project"><div class="copy eda-intro"><div class="lab-meta"><b>AI Lab Intern</b><span>Sep 2026–present</span></div>
+<h3>Verda AI Lab</h3>
+<h4>agentEDA · From chip specifications to simulation</h4>
 </div>
 <div class="package-slot" id="gpu">
   <div class="gpu-tag">GPU package <span>Concept model</span></div>
@@ -90,13 +91,14 @@ if(['#papers','#translation','#tensor','#overlap','#readout','#optimizer','#isot
     </figcaption>
   </figure>
 </div>
-<div class="copy eda-detail"><p>I built <b>agentEDA</b> so an AI agent can turn a design specification into SystemVerilog modules and testbenches, then run them in Cadence Xcelium.</p>
+<div class="copy eda-detail"><p>I independently built <b>agentEDA</b> for the team’s <b>7 nm chip project</b>. An AI agent can turn a design specification into SystemVerilog modules and testbenches, then run them in Cadence Xcelium.</p>
 <p>Each simulation report links to the exact circuit and testbench that produced it. An agent picking up the work can tell which results still apply, what needs a new test and where a waveform first departed from the expected behavior.</p>
 <a class="case" href="work.html#eda">Try the waveform example ↗</a></div></article>
-<article id="research" class="project"><div class="copy"><small>Academic research / Sep 2026–present</small>
-<h3>DynaMOPD · Training with multiple teachers</h3><div class="role">Peking University · PKU-DAIR · <a href="https://hsword.github.io/">Prof. Xupeng Miao’s group ↗</a></div><div class="distinction">Co-developed a distributed system for on-policy distillation</div>
+<article id="research" class="project"><div class="copy"><div class="lab-meta"><a href="https://hsword.github.io/">Prof. Xupeng Miao’s group ↗</a><span>Sep 2026–present</span></div>
+<h3>PKU-DAIR Lab <span>Peking University</span></h3>
+<h4>DynaMOPD · Training with multiple teachers</h4>
 <p>Some answers take a few tokens. Others need a long chain of reasoning. If training waits for every answer to finish, the GPUs that score the short ones sit idle.</p>
-<p>I co-developed <b>DynaMOPD</b> to consolidate unfinished requests on fewer GPUs. Several teacher models score completed answers on the GPUs that become available. The student accumulates gradients as scores arrive and updates its weights once at the end of the round.</p>
+<p>I co-developed <b>DynaMOPD</b>, a distributed system for on-policy distillation. It consolidates unfinished requests on fewer GPUs. Several teacher models score completed answers on the GPUs that become available. The student accumulates gradients as scores arrive and updates its weights once at the end of the round.</p>
 <a class="case" href="work.html#distillation">Follow a training round ↗</a></div><div class="project-visual" data-project="distillation"></div></article></div></section>
 <section id="ventures"><div class="wrap"><h2>Startups</h2>
 <article id="zhulu" class="project"><div class="copy"><small>Co-founder &amp; CTO / May 2025–May 2026</small><h3>Zhulu AI · From customer reviews to product videos</h3>

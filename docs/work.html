@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="diagrams.css?v=en1">
 <link rel="stylesheet" href="evidence.css?v=en1">
 <link rel="stylesheet" href="zai.css?v=en1">
-<link rel="stylesheet" href="work.css?v=en1">
+<link rel="stylesheet" href="work.css?v=labs1">
 <script src="zai.js?v=en1" defer></script>
 <link rel="stylesheet" href="directory.css?v=en1">
 </head>
@@ -22,7 +22,7 @@
 <nav aria-label="Choose a project">
   <a href="#kernels"><small>01 · GPU engineering</small><div class="entry"><b>RSI-Kernel-Tune</b><p>Faster attention on Blackwell GPUs</p><span class="synopsis">I optimized separate Triton kernels for decode and prefill. All 86 GB300 workloads passed numerical checks.</span></div><div class="key-result"><strong>36.1% / 33.6%</strong><span>Lower decode and prefill latency</span></div></a>
   <a href="#eda"><small>02 · Verda AI Lab</small><div class="entry"><b>agentEDA</b><p>From specifications to verified RTL</p><span class="synopsis">I built a tool that generates and tests circuits. Each simulation report traces back to the circuit and tests that produced it.</span></div><div class="key-result"><strong>7 nm</strong><span>Process node for the team’s chip</span></div></a>
-  <a href="#distillation"><small>03 · PKU-DAIR</small><div class="entry"><b>DynaMOPD</b><p>Overlapping generation and training</p><span class="synopsis">I co-developed a system that lets teachers score short answers while the student generates longer ones.</span></div><div class="key-result"><strong>One update</strong><span>Per round across all GPU groups</span></div></a>
+  <a href="#distillation"><small>03 · PKU-DAIR Lab</small><div class="entry"><b>DynaMOPD</b><p>Overlapping generation and training</p><span class="synopsis">I co-developed a system that lets teachers score short answers while the student generates longer ones.</span></div><div class="key-result"><strong>One update</strong><span>Per round across all GPU groups</span></div></a>
   <a href="#zhulu"><small>04 · Co-founder &amp; CTO</small><div class="entry"><b>Zhulu AI Marketing</b><p>Product research and video production</p><span class="synopsis">I connected review analysis, product selection, copywriting and video production. The business turned a profit in month five.</span></div><div class="key-result"><strong>96%</strong><span>Lower video production cost</span></div></a>
   <a href="#toys"><small>05 · Co-founder &amp; CTO</small><div class="entry"><b>Super ZaiZai</b><p>A conversational plush toy</p><span class="synopsis">I integrated a WeChat Mini Program, an embedded controller and a cloud model so one toy could play more than 20 characters.</span></div><div class="key-result"><strong>RMB 1.5M</strong><span>Investment from iFLYTEK</span></div></a>
 </nav>
@@ -69,7 +69,7 @@
 <a class="connections" href="papers.html#tensor">Related paper · Why do tensor operations and reads compete on Blackwell? ↗</a>
 </article>
 <article id="eda" tabindex="-1" hidden>
-<header><small>02 · Verda AI Lab · AI Lab Intern<span><i> / </i>Sep 2026–present</span></small>
+<header><small><b class="lab-name">Verda AI Lab</b>02 · AI Lab Intern<span><i> / </i>Sep 2026–present</span></small>
 <h2><span>agentEDA</span><span><i> · </i>From specifications to verified RTL</span></h2>
 <p class="lead">I independently developed agentEDA for our team’s <strong>7 nm chip project</strong>. An AI agent can turn a specification into hardware code, run industrial simulation tools and trace a passing result back to the exact design and tests it covered.</p></header>
 <div class="work-row">
@@ -119,7 +119,7 @@
 <div class="links"><a href="./#internship">Internship overview ↗</a><a href="https://commons.wikimedia.org/wiki/File:Decoder_Simulation.png">Example · 3-bit decoder in ISim ↗</a></div>
 </article>
 <article id="distillation" tabindex="-1" hidden>
-<header><small>03 · PKU-DAIR · Prof. Xupeng Miao’s group<span><i> / </i>Sep 2026–present</span></small>
+<header><small><b class="lab-name">PKU-DAIR Lab <span>Peking University</span></b>03 · Prof. Xupeng Miao’s group<span><i> / </i>Sep 2026–present</span></small>
 <h2><span>DynaMOPD</span><span><i> · </i>Training on short answers first</span></h2>
 <p class="lead">In a batch of generated answers, one long response can keep every teacher waiting. I co-developed DynaMOPD, a system for multi-teacher on-policy distillation. It scores completed responses and computes gradients while other GPUs finish longer ones.</p>
 </header>
