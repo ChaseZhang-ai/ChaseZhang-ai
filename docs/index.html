@@ -54,7 +54,7 @@
 <summary><span class="paper-number">01</span><b class="paper-question">Why does GPU throughput drop just past 16 GiB?</b><span class="paper-result">At 32 GiB, larger pages sped up three workloads by <strong>16.6–33.9×</strong>.</span><span class="fold-action"><i class="sign" aria-hidden="true"></i><span class="more">Expand</span><span class="less">Collapse</span></span></summary>
 <div class="fold-body paper-body"><div class="paper-topic">Grace–Blackwell · Memory systems</div>
 <p class="lead">On Grace–Blackwell, random GPU reads slow sharply as a table grows past 16 GiB, even with bandwidth to spare on the interconnect. I traced the bottleneck to <strong>address translation</strong> and built a roofline model to predict which tables benefit from large pages.</p>
-<div class="paper-tools"><div class="links"><a href="16-GiB-Translation-Cliff.pdf" target="_blank" rel="noopener">Read paper ↗</a><a href="16-GiB-Translation-Cliff.pdf" download>Download PDF ↓</a><a href="https://github.com/ChaseZhang-ai/grace-blackwell-ats-tlb-page-walk-regimes" target="_blank" rel="noopener">Code and data ↗</a><a href="https://github.com/ChaseZhang-ai/grace-blackwell-ats-tlb-page-walk-regimes/blob/main/docs/reproduce.md" target="_blank" rel="noopener">Reproduction guide ↗</a></div><details><summary>Full paper title</summary><p>The 16 GiB Translation Cliff: Dissecting ATS vs. GMMU Reach, 64 KB/512 MB Page Regimes, and the Translation Roofline on Grace-Blackwell</p></details></div>
+<div class="paper-tools"><div class="links"><a href="16-GiB-Translation-Cliff.pdf?v=c713b52697" target="_blank" rel="noopener">Read paper ↗</a><a href="16-GiB-Translation-Cliff.pdf?v=c713b52697" download>Download PDF ↓</a><a href="https://github.com/ChaseZhang-ai/grace-blackwell-ats-tlb-page-walk-regimes" target="_blank" rel="noopener">Code and data ↗</a><a href="https://github.com/ChaseZhang-ai/grace-blackwell-ats-tlb-page-walk-regimes/blob/main/docs/reproduce.md" target="_blank" rel="noopener">Reproduction guide ↗</a></div><details><summary>Full title and byline</summary><p lang="en">The 16 GiB Translation Cliff: Dissecting ATS vs. GMMU Reach, 64 KB/512 MB Page Regimes, and the Translation Roofline on Grace-Blackwell</p><p><strong>Chengzhu Zhang</strong>, Zixin Jia, and Qianyi Zhou</p></details></div>
 
 <dl class="scoreline" aria-label="Key results">
 <div><dt>Effective reach with 64 KiB pages</dt><dd>16 GiB</dd></div>
@@ -71,7 +71,7 @@
 <figcaption>Random reads by table size</figcaption>
 <p>GB300 reads from host memory with 64 KiB pages, in billions of operations per second. Select a table size to inspect the result.</p>
 <div class="chart-body"><noscript><ul><li>16 GiB · 3.599</li><li>16.125 GiB · 3.508</li><li>16.25 GiB · 1.863</li><li>16.5 GiB · 0.940</li><li>17 GiB · 0.437</li><li>20 GiB · 0.124</li><li>64 GiB · 0.0324</li><li>96 GiB · 0.0290</li></ul></noscript></div>
-<a class="citation" href="16-GiB-Translation-Cliff.pdf#page=3" target="_blank" rel="noopener">Paper, pp. 3–4 · Size sweep and Table 1 ↗</a>
+<a class="citation" href="16-GiB-Translation-Cliff.pdf?v=c713b52697#page=3" target="_blank" rel="noopener">Paper, pp. 3–4 · Size sweep and Table 1 ↗</a>
 </figure>
 </div>
 <div class="work-row evidence-row">
@@ -90,7 +90,7 @@
 <tbody><tr><th scope="row">Embedding lookup</th><td>86.71 ms</td><td>2.556 ms</td><td>33.9×</td></tr>
 <tr><th scope="row">Neighbor aggregation</th><td>82.68 ms</td><td>2.550 ms</td><td>32.4×</td></tr>
 <tr><th scope="row">Candidate reranking</th><td>10.66 ms</td><td>0.644 ms</td><td>16.6×</td></tr></tbody></table>
-<a class="citation" href="16-GiB-Translation-Cliff.pdf#page=8" target="_blank" rel="noopener">Paper, p. 8 · Tables 3 and 4, uniform access ↗</a></div>
+<a class="citation" href="16-GiB-Translation-Cliff.pdf?v=c713b52697#page=8" target="_blank" rel="noopener">Paper, p. 8 · Tables 3 and 4, uniform access ↗</a></div>
 </div>
 <div class="takeaway"><h4>Diagnosing a sudden slowdown</h4><p>Hold the access pattern fixed and sweep both table size and page size. If the cliff shifts with mapping granularity, check translation first. The 16 GiB figure measures effective reach for this machine, page size and access pattern. It cannot reveal the physical number of TLB entries on its own.</p></div>
 <div class="fold-end"><button type="button" class="fold-close" hidden aria-label="Collapse paper 1"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 11 5-5 5 5"/></svg>Collapse paper</button></div>
@@ -99,7 +99,7 @@
 <summary><span class="paper-number">02</span><b class="paper-question">Why do reads and writes to separate addresses compete?</b><span class="paper-result">Doubling the consumer warps raised attention proxy throughput by <strong>40%</strong>.</span><span class="fold-action"><i class="sign" aria-hidden="true"></i><span class="more">Expand</span><span class="less">Collapse</span></span></summary>
 <div class="fold-body paper-body"><div class="paper-topic">Blackwell Ultra · GPU microarchitecture</div>
 <p class="lead">On Blackwell Ultra, matrix operations and result loads compete for internal tensor memory (TMEM) paths even at distinct addresses. I wrote inline PTX microbenchmarks to isolate <strong>pipeline contention and stalls between paired thread blocks</strong>. I then used the CTAP model to decide when to cooperate and tested the schedules on a full GPU.</p>
-<div class="paper-tools"><div class="links"><a href="Blackwell-Tensor-Memory-Pipeline.pdf" target="_blank" rel="noopener">Read paper ↗</a><a href="Blackwell-Tensor-Memory-Pipeline.pdf" download>Download PDF ↓</a><a href="https://github.com/ChaseZhang-ai/blackwell-ctap" target="_blank" rel="noopener">Code and data ↗</a><a href="https://github.com/ChaseZhang-ai/blackwell-ctap/blob/main/docs/experiments.md" target="_blank" rel="noopener">Reproduction guide ↗</a></div><details><summary>Full paper title</summary><p>Anatomy of Blackwell Ultra’s Asynchronous Tensor Memory Pipeline: Modeling TMEM Port Contention and 2-CTA Cooperative Stall Amplification</p></details></div>
+<div class="paper-tools"><div class="links"><a href="Blackwell-Tensor-Memory-Pipeline.pdf?v=648bb8fffb" target="_blank" rel="noopener">Read paper ↗</a><a href="Blackwell-Tensor-Memory-Pipeline.pdf?v=648bb8fffb" download>Download PDF ↓</a><a href="https://github.com/ChaseZhang-ai/blackwell-ctap" target="_blank" rel="noopener">Code and data ↗</a><a href="https://github.com/ChaseZhang-ai/blackwell-ctap/blob/main/docs/experiments.md" target="_blank" rel="noopener">Reproduction guide ↗</a></div><details><summary>Full title and byline</summary><p lang="en">Anatomy of Blackwell Ultra’s Asynchronous Tensor Memory Pipeline: Modeling TMEM Port Contention and 2-CTA Cooperative Stall Amplification</p><p><strong>Chengzhu Zhang</strong>, Linzhi Mao, and Nanmeng Wang</p></details></div>
 
 <dl class="scoreline" aria-label="Key results">
 <div><dt>Extra load cycles with four consumer warps</dt><dd>33.80% → 9.72%</dd></div>
@@ -116,7 +116,7 @@
 <figcaption>Extra load cycles during concurrent MMA</figcaption>
 <p>Each configuration uses its own load-only run as the baseline. Select a configuration to compare the two sources of operand A.</p>
 <div class="chart-body"><noscript><ul><li>4 warps · SMEM · 33.80%</li><li>4 warps · TMEM · 9.72%</li><li>12 warps · SMEM · 39.22%</li><li>12 warps · TMEM · 18.10%</li></ul></noscript></div>
-<a class="citation" href="Blackwell-Tensor-Memory-Pipeline.pdf#page=3" target="_blank" rel="noopener">Paper, pp. 3–4 · Operand-source comparison and Table 2 ↗</a>
+<a class="citation" href="Blackwell-Tensor-Memory-Pipeline.pdf?v=648bb8fffb#page=3" target="_blank" rel="noopener">Paper, pp. 3–4 · Operand-source comparison and Table 2 ↗</a>
 </figure>
 </div>
 <div class="work-row evidence-row">
@@ -136,7 +136,7 @@
 <tr><th scope="row">x32</th><td>4</td><td>1,137 TFLOP/s</td></tr>
 <tr><th scope="row">x64</th><td>4</td><td>1,238 TFLOP/s</td></tr>
 <tr><th scope="row">x32</th><td>8</td><td>1,592 TFLOP/s</td></tr></tbody></table>
-<a class="citation" href="Blackwell-Tensor-Memory-Pipeline.pdf#page=6" target="_blank" rel="noopener">Paper, p. 6 · Figure 4, tray 10, A in shared memory ↗</a></div>
+<a class="citation" href="Blackwell-Tensor-Memory-Pipeline.pdf?v=648bb8fffb#page=6" target="_blank" rel="noopener">Paper, p. 6 · Figure 4, tray 10, A in shared memory ↗</a></div>
 </div>
 <div class="takeaway"><h4>How close were the predictions?</h4><p>Across 15 unseen configurations on another tray, mean errors were 0.048% for MMA and 4.08% for concurrent loads. The largest load error was about 19.24%. The 40% throughput gain applies to this attention proxy. End-to-end model speedup remains unmeasured here.</p></div>
 <a class="connections" href="#kernels">Related project · Two Triton attention kernels across 86 workloads ↓</a>
@@ -146,7 +146,7 @@
 <summary><span class="paper-number">03</span><b class="paper-question">Why can data transfers slow down matrix multiplication?</b><span class="paper-result">C4 cut prediction error from <strong>10.09% to 2.11%</strong> on 60 held-out cases.</span><span class="fold-action"><i class="sign" aria-hidden="true"></i><span class="more">Expand</span><span class="less">Collapse</span></span></summary>
 <div class="fold-body paper-body"><div class="paper-topic">Four NVIDIA GB300 GPUs · Performance modeling</div>
 <p class="lead">Even when communication uses no compute units, <strong>receiving data can slow matrix multiplication more than four times as much as sending it</strong> at the same bandwidth. I ran over 2,800 controlled experiments on four GB300 GPUs to build C4-Roofline, which uses direction, cache pressure and power to predict runtime and select a communication path.</p>
-<div class="paper-tools"><div class="links"><a href="Beyond-SM-Isolation.pdf" target="_blank" rel="noopener">Read paper ↗</a><a href="Beyond-SM-Isolation.pdf" download>Download PDF ↓</a><a href="https://github.com/ChaseZhang-ai/gb300-sm-isolation" target="_blank" rel="noopener">Code and data ↗</a><a href="https://github.com/ChaseZhang-ai/gb300-sm-isolation/blob/main/docs/hardware.md" target="_blank" rel="noopener">Reproduction guide ↗</a></div><details><summary>Full paper title</summary><p>Beyond SM Isolation: Dissecting Non-SM Compute–Communication Interference Across Memory, L2 Cache, Dual-Die Topology, and Module Power on 4× NVIDIA GB300</p></details></div>
+<div class="paper-tools"><div class="links"><a href="Beyond-SM-Isolation.pdf?v=a0829a7f5a" target="_blank" rel="noopener">Read paper ↗</a><a href="Beyond-SM-Isolation.pdf?v=a0829a7f5a" download>Download PDF ↓</a><a href="https://github.com/ChaseZhang-ai/gb300-sm-isolation" target="_blank" rel="noopener">Code and data ↗</a><a href="https://github.com/ChaseZhang-ai/gb300-sm-isolation/blob/main/docs/hardware.md" target="_blank" rel="noopener">Reproduction guide ↗</a></div><details><summary>Full title and byline</summary><p lang="en">Beyond SM Isolation: Dissecting Non-SM Compute–Communication Interference Across Memory, L2 Cache, Dual-Die Topology, and Module Power on 4× NVIDIA GB300</p><p><strong>Chengzhu Zhang</strong> and Linzhi Mao</p></details></div>
 
 <dl class="scoreline" aria-label="Key results">
 <div><dt>Controlled experiments on four GB300 GPUs</dt><dd>2,800+</dd></div>
@@ -163,7 +163,7 @@
 <figcaption>Which terms matter most?</figcaption>
 <p>Runtime prediction error on 60 held-out cases. Lower is better. Select a model or remove one term to see the effect.</p>
 <div class="chart-body"><noscript><ul><li>Linear bandwidth · 10.09%</li><li>C4 v1 · 4.26%</li><li>C4 v2 · 2.11%</li><li>No direction term · 8.71%</li><li>No per-die cache term · 3.16%</li><li>No frequency term · 3.13%</li></ul></noscript></div>
-<a class="citation" href="Beyond-SM-Isolation.pdf#page=8" target="_blank" rel="noopener">Paper, p. 8 · Table 6 ↗</a>
+<a class="citation" href="Beyond-SM-Isolation.pdf?v=a0829a7f5a#page=8" target="_blank" rel="noopener">Paper, p. 8 · Table 6 ↗</a>
 </figure>
 </div>
 <div class="work-row evidence-row">
@@ -184,7 +184,7 @@
 <tr><th scope="row">Static SM partitioning</th><td>1.141×</td></tr>
 <tr><th scope="row">Unpartitioned NCCL</th><td>1.012×</td></tr>
 <tr><th scope="row">NVLink Switch overlap</th><td>1.003×</td></tr></tbody></table>
-<a class="citation" href="Beyond-SM-Isolation.pdf#page=9" target="_blank" rel="noopener">Paper, pp. 9–10 · Table 7 and policy comparisons ↗</a></div>
+<a class="citation" href="Beyond-SM-Isolation.pdf?v=a0829a7f5a#page=9" target="_blank" rel="noopener">Paper, pp. 9–10 · Table 7 and policy comparisons ↗</a></div>
 </div>
 <div class="takeaway"><h4>When should the communication path change?</h4><p>Copy engines free up SMs, but memory bandwidth, cache capacity and power can still be shared. The 2.11% figure measures runtime prediction error on held-out cases. Layer speedups depend on the baseline and do not establish a whole-model speedup.</p></div>
 <a class="connections" href="#research">Related project · How DynaMOPD overlaps generation and training across GPUs ↓</a>
@@ -197,7 +197,7 @@
 <summary><span class="paper-number">04</span><b class="paper-question">Do direct answers and reasoning use the same heads?</b><span class="paper-result">Ablating 5% of heads cut direct-answer accuracy from <strong>95.2% to 8.4%</strong>.</span><span class="fold-action"><i class="sign" aria-hidden="true"></i><span class="more">Expand</span><span class="less">Collapse</span></span></summary>
 <div class="fold-body paper-body"><div class="paper-topic">Language models · Mechanistic interpretability</div>
 <p class="lead">I selected the top 5% of attention heads by their contribution to answers in reasoning mode. Silencing them when Qwen3-32B answered directly cut ARC-Challenge accuracy from 95.2% to 8.4%. <strong>Silencing the same number of random heads left accuracy at 94.0%</strong>. This points to a shared path for reading out the answer.</p>
-<div class="paper-tools"><div class="links"><a href="https://github.com/ChaseZhang-ai/shared-readout-bottleneck/blob/main/paper/shared-readout-bottleneck-v02.pdf" target="_blank" rel="noopener">Read paper ↗</a><a href="https://raw.githubusercontent.com/ChaseZhang-ai/shared-readout-bottleneck/main/paper/shared-readout-bottleneck-v02.pdf" download>Download PDF ↓</a><a href="https://github.com/ChaseZhang-ai/shared-readout-bottleneck" target="_blank" rel="noopener">Code and data ↗</a></div><details><summary>Full title and byline</summary><p lang="en">One Bottleneck, Two Modes: Shared Answer-Readout Circuits and Post-&lt;/think&gt; Attention Routing Across 50× Scale in Reasoning Models</p><p>The manuscript carries the byline “Anonymous Author(s)”.</p></details></div>
+<div class="paper-tools"><div class="links"><a href="shared-readout-bottleneck-v02.pdf?v=8ee4bbeb7b" target="_blank" rel="noopener">Read paper ↗</a><a href="shared-readout-bottleneck-v02.pdf?v=8ee4bbeb7b" download>Download PDF ↓</a><a href="https://github.com/ChaseZhang-ai/shared-readout-bottleneck" target="_blank" rel="noopener">Code and data ↗</a></div><details><summary>Full title and byline</summary><p lang="en">One Bottleneck, Two Modes: Shared Answer-Readout Circuits and Post-&lt;/think&gt; Attention Routing Across 50× Scale in Reasoning Models</p><p><strong>Chengzhu Zhang</strong> and Haoyuan Zheng</p></details></div>
 
 <dl class="scoreline" aria-label="Key results">
 <div><dt>Qwen3 and a distilled Llama variant</dt><dd>6 models</dd></div>
@@ -214,7 +214,7 @@
 <figcaption>Direct-answer accuracy</figcaption>
 <p>ARC-Challenge, 250 held-out questions. Select an intervention to compare the number of correct answers.</p>
 <div class="chart-body"><noscript><ul><li>Intact model · 95.2%</li><li>Random 5% off · 94.0%</li><li>Selected 5% off · 8.4%</li></ul></noscript></div>
-<a class="citation" href="https://github.com/ChaseZhang-ai/shared-readout-bottleneck/blob/main/paper/shared-readout-bottleneck-v02.pdf" target="_blank" rel="noopener">Paper, p. 7 · Table 1 ↗</a>
+<a class="citation" href="shared-readout-bottleneck-v02.pdf?v=8ee4bbeb7b#page=7" target="_blank" rel="noopener">Paper, p. 7 · Table 1 ↗</a>
 </figure>
 </div>
 <div class="work-row evidence-row">
@@ -229,7 +229,7 @@
 <tr><th scope="row">4B</th><td>12.04</td><td>17.50</td><td>68.8%</td></tr>
 <tr><th scope="row">8B</th><td>8.15</td><td>12.56</td><td>64.9%</td></tr>
 <tr><th scope="row">32B</th><td>7.04</td><td>7.06</td><td>99.7%</td></tr></tbody></table>
-<a class="citation" href="https://github.com/ChaseZhang-ai/shared-readout-bottleneck/blob/main/paper/shared-readout-bottleneck-v02.pdf" target="_blank" rel="noopener">Paper, p. 9 · Table 2, mean logit change on ARC ↗</a></div>
+<a class="citation" href="shared-readout-bottleneck-v02.pdf?v=8ee4bbeb7b#page=9" target="_blank" rel="noopener">Paper, p. 9 · Table 2, mean logit change on ARC ↗</a></div>
 </div>
 
 <div class="takeaway"><h4>Does the end-of-reasoning token carry the answer?</h4><p>For the selected 5% of heads, I first blocked only the end-of-reasoning token from reading the trace. I then extended the block to every readout position after reasoning. Across all 18 model–task combinations, the first effect was less than 0.6% of the second. The answer prefix and final readout position can still access the trace directly. This experiment identifies how the model retrieves information. It leaves open how much reasoning it needs to produce that information.</p></div>
@@ -239,7 +239,7 @@
 <summary><span class="paper-number">05</span><b class="paper-question">Why does a model forget earlier tasks?</b><span class="paper-result">At the same learning rate, JM-Adam raised mean accuracy from <strong>38.6% to 65.7%</strong>.</span><span class="fold-action"><i class="sign" aria-hidden="true"></i><span class="more">Expand</span><span class="less">Collapse</span></span></summary>
 <div class="fold-body paper-body"><div class="paper-topic">Language models · Continual reinforcement learning</div>
 <p class="lead">Some parameters barely affect a new task but matter a great deal to an earlier one. AdamW can move too far along those directions. I proposed <strong>JM-Adam, which uses past gradients to scale each update</strong>. At the same learning rate, Qwen2.5-3B’s mean accuracy after four successive tasks rose from 38.6% to 65.7%.</p>
-<div class="paper-tools"><div class="links"><a href="optimizer-kl-blindspot-continual-rl-v03.pdf" target="_blank" rel="noopener">Read paper ↗</a><a href="optimizer-kl-blindspot-continual-rl-v03.pdf" download>Download PDF ↓</a></div><details><summary>Full title and byline</summary><p lang="en">The Adaptive-Optimizer Blindspot in Continual Self-Improvement: Theory and Joint-Metric Preconditioning</p><p>The manuscript carries the byline “Anonymous Author(s)”.</p></details></div>
+<div class="paper-tools"><div class="links"><a href="optimizer-kl-blindspot-continual-rl-v03.pdf?v=298a62fdcf" target="_blank" rel="noopener">Read paper ↗</a><a href="optimizer-kl-blindspot-continual-rl-v03.pdf?v=298a62fdcf" download>Download PDF ↓</a></div><details><summary>Full title and byline</summary><p lang="en">The Adaptive-Optimizer Blindspot in Continual Self-Improvement: Theory and Joint-Metric Preconditioning</p><p><strong>Chengzhu Zhang</strong> and Zixin Jia</p></details></div>
 
 <dl class="scoreline" aria-label="Key results">
 <div><dt>Four-task accuracy gain at the same learning rate</dt><dd>+27.1 <span>pp</span></dd></div>
@@ -256,7 +256,7 @@
 <figcaption>Mean accuracy after four tasks</figcaption>
 <p>Qwen2.5-3B-Instruct at a learning rate of 2 × 10⁻⁵, with seeds 42, 101 and 202. Select a method to inspect variation and forgetting.</p>
 <div class="chart-body"><noscript><ul><li>AdamW · 38.6%</li><li>JM-Adam · 65.7%</li></ul></noscript></div>
-<a class="citation" href="optimizer-kl-blindspot-continual-rl-v03.pdf#page=9" target="_blank" rel="noopener">Paper, p. 9 · Table 3, three-run summary ↗</a>
+<a class="citation" href="optimizer-kl-blindspot-continual-rl-v03.pdf?v=298a62fdcf#page=9" target="_blank" rel="noopener">Paper, p. 9 · Table 3, three-run summary ↗</a>
 </figure>
 </div>
 <div class="work-row evidence-row">
@@ -271,7 +271,7 @@
 <tr><th scope="row">JM-Adam · maximum</th><td>No</td><td>67.7%</td></tr>
 <tr><th scope="row">GRPO-KL</th><td>Yes</td><td>69.2%</td></tr>
 <tr><th scope="row">JM-Adam · sum</th><td>No</td><td>70.0%</td></tr></tbody></table>
-<a class="citation" href="optimizer-kl-blindspot-continual-rl-v03.pdf#page=9" target="_blank" rel="noopener">Paper, p. 9 · Table 3, single-run comparison ↗</a></div>
+<a class="citation" href="optimizer-kl-blindspot-continual-rl-v03.pdf?v=298a62fdcf#page=9" target="_blank" rel="noopener">Paper, p. 9 · Table 3, single-run comparison ↗</a></div>
 </div>
 
 <div class="takeaway"><h4>Which gains held up across runs?</h4><p>The gain of 27.1 percentage points comes from three runs of the 3B model at a matched learning rate. The 0.8-point gap between 70.0% and 69.2% comes from one seed. Some 1.5B and 7B runs were unstable on the first task, so the magnitude of the gain at other scales remains open.</p></div>
@@ -281,7 +281,7 @@
 <summary><span class="paper-number">06</span><b class="paper-question">Can a model learn math and keep exploring other solutions?</b><span class="paper-result">L-IPG improved pass@1 by <strong>5.24–9.77 points</strong> over GRPO across three models.</span><span class="fold-action"><i class="sign" aria-hidden="true"></i><span class="more">Expand</span><span class="less">Collapse</span></span></summary>
 <div class="fold-body paper-body"><div class="paper-topic">Language models · Policy gradients</div>
 <p class="lead">As a model settles on a narrower set of math solutions, it may also try fewer ways to write code. I proposed <strong>layerwise isothermal policy gradients (L-IPG)</strong> to limit how much each layer’s update sharpens the output distribution. All three models trained with L-IPG improved their first-attempt success rate over standard GRPO after sequential training.</p>
-<div class="paper-tools"><div class="links"><a href="isothermal-policy-gradient-v01.pdf" target="_blank" rel="noopener">Read paper ↗</a><a href="isothermal-policy-gradient-v01.pdf" download>Download PDF ↓</a></div><details><summary>Full title and byline</summary><p lang="en">Isothermal Policy Gradients: Eliminating Cross-Task Mode-Sharpening Collapse in Continual LLM Self-Improvement</p><p>The manuscript credits the RSI-Science Research Collective.</p></details></div>
+<div class="paper-tools"><div class="links"><a href="isothermal-policy-gradient-v01.pdf?v=20198b9c89" target="_blank" rel="noopener">Read paper ↗</a><a href="isothermal-policy-gradient-v01.pdf?v=20198b9c89" download>Download PDF ↓</a></div><details><summary>Full title and byline</summary><p lang="en">Isothermal Policy Gradients: Eliminating Cross-Task Mode-Sharpening Collapse in Continual LLM Self-Improvement</p><p><strong>Chengzhu Zhang</strong> and Zixin Jia</p></details></div>
 
 <dl class="scoreline" aria-label="Key results">
 <div><dt>Models in the cross-task gradient analysis</dt><dd>4 models</dd></div>
@@ -298,7 +298,7 @@
 <figcaption>Mean pass@1 after three tasks</figcaption>
 <p>The models learned Countdown-3, GSM8K and ARC-Challenge in sequence. Each test used 128 held-out questions. Select a model to inspect the gain.</p>
 <div class="chart-body"><noscript><ul><li>Qwen2.5-1.5B · Standard GRPO 49.84%, L-IPG 59.28%</li><li>Qwen2.5-3B · Standard GRPO 45.18%, L-IPG 54.95%</li><li>Llama-3.2-3B · Standard GRPO 55.99%, L-IPG 61.23%</li></ul></noscript></div>
-<a class="citation" href="isothermal-policy-gradient-v01.pdf#page=7" target="_blank" rel="noopener">Paper, p. 7 · Table 2 and p. 14 · Table 5 for confidence intervals ↗</a>
+<a class="citation" href="isothermal-policy-gradient-v01.pdf?v=20198b9c89#page=7" target="_blank" rel="noopener">Paper, p. 7 · Table 2 and p. 14 · Table 5 for confidence intervals ↗</a>
 </figure>
 </div>
 <div class="work-row evidence-row">
@@ -311,7 +311,7 @@
 <tr><th scope="row">GRPO + KL</th><td>53.19%</td><td>84.90%</td></tr>
 <tr><th scope="row">L-IPG</th><td>59.28%</td><td>79.43%</td></tr>
 <tr><th scope="row">L-IPG + KL</th><td>56.77%</td><td>86.72%</td></tr></tbody></table>
-<a class="citation" href="isothermal-policy-gradient-v01.pdf#page=7" target="_blank" rel="noopener">Paper, p. 7 · Table 2, Qwen2.5-1.5B ↗</a></div>
+<a class="citation" href="isothermal-policy-gradient-v01.pdf?v=20198b9c89#page=7" target="_blank" rel="noopener">Paper, p. 7 · Table 2, Qwen2.5-1.5B ↗</a></div>
 </div>
 
 <div class="takeaway"><h4>What does the constraint guarantee?</h4><p>The guarantee holds to first order for a single update at a fixed prefix. As the model generates new prefixes during training, the distribution on unseen tasks can still change. The chart’s confidence intervals capture variation across resampled test questions. They do not measure variation across training seeds.</p></div>
@@ -652,7 +652,7 @@
 </div>
 </article>
 </section><section id="cv" aria-labelledby="cv-title">
-<div class="readhead"><h2 id="cv-title">Curriculum vitae</h2><a class="cv-pdf" href="Chengzhu-Zhang-CV.pdf" download>Download PDF ↓</a></div>
+<div class="readhead"><h2 id="cv-title">Curriculum vitae</h2><a class="cv-pdf" href="Chengzhu-Zhang-CV.pdf?v=36d6497769" download>Download PDF ↓</a></div>
 <details class="fold cv-fold" id="cv-view"><summary><span class="cv-by"><b>Chengzhu Zhang</b><span>Computer architecture and AI systems</span></span><span class="fold-action"><i class="sign" aria-hidden="true"></i><span class="more">Expand CV</span><span class="less">Collapse CV</span></span></summary>
 <div class="fold-body cv-body">
 <div class="cv-contact"><a href="mailto:zhangchengzhucufe@gmail.com">zhangchengzhucufe@gmail.com</a><a href="https://github.com/ChaseZhang-ai" target="_blank" rel="noopener">github.com/ChaseZhang-ai</a></div>
@@ -719,7 +719,7 @@
 <li>Developed the CTAP model of the coupled TMEM and tcgen05 pipelines to predict cooperative stalls. Its mean absolute percentage error for per-tile cycle ratios was <b>0.47% and 0.56%</b> on the two trays.</li>
 <li>Doubling consumer warps from four to eight raised throughput by <b>40%</b> on a 152-SM attention proxy at x32.</li>
 </ul>
-<div class="cv-links"><a href="Blackwell-Tensor-Memory-Pipeline.pdf" target="_blank" rel="noopener">Manuscript ↗</a><a href="https://github.com/ChaseZhang-ai/blackwell-ctap" target="_blank" rel="noopener">Code and data ↗</a></div>
+<div class="cv-links"><a href="Blackwell-Tensor-Memory-Pipeline.pdf?v=648bb8fffb" target="_blank" rel="noopener">Manuscript ↗</a><a href="https://github.com/ChaseZhang-ai/blackwell-ctap" target="_blank" rel="noopener">Code and data ↗</a></div>
 </article>
 <article class="item cv-paper" id="cv-translation">
 <h4><a href="#translation">The 16 GiB Translation Cliff: Dissecting ATS vs. GMMU Reach, 64 KB/512 MB Page Regimes, and the Translation Roofline on <span class="compound">Grace-Blackwell</span></a></h4>
@@ -728,7 +728,7 @@
 <li>Fit a translation roofline model to eight working sets from 20 to 96 GiB with <b>1.27% mean absolute percentage error</b>. At 64 GiB with 64 KiB pages, two GPUs on one socket reached 1.99 times single-GPU throughput.</li>
 <li>At 32 GiB, larger pages sped up embedding lookups, graph aggregation and reranking by <b>16.6× to 33.9×</b>.</li>
 </ul>
-<div class="cv-links"><a href="16-GiB-Translation-Cliff.pdf" target="_blank" rel="noopener">Manuscript ↗</a><a href="https://github.com/ChaseZhang-ai/grace-blackwell-ats-tlb-page-walk-regimes" target="_blank" rel="noopener">Code and data ↗</a></div>
+<div class="cv-links"><a href="16-GiB-Translation-Cliff.pdf?v=c713b52697" target="_blank" rel="noopener">Manuscript ↗</a><a href="https://github.com/ChaseZhang-ai/grace-blackwell-ats-tlb-page-walk-regimes" target="_blank" rel="noopener">Code and data ↗</a></div>
 </article>
 <article class="item cv-paper" id="cv-overlap">
 <h4><a href="#overlap">Beyond SM Isolation: Dissecting <span class="compound">Non-SM</span> Compute–Communication Interference Across Memory, L2 Cache, <span class="compound">Dual-Die</span> Topology, and Module Power on 4× NVIDIA GB300</a></h4>
@@ -737,7 +737,7 @@
 <li>At matched bandwidth, incoming traffic increased cycle counts for a cold-cache NVFP4 matrix multiplication by <b>13.64%</b>. Outgoing traffic increased them by <b>3.04%</b>.</li>
 <li>Developed C4-Roofline. On <b>60 held-out</b> LLM matrix multiplication shapes, its runtime prediction error (MAPE) was <b>2.11%</b>, down from <b>10.09%</b> for a linear bandwidth model.</li>
 </ul>
-<div class="cv-links"><a href="Beyond-SM-Isolation.pdf" target="_blank" rel="noopener">Manuscript ↗</a><a href="https://github.com/ChaseZhang-ai/gb300-sm-isolation" target="_blank" rel="noopener">Code and data ↗</a></div>
+<div class="cv-links"><a href="Beyond-SM-Isolation.pdf?v=a0829a7f5a" target="_blank" rel="noopener">Manuscript ↗</a><a href="https://github.com/ChaseZhang-ai/gb300-sm-isolation" target="_blank" rel="noopener">Code and data ↗</a></div>
 </article>
 <h3 id="cv-kernels">GPU performance engineering</h3>
 <article class="item">
@@ -768,7 +768,7 @@
 <li>Developed <b>JM-Adam</b> to scale updates using second moments of earlier tasks’ gradients. It requires no storage or replay of past examples.</li>
 <li>After four tasks, <b>JM-Adam reached 65.7%</b> mean accuracy on Qwen2.5-3B-Instruct across three seeds. AdamW reached <b>38.6%</b> at the same learning rate.</li>
 </ul>
-<div class="cv-links"><a href="optimizer-kl-blindspot-continual-rl-v03.pdf" target="_blank" rel="noopener">Manuscript ↗</a></div>
+<div class="cv-links"><a href="optimizer-kl-blindspot-continual-rl-v03.pdf?v=298a62fdcf" target="_blank" rel="noopener">Manuscript ↗</a></div>
 </article>
 <article class="item cv-paper" id="cv-isothermal">
 <h4><a href="#isothermal">Isothermal Policy Gradients: Eliminating <span class="compound">Cross-Task</span> <span class="compound">Mode-Sharpening</span> Collapse in Continual LLM <span class="compound">Self-Improvement</span></a></h4>
@@ -777,7 +777,7 @@
 <li>Developed <b>layerwise isothermal policy gradients (L-IPG)</b>. The method projects each layer’s policy gradient to preserve token entropy to first order without replaying earlier tasks.</li>
 <li>After sequential training on Countdown-3, GSM8K and ARC-Challenge, L-IPG improved mean pass@1 over GRPO by <b>5.24 to 9.77 percentage points</b> across three Qwen2.5 and Llama-3.2 models.</li>
 </ul>
-<div class="cv-links"><a href="isothermal-policy-gradient-v01.pdf" target="_blank" rel="noopener">Manuscript ↗</a></div>
+<div class="cv-links"><a href="isothermal-policy-gradient-v01.pdf?v=20198b9c89" target="_blank" rel="noopener">Manuscript ↗</a></div>
 </article>
 <article class="item cv-paper" id="cv-readout">
 <h4><a href="#readout">One Bottleneck, Two Modes: Shared <span class="compound">Answer-Readout</span> Circuits and <span class="compound">Post-&lt;/think&gt;</span> Attention Routing Across 50× Scale in Reasoning Models</a></h4>
@@ -786,7 +786,7 @@
 <li>The top <b>5% of heads</b> accounted for <b>96.3% to 97.8%</b> of positive logit attribution from reasoning traces.</li>
 <li>On <b>250 held-out ARC-Challenge questions</b>, disabling those heads at the answer position reduced Qwen3-32B’s direct-answer accuracy from <b>95.2% to 8.4%</b>. Disabling a random 5% left accuracy at <b>94.0%</b>.</li>
 </ul>
-<div class="cv-links"><a href="https://github.com/ChaseZhang-ai/shared-readout-bottleneck/blob/main/paper/shared-readout-bottleneck-v02.pdf" target="_blank" rel="noopener">Manuscript ↗</a><a href="https://github.com/ChaseZhang-ai/shared-readout-bottleneck" target="_blank" rel="noopener">Code and data ↗</a></div>
+<div class="cv-links"><a href="shared-readout-bottleneck-v02.pdf?v=8ee4bbeb7b" target="_blank" rel="noopener">Manuscript ↗</a><a href="https://github.com/ChaseZhang-ai/shared-readout-bottleneck" target="_blank" rel="noopener">Code and data ↗</a></div>
 </article>
 <h3 id="cv-skills">Technical skills</h3>
 <dl>
