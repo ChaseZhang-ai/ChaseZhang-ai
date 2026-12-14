@@ -521,6 +521,7 @@ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const coarse=matchMedia('(pointer:coarse)');
 let gl, draw, drag, animation, pendingHit=-1;
 let yaw=startYaw, pitch=startPitch, gap=1, phase=0;
+let idleUntil=0;
 let expanded=true, selected=-1, emphasis=[1,1,1,1];
 let playing=!reduced.matches, visible=false, previous=0, frame=0, timer=0;
 const clampPitch=p=>Math.min(1.46,Math.max(-1.46,p));
@@ -555,16 +556,27 @@ function render(time) {
   if (!visible || document.hidden || !draw) return;
   const dt=previous ? Math.min(90,time-previous) : 0;
   previous=time;
-  if (playing && !drag) phase+=dt/1000;
   tick(time);
-  draw(yaw+.135*Math.sin(phase*.45),pitch+.031*Math.sin(phase*.75),gap,phase,emphasis);
+  if (playing && !drag && !animation && time>=idleUntil) {
+    const ramp=Math.min(1,(time-idleUntil)/560);
+    phase+=dt/1000;
+    // Advance the actual orbit so a drag always begins at the displayed angle.
+    yaw+=dt*(2*Math.PI/24000)*ramp;
+    if (yaw>2*Math.PI) yaw-=2*Math.PI;
+  }
+  draw(yaw,pitch,gap,phase,emphasis);
   if (canvas.hidden) {
     ready(true);
     if (location.hash==='#gpu-viewer') openViewer();
   }
   if (animation) queue();
   else if (playing && !drag) {
-    // Keep the ambient motion quiet. Direct manipulation uses native frames.
+    // Stop drawing through the short grace period after manual input.
+    if (time<idleUntil) {
+      previous=0;
+      timer=setTimeout(queue,idleUntil-time);
+      return;
+    }
     const interval=coarse.matches ? 50 : 1000/30;
     timer=setTimeout(queue,Math.max(0,interval-11-(performance.now()-time)));
   }
@@ -595,6 +607,7 @@ function setup() {
 }
 function play(on) {
   playing=on;
+  idleUntil=0;
   rotate.classList.toggle('still',!on);
   rotate.title=on ? 'Pause movement' : 'Play movement';
   rotate.setAttribute('aria-label',rotate.title);
@@ -614,21 +627,22 @@ function mark(k) {
   for (const el of parts) el.setAttribute('aria-pressed',String(+el.dataset.part===k));
 }
 function align(angle) {
-  const delta=angle-yaw-.135*Math.sin(phase*.45);
+  const delta=angle-yaw;
   return yaw+Math.atan2(Math.sin(delta),Math.cos(delta));
 }
 function reset() {
   mark(-1);
   expanded=true;
-  move(align(startYaw),startPitch-.031*Math.sin(phase*.75));
+  idleUntil=performance.now()+1300;
+  move(align(startYaw),startPitch);
 }
 function focusPart(k) {
   if (selected===k) {reset();return;}
-  play(false);
+  idleUntil=performance.now()+3700;
   mark(k);
   expanded=true;
   const [azimuth,elevation]=[[.63,-.86],[.41,.24],[.60,.69],[-.65,.48]][k];
-  move(align(azimuth),elevation-.031*Math.sin(phase*.75),640);
+  move(align(azimuth),elevation,640);
 }
 for (const el of parts) el.addEventListener('click',()=>focusPart(+el.dataset.part));
 stack.addEventListener('click',()=>{
@@ -640,7 +654,8 @@ rotate.addEventListener('click',()=>play(!playing));
 figure.querySelector('.gpu-reset').addEventListener('click',reset);
 
 function interrupt() {
-  play(false);
+  idleUntil=performance.now()+1650;
+  queue();
   if (!animation) return;
   // Finish the layer motion, leaving orbit input in control of the camera.
   animation.to.yaw=animation.from.yaw=yaw;
@@ -667,7 +682,9 @@ canvas.addEventListener('pointermove',e=>{
   interrupt();
 });
 function release() {
+  if (drag && drag.started) idleUntil=performance.now()+1650;
   drag=null;
+  previous=0;
   canvas.classList.remove('dragging');
   queue();
 }
