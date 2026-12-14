@@ -1,4 +1,4 @@
-/* Super ZaiZai. An original interactive interpretation of the product diagram.
+/* Super ZaiZai. Interactive concept model and local material study.
    Local mesh data only. Nothing is recorded or transmitted. */
 (() => {
 'use strict';
@@ -24,76 +24,141 @@ function sew() {
     seed=(Math.imul(seed,1664525)+1013904223)>>>0;
     return seed/4294967296;
   }
-  // Pack the mesh directly into transferable buffers. Growing JS arrays for
-  // every hair tip otherwise costs considerably more than the mesh itself.
-  const stride=11,points=new Float32Array(65536*stride),
-    indices=new Uint16Array(350000),fibers=new Float32Array(122000*2*stride);
+  // Packed geometry is generated once in the worker. The surface carries UV
+  // coordinates for the embroidery and knit. Each strand is a pair of compact vertices.
+  const stride=13,points=new Float32Array(83000*stride),
+    indices=new Uint32Array(630000);
+  let fibers,locations,directions,tufts=0;
   let pi=0,ii=0,fi=0;
-  const navy=[.203,.192,.32], dusk=[.266,.233,.399],shadow=[.151,.132,.235],
-    petal=[.996,.633,.664], peach=[1,.794,.759],milk=[1,.928,.831],
-    plum=[.185,.09,.157], thread=[.239,.134,.17],coral=[.811,.376,.465],
-    lilac=[.72,.62,.929],periwinkle=[.542,.445,.765],honey=[1,.717,.289],butter=[1,.848,.486];
-  const BODY=0,HEAD=1,EAR=2,WING=4,ARM=6,EYE=8,STAR=10,TAIL=11;
-  const FELT=0,GLASS=1,SATIN=2,EMBROIDERY=3,THREAD=4,FUR=5,RIM=6,LIGHT=7;
+  const layers=[],grids=[];
+  const BODY=0,HEAD=1,EAR=2,FOOT=4,ARM=6,EYE=8,SCARF=10,TAIL=11,GROUND=12;
+  const FELT=0,GLASS=1,SUEDE=2,NOSE=3,THREAD=4,FUR=5,RIM=6,KNIT=7,SHADOW=8,METAL=9;
+  const cream=[.958,.909,.826], milk=[.996,.959,.903],apricot=[.856,.596,.367],
+    caramel=[.682,.357,.15],pink=[.88,.562,.475],petal=[.948,.731,.647],
+    cotton=[.235,.439,.425],cocoa=[.234,.13,.102],ink=[.127,.080,.058];
   const clamp=x=>Math.min(1,Math.max(0,x));
   const soft=x=>x*x*(3-2*x);
   const fade=x=>soft(clamp(x));
   const exp=x=>Math.exp(-x*x);
+  const spot=(x,y)=>Math.exp(-x*x-y*y);
   const bez=(a,b,c,d,t)=>{
     const q=1-t;return a.map((x,j)=>q*q*q*x+3*q*t*(q*b[j]+t*c[j])+t*t*t*d[j]);
   };
-  const loop=(segments,t)=>{
-    const k=t*segments.length,j=Math.min(segments.length-1,Math.floor(k));
-    return bez(...segments[j],k-j);
-  };
-
-  // Pile follows the surface normal and a slight downward nap. All geometry
-  // is built in object space so the silhouette stays soft from every angle.
-  function patch(f,nu,nv,color,group=BODY,material=FELT,side=1,hairs=0,length=.034) {
+  // Smooth three-dimensional value noise with a fixed seed, shared across
+  // seams so fur clumps and changes in direction follow the stuffed form.
+  const noise=new Float32Array(65536);
+  for(let i=0;i<noise.length;i++)noise[i]=2*random()-1;
+  const linear=(x,y,t)=>x+(y-x)*t;
+  function field(x,y,z) {
+    const a=Math.floor(x),b=Math.floor(y),c=Math.floor(z);
+    const k=a+b*157+c*5759;
+    const i=soft(x-a),j=soft(y-b),t=soft(z-c);
+    const line=l=>linear(noise[l&65535],noise[l+1&65535],i);
+    return linear(linear(line(k),line(k+157),j),linear(line(k+5759),line(k+5916),j),t);
+  }
+  const weave=(x,y,z,n)=>field(x*n+4.34,y*n+9.72,z*n+42.9);
+  function tuft(x,y,z,part,length){
+    const a=field(11*x,11*y,11*z),b=field(13*x+12,13*y,13*z);
+    const d=field(27*x+3*a,27*y+2*b,27*z),e=field(32*x,32*y,32*z+42);
+    let dx=.1,dy=-.48,dz=.09;
+    if(part===HEAD) {
+      const front=fade((z-.27)*3.5);
+      const eye=Math.hypot(abs(x)-.413,y-.506);
+      const muzzle=spot(x/.321,(y-.312)/.165);
+      length*=1-front*Math.max(.904*muzzle,.93*(1-fade((eye-.095)*9)));
+      dx=.84*Math.tanh(3*x);
+      dy=.63*Math.tanh((y-.57)*4)-.25;
+      dz=-.56+.35*front;
+    } else if(part===EAR || part===EAR+1) {
+      dx=.35*Math.sign(x);dy=.69;dz=-.19;
+    } else if(part===BODY) {
+      dx=.21*Math.sign(x);dy=-.81;
+    } else if(part===ARM || part===ARM+1) {
+      dx=-.28*Math.sign(x);dy=-.74;dz=.24;
+    } else if(part===TAIL) {
+      dx=.34;dy=.12;dz=.63;
+    } else if(part===FOOT || part===FOOT+1) {
+      dz=.47;dy=-.4;dx=.08*Math.sign(x);
+    }
+    const pile=length*(.88+.24*a+.24*d+.16*e);
+    return [dx+.48*a+.342*d,dy+.49*b+.29*e,dz+.37*e+.31*b,pile];
+  }
+  // Allocate strands by surface area, not by UV density. In particular this
+  // keeps the coat at the crown and the paw tips free of polar artifacts.
+  function coat(start,nu,nv,part,hairs,length) {
+    const row=(nu+1)*stride;
+    const weights=new Float32Array(nu*nv);
+    const flow=new Float32Array((nu+1)*(nv+1)*4);
+    let area=0;
+    for(let j=0;j<=nv;j++)for(let i=0;i<=nu;i++){
+      const k=j*(nu+1)+i,o=start+k*stride;
+      const x=points[o],y=points[o+1],z=points[o+2];
+      const size=typeof length==='function'?length(i/nu,j/nv,x,y,z):length;
+      flow.set(tuft(x,y,z,part,size),4*k);
+      if(i===nu || j===nv)continue;
+      const a=o+row,b=o+stride,c=a+stride;
+      const ax=points[c]-x,ay=points[c+1]-y,az=points[c+2]-z;
+      const bx=points[b]-points[a],by=points[b+1]-points[a+1],bz=points[b+2]-points[a+2];
+      area+=Math.hypot(ay*bz-az*by,az*bx-ax*bz,ax*by-ay*bx);
+      weights[j*nu+i]=area;
+    }
+    let cell=0;
+    for(let i=0;i<hairs;i++){
+      const at=(i+random())*area/hairs;
+      while(cell+1<weights.length && weights[cell]<at)cell++;
+      const k=cell+Math.floor(cell/nu),o=start+k*stride;
+      const s=random(),t=random();
+      const sample=(p,a,b,c)=>linear(linear(p[a],p[a+b],s),linear(p[a+c],p[a+c+b],s),t);
+      const attr=d=>sample(points,o+d,stride,row);
+      const brush=d=>sample(flow,4*k+d,4,(nu+1)*4);
+      const nx=attr(3),ny=attr(4),nz=attr(5);
+      const gx=brush(0)+(random()-.5)*.67,gy=brush(1)+(random()-.5)*.67,gz=brush(2)+(random()-.5)*.67;
+      const lean=gx*nx+gy*ny+gz*nz;
+      const rise=.53+.28*random()-lean;
+      const len=brush(3)*(.52+.56*random()+(random()>.985?.46:0));
+      // Each pair of 16-byte vertices encodes a fibre. Interleave the
+      // roots so a shorter draw still covers every surface during a drag.
+      const index=fi>>5,batch=index%8;
+      const off=((index>>3)+batch*(tufts>>3)+Math.min(batch,tufts%8))*32;
+      const x=attr(0)-.002*nx,y=attr(1)-.002*ny,z=attr(2)-.002*nz;
+      const dx=len*(gx+nx*rise),dy=len*(gy+ny*rise),dz=len*(gz+nz*rise);
+      const tint=204+31*random(),r=attr(6)*tint,g=attr(7)*tint,b=attr(8)*tint;
+      for(let j=0;j<2;j++){
+        const v=off+j*16,a=v>>1;
+        locations[a]=(x+j*dx)*16383;
+        locations[a+1]=(y+j*dy)*16383;
+        locations[a+2]=(z+j*dz)*16383;
+        directions[v+6]=Math.max(-127,Math.min(127,121*(nx+2.*dx)));
+        directions[v+7]=Math.max(-127,Math.min(127,121*(ny+2.*dy)));
+        directions[v+8]=Math.max(-127,Math.min(127,121*(nz+2.*dz)));
+        fibers[v+9]=part;fibers[v+10]=FUR;
+        fibers[v+11]=Math.min(255,r);fibers[v+12]=Math.min(255,g);fibers[v+13]=Math.min(255,b);
+        fibers[v+14]=j*255;
+      }
+      fi+=32;
+    }
+  }
+  function patch(f,nu,nv,color,group=BODY,material=FELT,side=1,hairs=0,length=.053) {
     const start=pi/stride;
+    grids.push([start,nu,nv,side]);
     for(let j=0;j<=nv;j++) {
       const v=j/nv;
       for(let i=0;i<=nu;i++) {
-        const u=i/nu;
-        const p=f(u,v);
+        const u=i/nu,p=f(u,v);
         const a=f(Math.max(0,u-.00015),v),b=f(Math.min(1,u+.00015),v);
         const c=f(u,Math.max(0,v-.00015)),d=f(u,Math.min(1,v+.00015));
         const n=mul(unit(cross(minus(b,a),minus(d,c))),side);
         const shade=typeof color==='function'?color(u,v,p):color;
         points.set(p,pi);points.set(n,pi+3);points.set(shade,pi+6);
-        points[pi+9]=group;points[pi+10]=material;pi+=stride;
+        points[pi+9]=group;points[pi+10]=material;
+        points[pi+11]=u;points[pi+12]=v;pi+=stride;
         if(i&&j) {
           const k=start+j*(nu+1)+i,l=k-nu-1;
-          indices.set([l-1,l,k,l-1,k,k-1],ii);ii+=6;
+          indices.set(side<0?[l-1,k,l,l-1,k-1,k]:[l-1,l,k,l-1,k,k-1],ii);ii+=6;
         }
       }
     }
-    for(let i=0;i<hairs;i++) {
-      const u=random()*nu,v=random()*nv;
-      const k=start+Math.floor(v)*(nu+1)+Math.floor(u),s=u%1,t=v%1;
-      const at=d=>{
-        const o=k*stride+d,j=o+(nu+1)*stride;
-        return (points[o]*(1-s)+points[o+stride]*s)*(1-t)+(points[j]*(1-s)+points[j+stride]*s)*t;
-      };
-      const x=at(0),y=at(1),z=at(2);
-      let scale=length;
-      if(group===HEAD && z>.36){
-        const d=(Math.abs(x)-.475)**2+((y-.493)*.91)**2;
-        const muzzle=(x/.35)**2+((y-.302)/.191)**2;
-        const blush=((Math.abs(x)-.697)/.158)**2+((y-.275)/.089)**2;
-        scale*=.11+.89*fade(Math.min((muzzle-.8)*2.7,(blush-.92)*3,(d-.025)*48));
-      }
-      if(group===BODY && z>.56 && y<-.825)scale*=.09+.91*fade((.73-z)*11);
-      if((group===EAR||group===EAR+1)&&z>.085)scale*=.2;
-      const nx=at(3),ny=at(4),nz=at(5);
-      const dx=(random()-.5)*.94,dy=-.49+(random()-.5)*.78,dz=(random()-.5)*.90;
-      const len=scale*(.41+.66*random()),tone=.825+random()*.226;
-      const r=at(6)*tone,g=at(7)*tone,b=at(8)*tone;
-      fibers.set([x-.003*nx,y-.003*ny,z-.003*nz,nx,ny,nz,r,g,b,group,FUR,
-        x+len*(nx+dx),y+len*(ny+dy),z+len*(nz+dz),nx+.16*dx,ny+.16*dy,nz+.16*dz,
-        r*1.125,g*1.125,b*1.125,group,FUR],fi);
-      fi+=2*stride;
-    }
+    if(hairs)layers.push([start*stride,nu,nv,group,hairs,length]);
   }
   function round(p,r,power=2) {
     let k=power===2?1:pow(pow(abs(p[0]),power)+pow(abs(p[1]),power)+pow(abs(p[2]),power),-1/power);
@@ -107,14 +172,14 @@ function sew() {
       return plus(center,bend?bend(p):p);
     },n,Math.ceil(n*.62),color,group,material,1,hairs,length);
   }
-  function tube(path,r,color,group,count=25,sides=7,material=THREAD,hairs=0) {
+  function tube(path,r,color,group,count=25,sides=7,material=THREAD,hairs=0,length=.021) {
     patch((u,v)=>{
       const center=path(v);
       const t=unit(minus(path(Math.min(1,v+.002)),path(Math.max(0,v-.002))));
-      const a=unit(cross(t,Math.abs(t[2])>.98?[0,1,0]:[0,0,1])),b=cross(t,a);
+      const a=unit(cross(t,group===TAIL||Math.abs(t[2])>.98?[0,1,0]:[0,0,1])),b=cross(t,a);
       const radius=typeof r==='function'?r(v):r;
       return plus(center,mul(plus(mul(a,cos(TAU*u)),mul(b,sin(TAU*u))),radius));
-    },sides,count,color,group,material,1,hairs,.021);
+    },sides,count,color,group,material,1,hairs,length);
   }
   function stitches(path,count,r,col,group) {
     for(let i=0;i<count;i++)tube(t=>path((i+t*.56)/count),t=>r*(.6+.4*sin(PI*t)),col,group,3,5);
@@ -124,192 +189,304 @@ function sew() {
     return center[2]+r[2]*pow(Math.max(.0001,1-pow(dx,n)-pow(dy,n)),1/n);
   }
 
-
-  // The lower part of the head widens at the cheeks. The facial embroidery
-  // uses the same surface equation as the underlying stuffed shell.
-  const hc=[0,.509,.014],hr=[1.115,.843,.851],bc=[0,-.72,-.078],br=[.752,.761,.645];
-  const width=y=>1-.085*y+.055*exp((y+.302)*2.5);
-  const face=(x,y,d=0)=>V(x,y,front(x/width(y-hc[1]),y,hc,hr,2.17)+d);
-  const body=(x,y,d=0)=>V(x,y,front(x,y,bc,br,2.18)+d);
-  ball(hc,hr,(u,v,[x,y,z])=>{
-    const cheek=exp((y-.265)/.55);
-    let col=mix(navy,dusk,cheek*.82);
-    const eye=exp((abs(x)-.475)/.22)*exp((y-.493)/.241);
-    const root=exp((abs(x)-.88)/.29)*exp((y-1.129)/.23);
-    const chin=exp(x/.58)*exp((y+.25)/.18);
-    if(z>.39)col=mul(col,1-.195*eye-.13*exp(x/.366)*exp((y-.28)/.193));
-    if(z>.23)col=mix(col,[1,.666,.47],.21*chin);
-    return mul(col,1-.19*root-.18*fade((-y+.075)*3));
-  },HEAD,{n:96,exponent:2.17,bend:p=>[p[0]*width(p[1]),p[1],p[2]],hairs:52000,length:.036});
-  ball(bc,br,(u,v,[x,y,z])=>{
-    const light=.62+.38*fade((-.24-y)*2.5);
-    const paw=exp((abs(x)-.55)/.293)*exp((y+.983)/.34);
-    return mul(navy,light*(1-.33*paw));
-  },BODY,{exponent:2.18,n:54,hairs:15200});
-
-  const snout=(x,y,d=0)=>{
-    const q=(x/.321)**2+((y-.303)/.163)**2;
-    return face(x,y,d+.02+.096*sqrt(Math.max(.0,1-q)));
-  };
-  patch((u,v)=>{
-    const t=TAU*u;return snout(.321*cos(t)*v,.303+.163*sin(t)*v);
-  },72,17,(u,v)=>mix(milk,peach,.38*v*v*v),HEAD,FELT,-1,2700,.015);
-  // Rounded triangular nose and the two halves of a sewn smile.
-  ball(snout(0,.382,.013),[.081,.056,.035],plum,HEAD,
-    {n:36,material:SATIN,bend:p=>[p[0]*(1+5.9*p[1]),p[1],p[2]]});
-  tube(t=>snout(0,.345-.063*t,.016),.011,thread,HEAD,9);
+  // A single stuffed head with a fuller lower cheek, gathered eye sockets
+  // and two rounded muzzle lobes. Facial details use the same surface.
+  const hc=[0,.57,.027],hr=[.985,.788,.811],bc=[0,-.789,-.065],br=[.705,.716,.635];
+  const width=y=>1-.112*(y-.57)+.034*exp((y-.356)/.213);
+  function sculpt(x,y,z) {
+    const dx=abs(x);
+    const eye=spot((dx-.413)/.183,(y-.506)/.16);
+    const brow=spot((dx-.397)/.204,(y-.67)/.105);
+    const cheek=spot((dx-.473)/.328,(y-.282)/.197);
+    const muzzle=spot((dx-.124)/.172,(y-.31)/.138);
+    const chin=spot(x/.24,(y-.166)/.132);
+    const seam=exp(x/.021)*fade((y-.842)*2);
+    const forehead=spot(x/.175,(y-.506)/.381);
+    return z+fade(z*3)*(.136*muzzle+.066*chin+.089*cheek+.046*forehead-.062*eye+.027*brow)
+      -.009*seam*Math.sign(z)+.007*weave(x,y,z,4.9);
+  }
+  function face(x,y,d=0) {
+    const z=front(x/width(y),y,hc,hr,2.08)-hc[2];
+    return [x,y,hc[2]+sculpt(x,y,z)+d];
+  }
+  function ginger(x,y,z) {
+    const a=weave(x,y,z,4.2),b=weave(x,y,z,14);
+    const dx=abs(x+.041*sin(4*y));
+    const cap=y-.779+.44*dx+.374*fade((.5-z)*2)+.027*a;
+    const split=.114+.375*exp((y-.422)/.286)+.078*exp((y-.702)/.24);
+    const white=1-fade((dx-split-.031*b)*12);
+    const patch=fade(10*(cap+.092*a+.032*b))*(1-white*fade((z+.054)*4));
+    const tab=dx-.046*sin(8*y)-.023*b;
+    let stripe=.78*exp((tab-.341+.033*sin(13*y))/.066)*fade((y-.738)*5.5)
+       +.65*exp((tab-.561+.042*cos(11*y))/.071)*fade((y-.682)*6)
+       +.47*exp((y-.691+.17*z)/.056)*fade((dx-.667)*5)
+       +.57*exp((y-.535+.2*z)/.045)*fade((dx-.745)*6);
+    stripe+=.18*fade((y-.85)*2)+.12*a+.048*b;
+    const fur=mix(milk,mix(apricot,caramel,clamp(stripe)),patch);
+    const eyes=spot((abs(x)-.413)/.168,(y-.506)/.157);
+    const snout=spot(x/.119,(y-.381)/.084);
+    const ears=spot((abs(x)-.739)/.267,(y-1.123)/.198);
+    const crease=exp(x/.015)*fade((y-.829)*3);
+    return mul(fur,1-.298*ears-.113*crease-.064*fade((.109-y)*4)
+      -(.377*eyes+.22*snout)*fade(z*3)+.021*b+.031*a);
+  }
+  ball(hc,hr,(u,v,p)=>ginger(...p),HEAD,{n:132,exponent:2.08,
+    bend:p=>{
+      const x=p[0]*width(p[1]+hc[1]),y=p[1]+hc[1];
+      return [x,p[1],sculpt(x,y,p[2])];
+    },hairs:86600,length:.063});
+  // A blush-pink thread nose, with a stitched, slightly asymmetric smile.
+  ball(face(0,.404,.037),[.089,.055,.046],[.79,.425,.352],HEAD,
+    {n:38,material:NOSE,exponent:2.38,bend:p=>[p[0]*(1+6.25*p[1]),p[1]+.008*p[0],p[2]]});
+  tube(t=>face(0,.382-.083*t,.019),.0091,cocoa,HEAD,13);
   for(let i=0;i<2;i++){
     const s=i?1:-1;
     tube(t=>{
-      const [x,y]=bez([0,.30],[.024,.225],[.112,.213],[.142,.299],t);
-      return snout(x*s,y,.012);
-    },t=>.014*(1-.57*t**6),thread,HEAD,24,9);
-    // Deep glass button eyes, with an inset felt lip at the join.
-    const eye=face(s*.475,.493,-.016);
-    const tilt=p=>Y(p,s*.284);
-    ball(eye,[.175,.183,.087],[.078,.066,.102],EYE+i,{n:44,material:RIM,bend:tilt});
-    ball(plus(eye,tilt([0,0,.027])),[.156,.165,.106],[.105,.075,.116],EYE+i,
-      {n:52,material:GLASS,bend:tilt});
-    // Blush is a curved patch of short nap rather than a flat decal.
-    patch((u,v)=>{
-      const a=TAU*u;
-      return face(s*(.697+.145*cos(a)*v),.275+(.077*sin(a)+.012*cos(a))*v,.022+.015*(1-v*v));
-    },40,11,(u,v)=>mix(petal,coral,.69*v*v),HEAD,FELT,-s,650,.009);
-    for(const a of [-1,1])tube(t=>face(s*(.697+.032*a+.025*(t-.5)),.255+.042*t,.043),
-      t=>.009*pow(.025+sin(PI*t),.32),peach,HEAD,9,6);
-    // Two short, raised cream threads at the edges of each cheek.
-    for(let j=0;j<2;j++)tube(t=>face(s*(.871+.112*t-j*.019),.345-.127*j+(.034-.06*j)*t,.032),
-      t=>.011*pow(.05+sin(PI*t),.28),[.873,.801,.907],HEAD,14,6);
-
-    // Rounded ear tips with plush rims, inset velour and a darker ear well.
+      const [x,y]=bez([0,.315],[.038,.252],[.106,.253],[.143,.309+.007*s],t);
+      return face(x*s,y,.021);
+    },t=>.011*(1-.48*t**6),cocoa,HEAD,30,8);
+    const eye=face(s*.413,.506,.012);
+    const tilt=p=>Y(X(p,.025),s*.238);
+    ball(eye,[.138,.136,.081],[.218,.114,.061],EYE+i,{n:37,material:RIM,bend:tilt});
+    ball(plus(eye,tilt([0,0,.038])),[.126,.127,.099],ink,EYE+i,
+      {n:48,material:GLASS,bend:tilt});
+    // A thick rolled, rounded ear with a shaped recess in the front.
     function ear(a,t,d=0) {
-      const r=.421*sqrt(Math.max(.00002,1-t))*(1-.12*t+.137*sin(PI*t));
-      const x=sin(a)*(r+d);
-      return [s*(.63+.389*t+.91*x),.799+.827*t-.408*x,.031+.059*t+cos(a)*(.658*r+d)];
+      const r=.369*sqrt(Math.max(.000001,1-t))*(1.044-.099*t+.097*sin(t*PI));
+      const u=sin(a),v=cos(a),x=r*u;
+      const inside=Math.max(0,v)**3*exp((t-.516)/.315);
+      return [s*(.485+.403*t+x),.797+.81*t-.267*x,
+        .081+.073*t+.718*r*v-.169*inside+.079*u*(1-t)+d];
     }
-    patch((u,v)=>ear(TAU*u,v),46,33,(u,v)=>mix(navy,dusk,v),EAR+i,FELT,s,5100,.03);
-    const inset=(u,v)=>ear((u-.5)*1.848*pow(Math.max(.0001,sin(v*PI)),.38),.18+.685*v,.022);
-    patch(inset,25,25,(u,v)=>mix(coral,peach,.09+.725*pow(Math.max(0,sin(PI*u)*sin(PI*v)),.62)),EAR+i,FELT,s,850,.014);
+    patch((u,v)=>ear(TAU*u,v),64,41,(u,v,p)=>{
+      const well=Math.max(0,cos(u*TAU))**3*exp((v-.596)/.25);
+      return mul(mix(apricot,caramel,clamp(.05+.39*v+.19*weave(...p,7))),
+        .95-.44*well);
+    },EAR+i,FELT,s,6900,(u,v)=>.041-.013*fade((v-.72)*4)-.027*fade((cos(TAU*u)-.56)*5)*fade((v-.19)*7));
+    const inset=(u,v)=>ear((u-.5)*1.83*pow(Math.max(.0001,sin(v*PI)),.47),.281+.554*v,.016);
+    patch(inset,32,30,(u,v,p)=>{
+      const pocket=pow(Math.max(0,sin(PI*u)*sin(PI*v)),.51);
+      return mul(mix(cream,[.964,.655,.586],clamp(1.55*pocket)),1-.405*(1-v)*pocket+.036*weave(...p,23));
+    },EAR+i,SUEDE,s,2600,.022);
+    // Fine translucent-looking nylon whiskers, curved differently on each side.
+    for(let j=0;j<3;j++){
+      const root=face(s*(.239+.022*(j%2)),.333-.063*j,.006);
+      tube(t=>bez(root,[s*.493,.37-.1*j,.989],[s*.773,.423-.157*j,.878],
+        [s*(.962-.041*j+.017*s),.329-.148*j+.028*s,.703],t),
+        t=>(.00311-.0022*t),[.89,.803,.712],HEAD,22,4,THREAD);
+    }
   }
-
-  // A small cluster of soft felt star appliqués sewn just below one ear.
-  function glint(at,x,y,w,color,group){
-    patch((u,v)=>{
-      const t=TAU*u,r=v*(.72+.28*cos(4*t));
-      return at(x+w*cos(t)*r,y+w*1.16*sin(t)*r,.038+.021*(1-v*v));
-    },36,6,color,group,EMBROIDERY,-1);
-  }
-  glint(face,-.658,.989,.094,butter,HEAD);
-  glint(face,-.809,.841,.045,milk,HEAD);
-  glint(face,-.483,1.059,.034,milk,HEAD);
-
-  // A softly filled five-point star, with a folded edge and a tiny sleepy face.
-  const pillow=[0,-.747,.658], seamColor=[.844,.49,.145];
-  const starEdge=t=>{
-    const r=.445+.087*cos(5*t)+.014*cos(10*t);
-    return [sin(t)*r,cos(t)*r];
-  };
-  const pillowPoint=(x,y,h)=>plus(pillow,[x,y,h+.035*y]);
-  const star=(u,v,side=1)=>{
-    const [x,y]=starEdge(TAU*u);
-    return pillowPoint(x*v,y*v,side*.197*sqrt(1-v*v));
-  };
-  for(const s of [-1,1])patch((u,v)=>star(u,v,s),110,22,
-    (u,v,p)=>mul(mix(butter,honey,.88*v*v+.1),1-.215*exp((abs(p[0])-.426)/.097)),
-    STAR,SATIN,s,1850,.013);
-  tube(t=>star(t,1),.012,honey,STAR,135);
-  stitches(t=>plus(star(t,.912),[0,0,.004]),46,.0063,seamColor,STAR);
-  const starFace=(x,y,z=0)=>pillowPoint(x,y,.206-.584*(x*x+y*y)+z);
-  for(const s of [-1,1]){
-    tube(t=>starFace(s*(.086+.078*t),.018-.024*sin(t*PI)),.012,thread,STAR,16,8);
-    ball(starFace(s*.178,-.055),[.038,.024,.012],[.97,.506,.329],STAR,{n:16,material:EMBROIDERY});
-  }
-  tube(t=>starFace(.082*(t-.5),-.032-.023*sin(PI*t)),.009,thread,STAR,17,8);
-
+  // Sitting haunches and a plump torso with a flat patch against the table.
+  const table=y=>y< -1.409 ? -1.409-.064*Math.tanh((-y-1.409)/.064):y;
+  ball(bc,br,(u,v,[x,y,z])=>{
+    const saddle=fade(7*(-z+.13+.33*x+.049*weave(x,y,z,7)));
+    return mul(mix(cream,apricot,saddle),
+      .91+.064*weave(x,y,z,8)-.16*exp(x/.018)*fade(-z*3));
+  },BODY,{exponent:2.28,n:68,bend:p=>[p[0]*(1-.302*p[1]),table(p[1]+bc[1])-bc[1],p[2]*(1-.31*p[1])-.073*p[1]],
+    hairs:23000,length:.071});
   for(let i=0;i<2;i++){
     const s=i?1:-1;
-    const foot=[s*.574,-1.129,.375],flop=p=>Z(Y(X(p,-.155),s*.373),-s*.26);
-    ball(foot,[.338,.349,.375],(u,v,[x,y,z])=>{
-      const glow=exp((abs(x)-.358)/.165)*exp((y+.995)/.223);
-      return mul(mix(dusk,honey,.188*glow),.85+.15*fade(z*2));
-    },BODY,{bend:flop,n:47,hairs:6250,length:.031});
-    const pad=(x,y,z,r,tone,n=26)=>ball(plus(foot,flop([x,y,z])),r,tone,BODY,{bend:flop,n,material:SATIN});
-    pad(0,-.02,.313,[.241,.252,.085],milk,36);
-    pad(0,-.076,.384,[.112,.086,.038],petal);
-    for(let j=-1;j<=1;j++)pad(j*.101,.091-.026*abs(j),.39-.006*abs(j),[.043,.05,.018],petal);
-    // Floppy forepaws wrap around the star. Their rotation pivot is inside
-    // the shoulder rather than the center of the paw.
-    const hold=p=>Z(X(p,-.74),-s*.702);
-    ball([s*.568,-.616,.488],[.202,.483,.211],(u,v,p)=>{
-      const tip=fade((p[2]-.643)*10);
-      const glow=exp((abs(p[0])-.381)/.173)*exp((p[1]+.76)/.325);
-      return mul(mix(mix(navy,dusk,tip),honey,(.03+.148*glow)*fade(p[2]*1.8)),.75+.25*fade((-p[1]-.29)*2.6));
-    },ARM+i,{bend:hold,n:44,hairs:5900,length:.027});
-
-    // The underside is turned towards the viewer when this paw waves.
-    const palm=(a,y,d)=>{
-      const q=sqrt(Math.max(.001,1-(y/.483)**2));
-      return plus([s*.568,-.616,.488],hold([-s*(.202*q+d)*cos(a),y,(.211*q+d)*sin(a)]));
+    const foot=[s*.635,-1.119,.337],flop=p=>Z(Y(X(p,-.26),s*.36),-s*.42);
+    ball(foot,[.325,.396,.425],(u,v,[x,y,z])=>{
+      const sock=fade(13*(z-.204)+.28*weave(x,y,z,9));
+      return mix(apricot,milk,sock);
+    },FOOT+i,{bend:p=>{
+      p=flop(p);p[1]=table(p[1]+foot[1])-foot[1];return p;
+    },n:47,hairs:9200,length:(u,v,x,y,z)=>.069-.055*fade((z-.575)*7)});
+    const pad=(x,y,z,r,tone,n=22)=>ball(plus(foot,flop([x,y,z])),r,tone,FOOT+i,{bend:flop,n,material:SUEDE});
+    pad(0,-.045,.405,[.129,.102,.034],pink);
+    stitches(t=>plus(foot,flop([.107*sin(t*TAU),-.045+.084*cos(t*TAU),.426])),
+      16,.0039,[.99,.74,.61],FOOT+i);
+    for(let j=-1;j<=1;j++)pad(j*.122,.137-.047*abs(j),.399-.014*abs(j),[.046,.059,.028],petal);
+    // Forelegs are gently tapered at the shoulder. A pair of small gathers
+    // under the nap separates the toes without rigid geometric rings.
+    const arm=[s*.398,-.783,.491];
+    const roll=p=>Z(X(p,-.533),-s*(.328+.021*s));
+    const gather=([x,y,z])=>{
+      const h=fade((-y-.116)*4.5);
+      const cleft=exp((abs(x)-.073)/.017)*h*h*fade(10*z+.28);
+      return roll([x*(.9+.22*h),y+.025*cleft,z*(.93+.26*h)-.024*cleft]);
     };
-    function bean(x,y,w,h,c) {
-      patch((u,v)=>palm(-.51+x+w*cos(TAU*u)*v,y+h*sin(TAU*u)*v,.032+.021*sqrt(1-v*v)),
-        28,9,c,ARM+i,SATIN,-s);
+    ball(arm,[.234,.552,.209],(u,v,[x,y,z])=>{
+      const sock=fade((y+.765+.032*s+.035*weave(x,y,z,8))*9);
+      return mix(milk,mix(apricot,caramel,.43*exp((y+.591-.094*x)/.058)),sock);
+    },ARM+i,{bend:gather,n:53,hairs:10500,length:(u,v)=>.053-.032*fade(-cos(TAU*u)*4)*fade((.43-v)*9)});
+    function palm(x,y,w,h){
+      patch((u,v)=>{
+        const a=TAU*u,b=x+w*cos(a)*v,c=y+h*sin(a)*v;
+        const d=-.209*sqrt(Math.max(.002,1-(b/.234)**2-(c/.552)**2));
+        return plus(arm,gather([b,c,d-.014-.021*sqrt(1-v*v)]));
+      },24,8,pink,ARM+i,SUEDE,1);
     }
-    bean(0,-.254,.557,.079,petal);
-    for(const j of [-1,0,1])bean(.624*j,-.38+.026*abs(j),.23,.033,peach);
-
-    // Padded scalloped wings. Twin faces share an outline and piped binding.
-    const curves=[
-      [[.481,-.427],[.828,.042],[1.287,.143],[1.531,-.195]],
-      [[1.531,-.195],[1.35,-.246],[1.316,-.407],[1.352,-.572]],
-      [[1.352,-.572],[1.123,-.503],[1.009,-.716],[.952,-.91]],
-      [[.952,-.91],[.688,-.96],[.444,-.785],[.481,-.427]]
-    ];
-    const onWing=(x,y,z=0)=>[s*x,y,-.302-.247*(x-.62)+.082*(y+.4)+z];
-    const outline=t=>onWing(...loop(curves,t));
-    const pivot=onWing(.897,-.404);
-    const wing=(u,v,side=1)=>plus(mix(pivot,outline(u),v),[0,0,side*.091*sqrt(1-v*v)]);
-    for(const side of [-1,1]) patch((u,v)=>wing(u,v,side),84,16,(u,v,p)=>{
-      const softEdge=fade((abs(p[0])-.63)*2.4);
-      return mul(mix(periwinkle,[.893,.68,.908],fade(1.1+1.19*p[1])*.9+.06*v),.64+.36*softEdge);
-    },WING+i,SATIN,side*s,1100,.017);
-    tube(outline,.026,[.455,.369,.666],WING+i,112);
-    for(const side of [-1,1])for(const k of [.25,.5,.75])tube(t=>{
-      const p=mix(onWing(.68,-.438,side*.057),outline(k),t);
-      return plus(p,[0,(k===.25?.157:.095)*4*t*(1-t),side*.076*sin(t*PI)]);
-    },t=>.022-.014*t,[.561,.445,.746],WING+i,28);
-    stitches(t=>plus(wing(.079+.157*t,.898),[0,0,.005]),12,.0065,milk,WING+i);
+    palm(0,-.337,.093,.059);
+    for(const j of [-1,0,1])palm(.077*j,-.448+.019*abs(j),.029,.032);
   }
-  // Curled tail, tucked behind the sitting pose.
-  const tail=t=>bez([.03,-1.076,-.471],[.78,-1.632,-1.098],[1.37,-1.146,-.711],[1.095,-.838,-.318],t);
-  tube(tail,t=>(.124+.028*t)*pow(Math.max(.001,1-t**10),.53),
-    (u,v)=>mix(navy,[.737,.62,.912],fade((v-.719)*13)),TAIL,57,23,FELT,3560);
 
-  // The back is finished too, with a double seam and a stitched logo.
-  const seam=t=>V(0,hc[1]+.842*cos(t*PI),hc[2]-hr[2]*pow(Math.max(0,1-pow(abs(cos(t*PI)),2.17)),1/2.17)-.019);
-  tube(seam,.012,shadow,HEAD,52);
-  for(const s of [-1,1])stitches(t=>plus(seam(t),[s*.02,0,-.006]),47,.0061,[.475,.411,.579],HEAD);
-  const back=(x,y)=>V(x,y,bc[2]*2-body(x,y,.033)[2]);
-  tube(t=>back(.206*cos(PI*t),-.686+.212*sin(PI*t)),.018,lilac,BODY,38);
-  for(const s of [-1,1])tube(t=>back(s*.206,-.686-.192*t),.018,lilac,BODY);
-  tube(t=>back(.206*(2*t-1),-.878-.036*abs(sin(5*PI*t))),.018,lilac,BODY,62);
-  ball(back(0,-.632),[.054,.054,.029],lilac,BODY,{n:23});
-  tube(t=>back(.174*t-.087,-.714-.039*sin(t*PI)),.018,lilac,BODY);
+  // Two cubic arcs carry the striped tail around the body, resting on the floor.
+  const tail=t=>t<.61?
+    bez([-.01,-1.178,-.48],[.52,-1.3,-.983],[1.135,-1.32,-.73],[1.204,-1.269,-.104],t/.61):
+    bez([1.204,-1.269,-.104],[1.194,-1.232,.319],[1.179,-1.041,.462],[1.078,-.725,.421],(t-.61)/.39);
+  tube(tail,t=>(.152+.037*t)*sqrt(Math.max(.00001,1-t**16)),(u,v,p)=>{
+    const a=weave(...p,10);
+    const stripe=fade(.66+sin(38*v+.38*a));
+    return mix(mix(apricot,caramel,.83*stripe),cream,fade((v+.015*a-.874)*22));
+  },TAIL,75,34,FELT,18400,.081);
 
-  // Contact patches sit below the belly and paws, with the same perspective
-  // as the model. Project their smooth penumbra in the ground plane.
-  function contact(x,z,w,h,amount){
+  // A rib-knit scarf. The wale direction and the folded edges are modeled
+  // independently of the smaller stockinette stitches in the fragment shader.
+  function collar(a,b,d=0) {
+    const low=cos(b),y=sin(b);
+    const p=.614+(.112+d)*low+.012*sin(3*a+.51)+.008*sin(7*a-.2);
+    const fold=.016*cos(3*b+sin(a*3))+.005*cos(74*a)*Math.max(0,low);
+    return [(p+.007)*sin(a),-.25+(.154+d)*y+.064*sin(a-.47)+.018*sin(3*a+.78),
+      (p+fold)*cos(a)-.021];
+  }
+  patch((u,v)=>collar(TAU*u,TAU*v),245,44,(u,v,p)=>mul(cotton,
+    .974+.052*weave(...p,11)-.043*cos(u*TAU*74)),SCARF,KNIT,1,14200,.018);
+  const end=(u,v)=>{
+    const a=TAU*u,w=.165-.02*sin(PI*v),x=w*sin(a),d=.049*cos(a);
+    const t=.153-.115*v-.075*sin(v*PI);
+    return [t+x,-.244-.632*v+.132*x+.018*sin(8*x+2*v),
+      .641+.055*exp((v-.184)/.179)+.072*v+.012*sin(v*PI*3)+d+.761*x*x+.062*x];
+  };
+  const stripe=v=>fade((.031-abs(v-.802))*168)+fade((.016-abs(v-.883))*150);
+  patch(end,68,92,(u,v,p)=>mul(mix(cotton,cream,stripe(v)),
+    .947+.072*weave(...p,12)-.043*cos(15*TAU*u)),SCARF,10,-1,4100,.011);
+  tube(t=>end(t,1),.011,cotton,SCARF,60,8,THREAD);
+  for(let j=0;j<17;j++){
+    const x=.003+.485*j/16,y=.048+.034*random();
+    const p=end(x-.245,1);
+    tube(t=>plus(p,[.018*t+.006*sin(t*4+j),-t*y,.007*sin(t*5+j)]),
+      t=>.0095*(1-.22*t),mul(cotton,.86+.25*random()),SCARF,7,5,THREAD,32,.015);
+  }
+  // Fold where the loose end is threaded through the scarf.
+  ball([.128,-.299,.683],[.187,.132,.1],(u,v,p)=>mul(cotton,
+    .991+.064*weave(...p,10)-.062*cos(TAU*u*19)),SCARF,{
+    n:65,material:11,exponent:2.52,bend:p=>Z(X(p,.14),-.268),hairs:2100,length:.016});
+  // A leather maker's patch stitched to the ribbing, with the same little
+  // mark as the product header. It follows the fabric when seen in profile.
+  const tan=[.89,.645,.393],burnish=[.45,.223,.106],stitch=[.965,.786,.561];
+  const badge=(x,y,d=.023)=>{
+    const v=.561-y/.632,w=.165-.02*sin(PI*v);
+    const pos=end(Math.asin(x/w)/TAU,v);
+    return plus(pos,[0,0,d]);
+  };
+  const edge=(t,v=1,d=.018)=>{
+    const a=TAU*t,squash=q=>Math.sign(q)*pow(abs(q),.375);
+    return badge(.104*squash(cos(a))*v,.099*squash(sin(a))*v,d);
+  };
+  patch((u,v)=>edge(u,v,.022-.01*pow(v,11)),48,9,(u,v)=>mix(tan,burnish,.47*pow(v,12)),SCARF,SUEDE,-1);
+  tube(t=>edge(t,1,.009),.005,burnish,SCARF,52,6);
+  stitches(t=>edge(t,.845,.024),24,.0028,stitch,SCARF);
+  tube(t=>badge(.054*cos(t*PI),.002+.06*sin(t*PI),.027),.0064,burnish,SCARF,24);
+  for(const s of [-1,1])tube(t=>badge(s*.054,.003-.055*t,.027),.0064,burnish,SCARF,6);
+  tube(t=>badge(.054*(2*t-1),-.052-.008*abs(sin(PI*5*t)),.027),.0064,burnish,SCARF,35);
+  ball(badge(0,.018,.027),[.015,.015,.005],burnish,SCARF,{n:14,material:THREAD});
+  tube(t=>badge(.02*(2*t-1),-.014-.01*sin(t*PI),.027),.005,burnish,SCARF,12);
+  // Compute soft ambient occlusion from the actual pieces, before growing
+  // the pile. A Fibonacci set of orthographic depth maps is rasterized in
+  // the worker. No shadow passes, textures or readbacks on the UI thread.
+  function shadeSeams() {
+    const side=182,s=side/4.02,num=pi/stride,passes=32;
+    const depth=new Float32Array(side*side),x=new Float32Array(num),
+      y=new Float32Array(num),z=new Float32Array(num),visibility=new Float32Array(num),
+      weight=new Float32Array(num),occlusion=new Float32Array(num);
+    for(let pass=0;pass<passes;pass++) {
+      const a=pass*2.39996323,dy=1-(2*pass+1)/passes,sn=sin(a),cs=cos(a);
+      const h=sqrt(1-dy*dy),dx=h*sn,dz=h*cs;
+      depth.fill(-10);
+      for(let j=0,k=0;j<num;j++,k+=stride) {
+        const u=points[k],v=points[k+1],w=points[k+2];
+        const f=sn*u+cs*w;
+        x[j]=side/2+s*(cs*u-sn*w);
+        y[j]=side/2+s*(h*v-dy*f);
+        z[j]=dy*v+h*f;
+      }
+      for(let i=0;i<ii;i+=3) {
+        const A=indices[i],B=indices[i+1],C=indices[i+2];
+        // The waving arm uses a moving analytic contact volume instead.
+        if(points[A*stride+9]===ARM+1)continue;
+        const ax=x[A],ay=y[A],az=z[A],bx=x[B],by=y[B],cx=x[C],cy=y[C];
+        const start=Math.max(0,Math.ceil(Math.min(ax,bx,cx))),end=Math.min(side-1,Math.max(ax,bx,cx));
+        if(start>end)continue;
+        const lo=Math.max(0,Math.ceil(Math.min(ay,by,cy))),hi=Math.min(side-1,Math.max(ay,by,cy));
+        if(lo>hi)continue;
+        const ex=bx-ax,ey=by-ay,fx=cx-ax,fy=cy-ay,det=ex*fy-ey*fx;
+        if(abs(det)<.00001)continue;
+        const u=fy/det,v=-fx/det,m=-ey/det,n=ex/det;
+        for(let row=lo;row<=hi;row++) {
+          let l=u*(start-ax)+v*(row-ay),r=m*(start-ax)+n*(row-ay);
+          for(let col=start;col<=end;col++,l+=u,r+=m) {
+            if(l<0||r<0||l+r>1)continue;
+            const b=col+side*row;
+            depth[b]=Math.max(depth[b],az+l*(z[B]-az)+r*(z[C]-az));
+          }
+        }
+      }
+      for(let j=0,k=0;j<num;j++,k+=stride) {
+        const q=points[k+3]*dx+points[k+4]*dy+points[k+5]*dz;
+        if(q<=.045) continue;
+        const gap=(depth[Math.round(x[j])+side*Math.round(y[j])]??-10)-z[j];
+        weight[j]+=q;
+        visibility[j]+=q*(1-.88*fade((gap-.008/q)*18));
+      }
+    }
+    for(let i=0;i<num;i++)occlusion[i]=weight[i]>0?visibility[i]/weight[i]:1;
+    // Diffuse the finite sample noise along adjacent triangles, keeping
+    // disconnected parts separate, even if they are close in space.
+    for(let pass=0;pass<2;pass++){
+      weight.fill(0);visibility.fill(0);
+      for(let i=0;i<ii;i+=3){
+        const a=indices[i],b=indices[i+1],c=indices[i+2];
+        const mean=occlusion[a]+occlusion[b]+occlusion[c];
+        for(let j=i;j<i+3;j++){visibility[indices[j]]+=mean;weight[indices[j]]+=3;}
+      }
+      for(let i=0;i<num;i++)if(weight[i])occlusion[i]=visibility[i]/weight[i];
+    }
+    for(let j=0,k=0;j<num;j++,k+=stride){
+      const ao=points[k+9]===ARM+1?1:.206+.794*pow(occlusion[j],.662);
+      for(let h=6;h<=8;h++)points[k+h]*=ao;
+    }
+  }
+  shadeSeams();
+  for(const layer of layers)tufts+=layer[4];
+  fibers=new Uint8Array(32*tufts);
+  directions=new Int8Array(fibers.buffer);
+  locations=new Int16Array(fibers.buffer);
+  for(const layer of layers)coat(...layer);
+  const count=ii;
+  // Use the same vertices and seams with a coarser triangulation in motion.
+  for(const [start,nu,nv,side] of grids) {
+    const sw=nu>14?2:1,sh=nv>12?2:1;
+    for(let j=0;j<nv;j+=sh)for(let i=0;i<nu;i+=sw) {
+      const a=start+j*(nu+1)+i,b=a+Math.min(sw,nu-i);
+      const d=a+Math.min(sh,nv-j)*(nu+1),c=d+b-a;
+      indices.set(side<0?[a,c,b,a,d,c]:[a,b,c,a,c,d],ii);ii+=6;
+    }
+  }
+  const low=ii-count;
+  // Elliptical layers approximate a softbox shadow and the much narrower
+  // contact patches under the torso, haunches and tail.
+  function contact(x,z,w,h,opacity,drift=0){
     const k=pi/stride;
     for(const [a,b] of [[-1,-1],[1,-1],[1,1],[-1,1]]){
-      points.set([a,b,0,x,-1.481,z,w,h,amount,12,8],pi);pi+=stride;
+      points.set([a,b,0,x,-1.473,z,w,h,opacity,GROUND,SHADOW,drift,0],pi);pi+=stride;
     }
     indices.set([k,k+1,k+2,k,k+2,k+3],ii);ii+=6;
   }
-  contact(0,0,1.985,.316,.574);
-  contact(0,-.078,.975,.165,.794);
-  for(const s of [-1,1])contact(s*.574,.375,.588,.114,.921);
+  contact(0,0,2.49,.59,.25,.432);
+  contact(0,-.022,1.963,.371,.44,.213);
+  contact(0,-.061,1.066,.183,.764);
+  for(const s of [-1,1]){
+    contact(s*.622,.35,.767,.202,.524,.052);
+    contact(s*.622,.35,.448,.083,.735);
+  }
+  for(let i=2;i<9;i++){
+    const [x,y,z]=tail(i*.1);
+    contact(x,z,.47,.144,i<8?.45:.24,.028);
+  }
   if(pi>points.length||ii>indices.length||fi>fibers.length)throw new RangeError('Plush geometry exceeds the allocated buffers');
-  return {points:points.subarray(0,pi),indices:indices.subarray(0,ii),fibers:fibers.subarray(0,fi)};
+  return {count,low,points:points.subarray(0,pi),indices:indices.subarray(0,ii),fibers:fibers.subarray(0,fi)};
 }
 
 
@@ -343,10 +520,13 @@ layout(location=0)in vec3 position;
 layout(location=1)in vec3 norm;
 layout(location=2)in vec3 dye;
 layout(location=3)in vec2 attributeIds;
+layout(location=4)in vec4 detail;
 uniform vec4 scene;
 uniform vec4 action;
+
 uniform float blink;
 out vec3 point, color, normal, local;
+out vec2 uv;
 flat out int material;
 mat2 turn(float a) {
   float c=cos(a),s=sin(a);
@@ -357,93 +537,107 @@ void main(){
   material=int(attributeIds.y);
   vec3 p=position,n=norm;
   local=position;
+  uv=detail.xy;
   if(part==12){
     vec3 base=norm;
     base.xz=turn(-scene.x)*base.xz;
     base.yz=turn(scene.y)*base.yz;
-    vec2 extent=dye.xy*vec2(1.,1.+2.25*abs(scene.y));
-    vec2 center=vec2(base.x,base.y-.025);
-    float w=1.-base.z/11.;
-    gl_Position=vec4((center+position.xy*extent)*scene.zw,.85*w,w);
-    color=vec3(.061,.029,.112);
-    point=vec3(position.xy,dye.z*smoothstep(-.32,-.05,scene.y));
+    float h=max(abs(scene.y),.09);
+    vec2 extent=dye.xy*vec2(1.,1.+1.62*h);
+    vec2 center=vec2(base.x+detail.x,base.y-.035+detail.x*h*.46);
+    float w=1.-base.z/10.5;
+    gl_Position=vec4((center+position.xy*extent)*scene.zw,.87*w,w);
+    uv=gl_Position.xy/w;
+    color=vec3(.166,.098,.061);
+    point=vec3(position.xy,dye.z*smoothstep(-.29,-.077,scene.y));
     normal=vec3(0.,1.,0.);
     return;
   }
+  bool strand=material==5;
+  if(strand){p*=2.;local=p;}
   float mirror=part%2==0?-1.:1.;
   bool eye=part==8||part==9;
   if(eye && blink>0.) {
-    float s=1.-blink*.907;
-    float dx=(abs(p.x)-.475)*6.;
-    p.y=.493+(p.y-.493)*s+(.036-.058*dx*dx)*blink;
+    float s=1.-blink*.882;
+    float dx=(abs(p.x)-.413)*8.;
+    p.y=.506+(p.y-.506)*s+(.018-.038*dx*dx)*blink;
     n.y=n.y/s;
-    if(blink>.82) material=6;
+    if(blink>.82)material=6;
   }
   if(part==2||part==3) {
-    vec2 joint=vec2(mirror*.706,.927);
+    vec2 joint=vec2(mirror*.691,.984);
     mat2 twitch=turn(mirror*action.y);
     p.xy=twitch*(p.xy-joint)+joint;
     n.xy=twitch*n.xy;
   }
   if((part>=1 && part<=3) || eye) {
-    mat2 tilt=turn(.055+action.x);
-    p.xy=tilt*(p.xy-vec2(0.,.24))+vec2(0.,.24);
+    mat2 tilt=turn(.056+action.x);
+    p.xy=tilt*(p.xy-vec2(0.,.071))+vec2(0.,.071);
     n.xy=tilt*n.xy;
-    p.y+=.018*action.w;
+    p.y+=.013*action.w;
   }
-  if(part==4||part==5) {
-    mat2 flap=turn(mirror*action.z);
-    vec2 joint=vec2(mirror*.515,-.31);
-    p.xz=flap*(p.xz-joint)+joint;
-    n.xz=flap*n.xz;
-  }
-  if(part==7) {
-    vec3 shoulder=vec3(.718,-.402,.285);
+  float raised=smoothstep(0.,.86,action.w);
+  if(part==7 && action.w>0.) {
+    vec3 shoulder=vec3(.516,-.459,.289);
     p-=shoulder;
-    float lift=smoothstep(.0,1.,action.w);
-    mat2 reach=turn(-1.21*lift);
-    p.xz=reach*p.xz; n.xz=reach*n.xz;
-    mat2 wave=turn(action.w*1.44);
-    p.xy=wave*p.xy;
-    n.xy=wave*n.xy;
+    mat2 a=turn(.349),b=turn(.533),c=turn(-2.846*raised);
+    p.xy=a*p.xy; n.xy=a*n.xy;
+    p.yz=b*p.yz; n.yz=b*n.yz;
+    p.xz=c*p.xz; n.xz=c*n.xz;
+    mat2 reach=turn(-.533+.273*raised);
+    mat2 wave=turn(-.349+action.w*1.44+.697*raised);
+    p.yz=reach*p.yz; n.yz=reach*n.yz;
+    p.xy=wave*p.xy; n.xy=wave*n.xy;
     p+=shoulder;
-    p.z+=.051*lift;
+    p.z+=.133*raised;
   }
-  // Soft contact occlusion at the joints and on the pillow.
+  if(part==11){
+    float swish=action.z*.3*smoothstep(.21,1.1,p.x);
+    mat2 rot=turn(swish);
+    p.xz=rot*(p.xz-vec2(.79,-.58))+vec2(.79,-.58);
+    n.xz=rot*n.xz;
+  }
+  // Short-range occlusion with joint-dependent contact as the paw lifts.
   float ao=1.;
-  if(part==0 || part==4 || part==5 || part==6 || part==7){
-    float head=length((p-vec3(.0,.49,.018))/vec3(1.159,.877,.886));
-    ao*=.664+.336*smoothstep(.946,1.31,head);
+  if(part==1 && blink>0. && local.z>.38){
+    vec2 dist=(vec2(abs(local.x),local.y)-vec2(.413,.506))/vec2(.157,.151);
+    ao*=1.+blink*1.4*exp(-dot(dist,dist)*1.46);
   }
-  if(part==2 || part==3) {
-    float head=length((p-vec3(0.,.503,.01))/vec3(1.109,.83,.868));
-    ao*=.63+.37*smoothstep(.96,1.15,head);
+  if(part!=1 && !eye){
+    float d=length((p-vec3(0.,.535,.029))/vec3(1.01,.799,.84));
+    ao*=.84+.16*smoothstep(.959,1.33,d);
   }
-  if(part==4 || part==5 || part==11){
-    float d=length((p-vec3(.0,-.736,-.091))/vec3(.75,.74,.62));
-    ao*=.57+.43*smoothstep(.92,1.48,d);
+  if(part==1 || part==0 || part==7 || part==6){
+    float band=length(vec2(length(p.xz+vec2(0.,.02))-.617,p.y+.251));
+    ao*=.86+.14*smoothstep(.124,.355,band);
   }
-  if(part==0||part==10){
-    float raised=p.x>0.?smoothstep(.0,.72,action.w):0.;
-    vec3 q=vec3(abs(p.x),p.yz)-vec3(.568,-.616,.488);
-    q.xy=turn(.702)*q.xy;q.yz=turn(.74)*q.yz;
-    float arm=length(q/vec3(.202,.483,.211));
-    ao*=mix(.61+.39*smoothstep(.92,1.51,arm),1.,raised);
-    if(part==0){
-      float d=length((p-vec3(0.,-.747,.66))/vec3(.478,.486,.211));
-      ao*=.57+.43*smoothstep(.9,1.68,d);
-    }
+  if(part==0||part==10||part==4||part==5){
+    vec3 q=vec3(abs(p.x),p.yz)-vec3(.398,-.783,.491);
+    q.xy=turn(.345)*q.xy;q.yz=turn(.533)*q.yz;
+    float arm=length(q/vec3(.231,.55,.233));
+    ao*=mix(.50+.50*smoothstep(.93,1.74,arm),1.,p.x>0.?raised:.77);
   }
-  if(eye)ao=1.;
+  if(part==4||part==5||part==6||part==7||part==11||part==10) {
+    float d=length((p-vec3(0.,-.808,-.065))/vec3(.702,.732,.635));
+    ao*=.862+.138*smoothstep(.92,1.37,d);
+  }
+  if(part==0||part==6||part==7||part==11){
+    vec3 q=vec3(abs(p.x),p.yz)-vec3(.635,-1.119,.337);
+    ao*=.833+.167*smoothstep(.345,.583,length(q));
+  }
+  if(part==7)ao*=1.-.43*(1.-raised)*(1.-smoothstep(.84,1.42,length((p-vec3(0.,-.79,-.065))/vec3(.73,.73,.67))));
+  p.y=max(p.y,-1.487);
   mat2 yaw=turn(-scene.x),pitch=turn(scene.y);
   p.xz=yaw*p.xz;n.xz=yaw*n.xz;
   p.yz=pitch*p.yz;n.yz=pitch*n.yz;
+  if(strand)ao*=.929+.276*uv.x;
   normal=n;point=p;color=dye*ao;
-  gl_Position=vec4(p.x*scene.z,(p.y-.025)*scene.w,-p.z*.23,1.-p.z/11.);
+  gl_Position=vec4(p.x*scene.z,(p.y-.035)*scene.w,-p.z*.23,1.-p.z/10.5);
 }`;
 const fragment=`#version 300 es
 precision highp float;
 in vec3 point,color,normal,local;
+in vec2 uv;
 flat in int material;
 out vec4 pixel;
 float grain(vec3 p) {
@@ -452,68 +646,95 @@ float grain(vec3 p) {
   return fract((p.x+p.y)*p.z);
 }
 float lobe(vec3 r,vec3 d,float k){return pow(max(0.,dot(r,normalize(d))),k);}
-float spot(vec3 r,vec3 d,float size,float blur){
-  return 1.-smoothstep(size-blur,size+blur,length(r-normalize(d)));
+float pane(vec2 at, vec2 size, float blur){
+  vec2 d=abs(at)-size;
+  return 1.-smoothstep(-blur,blur,max(d.x,d.y));
+}
+vec2 turnWindow(vec2 p){return mat2(.971,.239,-.239,.971)*p;}
+vec3 bead(vec3 n,vec3 v){
+  vec3 r=reflect(-v,n);
+  float ndv=clamp(dot(n,v),0.,1.);
+  float fresnel=.045+.955*pow(1.-ndv,4.2);
+  vec2 q=(local.xy-vec2(sign(local.x)*.413,.506))/.123;
+  float radius=length(q);
+  float streak=sin(atan(q.y,q.x)*59.+radius*9.)*.08;
+  float ring=smoothstep(.54,.797,radius)*(1.-smoothstep(.879,1.,radius));
+  vec3 iris=vec3(.49,.262,.109)*(1.+streak)*(.21+.79*smoothstep(.0,.8,-q.y));
+  vec3 c=vec3(.044,.027,.02)+iris*ring;
+  vec3 env=mix(vec3(.064,.045,.03),vec3(.58,.595,.64),smoothstep(-.11,.74,r.y));
+  env+=vec3(.35,.267,.193)*lobe(r,vec3(.35,-1.,.18),8.);
+  env+=vec3(.47,.48,.486)*lobe(r,vec3(-.57,.68,.421),8.);
+  // The reflected window has two mullions and a bright strip on the opposite wall.
+  vec2 xy=turnWindow(r.xy-vec2(-.463,.549));
+  float window=pane(xy,vec2(.258,.222),.029)*smoothstep(.11,.55,r.z);
+  window*=.57+.43*smoothstep(.008,.027,abs(xy.x+.04));
+  window*=.68+.32*smoothstep(.004,.023,abs(xy.y-.09));
+  c=mix(c,env,sqrt(fresnel)*.91);
+  c+=vec3(.97,1.,1.)*(window*.881+.31*lobe(r,vec3(-.56,.72,.75),21.));
+  c+=vec3(.98,.904,.75)*.684*lobe(r,vec3(.654,.392,.77),212.);
+  return c;
+}
+float stitch(vec2 yarn) {
+  vec2 f=fract(yarn)-.5;
+  float v=abs(f.x);
+  float gap=sin(3.1415926*fract(yarn.y-.99*v-.05*sin(f.y*6.28)));
+  float cut=pow(1.-gap,2.);
+  float piping=pow(clamp(1.-2.*v,0.,1.),4.);
+  float ridge=sin(6.28*v+.191);
+  float k=1.-smoothstep(.28,.87,max(fwidth(yarn).x,fwidth(yarn).y));
+  return mix(.935,.89+.228*ridge-.27*cut-.15*piping+.12*f.x,k);
 }
 void main(){
   if(material==8){
-    float coverage=point.z*max(0.,exp(-dot(point.xy,point.xy)*4.8)-.009);
-    pixel=vec4(coverage*color,coverage);
-    return;
+    float coverage=point.z*max(0.,exp(-dot(point.xy,point.xy)*4.65)-.009);
+    coverage*=1.-smoothstep(.861,1.,max(abs(uv.x),abs(uv.y)));
+    pixel=vec4(coverage*color,coverage);return;
   }
-  vec3 n=normalize(normal),v=normalize(vec3(0.,0.,11.)-point);
-  vec3 key=normalize(vec3(-.58,.83,.73));
-  vec3 pool=vec3(.60,.633,1.),pink=vec3(1.,.577,.774);
-  vec3 r=reflect(-v,n);
+  vec3 n=normalize(normal),v=normalize(vec3(0.,0.,10.5)-point);
   float nv=clamp(dot(n,v),0.,1.);
-  float rim=pow(1.-nv,2.5);
-  float top=clamp((dot(n,key)+.41)*.74,0.,1.);
+  vec3 key=normalize(vec3(-.694,.841,.69));
   vec3 c;
   if(material==1) {
-    // Deep brown glass, with an amber lower iris and two reflected softboxes.
-    vec2 xy=vec2(abs(local.x)-.475,local.y-.493)*6.32;
-    float iris=smoothstep(.42,.92,length(xy));
-    c=vec3(.045,.03,.063)+vec3(.35,.165,.113)*iris*smoothstep(.04,.82,-xy.y);
-    c+=vec3(.2,.192,.246)*smoothstep(.45,1.,r.y);
-    c+=pool*.16*lobe(r,vec3(1.,.38,.13),10.)+vec3(.156,.085,.18)*rim;
-    c+=vec3(.28,.252,.245)*lobe(r,vec3(-.69,.75,.415),15.);
-    c+=vec3(.95,.924,.942)*spot(r,vec3(-.58,.715,.753),.222,.022);
-    c+=vec3(.91,.959,1.)*spot(r,vec3(.125,.346,.87),.091,.022);
-    c+=vec3(.58,.374,.25)*lobe(r,vec3(.51,-.7,.3),45.);
-  } else if(material==6) {
-    c=color*(.43+.45*top)+.058*rim;
+    c=bead(n,v);
   } else {
     bool pile=material==5;
-    float fleck=grain(floor(local*391.));
-    float nap=grain(floor(local*vec3(164.,114.,164.)));
-    float cloth=((fleck-.5)*.084+(nap-.5)*.054)*(material==4?.26:1.);
-    // Large soft key, cool fill and a narrower warm rim along the right ear.
-    float fill=lobe(n,vec3(.868,.15,.33),2.);
-    float edgeL=lobe(n,vec3(-.83,.6,-.49),4.);
-    float edgeR=lobe(n,vec3(.885,.74,-.48),3.7);
-    float velvet=pow(1.-nv,1.65);
-    vec3 irradiance=vec3(.496,.465,.582)+top*vec3(.672,.658,.602)+fill*vec3(.053,.039,.073);
-    c=color*(irradiance+cloth);
-    c+=vec3(.034,.031,.044)*top*top;
-    float sheen=material==4?.42:1.;
-    c+=sheen*((.479*edgeL+.034*fill)*pool+edgeR*.482*pink);
-    c+=sheen*velvet*mix(pool,pink,n.x*.46+.5)*(.135+.148*top);
-    float vault=smoothstep(-1.54,-.68,point.y);
-    c+=vec3(.058,.045,.083)*max(0.,-n.y)*vault;
-    float d=length((local-vec3(0.,-.751,.767))*vec3(1.,1.03,1.45));
-    c+=vec3(.126,.062,.014)*(1.-smoothstep(.38,.872,d))*smoothstep(.40,.59,d);
-    if(material==2)c+=.077*lobe(r,key,11.);
-    if(material==3)c+=vec3(.048,.04,.019);
-    c*=.70+.30*smoothstep(-1.53,-1.09,local.y);
-    c+=pool*.118*lobe(n,vec3(-.67,1.,.15),6.5);
-    if(pile)c+=.009;
+    float flake=grain(floor(local*358.))-.5;
+    float nap=grain(floor(local*vec3(227.,111.,233.)))-.5;
+    float a=dot(n,key);
+    float sun=max(.0,(a+.354)*.747);
+    float bounce=max(0.,-n.y)*smoothstep(-1.592,-.854,local.y);
+    float window=max(.0,dot(n,normalize(vec3(.545,.565,-.695))));
+    float fill=max(.0,n.x*.55+n.z*.59+.19);
+    vec3 light=vec3(.179,.166,.157)+sun*vec3(.914,.898,.862)
+      +vec3(.194,.151,.112)*bounce+vec3(.127,.136,.149)*fill
+      +pow(window,3.)*vec3(1.08,.937,.796);
+    float occlusion=.43+.57*smoothstep(-1.52,-1.143,local.y);
+    float cloth=1.+flake*.091+nap*.081;
+    if(material==7 || material==10){
+      cloth*=stitch(uv*(material==7?vec2(74.,16.):vec2(15.,14.)));
+      if(material==7)cloth*=.938+.061*cos(uv.x*74.*6.2831853+3.14159);
+    } else if(material==11) {
+      cloth*=stitch(uv*vec2(19.,7.));
+    } else if(material==3) {
+      float stripe=local.x*144.;
+      cloth*=.9+.117*sin(stripe*6.28);
+    }
+    if(material==0)cloth*=.953;
+    vec3 velvet=(pile||material==0?vec3(.097,.088,.066):vec3(.044,.034,.025))
+      *pow(1.-nv,2.26)*(.26+sun+window);
+    c=color*sqrt(light)*cloth+velvet;
+    if(material==2)c+=vec3(.052,.039,.031)*sun;
+    if(material==7||material==10||material==11)c+=vec3(.044,.064,.07)*sun;
+    if(material==6)c*=.66;
+    if(material==3)c+=.114*lobe(reflect(-v,n),key,16.);
+    if(pile)c+=vec3(.021,.019,.015)*sun*uv.x;
+    c*=occlusion;
   }
-  // Roll off grazing highlights without clipping detail on the pale fabric.
-  vec3 over=max(c-.852,0.);
-  c=min(c,vec3(.852))+.148*(1.-exp(-over*7.45));
+  vec3 over=max(c-.882,0.);
+  c=min(c,vec3(.882))+.118*(1.-exp(-over*8.475));
   pixel=vec4(c,1.);
 }`;
-function renderer(gl,{points,indices,fibers}) {
+function renderer(gl,{points,indices,fibers,count,low}) {
   const prog=gl.createProgram();
   for(const [kind,src] of [[gl.VERTEX_SHADER,vertex],[gl.FRAGMENT_SHADER,fragment]]) {
     const shader=gl.createShader(kind);
@@ -525,34 +746,51 @@ function renderer(gl,{points,indices,fibers}) {
   gl.linkProgram(prog);
   if(!gl.getProgramParameter(prog,gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(prog));
   gl.useProgram(prog);
-  const scene=gl.getUniformLocation(prog,'scene'),action=gl.getUniformLocation(prog,'action'),blink=gl.getUniformLocation(prog,'blink');
+  const scene=gl.getUniformLocation(prog,'scene'),action=gl.getUniformLocation(prog,'action');
+  const blink=gl.getUniformLocation(prog,'blink');
   function buffer(type,data){
     gl.bindBuffer(type,gl.createBuffer());gl.bufferData(type,data,gl.STATIC_DRAW);
   }
-  function array(vertices) {
-    const vao=gl.createVertexArray();
-    gl.bindVertexArray(vao);
-    buffer(gl.ARRAY_BUFFER,vertices);
-    [3,3,3,2].forEach((count,i)=>{
-      gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,count,gl.FLOAT,false,44,i*12);
-    });
-    return vao;
-  }
-  const surface=array(points);
+  const surface=gl.createVertexArray();
+  gl.bindVertexArray(surface);
+  buffer(gl.ARRAY_BUFFER,points);
   buffer(gl.ELEMENT_ARRAY_BUFFER,indices);
-  const fur=array(fibers);
-  const count=indices.length,strands=fibers.length/11;
+  [3,3,3,2,2].forEach((size,i)=>{
+    gl.enableVertexAttribArray(i);
+    gl.vertexAttribPointer(i,size,gl.FLOAT,false,52,[0,12,24,36,44][i]);
+  });
+  const fur=gl.createVertexArray();
+  gl.bindVertexArray(fur);
+  buffer(gl.ARRAY_BUFFER,fibers);
+  const layout=[[3,gl.SHORT,true,0],[3,gl.BYTE,true,6],[3,gl.UNSIGNED_BYTE,true,11],
+    [2,gl.UNSIGNED_BYTE,false,9],[2,gl.UNSIGNED_BYTE,true,14]];
+  layout.forEach(([size,type,scaled,offset],i)=>{
+    gl.enableVertexAttribArray(i);
+    gl.vertexAttribPointer(i,size,type,scaled,16,offset);
+  });
+  const strands=fibers.length/32,shadowCount=indices.length-count-low;
   gl.enable(gl.DEPTH_TEST);
   gl.depthFunc(gl.LEQUAL);
   gl.enable(gl.BLEND);
   gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
-  return (x,y,pose,lids=0)=>{
-    const w=gl.canvas.width,h=gl.canvas.height,k=2*Math.min(w/4.255,h/3.85);
+  return (x,y,pose,lids=0,moving=false,light=false)=>{
+    const w=gl.canvas.width,h=gl.canvas.height,k=2*Math.min(w/4.09,h/3.75);
     gl.viewport(0,0,w,h);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
     gl.uniform4f(scene,x,y,k/w,k/h);
-    gl.uniform4fv(action,pose);gl.uniform1f(blink,lids);
-    gl.bindVertexArray(surface);gl.drawElements(gl.TRIANGLES,count,gl.UNSIGNED_SHORT,0);
-    gl.bindVertexArray(fur);gl.drawArrays(gl.LINES,0,strands);
+    gl.uniform4fv(action,pose);
+    gl.uniform1f(blink,lids);
+    gl.bindVertexArray(surface);
+    gl.enable(gl.BLEND);
+    gl.depthMask(false);
+    gl.drawElements(gl.TRIANGLES,shadowCount,gl.UNSIGNED_INT,4*(count+low));
+    gl.depthMask(true);
+    gl.disable(gl.BLEND);
+    gl.enable(gl.CULL_FACE);
+    gl.drawElements(gl.TRIANGLES,moving?low:count,gl.UNSIGNED_INT,moving?count*4:0);
+    gl.disable(gl.CULL_FACE);
+    const visible=moving?Math.floor(strands/(light?8:4)):strands;
+    gl.bindVertexArray(fur);
+    gl.drawArrays(gl.LINES,0,2*visible);
   };
 }
 
@@ -565,28 +803,6 @@ views.innerHTML=`
   <div class="zz-story" id="zai-story"></div>
   <div class="zz-scene" id="zai-model" hidden>
     <div class="zz-stage">
-      <svg class="zz-stars" viewBox="0 0 720 590" preserveAspectRatio="none" aria-hidden="true">
-        <defs><path id="zz-glint" d="M0 -18C1 -6 3 -2 13 0C3 2 1 6 0 18C-1 6 -3 2 -13 0C-3 -2 -1 -6 0 -18Z"/></defs>
-        <g fill="#ffdf9b">
-          <use href="#zz-glint" transform="translate(121 201) scale(.98)"/>
-          <use href="#zz-glint" transform="translate(599 126) scale(.68)"/>
-          <use href="#zz-glint" transform="translate(626 424) scale(.46)"/>
-        </g>
-        <g fill="#e3d9ff">
-          <use href="#zz-glint" transform="translate(104 172) scale(.4)"/>
-          <use href="#zz-glint" transform="translate(239 31) scale(.42)"/>
-          <use href="#zz-glint" transform="translate(647 272) scale(.81)"/>
-          <use href="#zz-glint" transform="translate(94 386) scale(.53)"/>
-        </g>
-        <g fill="#ecdbff" opacity=".68">
-          <circle cx="58" cy="265" r="2.2"/><circle cx="86" cy="83" r="1.3"/>
-          <circle cx="140" cy="117" r="2"/><circle cx="149" cy="282" r="1.6"/>
-          <circle cx="322" cy="61" r="1.4"/><circle cx="125" cy="456" r="1.9"/>
-          <circle cx="568" cy="207" r="1.4"/><circle cx="633" cy="82" r="1.85"/>
-          <circle cx="663" cy="232" r="1.9"/><circle cx="585" cy="281" r="2.2"/>
-          <circle cx="651" cy="365" r="1.4"/><circle cx="548" cy="482" r="1.45"/>
-        </g>
-      </svg>
       <canvas tabindex="0" role="group" aria-label="3D concept of the Super ZaiZai plush character" aria-describedby="toy-controls"></canvas>
       <span hidden id="toy-controls">Drag or use the arrow keys to turn the toy. Press Home to reset the view or Enter to wave.</span>
     </div>
@@ -608,9 +824,9 @@ const canvas=scene.querySelector('canvas'),stage=scene.querySelector('.zz-stage'
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const home=card.closest('.project')!==null;
 let gl,draw,drag,motion,frame=0,seen=false,visible=false,requested=home;
-const frontYaw=-.19,frontPitch=.092;
+const frontYaw=-.19,frontPitch=.135;
 const poster=story.querySelector('.zz-toy img').cloneNode();
-poster.alt='A dark purple, winged plush cat holding a yellow star';
+poster.alt='Cream and ginger plush kitten in a knitted scarf';
 poster.className='zz-poster';
 function finishLoading(){
   if(!poster.isConnected)return;
@@ -622,14 +838,21 @@ const clamp=a=>Math.max(-.55,Math.min(.55,a));
 function queue(){
   if(!frame && !scene.hidden && visible && draw && !document.hidden)frame=requestAnimationFrame(render);
 }
-function resize(){
+// Lower the render cost only when a device actually misses consecutive frames.
+// A resting toy always gets all of its fibres and the full pixel budget.
+let light=false,lastDraw=0,slow=0,hold=0;
+function sizeBuffer(){
   if(scene.hidden || !draw)return;
   const {width:w,height:h}=stage.getBoundingClientRect();
   if(!w || !h)return;
-  const ratio=Math.min(Math.max(devicePixelRatio,1.5),2.5,Math.sqrt(1070000/(w*h)));
+  const pixels=light ? 185000 : 1070000;
+  const ratio=Math.min(Math.max(devicePixelRatio,1.5),2.5,Math.sqrt(pixels/(w*h)));
   const W=Math.round(w*ratio),H=Math.round(h*ratio);
   if(canvas.width!==W)canvas.width=W;
   if(canvas.height!==H)canvas.height=H;
+}
+function resize(){
+  sizeBuffer();
   queue();
 }
 function faceForward(wave=false){
@@ -639,12 +862,14 @@ function faceForward(wave=false){
     yaw=frontYaw;pitch=frontPitch;
   }
   motion={from,tilt:pitch,start:performance.now(),wave};
+  clearTimeout(hold);
+  if(reduced.matches && wave)hold=setTimeout(queue,880);
   queue();
 }
 function render(now){
   frame=0;
   if(scene.hidden||!visible||!draw||document.hidden)return;
-  let tilt=0,ear=0,wing=0,paw=0,lids=0;
+  let tilt=0,ear=0,tail=0,paw=0,lids=0;
   if(motion){
     const t=Math.max(0,now-motion.start);
     const progress=reduced.matches?1:Math.min(1,t/495);
@@ -661,14 +886,23 @@ function render(now){
         const blink=Math.max(0,Math.min(1,(.128-abs(b-.575))/.063));
         lids=blink*blink*(3-2*blink);
         ear=.137*sin(b*PI*5)*s;
-        wing=.34*sin(b*PI*4)*s;
+        tail=.34*sin(b*PI*4)*s;
       }
       if(b===1)motion=null;
     }else if(progress===1)motion=null;
   }
-  draw(yaw,pitch,[tilt,ear,wing,paw],lids);
+  const moving=!!drag?.moved || !!motion && !reduced.matches;
+  if(moving && lastDraw && now-lastDraw>42 && now-lastDraw<380)slow++;
+  else slow=0;
+  lastDraw=moving?now:0;
+  const adapt=moving && (light || slow>=2);
+  if(light!==adapt){
+    light=adapt;
+    sizeBuffer();
+  }
+  draw(yaw,pitch,[tilt,ear,tail,paw],lids,moving,light);
   finishLoading();
-  if(motion)queue();
+  if(motion && !reduced.matches)queue();
 }
 function setMode(model){
   button.hidden=!model && !draw;
@@ -680,6 +914,7 @@ function setMode(model){
   scene.hidden=!model;
   card.setAttribute('aria-label',model?'Super ZaiZai · 3D concept model':originalLabel);
   if(model){
+    visible=inView();
     resize();
     if(draw && visible && !seen){
       seen=true;
@@ -714,10 +949,10 @@ canvas.addEventListener('pointermove',e=>{
 canvas.addEventListener('pointerup',e=>{
   if(!drag || e.pointerId!==drag.id)return;
   if(!drag.moved && Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<5)faceForward(true);
-  drag=null;
+  drag=null;queue();
 });
 for(const name of ['pointercancel','lostpointercapture'])canvas.addEventListener(name,e=>{
-  if(drag && drag.id===e.pointerId)drag=null;
+  if(drag && drag.id===e.pointerId){drag=null;queue();}
 });
 canvas.addEventListener('keydown',e=>{
   if(e.metaKey || e.ctrlKey || e.altKey)return;
@@ -734,14 +969,20 @@ canvas.addEventListener('keydown',e=>{
 });
 
 new ResizeObserver(resize).observe(stage);
-new IntersectionObserver(([entry])=>{
-  visible=entry.isIntersecting;
-  if(draw && visible && !scene.hidden) {
+function inView(pad=0){
+  const box=card.getBoundingClientRect();
+  return box.height>0 && box.top<innerHeight+pad && box.bottom>-pad;
+}
+function setVisible(next){
+  if(visible===next)return;
+  visible=next;
+  if(draw && visible && !scene.hidden){
     if(!seen && !reduced.matches)faceForward(true);
     seen=true;
     resize();
   }
-}).observe(card);
+}
+new IntersectionObserver(([entry])=>setVisible(entry.isIntersecting)).observe(card);
 document.addEventListener('visibilitychange',queue);
 reduced.addEventListener?.('change',()=>{motion=null;queue()});
 
@@ -752,7 +993,7 @@ function fallback(){
   finishLoading();
   const focused=scene.contains(document.activeElement)||button===document.activeElement;
   setMode(false);
-  if(focused)story.querySelector('.zz-node[aria-pressed="true"]').focus({preventScroll:true});
+  if(focused)(story.querySelector('.zz-node[aria-pressed="true"]')||story.querySelector('.zz-node')).focus({preventScroll:true});
 }
 canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();fallback()});
 canvas.addEventListener('webglcontextrestored',setup);
@@ -772,12 +1013,25 @@ async function setup(){
     if(id===generation)fallback();
   }
 }
-const nearby=new IntersectionObserver(([entry])=>{
-  if(!entry.isIntersecting)return;
+let started=false;
+function prepare(){
+  if(started)return;
+  started=true;
   nearby.disconnect();
   if('requestIdleCallback' in window)requestIdleCallback(setup,{timeout:550});
   else requestAnimationFrame(setup);
+}
+const nearby=new IntersectionObserver(([entry])=>{
+  if(entry.isIntersecting)prepare();
 },{rootMargin:'500px 0px'});
+// A jump to a fragment can complete between layout and the first observer delivery.
+function checkViewport(){
+  if(!started && inView(500))prepare();
+  setVisible(inView());
+}
+window.addEventListener('pageshow',checkViewport);
+document.addEventListener('scrollend',checkViewport);
+window.addEventListener('hashchange',checkViewport);
 // Keep the same pose and framing on screen while the worker prepares the fur.
 if(home && !story.contains(document.activeElement) && card.dataset.stage==='0'){
   scene.setAttribute('aria-busy','true');
@@ -785,4 +1039,5 @@ if(home && !story.contains(document.activeElement) && card.dataset.stage==='0'){
   setMode(true);
 }
 nearby.observe(card);
+checkViewport();
 })();

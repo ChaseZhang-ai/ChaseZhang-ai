@@ -1,62 +1,61 @@
-/* A local walkthrough of the three parts of Super ZaiZai. No service or microphone access. */
+/* All three links are bidirectional. The map is explanatory only. */
 (() => {
-  const copy = {
-      title: 'Super ZaiZai', brand: 'Conversational plush toy', label: 'Product diagram', parts: 'Explore the phone, the toy and the cloud model', next: 'Next', reset: 'Restart',
-      nodes: ['Phone', 'Smart toy', 'Cloud AI'],
-      lines: ['Role', 'Chat'],
-      steps: [
-        ['Choose a character', 'Pick a character in the WeChat Mini Program. The toy will speak and respond as that character.'],
-        ['Ask the toy a question', 'When you speak, the controller inside the toy sends your question to Qiandai, a language model in the cloud.'],
-        ['Hear the reply in character', 'Qiandai writes a reply in the character’s voice and sends it back to the toy. The toy reads it aloud.']
-      ]
-  };
   for (const root of document.querySelectorAll('[data-zai]')) {
-    let state = 0;
+    const parts = [
+      ['phone', 'Phone', 'WeChat Mini Program', 'Choose a character in the Mini Program. It exchanges data with both the toy and Qiandai, the cloud model.'],
+      ['toy', 'Smart toy', 'Embedded controller', 'The toy connects to your phone and Qiandai. It sends your question to the model and plays the reply aloud.'],
+      ['cloud', 'Cloud LLM', 'Qiandai', 'Qiandai exchanges data with the phone and the toy. It answers your question in the voice of your chosen character.']
+    ];
+    const links = [
+      ['phone toy', 24, 34.6, 37.1, 20.5],
+      ['toy cloud', 62.9, 20.5, 76, 34.6],
+      ['phone cloud', 27, 44, 70.5, 44]
+    ];
+    const art = {phone:'zai-phone.svg?v=studio1', toy:'zai-plush.webp?v=studio1', cloud:'zai-cloud.svg?v=studio1'};
+    const arrow = (a,b) => {
+      const len = Math.hypot(a,b);
+      return `<path d="M1.6 -1.52 0 0 1.6 1.52 M0 0H${len} m-1.6 -1.52 1.6 1.52 -1.6 1.52"/>`;
+    };
     root.innerHTML = `
       <div class="zz-head">
-        <div class="zz-brand"><img src="zai-mark.svg?v=en1" alt="" width="48" height="48"><div><b></b><span></span></div></div>
+        <div class="zz-brand"><img src="zai-mark.svg?v=en1" alt="" width="48" height="48"><div><b>Super ZaiZai</b><span>Two-way connections</span></div></div>
       </div>
-      <div class="zz-map" role="group">
-        ${['phone','toy','cloud'].map((id,i)=>`
-          <button type="button" class="zz-node zz-${id}" aria-controls="zai-caption">
-            <img alt="" src="${id==='toy'?'zai-plush.webp?v=moon1':'zai-'+id+'.svg?v=en1'}" width="320" height="320" loading="lazy">
-            ${id==='toy' ? '<svg class="zz-board" aria-hidden="true" viewBox="-2 -2 86 82" fill="none"><rect width="82" height="73" rx="13" y="4" fill="#3f3558"/><rect width="82" height="72" rx="12" stroke="#fdf8ff" stroke-width="3" fill="#263f59"/><path d="M10 15h9l6 8h40l6-7M10 54h6l8-7h28l12 10h7M10 32h62M10 38h62" fill="none" stroke="#72cbcb" stroke-width="2"/><path d="M27 10v48m7-48v48m7-48v48m7-48v48m7-48v48M15 23h54M15 29h54M15 35h54M15 41h54M15 47h54" stroke="#ffd893" stroke-width="2.4"/><rect x="20" y="15" width="42" height="41" rx="5" fill="#101523" stroke="#6e85ab" stroke-width="2"/><g transform="translate(28 22) scale(0.3611111111111111)" fill="none" stroke="#ebedff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 63V35a31 31 0 0 1 62 0v28q0 10-10 0-6 10-14 0-7 10-14 0-7 10-14 0-10 10-10 0Z"/><circle cx="36" cy="27" r="8.8" stroke="none" fill="#ebedff"/><path d="M24 40q12 10 24 0" stroke-width="5"/></g><g fill="#f4d7a2"><circle cx="10" cy="10" r="3"/><circle cx="10" cy="61" r="3"/><circle cx="72" cy="10" r="3"/><circle cx="72" cy="61" r="3"/></g></svg>' : ''}<span></span>
+      <div class="zz-map" role="group" aria-label="The phone, toy and cloud language model each communicate with both of the others. Select a component to explore its role.">
+        <svg class="zz-connections" viewBox="0 0 100 63" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          ${links.map(([pair,x,y,u,v])=>`<g data-pair="${pair}" transform="translate(${x} ${y}) rotate(${Math.atan2(v-y,u-x)*180/Math.PI})">${arrow(u-x,v-y)}</g>`).join('')}
+        </svg>
+        ${parts.map(([id,name])=>`
+          <button type="button" class="zz-node zz-${id}" aria-controls="zai-caption" aria-pressed="false">
+            <i class="zz-illustration">
+              <img alt="" src="${art[id]}" width="320" height="320" loading="lazy">
+              ${id==='phone' ? `<img class="zz-portrait" alt="" src="${art.toy}" width="648" height="648" loading="lazy">` : ''}
+            </i>
+            <span>${name}</span>
           </button>`).join('')}
-        <div class="zz-connect zz-left" aria-hidden="true"><span></span><i></i></div>
-        <div class="zz-connect zz-right" aria-hidden="true"><span></span><i></i></div>
       </div>
-      <div class="zz-caption">
-        <div class="zz-meter"><span class="zz-count"></span><div aria-hidden="true"><i></i><i></i><i></i></div></div>
-        <div class="zz-answer" id="zai-caption" aria-live="polite" aria-atomic="true">
-          ${copy.steps.map(([title,text])=>`<div><b>${title}</b><span>${text}</span></div>`).join('')}
+      <div class="zz-caption" id="zai-caption">
+        <div class="zz-answer" aria-live="polite" aria-atomic="true">
+          <div><b>All three communicate both ways</b><span>Select the phone, toy or cloud model to see how it works with the other two.</span></div>
+          ${parts.map(([id,name,label,copy])=>`<div aria-hidden="true"><b>${label}</b><span>${copy}</span></div>`).join('')}
         </div>
-        <button type="button" class="zz-next"><span></span> <svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true"><path d="M2 10h15M10 3l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
       </div>`;
-    const get = q => root.querySelector(q);
-    const set = (q, value) => { get(q).textContent = value; };
+    root.setAttribute('aria-label','Super ZaiZai · Two-way connections');
+    root.dataset.stage='0';
     const nodes = [...root.querySelectorAll('.zz-node')];
     const answers = [...root.querySelectorAll('.zz-answer > div')];
-    const meter = [...root.querySelectorAll('.zz-meter i')];
-    function render() {
-      const t = copy;
-      root.dataset.stage = state;
-      root.setAttribute('aria-label', t.title + ' · ' + t.label);
-      set('.zz-brand b', t.title);
-      set('.zz-brand span', t.brand);
-      set('.zz-left span', t.lines[0]);
-      set('.zz-right span', t.lines[1]);
-      get('.zz-map').setAttribute('aria-label', t.parts);
-      nodes.forEach((el, i) => {
-        el.querySelector('span').textContent = t.nodes[i];
-        el.setAttribute('aria-pressed', i === state);
-        meter[i].classList.toggle('on', i === state);
-        answers[i].setAttribute('aria-hidden', i !== state);
-      });
-      set('.zz-count', '0' + (state + 1) + ' / 03');
-      set('.zz-next span', state === 2 ? t.reset : t.next);
+    function select(step) {
+      root.dataset.stage=String(step);
+      nodes.forEach((node,i)=>node.setAttribute('aria-pressed',step===i+1));
+      answers.forEach((desc,i)=>desc.setAttribute('aria-hidden',step!==i));
+      for (const link of root.querySelectorAll('[data-pair]')) {
+        link.classList.toggle('active',step>0 && link.dataset.pair.split(' ').includes(parts[step-1][0]));
+      }
     }
-    nodes.forEach((el, i) => el.addEventListener('click', () => { state = i; render(); }));
-    get('.zz-next').addEventListener('click', () => { state = (state + 1) % 3; render(); });
-    render();
+    nodes.forEach((node,i)=>node.addEventListener('click',()=>{
+      select(node.getAttribute('aria-pressed')==='true' ? 0 : i+1);
+    }));
+    root.querySelector('.zz-map').addEventListener('keydown',e=>{
+      if(e.key==='Escape')select(0);
+    });
   }
 })();

@@ -8,14 +8,14 @@
 <link rel="stylesheet" href="style.css?v=scroll1">
 <link rel="stylesheet" href="diagrams.css?v=en1">
 <link rel="stylesheet" href="evidence.css?v=en1">
-<link rel="stylesheet" href="zai.css?v=moon2">
+<link rel="stylesheet" href="zai.css?v=studio1">
 <link rel="stylesheet" href="athletics.css?v=results2">
 <link rel="stylesheet" href="package.css?v=4">
 <script src="package.js?v=4" defer></script>
 <link rel="stylesheet" href="keydeck.css?v=1">
 <script src="keydeck.js?v=2" defer></script>
-<script src="zai.js?v=moon2" defer></script>
-<script src="plush.js?v=moon2" defer></script>
+<script src="zai.js?v=studio1" defer></script>
+<script src="plush.js?v=studio1" defer></script>
 <link rel="stylesheet" href="reader.css?v=scroll1">
 <link rel="stylesheet" href="papers.css?v=scroll1">
 <link rel="stylesheet" href="work.css?v=scroll1">
@@ -503,7 +503,7 @@
 <article id="toys" class="project">
 <div class="copy"><small>Co-founder &amp; CTO / Dec 2023–Jul 2024</small><h3>Super ZaiZai · A plush toy that talks back</h3>
 <div class="role">Beijing Jiegou Weilai Technology Co., Ltd.</div>
-<p>Choose a character in a WeChat Mini Program and talk to the toy. An embedded controller sends the question to Qiandai, a cloud language model. The toy speaks the reply in character.</p>
+<p>The phone, the plush toy and Qiandai, a cloud language model, each communicate with the other two. Choose a character in the WeChat Mini Program and ask the toy a question. It answers aloud in character.</p>
 <p>I led the integration of the controller, the cloud model and the Mini Program, and designed and launched the interactive characters.</p>
 <div class="stats funding"><div><b>20+</b>Characters launched</div><div><b>30,000</b>Mini Program users</div><div><a href="#iflytek"><b>RMB 1.5M</b>From iFLYTEK ↓</a></div></div>
 </div>
@@ -512,11 +512,11 @@
 <summary><span class="fold-action"><i class="sign" aria-hidden="true"></i><span class="more">Expand</span><span class="less">Collapse</span></span><span class="project-hint"><b>Super ZaiZai</b><span>Product design and iFLYTEK investment</span></span></summary>
 <div class="fold-body project-body"><div class="method">
 <h4>How the three parts work together</h4>
-<ol class="steps">
-<li><b>The phone selects a character</b><p>I built character selection into the WeChat Mini Program. Users can switch between characters without replacing the toy or its controller.</p></li>
-<li><b>The toy listens and speaks</b><p>I connected the embedded controller to the cloud service. The controller sends the question to the model and plays the answer through the toy.</p></li>
-<li><b>The cloud model replies in character</b><p>Qiandai, the cloud language model, combines the current question with the selected character. Running the model in the cloud keeps its computing and storage requirements off the toy.</p></li>
-</ol>
+<ul class="steps">
+<li><b>Phone</b><p>I built character selection into the WeChat Mini Program. It exchanges data with both the toy and the cloud model, so users can change characters on the same toy.</p></li>
+<li><b>Smart toy</b><p>The embedded controller communicates with the phone and Qiandai. It sends a spoken question to the model and plays the reply through the toy.</p></li>
+<li><b>Cloud language model</b><p>Qiandai communicates with both the phone and the toy. It uses the selected character and the question to generate a reply, keeping the model’s computing and storage needs off the toy.</p></li>
+</ul>
 </div>
 <div class="investment" id="iflytek" role="group" aria-label="Funding and investor background">
 <div><img src="iflytek.svg" width="168" height="33" alt="iFLYTEK">

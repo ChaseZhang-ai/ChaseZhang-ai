@@ -1,5 +1,33 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" fill="none" role="img">
-<title>Qiandai generates a reply in the cloud</title>
-<defs><linearGradient id="c" x2=".7" y2="1"><stop stop-color="#86cbff"/><stop offset="1" stop-color="#b664ec"/></linearGradient><linearGradient id="ice" x2=".7" y2="1"><stop stop-color="#fbffff"/><stop offset="1" stop-color="#c9e5ff"/></linearGradient><radialGradient id="glass" cx=".32" cy=".22" r=".81"><stop stop-color="#fff"/><stop offset=".5" stop-color="#bae5ff"/><stop offset="1" stop-color="#967bff"/></radialGradient><radialGradient id="pink" cx=".32" cy=".22" r=".81"><stop stop-color="#ffeeff"/><stop offset=".5" stop-color="#eba8fc"/><stop offset="1" stop-color="#ba6ae3"/></radialGradient><radialGradient id="orb" cx=".32" cy=".22" r=".81"><stop stop-color="#ffffff"/><stop offset=".5" stop-color="#e6e9ff"/><stop offset="1" stop-color="#aca5f5"/></radialGradient><radialGradient id="violet" cx=".32" cy=".22" r=".81"><stop stop-color="#ffffff"/><stop offset=".5" stop-color="#e8dbff"/><stop offset="1" stop-color="#c796fe"/></radialGradient><radialGradient id="shadow"><stop stop-color="#462367" stop-opacity=".34"/><stop offset="1" stop-color="#533982" stop-opacity="0"/></radialGradient></defs>
-<ellipse cx="165" cy="280" rx="140" ry="16" fill="url(#shadow)"/><path d="M73 246C4 246-1 142 66 136Q75 83 124 91C162 20 260 59 251 140C322 152 311 246 251 246Z" fill="url(#c)" stroke="#ffffff" stroke-width="4"/><circle cx="183" cy="126" r="66" fill="url(#glass)"/><ellipse cx="111" cy="140" rx="45" ry="47" fill="url(#glass)"/><ellipse cx="74" cy="188" rx="51" ry="51" fill="url(#glass)"/><circle cx="243" cy="189" r="51" fill="url(#pink)"/><ellipse cx="153" cy="186" rx="87" ry="54" fill="url(#violet)" opacity=".69"/><path d="M32 173Q42 149 66 146M139 91q32-34 74-12M256 153q21 4 27 24" stroke="white" stroke-width="5" stroke-linecap="round" opacity=".77"/><path d="M84 188L121 148L171 186L195 123L238 187M84 188L171 186L238 187M121 148L195 123" stroke="#fafbff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="84" cy="188" r="9" fill="#7550cc" stroke="#fff" stroke-width="4.5"/><circle cx="121" cy="148" r="10" fill="#7550cc" stroke="#fff" stroke-width="4.5"/><circle cx="171" cy="186" r="12" fill="#7550cc" stroke="#fff" stroke-width="4.5"/><circle cx="195" cy="123" r="10" fill="#7550cc" stroke="#fff" stroke-width="4.5"/><circle cx="238" cy="187" r="10" fill="#7550cc" stroke="#fff" stroke-width="4.5"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" width="320" height="320">
+  <defs>
+    <radialGradient id="shadow"><stop stop-color="#132e2a" stop-opacity=".32"/><stop offset="1" stop-color="#224141" stop-opacity="0"/></radialGradient>
+    <linearGradient id="rim" x2=".13" y2="1">
+      <stop stop-color="#c1e5dc"/><stop offset=".49" stop-color="#5a948a"/><stop offset=".84" stop-color="#184544"/><stop offset="1" stop-color="#0d302e"/>
+    </linearGradient>
+    <radialGradient id="mist" cx=".38" cy="0" r=".99">
+      <stop stop-color="#90c1b6"/><stop offset=".43" stop-color="#488d86"/><stop offset=".82" stop-color="#2a6963"/><stop offset=".96" stop-color="#164745"/><stop offset="1" stop-color="#225552"/>
+    </radialGradient>
+    <radialGradient id="glow" cx=".36" cy=".26" r=".72">
+      <stop stop-color="#f1fff4" stop-opacity=".42"/><stop offset="1" stop-color="#9ad7ce" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="pearl" cx=".33" cy=".22" r=".83">
+      <stop stop-color="#fffefa"/><stop offset=".7" stop-color="#f9f1d8"/><stop offset="1" stop-color="#b7b292"/>
+    </radialGradient>
+    <path id="cloud" d="M82 242a59 59 0 0 1-8-117 84 84 0 0 1 163-18 68 68 0 0 1-5 135Z"/>
+    <g id="graph">
+      <path d="M87 177l69-65 76 65-76 29-69-29h145M156 112v94" stroke="#fff9e7" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+      <g fill="url(#pearl)">
+        <circle cx="87" cy="177" r="13"/><circle cx="156" cy="112" r="13"/>
+        <circle cx="232" cy="177" r="13"/><circle cx="156" cy="206" r="11"/><circle cx="156" cy="177" r="17"/>
+      </g>
+    </g>
+  </defs>
+  <ellipse cx="162" cy="268" rx="148" ry="19" fill="url(#shadow)"/>
+  <use href="#cloud" transform="translate(3 8)" fill="url(#rim)"/>
+  <use href="#cloud" fill="url(#mist)" stroke="url(#rim)" stroke-width="3"/>
+  <ellipse cx="156" cy="138" rx="80" ry="72" fill="url(#glow)"/>
+  <ellipse cx="234" cy="172" rx="63" ry="62" fill="url(#glow)"/>
+  <ellipse cx="80" cy="182" rx="55" ry="54" fill="url(#glow)"/>
+  <path d="M36 168c7-20 25-34 47-35 8-53 67-85 117-51m43 35c17 3 32 13 39 27" fill="none" stroke="#e1fff8" stroke-linecap="round" stroke-width="5" opacity=".33"/>
+  <use href="#graph"/>
 </svg>
