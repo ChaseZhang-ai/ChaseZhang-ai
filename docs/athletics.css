@@ -13,31 +13,38 @@
 .race-copy{grid-area:results;container:meet / inline-size;display:flex;flex-direction:column;justify-content:space-between}
 .results{flex:1;display:grid;grid-template-rows:1fr 1fr;margin-top:clamp(14px,1.4vw,32px);line-height:1.4;font-variant-numeric:tabular-nums}
 .results>div{
-  display:grid;grid-template-columns:46% minmax(0,1fr);align-content:center;
-  padding:clamp(18px,3.6cqi,30px) 0;border-top:1px solid var(--rule)
+  display:grid;grid-template-columns:48% minmax(0,1fr);align-content:center;grid-template-rows:auto auto;
+  padding:clamp(16px,3.35cqi,30px) 0;border-top:1px solid var(--rule)
 }
-.results dt{color:var(--ink);font-size:clamp(14px,3.45cqi,27px);font-weight:700}
-.streak{font-size:clamp(13px,2.75cqi,21px);color:var(--muted)}
+.results dt{align-self:end;color:var(--ink);font-size:clamp(14px,3.45cqi,27px);font-weight:700}
+.streak{font-size:clamp(13px,2.83cqi,22px);color:var(--muted);line-height:1.48;padding-right:3.2cqi;text-wrap:pretty}
 .streak strong{display:block;color:var(--acid);font-size:clamp(19px,5.45cqi,44px);line-height:1.3;letter-spacing:-.03em;margin:.22em 0}
 .results>div+div strong{color:var(--iris)}
 .placings{
-  grid-column:2;grid-row:1/3;align-self:center;display:grid;gap:clamp(12px,2.7cqi,22px);
-  padding-left:5cqi;border-left:1px solid var(--rule)
+  grid-column:2;grid-row:1/3;align-self:center;display:grid;gap:clamp(11px,2.2cqi,18px);
+  padding-left:3.5cqi;border-left:1px solid var(--rule)
 }
-.race-result{display:flex;align-items:center;gap:1.65cqi;white-space:nowrap;color:#ffda72;font-size:clamp(13px,3.25cqi,25px);font-weight:700}
+.race-result{
+  display:grid;grid-template-columns:1fr auto;align-items:center;
+  gap:3px 1.5cqi;white-space:nowrap;font-weight:700;line-height:1.19;
+  font-size:clamp(13px,3cqi,24px);color:#ffda72
+}
 .race-result.bronze{color:#f5ac7c}
 .race-result b{color:var(--ink);font-size:clamp(15px,4.15cqi,34px);letter-spacing:-.02em}
-.medals{margin-left:auto;display:flex;align-items:center;gap:.8cqi}
+.podium{grid-column:1}
+.medals{grid-column:2;grid-row:1/3;display:flex;align-items:center;gap:.8cqi}
 .medals svg{display:block;width:clamp(17px,5.35cqi,46px);height:auto;aspect-ratio:4/5}
 @container meet (max-width:400px){
  .placings{padding-left:3cqi}
  .results dt{font-size:clamp(13px,4.4cqi,16px)}
- .streak strong{font-size:clamp(18px,6.15cqi,23px)}
- .medals svg{width:6cqi}
+ .streak strong{font-size:clamp(18px,5.85cqi,23px)}
+ .medals svg{width:5.45cqi}
 }
 @container meet (max-width:328px){
  .placings{padding-left:1.5cqi;border-left:none}
- .race-result{gap:1.35cqi}
+ .race-result{column-gap:1.3cqi}
+ .medals svg{width:5.4cqi}
+ .streak{padding-right:2cqi}
 }
 .race-copy p{font-size:clamp(16px,1.16vw,23px);line-height:1.6;text-wrap:pretty;margin:0;padding-top:clamp(14px,1.35vw,28px);border-top:1px solid var(--rule)}
 .race-strip{grid-area:strip;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--race-gap);margin-top:clamp(22px,2.16vw,44px)}
