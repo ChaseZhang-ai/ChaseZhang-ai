@@ -1,70 +1,122 @@
 const select = q => document.querySelector(q);
 const articles = [...document.querySelectorAll('article')];
-const entries = [...document.querySelectorAll('nav a')];
+const entries = [...document.querySelectorAll('#index nav a')];
 const mobile = matchMedia('(max-width:850px)');
-let active = 0;
-const menu=select('#index'),browse=select('#browse');
+const menu = select('#index'), browse = select('#browse'), main = select('main');
+const papers = document.body.classList.contains('papers');
+const pageTitle = document.title;
+const homeSections = {kernels:'kernels', eda:'internship', distillation:'research', zhulu:'zhulu', toys:'toys'};
+let active = -1;
+let previousHash;
+const isOpen = () => document.body.classList.contains('menu-open');
+
 function showMenu(open) {
-  menu.hidden=mobile.matches&&!open;
-  browse.setAttribute('aria-expanded',String(!menu.hidden));
-  browse.textContent=mobile.matches&&open?'收起目录 ↑':browse.dataset.label;
-}
-browse.dataset.label=browse.textContent;
-function read(index, focus) {
-  active=index;
-  showMenu(false);
-  const current=articles[index];
-  articles.forEach((article,i)=>{
-    article.hidden=i!==index;
-    if(i===index) entries[i].setAttribute('aria-current','page');
-    else entries[i].removeAttribute('aria-current');
-  });
-  select('#count').textContent=(index+1)+' / '+articles.length;
-  document.title=current.querySelector('h2').textContent+' · Chengzhu Zhang';
-  if(mobile.matches) {
-    if(focus) select('main').scrollIntoView();
-    else window.scrollTo(0,0);
-  } else {
-    window.scrollTo(0,0);
-    entries[index].scrollIntoView({block:'nearest'});
-  }
-  if(focus)current.focus({preventScroll:true});
-}
-function route(){
-  const i=articles.findIndex(a=>'#'+a.id===location.hash);
-  read(Math.max(i,0),i>=0);
-}
-function go(i){
-  const id='#'+articles[(i+articles.length)%articles.length].id;
-  if(location.hash!==id)history.pushState(null,'',id);
-  route();
-}
-entries.forEach((entry,i)=>entry.addEventListener('click',e=>{
-  if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
-  e.preventDefault();go(i);
-}));
-select('#prev').onclick=()=>go(active-1);
-select('#next').onclick=()=>go(active+1);
-select('#top').onclick=()=>read(active,true);
-browse.onclick=()=>{
-  if(menu.hidden){
-    showMenu(true);
-    window.scrollTo(0,0);
+  const modal = mobile.matches && open && active >= 0;
+  document.body.classList.toggle('menu-open', modal);
+  menu.hidden = active >= 0 && mobile.matches && !modal;
+  main.inert = modal;
+  browse.setAttribute('aria-expanded', String(modal));
+  if (modal) {
+    menu.setAttribute('role', 'dialog');
+    menu.setAttribute('aria-modal', 'true');
+    menu.setAttribute('aria-label', browse.textContent.trim());
     entries[active].focus({preventScroll:true});
     entries[active].scrollIntoView({block:'nearest'});
-  }else read(active,true);
+  } else {
+    menu.removeAttribute('role');
+    menu.removeAttribute('aria-modal');
+    menu.removeAttribute('aria-label');
+  }
+}
+function dismiss() {
+  showMenu(false);
+  browse.focus({preventScroll:true});
+}
+function beside(delta) {
+  return (active + delta + articles.length) % articles.length;
+}
+function linkButton(button, delta, label) {
+  const hint = document.createElement('span');
+  hint.textContent = label;
+  button.replaceChildren(hint, entries[beside(delta)].querySelector('b').textContent);
+}
+function route(restore = false) {
+  previousHash = location.hash;
+  active = articles.findIndex(article => '#' + article.id === location.hash);
+  const catalog = active < 0;
+  document.body.classList.toggle('collection', catalog);
+  showMenu(false);
+  articles.forEach((article, i) => {
+    article.hidden = i !== active;
+    if (i === active) entries[i].setAttribute('aria-current', 'page');
+    else entries[i].removeAttribute('aria-current');
+  });
+  document.title = catalog ? pageTitle : articles[active].querySelector('h2').textContent + ' · Chengzhu Zhang';
+  const origin = catalog ? './' : './#' + (papers ? 'publications' : homeSections[articles[active].id]);
+  select('.back').href = origin;
+  select('.mobile a').href = origin;
+  if (!catalog) {
+    select('#count').textContent = (active + 1) + ' / ' + articles.length;
+    linkButton(select('#prev'), -1, papers ? '← 上一篇' : '← 上一项');
+    linkButton(select('#next'), 1, papers ? '下一篇 →' : '下一项 →');
+    if (!mobile.matches) entries[active].scrollIntoView({block:'nearest'});
+  }
+  const destination = catalog ? menu : articles[active];
+  destination.focus({preventScroll:true});
+  window.scrollTo(0, restore ? (history.state?.readerY || 0) : 0);
+}
+function savePosition() {
+  if (previousHash === location.hash && history.state?.readerY !== window.scrollY) {
+    history.replaceState({...history.state, readerY:window.scrollY}, '');
+  }
+}
+function navigate(hash) {
+  if (location.hash !== hash) {
+    savePosition();
+    history.pushState(null, '', hash);
+  }
+  route();
+}
+document.addEventListener('click', event => {
+  const anchor = event.target.closest('a[href]');
+  if (anchor && !anchor.getAttribute('href').startsWith('#')) savePosition();
+  const link = event.target.closest('a[href^="#"]');
+  if (!link || event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button) return;
+  if (link.hash !== '#index' && !articles.some(article => link.hash === '#' + article.id)) return;
+  event.preventDefault();
+  navigate(link.hash);
+});
+select('#prev').onclick = () => navigate('#' + articles[beside(-1)].id);
+select('#next').onclick = () => navigate('#' + articles[beside(1)].id);
+select('#top').onclick = () => {
+  window.scrollTo(0, 0);
+  articles[active].focus({preventScroll:true});
 };
-document.addEventListener('keydown',e=>{
-  if(e.key==='Escape'&&mobile.matches&&!menu.hidden){
-    read(active,false);
-    browse.focus({preventScroll:true});
+browse.onclick = () => showMenu(true);
+select('#dismiss').onclick = dismiss;
+document.addEventListener('keydown', event => {
+  if (!isOpen()) return;
+  if (event.key === 'Escape') dismiss();
+  if (event.key === 'Tab') {
+    const stops = [...menu.querySelectorAll('button,a[href]')].filter(el=>el.offsetWidth);
+    const first = stops[0], last = stops.at(-1);
+    if (document.activeElement === (event.shiftKey ? first : last)) {
+      event.preventDefault();
+      (event.shiftKey ? last : first).focus();
+    }
   }
 });
-history.scrollRestoration='manual';
-window.addEventListener('popstate',route);
-window.addEventListener('hashchange',route);
-window.addEventListener('load',()=>{if(location.hash)requestAnimationFrame(route)});
-mobile.addEventListener('change',()=>read(active,true));
+history.scrollRestoration = 'manual';
+window.addEventListener('popstate', () => route(true));
+window.addEventListener('hashchange', () => { if (previousHash !== location.hash) route(); });
+mobile.addEventListener('change', () => {
+  showMenu(false);
+  if (!mobile.matches && active >= 0) {
+    const y = window.scrollY;
+    entries[active].scrollIntoView({block:'nearest'});
+    window.scrollTo(0,y);
+  }
+});
 // The labels, measurements and explanatory text live next to each figure.
 function makeChart(fig) {
   const {labels,values,unit,initial,hints,baseline,series}=fig.dataset;
@@ -116,4 +168,13 @@ function makeChart(fig) {
   buttons[Number(initial)||0].click();
 }
 document.querySelectorAll('figure[data-labels][data-values]').forEach(makeChart);
+const initialURL = location.href;
+const initialPosition = history.state?.readerY;
 route();
+// Restore after the charts and process illustrations have acquired their height.
+window.addEventListener('pageshow', event => {
+  if (!event.persisted && initialURL === location.href && initialPosition != null) {
+    window.scrollTo(0, initialPosition);
+  }
+  window.addEventListener('scrollend', savePosition);
+}, {once:true});

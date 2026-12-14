@@ -245,14 +245,14 @@ function player(host,key){
 }
 if(home){
  document.querySelectorAll('[data-project]').forEach(slot=>player(slot,slot.dataset.project));
- const sections=[...document.querySelectorAll('main section')], links=[...document.querySelectorAll('header nav a[href^="#"]')];
+ const sections=[...document.querySelectorAll('main section')], links=[...document.querySelectorAll('header nav a[href^="#"],header nav a[data-section]')];
  let current;
  function track(){
   const active=sections.findLast(el=>el.getBoundingClientRect().top<=innerHeight*.35)||sections[0];
   if(current===active)return;
   current=active;
   links.forEach(link=>{
-   const selected=link.hash==='#'+active.id;
+   const selected=link.hash==='#'+active.id || link.dataset.section===active.id;
    link.classList.toggle('current',selected);
    if(selected)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current');
   });

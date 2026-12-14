@@ -5,28 +5,31 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>项目详解 · Chengzhu Zhang</title>
 <meta name="description" content="GPU 算子实测、芯片自动验证、多教师模型训练，以及逐鹿 AI 和超级崽崽的产品与经营记录。">
-<link rel="stylesheet" href="reader.css?v=11">
+<link rel="stylesheet" href="reader.css?v=12">
 <link rel="stylesheet" href="diagrams.css?v=2">
 <link rel="stylesheet" href="evidence.css?v=3">
 <link rel="stylesheet" href="zai.css?v=1">
 <link rel="stylesheet" href="work.css?v=11">
 <script src="zai.js?v=1" defer></script>
+<link rel="stylesheet" href="directory.css?v=1">
 </head>
-<body>
-<aside id="index">
-<a class="back" href="./">← 返回主页</a>
+<body class="collection work">
+<aside id="index" tabindex="-1">
+<div class="directory-top"><a class="back" href="./">← 返回主页</a><a class="all" href="#index">全部项目</a><button type="button" id="dismiss" aria-label="关闭目录">关闭 ×</button></div>
+<div class="directory-heading">
 <h1>项目详解<span>.</span></h1>
+<div class="meta">GPU 优化、芯片验证、分布式训练与创业</div></div>
 <nav aria-label="选择项目">
-  <a href="#kernels"><small>01　GPU 性能工程</small><b>RSI-Kernel-Tune</b><p>优化大模型的注意力算子</p></a>
-  <a href="#eda"><small>02　Verda AI Lab</small><b>agentEDA</b><p>根据设计规格生成并验证芯片电路</p></a>
-  <a href="#distillation"><small>03　北京大学 PKU-DAIR</small><b>DynaMOPD</b><p>并行调度大模型的生成、评分与训练</p></a>
-  <a href="#zhulu"><small>04　联合创始人兼首席技术官</small><b>逐鹿 AI 营销</b><p>从选品到带货视频制作</p></a>
-  <a href="#toys"><small>05　联合创始人兼首席技术官</small><b>超级崽崽</b><p>用云端大模型让毛绒玩具开口说话</p></a>
+  <a href="#kernels"><small>01　GPU 性能工程</small><div class="entry"><b>RSI-Kernel-Tune</b><p>优化大模型的注意力算子</p><span class="synopsis">我为大模型的解码和预填充分别编写算子，在 GB300 上测量延迟。86 组负载全部通过精度校验。</span></div><div class="key-result"><strong>36.1% / 33.6%</strong><span>解码与预填充延迟降幅</span></div></a>
+  <a href="#eda"><small>02　Verda AI Lab</small><div class="entry"><b>agentEDA</b><p>根据设计规格生成并验证芯片电路</p><span class="synopsis">我独立开发了电路生成与验证工具，让智能体追溯每份仿真报告对应的电路版本和测试用例。</span></div><div class="key-result"><strong>7 nm</strong><span>团队芯片项目的工艺节点</span></div></a>
+  <a href="#distillation"><small>03　北京大学 PKU-DAIR</small><div class="entry"><b>DynaMOPD</b><p>并行调度大模型的生成、评分与训练</p><span class="synopsis">我参与开发多教师蒸馏系统。短回答先评分、算梯度，长回答继续生成，最后统一更新模型。</span></div><div class="key-result"><strong>分批训练</strong><span>每轮同步更新一次</span></div></a>
+  <a href="#zhulu"><small>04　联合创始人兼首席技术官</small><div class="entry"><b>逐鹿 AI 营销</b><p>从选品到带货视频制作</p><span class="synopsis">我把消费者评论分析、选品、文案生成和带货视频制作接进同一套系统，公司第 5 个月开始盈利。</span></div><div class="key-result"><strong>96%</strong><span>带货视频制作成本降幅</span></div></a>
+  <a href="#toys"><small>05　联合创始人兼首席技术官</small><div class="entry"><b>超级崽崽</b><p>用云端大模型让毛绒玩具开口说话</p><span class="synopsis">我负责把微信小程序、嵌入式硬件和云端大模型接在一起，让同一只毛绒玩具能扮演不同的角色。</span></div><div class="key-result"><strong>150 万元</strong><span>公司获科大讯飞投资</span></div></a>
 </nav>
 <div class="related"><a href="papers.html">论文 ↗</a><a href="https://github.com/ChaseZhang-ai?tab=repositories">全部仓库 ↗</a><a href="cv.html">简历 ↗</a></div>
 </aside>
 <main>
-<div class="mobile"><a href="./">← 主页</a><button id="browse" aria-expanded="false" aria-controls="index">☰　项目目录</button><span id="count"></span></div>
+<div class="mobile"><a href="./#systems">← 主页</a><button id="browse" aria-expanded="false" aria-controls="index">☰　项目目录</button><span id="count"></span></div>
 
 <article id="kernels" tabindex="-1">
 <header>
@@ -53,16 +56,17 @@
 <div class="work-row evidence-row">
 <div>
 <h3>GB300 实测延迟</h3>
-<p>每一行都是该组负载的几何平均延迟，数值越低越快。解码与预填充分别对照各自的基线。</p>
+<p>我在相同负载下配对测试。解码与 AKO4X 对比，预填充与直接启动的实现对比。表中是冷缓存下单次算子调用延迟的几何平均值，数值越低越快。</p>
 <table class="measure" aria-label="GB300 配对冷缓存实测，单位为微秒">
 <thead><tr><th>阶段</th><th>负载</th><th>基线</th><th>优化后</th></tr></thead>
 <tbody><tr><th>解码</th><td>48</td><td>25.02 μs</td><td>15.99 μs</td></tr>
 <tr><th>预填充</th><td>38</td><td>12.36 μs</td><td>8.21 μs</td></tr></tbody></table>
 </div>
 <div class="note"><b>B200 上的独立评测</b>
-<p>在 SOL-ExecBench v1.1 中，我为多头潜在注意力开发的分页因果预填充算子完成了全部 38 个负载的计时，单算子得分为 <strong>0.970082</strong>。评测记录对应算子 019、提交 107558。</p></div>
+<p>在 SOL-ExecBench v1.1 中，我为多头潜在注意力开发的分页因果预填充算子完成了全部 38 个负载的计时，单算子得分为 <strong>0.970082</strong>。对应算子 019、提交 107558。GB300 的两组数据衡量分页分组查询注意力，B200 的这项评测使用另一种注意力机制。</p></div>
 </div>
 <div class="links"><a href="https://github.com/ChaseZhang-ai/RSI-Kernel-Tune">源代码 ↗</a><a href="https://github.com/ChaseZhang-ai/RSI-Kernel-Tune/blob/main/flashinfer-bench/b200-scores/README.md">B200 评测记录 ↗</a><a href="https://github.com/ChaseZhang-ai/RSI-Kernel-Tune/blob/main/flashinfer-bench/rsi-preservation/operator-handoffs-2026-12-08.md">各算子实验档案 ↗</a></div>
+<a class="connections" href="papers.html#tensor">相关论文 · 在 Blackwell 上，张量计算与结果读取为什么会互相拖慢？ ↗</a>
 </article>
 <article id="eda" tabindex="-1" hidden>
 <header><small>02　Verda AI Lab · AI 实验室实习生<span><i>　/　</i>2026 年 9 月至今</span></small>
@@ -134,9 +138,11 @@
 <div><h3>为什么不能每批算完就更新？</h3><p>假设短回答已经完成，长回答才写到一半。如果这时改变学生模型的参数，先后生成的词就可能来自不同版本。把“计算梯度”和“应用梯度”分开，既能提前启动训练，又能保持本轮的采样策略一致。</p></div>
 <div><table class="measure" aria-label="两种训练调度的区别">
 <thead><tr><th>执行阶段</th><th>整批等待</th><th>DynaMOPD</th></tr></thead>
-<tbody><tr><th>教师评分</th><td>全部生成后</td><td>一批完成即开始</td></tr><tr><th>梯度计算</th><td>整批评分后</td><td>随评分分批累积</td></tr><tr><th>参数更新</th><td>轮末</td><td>轮末同步一次</td></tr></tbody></table></div>
+<tbody><tr><th>教师评分</th><td>全部生成后</td><td>一批完成即开始</td></tr><tr><th>梯度计算</th><td>整批评分后</td><td>随评分分批累积</td></tr><tr><th>参数更新</th><td>轮末</td><td>轮末同步一次</td></tr></tbody></table>
+<p>迁移请求本身也要花时间。长短回答的生成时间相差越大，提前评分省下的等待就越有可能抵消迁移开销。</p></div>
 </div>
 <div class="links"><a href="./#research">查看科研经历 ↗</a><a href="https://hsword.github.io/">导师主页 ↗</a></div>
+<a class="connections" href="papers.html#overlap">相关论文 · 计算和通信同时运行，实际能省下多少时间？ ↗</a>
 </article>
 <article id="zhulu" tabindex="-1" hidden>
 <header><small>04　联合创始人兼首席技术官<span><i>　/　</i>2025 年 5 月至 2026 年 5 月</span></small>
@@ -207,4 +213,4 @@
 </div>
 <div class="links"><a href="#zhulu">逐鹿 AI 的创业经历 ↗</a><a href="./#ventures">创业概览 ↗</a></div>
 </article>
-<footer><button id="prev">← 上一篇</button><button id="top">回到顶部 ↑</button><button id="next">下一篇 →</button></footer></main><script src="reader.js?v=12"></script><script src="diagrams.js?v=6"></script></body></html>
+<footer><button id="prev"></button><div class="reader-actions"><a href="#index">全部项目</a><button id="top">回到顶部 ↑</button></div><button id="next"></button></footer></main><script src="reader.js?v=13"></script><script src="diagrams.js?v=7"></script></body></html>

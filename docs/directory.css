@@ -1,0 +1,101 @@
+/* The same links form the full directory and the compact reader menu. */
+.directory-top{display:flex;align-items:center;gap:8px 18px;flex-wrap:wrap;justify-content:space-between}
+.directory-top .all,.directory-top button{color:var(--lav);font-size:clamp(14px,.86vw,18px)}
+.directory-top a:hover,.directory-top button:hover{color:var(--lime)}
+#dismiss,.synopsis,.key-result,.collection main,.collection .directory-top .all{display:none}
+#index:focus{outline:0}
+html:has(body.collection){background:var(--dark)}
+.collection{min-height:100vh;min-height:100svh;background:var(--dark);color:#fafaf6}
+.collection #index{
+ position:static;max-width:2050px;width:91vw;margin-inline:auto;height:auto;overflow:visible;
+ padding:clamp(22px,3.6vh,56px) 0 32px
+}
+.collection .directory-heading{display:flex;align-items:baseline;gap:8px 28px;flex-wrap:wrap;margin:clamp(14px,2.1vh,32px) 0 clamp(18px,2.7vh,46px)}
+.collection h1{font-size:clamp(42px,4.3vw,88px);margin:0}
+.collection .meta{font-size:clamp(16px,1.15vw,24px);line-height:1.6;text-wrap:balance}
+.collection nav{margin:0}
+.collection.papers nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(30px,4vw,90px)}
+.collection .branch h3{font-size:clamp(19px,1.45vw,32px);margin:0 0 .65em}
+.collection .branch:last-child h3{color:var(--lav)}
+.collection .branch:last-child small{color:#cbcbd2}
+.collection nav a{display:grid;align-items:center;gap:10px clamp(16px,2.2vw,48px);grid-template-columns:18% minmax(0,1fr) 19% auto;padding:clamp(18px,2.35vh,36px) 0}
+.collection nav a:after{content:'↗';font-size:clamp(24px,1.9vw,44px);line-height:1;color:var(--lav);font-weight:500}
+.collection nav a:hover:after,.collection nav a:focus-visible b,.collection nav a:hover .key-result strong{color:var(--lime)}
+.collection nav p{display:none}
+.collection nav small{font-size:clamp(14px,1.07vw,22px);text-wrap:balance}
+.collection nav b{font-size:clamp(23px,1.88vw,42px);letter-spacing:-.025em;margin:0}
+.collection .synopsis{display:block;color:#c4c4cf;font-size:clamp(16px,1.14vw,23px);line-height:1.63;margin-top:.36em;text-wrap:balance}
+.collection .key-result{display:grid;gap:4px;text-align:right}
+.collection .key-result strong{color:var(--lav);font-size:clamp(22px,1.9vw,41px);letter-spacing:-.035em;font-weight:700;line-height:1.2;font-variant-numeric:tabular-nums}
+.collection .key-result span{font-size:clamp(14px,1.01vw,21px);line-height:1.45;color:#c4c4cf;text-wrap:balance}
+.collection.papers nav a{grid-template-columns:minmax(0,1fr) minmax(0,38%);grid-template-areas:"tag arrow" "entry metric";gap:8px 20px;padding:clamp(15px,2.25vh,32px) 0}
+.collection.papers nav a:after{grid-area:arrow;justify-self:end;font-size:clamp(19px,1.45vw,29px)}
+.collection.papers .entry{grid-area:entry}
+.collection.papers .key-result{grid-area:metric}
+.collection.papers .key-result strong{font-size:clamp(21px,1.5vw,32px)}
+.collection.papers nav b{font-size:clamp(21px,1.47vw,32px);text-wrap:balance}
+.collection.papers .synopsis{font-size:clamp(15px,1.06vw,22px)}
+.collection.papers nav small{font-size:clamp(14px,.92vw,20px)}
+.collection.papers .branch:first-child small,.collection.papers .branch:first-child .key-result strong{color:var(--lime)}
+.collection .related{padding-top:20px;gap:8px 28px;font-size:clamp(15px,1vw,22px)}
+.connections{display:block;margin-top:1.4em;padding-block:.5em;color:var(--violet);font-size:clamp(16px,1.1vw,22px);font-weight:700;line-height:1.65;text-wrap:pretty}
+.connections:hover{text-decoration:underline;text-underline-offset:.23em}
+footer{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:18px}
+footer #next,footer #prev{text-align:left;border:0;border-radius:0;padding:4px 0;font-size:clamp(16px,1.22vw,24px);width:fit-content;max-width:100%;text-wrap:balance}
+footer #next{text-align:right;justify-self:end}
+footer #next:hover,footer #prev:hover{color:#563995;background:none;text-decoration:underline;text-underline-offset:.22em}
+footer button span{display:block;color:var(--violet);font-size:clamp(14px,.95vw,20px);font-weight:400;margin-bottom:5px}
+footer .reader-actions{display:flex;gap:12px;align-items:center;color:var(--violet);font-size:clamp(14px,.95vw,18px)}
+.reader-actions a{padding:9px 5px;font-weight:600}
+.reader-actions a:hover{text-decoration:underline}
+.reader-actions button{font-size:inherit}
+@media(min-width:851px){
+ article{scroll-margin-top:clamp(32px,3vw,75px)}
+}
+@media(min-width:1021px){
+ @supports(grid-template-rows:subgrid){
+  .collection.papers nav{grid-template-rows:auto repeat(3,auto);row-gap:0}
+  .collection.papers .branch{display:grid;grid-row:1/5;grid-template-rows:subgrid}
+  .collection.papers .branch:last-child{grid-column:2}
+ }
+}
+@media(min-width:1021px) and (max-width:1240px){
+ .collection.papers nav a{grid-template-columns:1fr auto;grid-template-areas:"tag arrow" "entry entry" "metric metric"}
+ .collection.papers .key-result{display:flex;gap:10px;align-items:baseline;text-align:left}
+}
+@media(max-width:1020px){
+ .collection.papers nav{grid-template-columns:1fr;gap:28px}
+ .collection.papers .branch:last-child{padding-top:16px;border-top:1px solid #3c3c42}
+ .collection.work nav a{grid-template-columns:1fr minmax(0,30%);grid-template-areas:"tag arrow" "entry metric"}
+ .collection.work nav a:after{grid-area:arrow;justify-self:end}
+ .collection.work .entry{grid-area:entry}
+ .collection.work .key-result{grid-area:metric}
+}
+@media(max-width:850px){
+ html:has(.menu-open){overflow:hidden}
+ article{scroll-margin-top:100px}
+ .menu-open #index{position:fixed;z-index:8;inset:0;height:100dvh;padding-top:0;overflow-y:auto;overscroll-behavior:contain}
+ .menu-open .directory-top{position:sticky;top:0;background:var(--dark);z-index:2;padding:12px 0;border-bottom:1px solid #3c3c42}
+ .menu-open .directory-top>*{padding-block:6px}
+ .menu-open .directory-top .all{margin-left:auto}
+ .menu-open #dismiss{display:block}
+ .menu-open nav a{scroll-margin-top:72px}
+}
+@media(max-width:700px){
+ .collection #index{width:90vw;padding-top:18px}
+ .collection .directory-heading{display:block;margin-top:14px}
+ .collection .meta{font-size:15px;margin-top:6px}
+ .collection.work nav a,.collection.papers nav a{grid-template-columns:1fr auto;grid-template-areas:"tag arrow" "entry entry" "metric metric";padding:18px 0;gap:7px}
+ .collection nav a:after{font-size:20px}
+ .collection .key-result{display:flex;align-items:baseline;gap:4px 12px;text-align:left;flex-wrap:wrap;margin-top:3px}
+ .collection .key-result strong,.collection.papers .key-result strong{font-size:20px}
+ .collection .key-result span{font-size:13px}
+ .collection .synopsis{font-size:15px}
+ .collection nav b,.collection.papers nav b{font-size:21px}
+ .collection .related{gap:6px 20px}
+}
+@container reader (max-width:730px){
+ footer{grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+ .reader-actions{grid-column:1/-1;grid-row:2;justify-content:space-between;border-top:1px solid var(--rule);padding-top:16px}
+ footer #prev,footer #next{font-size:15px}
+}
