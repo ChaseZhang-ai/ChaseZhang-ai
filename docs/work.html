@@ -1,8 +1,17 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>项目详解 · Chengzhu Zhang</title><meta name="description" content="科研、工程与创业实践">
-<link rel="stylesheet" href="reader.css?v=9"><link rel="stylesheet" href="work.css?v=9"><link rel="stylesheet" href="diagrams.css?v=2"></head><body>
+<link rel="stylesheet" href="reader.css?v=9"><link rel="stylesheet" href="work.css?v=9"><link rel="stylesheet" href="diagrams.css?v=2"><style>.notice-scan{display:block;width:min(100%,clamp(350px,34vw,580px));margin:auto;color:inherit;text-align:center;cursor:zoom-in}
+.notice-scan img{display:block;width:100%;height:auto;border:1px solid #ccc;border-radius:5px}
+.notice-scan span{display:block;font-size:clamp(14px,1vw,18px);margin:12px 0 0}
+.investment{background:#f3f7fa;color:#0d3552;border-radius:18px;padding:clamp(26px,3vw,64px);font-weight:700;font-size:clamp(19px,1.5vw,32px)}
+.investment img{display:block;width:48%;height:auto;max-width:320px;margin-bottom:1.6em}
+.investment div{border-top:1px solid #bfcfdb;padding-top:1.2em}
+.investment strong{display:block;font-size:clamp(64px,6.3vw,136px);letter-spacing:-.06em;line-height:1.18}
+.investment strong span{font-size:.32em;letter-spacing:0;white-space:nowrap}
+@media(max-width:900px){.investment,.notice-scan{margin:26px auto 0;max-width:540px}}
+.investment{margin:28px auto;max-width:580px}.investment strong{font-size:clamp(56px,6vw,88px)}</style></head><body>
 <aside id="index"><a class="back" href="./">← 返回主页</a><h1>项目详解<span>.</span></h1>
-<div class="meta">科研、工程与创业实践</div><nav aria-label="选择项目详解"><a href="#kernels"><small>01 / GPU 性能工程</small><b>RSI-Kernel-Tune</b><p>优化大模型读入提示词和生成回答时的注意力计算，分别测量两个阶段的延迟。</p></a><a href="#eda"><small>02 / Verda AI Lab</small><b>agentEDA</b><p>从芯片规格生成电路和测试代码，运行仿真，追踪每次测试覆盖的设计版本。</p></a><a href="#distillation"><small>03 / 北京大学 PKU-DAIR</small><b>DynaMOPD</b><p>让教师模型先给短回答评分，让学生模型边生成长回答边训练。</p></a><a href="#chip"><small>04 / 开源芯片设计</small><b>AME-Chip</b><p>设计语言模型解码芯片，用同一段程序检查电路设计与综合后的输出是否一致。</p></a><a href="#zhulu"><small>05 / 联合创始人兼首席技术官</small><b>逐鹿 AI 营销</b><p>帮助商家分析评论、选品、生成商品文案和制作虚拟主播带货视频。</p></a><a href="#toys"><small>06 / 首席技术官</small><b>对话式毛绒玩具</b><p>把嵌入式硬件、云端模型和微信小程序接入同一产品。</p></a></nav>
+<div class="meta">科研、工程与创业实践</div><nav aria-label="选择项目详解"><a href="#kernels"><small>01 / GPU 性能工程</small><b>RSI-Kernel-Tune</b><p>优化大模型读入提示词和生成回答时的注意力计算，分别测量两个阶段的延迟。</p></a><a href="#eda"><small>02 / Verda AI Lab</small><b>agentEDA</b><p>从芯片规格生成电路和测试代码，运行仿真，追踪每次测试覆盖的设计版本。</p></a><a href="#distillation"><small>03 / 北京大学 PKU-DAIR</small><b>DynaMOPD</b><p>让教师模型先给短回答评分，让学生模型边生成长回答边训练。</p></a><a href="#chip"><small>04 / 开源芯片设计</small><b>AME-Chip</b><p>设计语言模型解码芯片，用同一段程序检查电路设计与综合后的输出是否一致。</p></a><a href="#zhulu"><small>05 / 联合创始人兼首席技术官</small><b>逐鹿 AI 营销</b><p>帮助商家分析评论、选品、生成商品文案和制作虚拟主播带货视频。</p></a><a href="#toys"><small>06 / 联合创始人兼首席技术官</small><b>对话式毛绒玩具</b><p>把嵌入式硬件、云端模型和微信小程序接入同一产品。</p></a></nav>
 <a class="back" href="papers.html">阅读论文 ↗</a><br><a class="back" href="https://github.com/ChaseZhang-ai?tab=repositories">全部仓库 ↗</a>　<a class="back" href="cv.html">简历 ↗</a></aside>
 <main><div class="mobile"><button id="browse">☰　项目详解目录</button><span id="count"></span></div><article id="kernels" tabindex="-1"><small>01 / NVIDIA Blackwell · Triton · FlashInfer-Bench</small>
 <h2>RSI-Kernel-Tune 如何加快大模型读取提示词和生成回答</h2>
@@ -58,10 +67,10 @@
 <ol class="steps"><li><b>把评论变成选品依据</b><p>我用开源语言模型实时处理市场趋势和消费者评论，让商家在选择商品时能同时参考市场变化和实际用户反馈。</p></li>
 <li><b>把选品结果转成可分发的商品内容</b><p>我将商品文案生成和内容分发接入同一工作流程，让商家从分析结果继续完成商品上架所需的内容制作。</p></li>
 <li><b>把视频生产纳入同一套系统</b><p>我将图像生成、视频生成与虚拟主播整合到带货视频制作中。96% 的成本降幅对应这一制作环节。</p></li></ol>
-<div class="note"><b>湖南股权交易所 · 股权代码 310045HN</b><p>2025 年 6 月 4 日，湖南股权交易所审核同意逐鹿 AI 母公司长沙望城区竹昕岳科技有限公司进入大学生创新创业专板展示。</p><p>文件依据：《入板通知书》，湖南股交所大创板〔2025〕40 号。</p></div></article><article id="toys" tabindex="-1" hidden><small>06 / Beijing Jiegou Weilai Technology Co., Ltd. · 首席技术官 · 2023 年 12 月至 2024 年 7 月</small>
+<div class="note"><b>湖南股权交易所 · 股权代码 310045HN</b><p>2025 年 6 月 4 日，湖南股权交易所审核同意逐鹿 AI 母公司长沙望城区竹昕岳科技有限公司进入大学生创新创业专板展示。</p><p>文件依据：《入板通知书》，湖南股交所大创板〔2025〕40 号。</p></div><a class="notice-scan" href="hunan-notice.jpg" target="_blank" rel="noopener"><img src="hunan-notice.jpg" width="1330" height="1669" loading="lazy" alt="湖南股权交易所发给长沙望城区竹昕岳科技有限公司的入板通知书，股权代码 310045HN"><span>《入板通知书》原件扫描图　放大查看 ↗</span></a></article><article id="toys" tabindex="-1" hidden><small>06 / Beijing Jiegou Weilai Technology Co., Ltd. · 联合创始人兼首席技术官 · 2023 年 12 月至 2024 年 7 月</small>
 <h2>把云端语言模型做进可对话的毛绒玩具</h2>
 <p class="lead">我主导嵌入式控制器、云端语言模型和微信小程序的系统集成，设计并上线了 20 多个交互角色。配套小程序累计触达 3 万名用户，公司获得科大讯飞 150 万元投资。</p>
-<h3>一个角色，三个运行环境</h3>
+<div class="investment"><img src="iflytek.svg" width="168" height="33" alt="iFLYTEK"><div>公司获科大讯飞投资</div><strong>150 <span>万元人民币</span></strong></div><h3>一个角色，三个运行环境</h3>
 <ol class="steps"><li><b>设备端：把交互带到实物上</b><p>玩具中的嵌入式控制器承担设备侧交互。我的工作包括将这部分硬件能力与云端对话系统衔接，使角色能够通过实体玩具与用户互动。</p></li>
 <li><b>云端：把语言能力接到设备上</b><p>语言模型运行在云端，设备控制器运行在玩具内。集成的关键是让一次对话能够跨越这两个运行环境，从设备发起，再把模型响应带回实体交互。</p></li>
 <li><b>应用端：让角色进入用户手中</b><p>微信小程序提供配套软件入口。我同时负责角色设计与上线，把同一套软硬件能力用于 20 多个不同角色。3 万人指小程序用户规模。</p></li></ol>

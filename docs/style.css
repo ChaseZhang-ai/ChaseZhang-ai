@@ -222,3 +222,24 @@ main section article h3{text-wrap:balance;overflow-wrap:anywhere}
  .project-visual .vizdesc{font-size:21px}
 }
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}}
+
+.milestones{margin-top:clamp(24px,2.2vw,48px);border-top:1px solid var(--rule)}
+.milestones a{display:flex;align-items:baseline;justify-content:space-between;gap:6px 15px;flex-wrap:wrap;padding:.85em 0;border-bottom:1px solid var(--rule);font-size:clamp(15px,1.12vw,23px)}
+.milestones span{color:var(--muted)}
+.milestones b{color:var(--iris)}
+.milestones a:hover b{color:var(--acid)}
+.admission{border-left:4px solid var(--acid);padding-left:1.2em;margin:1.6em 0}
+.admission b{color:var(--acid);font-size:clamp(19px,1.5vw,32px)}
+#zhulu .admission p{font-size:clamp(16px,1.12vw,23px);margin:8px 0}
+.admission strong{font:700 clamp(16px,1.12vw,22px) Consolas,monospace;letter-spacing:.02em}
+.distinction{margin-top:16px;font-weight:700;font-size:clamp(16px,1.22vw,24px);color:var(--acid)}
+@media(max-width:900px){#toys{display:flex;flex-direction:column;align-items:stretch}#toys .investment{width:100%}}
+.notice-scan{display:block;width:min(100%,clamp(350px,34vw,580px));margin:auto;color:inherit;text-align:center;cursor:zoom-in}
+.notice-scan img{display:block;width:100%;height:auto;border:1px solid #ccc;border-radius:5px}
+.notice-scan span{display:block;font-size:clamp(14px,1vw,18px);margin:12px 0 0}
+.investment{background:#f3f7fa;color:#0d3552;border-radius:18px;padding:clamp(26px,3vw,64px);font-weight:700;font-size:clamp(19px,1.5vw,32px)}
+.investment img{display:block;width:48%;height:auto;max-width:320px;margin-bottom:1.6em}
+.investment div{border-top:1px solid #bfcfdb;padding-top:1.2em}
+.investment strong{display:block;font-size:clamp(64px,6.3vw,136px);letter-spacing:-.06em;line-height:1.18}
+.investment strong span{font-size:.32em;letter-spacing:0;white-space:nowrap}
+@media(max-width:900px){.investment,.notice-scan{margin:26px auto 0;max-width:540px}}

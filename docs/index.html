@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Chengzhu Zhang — GPU 架构与人工智能系统</title>
 <meta name="description" content="Chengzhu Zhang 的研究主页，涵盖 GPU 微架构、大模型推理机制、持续强化学习与创业经历。">
-<link rel="stylesheet" href="style.css?v=11">
+<link rel="stylesheet" href="style.css?v=12">
 <script>
 if(['#papers','#translation','#tensor','#overlap','#readout','#optimizer','#isothermal'].includes(location.hash))
  location.replace('papers.html'+(location.hash==='#papers'?'':location.hash));
@@ -21,7 +21,7 @@ if(['#papers','#translation','#tensor','#overlap','#readout','#optimizer','#isot
 <h1>Chengzhu<br>Zhang<span>.</span></h1>
 <p>我研究 GPU 在运行大模型时为什么会等待数据，也研究模型在学习新任务时如何保留已有能力。</p>
 <div class="actions"><a class="primary" href="#experience">科研与实习 ↓</a><a href="work.html">项目详解 ↗</a><a href="cv.html">中文简历 ↗</a></div>
-<a class="venture-link" href="#ventures"><span>创业经历</span><b>从能对话的毛绒玩具到为商家制作带货视频 ↘</b></a>
+<div class="milestones"><a href="#zhulu"><span>逐鹿 AI 营销</span><b>母公司获湖南股权交易所入板批准 ↘</b></a><a href="#toys"><span>对话式毛绒玩具</span><b>公司获科大讯飞 150 万元投资 ↘</b></a></div>
 </div>
 <aside class="reading" aria-label="论文精读">
 <div class="readhead"><b>论文精读</b><span>2026 · 第一作者手稿</span></div>
@@ -34,12 +34,12 @@ if(['#papers','#translation','#tensor','#overlap','#readout','#optimizer','#isot
 </aside></section>
 <section id="experience"><div class="wrap"><h2>科研与实习</h2>
 <article id="internship" class="project"><div class="copy"><small>产业实习　/　2026 年 9 月至今</small><h3>agentEDA · 自动生成和验证芯片设计</h3>
-<div class="role">Verda AI Lab · AI 实验室实习生</div>
+<div class="role">Verda AI Lab · AI 实验室实习生</div><div class="distinction">独立开发 · 用于团队的 7 nm 芯片项目</div>
 <p>芯片设计改了一次，之前通过的测试还算数吗？在 Verda 的 <b>7 nm 芯片项目</b>中，我独立开发了 agentEDA，让 AI 智能体能根据架构规格编写电路代码、生成配套测试，并查明每次测试验证了哪一版设计。</p>
 <p>我编写了 SystemVerilog 代码生成器，接入 Cadence Xcelium 做编译、仿真和波形分析。每次运行都同时记录电路和测试代码。即使只新增了一个测试用例，下一次接手的智能体也能识别出旧结果没有覆盖它。</p>
 <a class="case" href="work.html#eda">查看从架构规格到 RTL 验证的完整流程 ↗</a></div><div class="project-visual" data-project="eda"></div></article>
 <article id="research" class="project"><div class="copy"><small>学术研究　/　2026 年 9 月至今</small>
-<h3>DynaMOPD · 让多个教师模型并行指导训练</h3><div class="role">北京大学 PKU-DAIR 实验室 · <a href="https://hsword.github.io/">Xupeng Miao 老师课题组 ↗</a></div>
+<h3>DynaMOPD · 让多个教师模型并行指导训练</h3><div class="role">北京大学 PKU-DAIR 实验室 · <a href="https://hsword.github.io/">Xupeng Miao 老师课题组 ↗</a></div><div class="distinction">共同开发 · 在多组 GPU 上并行生成、评分和训练</div>
 <p>学生模型同时回答一批问题时，有的只需写几行，有的需要长篇推理。我参与开发的多教师蒸馏系统让教师模型先给已完成的回答打分，学生模型随即利用这些评分计算梯度，无需等最长的回答写完。</p>
 <p>系统把还在生成的请求集中到部分 GPU，腾出整组设备做评分和训练。SGLang 负责生成，FSDP2 负责累积梯度，等整轮结束才统一更新参数。这样，同一批回答始终来自同一版学生模型。</p>
 <a class="case" href="work.html#distillation">查看一轮蒸馏任务如何调度 ↗</a></div><div class="project-visual" data-project="distillation"></div></article></div></section>
@@ -58,19 +58,18 @@ if(['#papers','#translation','#tensor','#overlap','#readout','#optimizer','#isot
 </div></section>
 <section id="ventures"><div class="wrap"><h2>创业经历</h2>
 <article id="zhulu" class="project"><div class="copy"><small>联合创始人兼首席技术官　/　2025 年 5 月至 2026 年 5 月</small><h3>逐鹿 AI · 为商家选品、写文案、制作带货视频</h3>
+<div class="admission"><b>湖南股权交易所 · 大学生创新创业专板</b><p>2025 年 6 月 4 日，逐鹿 AI 的母公司长沙望城区竹昕岳科技有限公司（简称“竹昕岳”）获准入板展示。</p><strong>股权代码　310045HN</strong></div>
 <p>商家可以用逐鹿分析消费者评论和市场趋势，决定推广哪些商品。选定商品后，系统生成商品文案，再把图片、视频和虚拟主播组合成带货短片，供商家分发。</p>
 <p>我负责把开源语言模型的评论分析、选品、内容生成和分发接入同一套系统。采用这套流程后，<b>带货视频制作成本降低了 96%</b>。</p>
 <div class="stats"><div><b>超 100 万元</b>年营收</div><div><b>第 5 个月</b>实现盈利</div><div><b>超 10 家</b>企业客户</div></div>
-<div class="recognition"><small>2025 年 6 月 4 日　/　入板获批</small><h4>湖南股权交易所</h4>
-<p>逐鹿 AI 母公司长沙望城区竹昕岳科技有限公司获准进入<b>大学生创新创业专板</b>展示。</p>
-<div class="proof">股权代码 <b>310045HN</b><span>湖南股交所大创板〔2025〕40 号</span></div></div>
-<a class="case" href="work.html#zhulu">查看产品流程与商业里程碑 ↗</a></div><div class="project-visual" data-project="zhulu"></div></article>
-<article id="toys" class="project"><div class="copy"><small>首席技术官　/　2023 年 12 月至 2024 年 7 月</small><h3>让毛绒玩具能和用户对话</h3>
+
+<a class="case" href="work.html#zhulu">查看视频制作流程演示 ↗</a></div><a class="notice-scan" href="hunan-notice.jpg" target="_blank" rel="noopener"><img src="hunan-notice.jpg" width="1330" height="1669" loading="lazy" alt="湖南股权交易所发给长沙望城区竹昕岳科技有限公司的入板通知书，股权代码 310045HN"><span>《入板通知书》原件扫描图　放大查看 ↗</span></a></article>
+<article id="toys" class="project"><div class="copy"><small>联合创始人兼首席技术官　/　2023 年 12 月至 2024 年 7 月</small><h3>对话式毛绒玩具 · 让角色开口回答问题</h3>
 <div class="role">Beijing Jiegou Weilai Technology Co., Ltd.</div>
 <p>用户和玩具说话时，玩具内的控制器负责与用户互动，云端语言模型生成回复，再由玩具把回答传达给用户。微信小程序提供配套的角色互动入口。</p>
-<p>我主导了硬件、云端服务和小程序的集成，在同一套系统上设计并上线了 <b>20 多个交互角色</b>。</p>
-<div class="stats funding"><div><b>150 万元</b>公司获科大讯飞投资</div><div><b>3 万人</b>微信小程序用户</div></div>
-<a class="case" href="work.html#toys">查看软硬件协作方式 ↗</a></div><div class="project-visual" data-project="toys"></div></article></div></section>
+<p>我主导了嵌入式控制器、云端服务和小程序的集成，并负责设计和上线不同角色。</p>
+<div class="stats funding"><div><b>20 多个</b>已上线交互角色</div><div><b>3 万人</b>微信小程序用户</div></div>
+<a class="case" href="work.html#toys">查看玩具与云端的交互演示 ↗</a></div><div class="investment"><img src="iflytek.svg" width="168" height="33" alt="iFLYTEK"><div>公司获科大讯飞投资</div><strong>150 <span>万元人民币</span></strong></div></article></div></section>
 <section id="about"><div class="wrap"><h2>关于我</h2>
 <small>从产品工程到体系结构</small>
 <p>本科期间，我主修会计学、辅修经济学，先后在两家 AI 创业公司担任首席技术官。现在我从两个尺度研究计算效率。在分布式训练中，我关注如何减少 GPU 等待。在芯片内部，我研究多个任务同时争用存储和互连资源时，性能会怎样变化。</p>

@@ -6,7 +6,7 @@
 
 <a href="https://chasezhang-ai.github.io/ChaseZhang-ai/#experience"><img width="100%" src="panels/experience.svg?v=zh1" alt="科研与实习 · Verda AI Lab  /  北京大学 PKU-DAIR"></a>
 
-<a href="https://chasezhang-ai.github.io/ChaseZhang-ai/#ventures"><img width="100%" src="panels/startups.svg?v=zh1" alt="创业经历 · 湖南股交所入板获批  /  科大讯飞投资"></a>
+<a href="https://chasezhang-ai.github.io/ChaseZhang-ai/#ventures"><img width="100%" src="panels/startups.svg?v=zh2" alt="创业经历 · 逐鹿 AI 母公司获批入板展示 / 对话式玩具公司获科大讯飞投资 150 万元"></a>
 
 <a href="https://chasezhang-ai.github.io/ChaseZhang-ai/work.html"><img width="100%" src="panels/projects.svg?v=zh1" alt="项目详解 · GPU 算子  /  芯片设计  /  分布式训练"></a>
 
