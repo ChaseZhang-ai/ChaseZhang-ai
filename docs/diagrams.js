@@ -273,45 +273,21 @@ function player(host,key){
  return set
 }
 if(home){
-
- const index=[['home','kernels'],['internship','eda'],['research','distillation'],['kernels','kernels'],['chip','chip'],['zhulu','zhulu'],['toys','toys'],['about','translation']];
- const anchors=index.map(([id])=>document.getElementById(id));
- const dock=document.createElement('div');dock.className='dock';document.body.append(dock);
- const change=player(dock,'kernels');
- const fit=()=>{
-  const box=dock.firstElementChild;
-  box.style.transform='none';
-  const height=box.offsetHeight;
-  if(height)box.style.transform='scale('+Math.max(.1,Math.min(1,(innerHeight-102)/height))+')';
- };
- new ResizeObserver(fit).observe(dock);
- window.addEventListener('resize',fit);
- let active=-1;
+ document.querySelectorAll('[data-project]').forEach(slot=>player(slot,slot.dataset.project));
+ const sections=[...document.querySelectorAll('main section')], links=[...document.querySelectorAll('header nav a[href^="#"]')];
+ let current;
  function track(){
-  const i=Math.max(0,anchors.findLastIndex(el=>el.getBoundingClientRect().top<=innerHeight*.44));
-  if(i===active)return;
-  active=i;change(index[i][1]);
-  const section=anchors[i].closest('section');
-  document.body.dataset.part=section.id;
-  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('current',a.hash==='#'+section.id));
-  dock.dataset.anchor=index[i][0];
- }
- function layout(){
-  if(narrow.matches&&players.length===1){
-   anchors.forEach((anchor,j)=>{
-    if(j===7)return;
-    const slot=document.createElement('div');slot.className='inline-viz';
-    if(!j)anchor.querySelector('.wrap').append(slot);
-    else (anchor.querySelector('.case,.actions')||anchor.lastElementChild).before(slot);
-    player(slot,index[j][1])
-   })
-  }
-  active=-1;track()
+  const active=sections.findLast(el=>el.getBoundingClientRect().top<=innerHeight*.35)||sections[0];
+  if(current===active)return;
+  current=active;
+  links.forEach(link=>{
+   const selected=link.hash==='#'+active.id;
+   link.classList.toggle('current',selected);
+   if(selected)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current');
+  });
  }
  window.addEventListener('scroll',track,{passive:true});
- window.addEventListener('resize',track);
- narrow.addEventListener('change',layout);
- window.addEventListener('load',track);layout();
+ window.addEventListener('resize',track);track();
 }else{
  document.querySelectorAll('article').forEach(a=>{
   if(!entries[a.id])return;

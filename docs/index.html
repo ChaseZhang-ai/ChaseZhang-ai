@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Chengzhu Zhang — GPU 架构与人工智能系统</title>
 <meta name="description" content="Chengzhu Zhang 的研究主页，涵盖 GPU 微架构、大模型推理机制、持续强化学习与创业经历。">
-<link rel="stylesheet" href="style.css?v=10">
+<link rel="stylesheet" href="style.css?v=11">
 <script>
 if(['#papers','#translation','#tensor','#overlap','#readout','#optimizer','#isothermal'].includes(location.hash))
  location.replace('papers.html'+(location.hash==='#papers'?'':location.hash));
@@ -18,50 +18,59 @@ if(['#papers','#translation','#tensor','#overlap','#readout','#optimizer','#isot
 <main>
 <section id="home"><div class="wrap">
 <div class="field">计算机体系结构　/　人工智能系统</div>
-<h1>Chengzhu<br>Zhang</h1>
-<p>我研究 GPU 上的数据移动如何限制计算性能，<br>也研究大模型如何读出答案、学习新任务并保留已有能力。</p>
-<div class="actions"><a class="primary" href="papers.html#readout">大模型论文 ↗</a><a href="papers.html#translation">GPU 论文 ↗</a><a href="work.html">项目详解 ↗</a></div>
-<a class="venture-link" href="#ventures"><span>逐鹿 AI 联合创始人兼首席技术官</span><b>母公司获批进入湖南股交所大学生创新创业专板 ↘</b></a>
-</div></section>
+<h1>Chengzhu<br>Zhang<span>.</span></h1>
+<p>我研究 GPU 在运行大模型时为什么会等待数据，也研究模型在学习新任务时如何保留已有能力。</p>
+<div class="actions"><a class="primary" href="#experience">科研与实习 ↓</a><a href="work.html">项目详解 ↗</a><a href="cv.html">中文简历 ↗</a></div>
+<a class="venture-link" href="#ventures"><span>创业经历</span><b>从能对话的毛绒玩具到为商家制作带货视频 ↘</b></a>
+</div>
+<aside class="reading" aria-label="论文精读">
+<div class="readhead"><b>论文精读</b><span>2026 · 第一作者手稿</span></div>
+<div class="topics"><h2>大模型推理与持续学习</h2><a href="papers.html#readout">直接回答和先推理再回答，模型用同一组注意力头吗？<span aria-hidden="true">↗</span></a>
+<a href="papers.html#optimizer">学新任务时，AdamW 为什么会让模型忘记旧任务？<span aria-hidden="true">↗</span></a>
+<a href="papers.html#isothermal">如何让模型在强化学习中保留探索能力？<span aria-hidden="true">↗</span></a></div>
+<div class="topics"><h2>GPU 体系结构</h2><a href="papers.html#translation">数据表刚超过 16 GiB，读取速度为何骤降？<span aria-hidden="true">↗</span></a>
+<a href="papers.html#tensor">读写不同的张量存储区域，为什么还会互相拖慢？<span aria-hidden="true">↗</span></a>
+<a href="papers.html#overlap">通信不占用计算单元，为什么还会拖慢矩阵乘法？<span aria-hidden="true">↗</span></a></div>
+</aside></section>
 <section id="experience"><div class="wrap"><h2>科研与实习</h2>
-<article id="internship"><small>产业实习　/　2026 年 9 月至今</small><h3>agentEDA · 自动生成和验证芯片设计</h3>
+<article id="internship" class="project"><div class="copy"><small>产业实习　/　2026 年 9 月至今</small><h3>agentEDA · 自动生成和验证芯片设计</h3>
 <div class="role">Verda AI Lab · AI 实验室实习生</div>
 <p>芯片设计改了一次，之前通过的测试还算数吗？在 Verda 的 <b>7 nm 芯片项目</b>中，我独立开发了 agentEDA，让 AI 智能体能根据架构规格编写电路代码、生成配套测试，并查明每次测试验证了哪一版设计。</p>
 <p>我编写了 SystemVerilog 代码生成器，接入 Cadence Xcelium 做编译、仿真和波形分析。每次运行都同时记录电路和测试代码。即使只新增了一个测试用例，下一次接手的智能体也能识别出旧结果没有覆盖它。</p>
-<a class="case" href="work.html#eda">查看从架构规格到 RTL 验证的完整流程 ↗</a></article>
-<article id="research"><small>学术研究　/　2026 年 9 月至今</small>
+<a class="case" href="work.html#eda">查看从架构规格到 RTL 验证的完整流程 ↗</a></div><div class="project-visual" data-project="eda"></div></article>
+<article id="research" class="project"><div class="copy"><small>学术研究　/　2026 年 9 月至今</small>
 <h3>DynaMOPD · 让多个教师模型并行指导训练</h3><div class="role">北京大学 PKU-DAIR 实验室 · <a href="https://hsword.github.io/">Xupeng Miao 老师课题组 ↗</a></div>
 <p>学生模型同时回答一批问题时，有的只需写几行，有的需要长篇推理。我参与开发的多教师蒸馏系统让教师模型先给已完成的回答打分，学生模型随即利用这些评分计算梯度，无需等最长的回答写完。</p>
 <p>系统把还在生成的请求集中到部分 GPU，腾出整组设备做评分和训练。SGLang 负责生成，FSDP2 负责累积梯度，等整轮结束才统一更新参数。这样，同一批回答始终来自同一版学生模型。</p>
-<a class="case" href="work.html#distillation">查看一轮蒸馏任务如何调度 ↗</a></article></div></section>
+<a class="case" href="work.html#distillation">查看一轮蒸馏任务如何调度 ↗</a></div><div class="project-visual" data-project="distillation"></div></article></div></section>
 <section id="systems"><div class="wrap"><h2>工程项目</h2>
-<article id="kernels"><small>GPU 性能工程　/　Triton</small><h3>RSI-Kernel-Tune · 加速大模型的注意力计算</h3>
+<article id="kernels" class="project"><div class="copy"><small>GPU 性能工程　/　Triton</small><h3>RSI-Kernel-Tune · 加速大模型的注意力计算</h3>
 <p>大模型处理提示词和逐字生成回答时，读取历史信息的方式不同。我为这两个阶段分别编写了 Triton 算子，优化 GB300 上的分页分组查询注意力。</p>
 <p><b>读入提示词时（预填充）</b>，我让多个查询头共用已经读入的键和值，减少重复访存。<b>生成回答时（解码）</b>，我把长上下文切成多段，交给多个线程块同时计算，再合并局部结果。</p>
 <div class="stats"><div><b>−36.1%</b>GB300 解码延迟</div><div><b>−33.6%</b>GB300 预填充延迟</div><div><b>0.9701</b>B200 单算子得分</div></div>
 <p>我搭建了 Python 调优流程，自动计时、校验结果并保存进度。在 GB300 上，48 个解码负载的几何平均延迟由 25.02 降至 15.99 微秒，38 个预填充负载由 12.36 降至 8.21 微秒。全部 86 个负载均通过配对冷缓存测试中的输出与对数归一化项校验。B200 的得分来自另一项独立评测。</p>
-<div class="actions"><a class="primary" href="work.html#kernels">对比实测数据 ↗</a><a href="https://github.com/ChaseZhang-ai/RSI-Kernel-Tune">查看代码 ↗</a></div></article>
-<article id="chip"><small>开源芯片设计　/　SkyWater 130 nm</small><h3>AME-Chip · 为语言模型设计解码加速器</h3>
+<div class="actions"><a class="primary" href="work.html#kernels">对比实测数据 ↗</a><a href="https://github.com/ChaseZhang-ai/RSI-Kernel-Tune">查看代码 ↗</a></div></div><div class="project-visual" data-project="kernels"></div></article>
+<article id="chip" class="project"><div class="copy"><small>开源芯片设计　/　SkyWater 130 nm</small><h3>AME-Chip · 为语言模型设计解码加速器</h3>
 <p>这个开源项目要验证专用芯片能否跑完小型语言模型生成下一个词元所需的计算。多个 AI 智能体分工设计电路，再由独立的智能体进行验证。</p>
 <p>RISC-V 处理器调度矩阵引擎，片上缓存保存历史信息。两层 miniGPT 每生成一个词元就要做 25 次矩阵向量运算。在整芯片仿真中，三个输出词元都与参考结果逐位一致。项目已生成 <b>4.524 mm² 的候选版图</b>，目前的数据来自仿真。</p>
-<a class="case" href="work.html#chip">查看版图、时序与门级验证 ↗</a></article>
+<a class="case" href="work.html#chip">查看版图、时序与门级验证 ↗</a></div><div class="project-visual" data-project="chip"></div></article>
 <div class="actions"><a href="work.html#eda">agentEDA ↗</a><a href="work.html#distillation">DynaMOPD ↗</a><a href="https://github.com/ChaseZhang-ai?tab=repositories">全部仓库 ↗</a></div>
 </div></section>
 <section id="ventures"><div class="wrap"><h2>创业经历</h2>
-<article id="zhulu"><small>联合创始人兼首席技术官　/　2025 年 5 月至 2026 年 5 月</small><h3>逐鹿 AI · 为商家选品、写文案、制作带货视频</h3>
+<article id="zhulu" class="project"><div class="copy"><small>联合创始人兼首席技术官　/　2025 年 5 月至 2026 年 5 月</small><h3>逐鹿 AI · 为商家选品、写文案、制作带货视频</h3>
 <p>商家可以用逐鹿分析消费者评论和市场趋势，决定推广哪些商品。选定商品后，系统生成商品文案，再把图片、视频和虚拟主播组合成带货短片，供商家分发。</p>
 <p>我负责把开源语言模型的评论分析、选品、内容生成和分发接入同一套系统。采用这套流程后，<b>带货视频制作成本降低了 96%</b>。</p>
 <div class="stats"><div><b>超 100 万元</b>年营收</div><div><b>第 5 个月</b>实现盈利</div><div><b>超 10 家</b>企业客户</div></div>
 <div class="recognition"><small>2025 年 6 月 4 日　/　入板获批</small><h4>湖南股权交易所</h4>
 <p>逐鹿 AI 母公司长沙望城区竹昕岳科技有限公司获准进入<b>大学生创新创业专板</b>展示。</p>
 <div class="proof">股权代码 <b>310045HN</b><span>湖南股交所大创板〔2025〕40 号</span></div></div>
-<a class="case" href="work.html#zhulu">查看产品流程与商业里程碑 ↗</a></article>
-<article id="toys"><small>首席技术官　/　2023 年 12 月至 2024 年 7 月</small><h3>让毛绒玩具能和用户对话</h3>
+<a class="case" href="work.html#zhulu">查看产品流程与商业里程碑 ↗</a></div><div class="project-visual" data-project="zhulu"></div></article>
+<article id="toys" class="project"><div class="copy"><small>首席技术官　/　2023 年 12 月至 2024 年 7 月</small><h3>让毛绒玩具能和用户对话</h3>
 <div class="role">Beijing Jiegou Weilai Technology Co., Ltd.</div>
 <p>用户和玩具说话时，玩具内的控制器负责与用户互动，云端语言模型生成回复，再由玩具把回答传达给用户。微信小程序提供配套的角色互动入口。</p>
 <p>我主导了硬件、云端服务和小程序的集成，在同一套系统上设计并上线了 <b>20 多个交互角色</b>。</p>
 <div class="stats funding"><div><b>150 万元</b>公司获科大讯飞投资</div><div><b>3 万人</b>微信小程序用户</div></div>
-<a class="case" href="work.html#toys">查看软硬件协作方式 ↗</a></article></div></section>
+<a class="case" href="work.html#toys">查看软硬件协作方式 ↗</a></div><div class="project-visual" data-project="toys"></div></article></div></section>
 <section id="about"><div class="wrap"><h2>关于我</h2>
 <small>从产品工程到体系结构</small>
 <p>本科期间，我主修会计学、辅修经济学，先后在两家 AI 创业公司担任首席技术官。现在我从两个尺度研究计算效率。在分布式训练中，我关注如何减少 GPU 等待。在芯片内部，我研究多个任务同时争用存储和互连资源时，性能会怎样变化。</p>
@@ -71,7 +80,7 @@ if(['#papers','#translation','#tensor','#overlap','#readout','#optimizer','#isot
 <p><b>多芯粒系统中，应该移动计算还是搬运数据？</b> 我希望比较任务迁移与跨芯粒数据传输的代价，研究计算与通信重叠时，最优放置策略如何变化。</p>
 <a href="papers.html#overlap">相关手稿 · 计算与通信的干扰 ↗</a></details>
 <div class="actions"><a href="cv.html">中文简历 ↗</a><a href="#education">教育 ↓</a><a href="#skills">技能 ↓</a><a href="#athletics">运动 ↓</a></div>
-<article id="education"><small>教育经历　/　2026 年 6 月至 11 月</small><h3>纽约大学坦登工程学院</h3>
+</div><div class="background"><article id="education"><small>教育经历　/　2026 年 6 月至 11 月</small><h3>纽约大学坦登工程学院</h3>
 <p>计算机科学桥梁课程（非学位项目） · 总评 <b>96.37%</b></p>
 <div class="role">单元考试成绩</div><dl class="grades"><dt>数据结构</dt><dd>99%</dd><dt>计算机网络与操作系统</dt><dd>97.03%</dd><dt>离散数学</dt><dd>95.46%</dd><dt>C++ 程序设计</dt><dd>94%</dd></dl></article>
 <article><small>2022 年 9 月至 2026 年 6 月</small><h3>中央财经大学</h3><p>会计学专业 · 管理学学士</p></article>
@@ -84,4 +93,4 @@ if(['#papers','#translation','#tensor','#overlap','#readout','#optimizer','#isot
 <article id="athletics"><h3>竞技体育与爱好</h3><p>2022 至 2025 年间，我连续三届获得中央财经大学运动会 400 米和 800 米双项冠军。2024、2025 年在北京大学运动会上，两次获得 400 米冠军及 100 米季军。</p><p>我也参加铁人三项比赛，攀岩难度达到 5.10a。</p></article>
 </div></section></main>
 <footer><a class="acid" href="mailto:zhangchengzhucufe@gmail.com">zhangchengzhucufe@gmail.com ↗</a><a href="https://github.com/ChaseZhang-ai?tab=repositories">代码仓库 ↗</a><a href="cv.html">简历 ↗</a><a href="#home">回到顶部 ↑</a></footer>
-<script src="diagrams.js?v=2"></script></body></html>
+<script src="diagrams.js?v=3"></script></body></html>
