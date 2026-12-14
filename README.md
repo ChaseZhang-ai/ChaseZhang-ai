@@ -4,7 +4,7 @@
 
 <a href="https://chasezhang-ai.github.io/ChaseZhang-ai/papers.html#translation"><picture><source media="(max-width: 800px)" srcset="panels/translation-compact.svg"><img width="100%" src="panels/translation.svg?v=2" alt="GPU 体系结构 · GB300 使用 64 KiB 页时，工作集从 16.125 增至 20 GiB，随机读取吞吐从 3.508 降至 0.124 Gops/s"></picture></a>
 
-<a href="https://chasezhang-ai.github.io/ChaseZhang-ai/#ventures"><picture><source media="(max-width: 800px)" srcset="panels/startups-compact.svg"><img width="100%" src="panels/startups.svg?v=zh3" alt="创业经历 · 逐鹿 AI 母公司获湖南股权交易所批准入板展示，股权代码 310045HN。超级崽崽所属公司获科大讯飞投资 150 万元"></picture></a>
+<a href="https://chasezhang-ai.github.io/ChaseZhang-ai/#ventures"><picture><source media="(max-width: 800px)" srcset="panels/startups-compact.svg"><img width="100%" src="https://raw.githubusercontent.com/ChaseZhang-ai/ChaseZhang-ai/refs/heads/main/panels/startups.svg" alt="创业经历 · 逐鹿 AI 母公司获湖南股权交易所批准入板展示，股权代码 310045HN。超级崽崽所属公司获科大讯飞投资 150 万元"></picture></a>
 
 <a href="https://chasezhang-ai.github.io/ChaseZhang-ai/work.html#eda"><picture><source media="(max-width: 800px)" srcset="panels/verification-compact.svg"><img width="100%" src="panels/verification.svg" alt="Verda AI Lab · 为 7 nm 芯片项目开发 agentEDA，生成电路与测试代码并验证波形。图示为译码器信号示例"></picture></a>
 
