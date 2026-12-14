@@ -15,8 +15,10 @@ if(['#papers','#translation','#tensor','#overlap','#readout','#optimizer','#isot
 <link rel="stylesheet" href="evidence.css?v=en1">
 <link rel="stylesheet" href="zai.css?v=en1">
 <link rel="stylesheet" href="athletics.css?v=results2">
-<link rel="stylesheet" href="package.css?v=2">
-<script src="package.js?v=2" defer></script>
+<link rel="stylesheet" href="package.css?v=3">
+<script src="package.js?v=3" defer></script>
+<link rel="stylesheet" href="keydeck.css?v=1">
+<script src="keydeck.js?v=1" defer></script>
 <script src="zai.js?v=en1" defer></script>
 </head>
 <body>
@@ -31,26 +33,16 @@ if(['#papers','#translation','#tensor','#overlap','#readout','#optimizer','#isot
 <p>I study GPU architecture and build systems for training and running language models. I also develop chip verification tools. As an undergraduate, I co-founded two AI companies.</p>
 <div class="actions"><a class="primary" href="#publications">Papers ↓</a><a href="#selected">Projects ↓</a><a href="cv.html">View CV ↗</a></div>
 </div>
-<div class="package-slot" id="gpu">
-  <figure class="package" aria-label="Illustrative GPU package">
-    <div class="gpu-stage">
-      <img class="gpu-still" src="gpu-package.webp" width="1120" height="800" alt="Exploded view of a GPU package. The compute die and six stacks of memory sit above an interposer and a package substrate." fetchpriority="high">
-      <canvas class="gpu-canvas" tabindex="0" role="group" aria-label="Interactive 3D GPU package" aria-describedby="orbit-help" hidden></canvas>
-      <span id="orbit-help" hidden>Drag or use the arrow keys to rotate. Select a part to inspect it. Press Space to pause or resume rotation. Press Home to reset the view.</span>
-    </div>
-    <figcaption>
-      <span class="gpu-fallback">GPU package · Concept model</span>
-      <div class="gpu-tools" hidden>
-        <span class="orbit-help"><svg aria-hidden="true" viewBox="0 0 36 36"><path d="M9 23C4.6 21.9 2 19.9 2 17.5c0-3.2 5.1-5.8 12-6.5m8 0c7 .7 12 3.3 12 6.5 0 3.7-7.2 6.7-16 6.7h-5"/><path d="m18 19.7-5 4.5 5 4.5M29 7l-6.8 4 4.4 5.5"/><path d="M18 6v10" stroke-dasharray="1.5 3"/></svg><span>Drag<span> to rotate</span></span></span>
-        <button type="button" class="gpu-rotate" aria-label="Pause movement" title="Pause movement">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path class="pause-mark" d="M8 6v12M16 6v12"/><path class="play-mark" d="M7 5 19 12 7 19Z"/></svg>
-        </button>
-        <button type="button" class="gpu-stack"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7 12 2 22 7 12 12ZM2 12l10 5 10-5M2 17l10 5 10-5"/></svg><span>Assemble</span></button>
-        <button type="button" class="gpu-reset" title="Reset view"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v6h6M4.25 10a8 8 0 1 1 .7 6"/></svg>Reset</button>
-        <button type="button" class="gpu-inspect" aria-haspopup="dialog" aria-controls="gpu-viewer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6"/></svg>Inspect 3D</button>
-      </div>
-    </figcaption>
-  </figure>
+<div class="keydeck" role="navigation" aria-label="Portfolio shortcuts">
+  <canvas class="deck-art" aria-hidden="true"></canvas>
+  <div class="deck-screen" aria-hidden="true"><i></i><span>Click a key to navigate</span></div>
+  <div class="deck-badge" aria-hidden="true">CZ<span>.</span></div>
+  <a class="deck-key" href="papers.html" data-hint="Open research papers"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M10 7h18l7 7v25H10zM28 7v8h7M16 21h13M16 27h13M16 33h7"/><path d="M5 12v32h25"/></svg><b>Papers</b></a>
+  <a class="deck-key" href="work.html" data-hint="Open project details"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="m22 4 18 9-18 9-18-9zM4 22l18 9 18-9M4 31l18 9 18-9"/></svg><b>Projects</b></a>
+  <a class="deck-key" href="cv.html" data-hint="Open the full CV"><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="4" y="8" width="36" height="28" rx="4"/><circle cx="15.5" cy="19" r="4"/><path d="M9 29c1-6 12-6 13 0M27 17h7M27 23h7M27 29h4"/></svg><b>CV</b></a>
+  <a class="deck-key" href="#internship" data-hint="Go to internship"><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="9" y="9" width="26" height="26" rx="4"/><path d="M16 9V4M22 9V4M28 9V4M16 35v5M22 35v5M28 35v5M9 16H4M9 22H4M9 28H4M35 16h5M35 22h5M35 28h5M15.5 22l4.5 4.5L28.5 18"/></svg><b>Internship</b></a>
+  <a class="deck-key" href="#ventures" data-hint="Go to startups"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M15 18c6-8 14-12 24-13-1 11-5 19-13 24l-6 3-8-8zM15 18l-6 1-5 5 8 1M26 29l-1 6-5 5-1-8M13 31l-6 6M9 29l-4 4M15 35l-4 4"/><circle cx="28" cy="16" r="3.4"/></svg><b>Startups</b></a>
+  <a class="deck-key" href="#athletics" data-hint="Go to athletics"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M17 24 6 5h10l6 11M27 24 38 5H28L17 24"/><circle cx="22" cy="30" r="10.5"/><path d="m19 29 3-2v7m-3 0h6"/></svg><b>Athletics</b></a>
 </div>
 <aside id="publications" class="reading" aria-label="Research papers">
 <div class="readhead"><a href="papers.html"><b>Research papers ↗</b></a><span>2026 · 6 first-author manuscripts</span></div>
@@ -73,14 +65,34 @@ if(['#papers','#translation','#tensor','#overlap','#readout','#optimizer','#isot
 <div class="actions"><a class="primary" href="work.html#kernels">Explore the benchmarks ↗</a><a href="https://github.com/ChaseZhang-ai/RSI-Kernel-Tune">Source code ↗</a></div></div><div class="project-visual" data-project="kernels"></div></article>
 </div></section>
 <section id="experience"><div class="wrap"><h2>Research &amp; industry</h2>
-<article id="internship" class="project"><div class="copy"><small>Industry internship / Sep 2026–present</small><h3>agentEDA · From chip specifications to simulation</h3>
+<article id="internship" class="project"><div class="copy eda-intro"><small>Industry internship / Sep 2026–present</small><h3>agentEDA · From chip specifications to simulation</h3>
 <div class="role">AI Lab Intern · Verda AI Lab</div><div class="distinction">Built independently for the team’s 7 nm chip project</div>
-<p>I built <b>agentEDA</b> so an AI agent can turn a design specification into SystemVerilog modules and testbenches, then run them in Cadence Xcelium.</p>
+</div>
+<div class="package-slot" id="gpu">
+  <div class="gpu-tag">GPU package <span>Concept model</span></div>
+  <figure class="package" aria-label="Illustrative GPU package">
+    <div class="gpu-stage">
+      <img class="gpu-still" src="gpu-package.webp" width="1120" height="800" alt="Exploded view of a GPU package. The compute die and six stacks of memory sit above an interposer and a package substrate." loading="lazy">
+      <canvas class="gpu-canvas" tabindex="0" role="group" aria-label="Interactive 3D GPU package" aria-describedby="orbit-help" hidden></canvas>
+      <span id="orbit-help" hidden>Drag or use the arrow keys to rotate. Select a part to inspect it. Press Space to pause or resume rotation. Press Home to reset the view.</span>
+    </div>
+    <figcaption>
+      <span class="gpu-fallback">Exploded view</span>
+      <div class="gpu-tools" hidden>
+        <span class="orbit-help"><svg aria-hidden="true" viewBox="0 0 36 36"><path d="M9 23C4.6 21.9 2 19.9 2 17.5c0-3.2 5.1-5.8 12-6.5m8 0c7 .7 12 3.3 12 6.5 0 3.7-7.2 6.7-16 6.7h-5"/><path d="m18 19.7-5 4.5 5 4.5M29 7l-6.8 4 4.4 5.5"/><path d="M18 6v10" stroke-dasharray="1.5 3"/></svg><span>Drag<span> to rotate</span></span></span>
+        <button type="button" class="gpu-rotate" aria-label="Pause movement" title="Pause movement">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path class="pause-mark" d="M8 6v12M16 6v12"/><path class="play-mark" d="M7 5 19 12 7 19Z"/></svg>
+        </button>
+        <button type="button" class="gpu-stack"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7 12 2 22 7 12 12ZM2 12l10 5 10-5M2 17l10 5 10-5"/></svg><span>Assemble</span></button>
+        <button type="button" class="gpu-reset" title="Reset view"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v6h6M4.25 10a8 8 0 1 1 .7 6"/></svg>Reset</button>
+        <button type="button" class="gpu-inspect" aria-haspopup="dialog" aria-controls="gpu-viewer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6"/></svg>Inspect 3D</button>
+      </div>
+    </figcaption>
+  </figure>
+</div>
+<div class="copy eda-detail"><p>I built <b>agentEDA</b> so an AI agent can turn a design specification into SystemVerilog modules and testbenches, then run them in Cadence Xcelium.</p>
 <p>Each simulation report links to the exact circuit and testbench that produced it. An agent picking up the work can tell which results still apply, what needs a new test and where a waveform first departed from the expected behavior.</p>
-<a class="case" href="work.html#eda">Try the waveform example ↗</a></div><figure class="silicon"><img src="wafer-rgb.jpg" alt="Close-up of repeating circuit patterns on a silicon wafer" width="1280" height="853" loading="lazy">
-<figcaption><b>Verifying a chip before fabrication</b>
-<ol><li>Specification</li><li>RTL and tests</li><li>Simulation</li></ol>
-<div>Illustrative wafer photograph by .RGB.</div></figcaption></figure></article>
+<a class="case" href="work.html#eda">Try the waveform example ↗</a></div></article>
 <article id="research" class="project"><div class="copy"><small>Academic research / Sep 2026–present</small>
 <h3>DynaMOPD · Training with multiple teachers</h3><div class="role">Peking University · PKU-DAIR · <a href="https://hsword.github.io/">Prof. Xupeng Miao’s group ↗</a></div><div class="distinction">Co-developed a distributed system for on-policy distillation</div>
 <p>Some answers take a few tokens. Others need a long chain of reasoning. If training waits for every answer to finish, the GPUs that score the short ones sit idle.</p>
@@ -239,7 +251,7 @@ if(['#papers','#translation','#tensor','#overlap','#readout','#optimizer','#isot
 </section></main>
 <dialog id="gpu-viewer" aria-labelledby="package-title">
   <div class="gpu-bar">
-    <div><b id="package-title">GPU package</b><span>Concept model · Not to scale</span></div>
+    <div><b id="package-title">GPU package</b><span>Illustrative model · Not to scale</span></div>
     <button type="button" class="gpu-close" aria-label="Close 3D view" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
   </div>
   <div class="gpu-enlarged"></div>
@@ -251,13 +263,10 @@ if(['#papers','#translation','#tensor','#overlap','#readout','#optimizer','#isot
       <button type="button" aria-pressed="false" data-part="1"><b>Interposer</b><span>Fine traces on this layer connect the compute die to the memory stacks on either side.</span></button>
       <button type="button" aria-pressed="false" data-part="0"><b>Package substrate</b><span>The bottom layer carries power and signals. The solder balls underneath connect the package to the board.</span></button>
     </div>
-    <div class="gpu-links"><a href="papers.html#overlap">Compute and communication ↗</a><a href="work.html#kernels">Attention kernels ↗</a></div>
+    <div class="gpu-links"><a href="work.html#eda">Try agentEDA’s waveform example ↗</a><a href="work.html#kernels">Attention kernels ↗</a></div>
   </div>
 </dialog>
-<footer><a class="acid" href="papers.html">Papers ↗</a><a href="work.html">Projects ↗</a><a href="mailto:zhangchengzhucufe@gmail.com">Email ↗</a><a href="https://github.com/ChaseZhang-ai?tab=repositories">GitHub ↗</a><a href="cv.html">CV ↗</a><a href="#home">Back to top ↑</a>
-<details class="photo-credit"><summary>Wafer photo credit and license</summary>
-<div>“IMaGe 30988 – Silicon Wafer” by .RGB. The site crops this illustrative photo to fit the screen.<br>Original image <span>https://www.flickr.com/photos/46437876@N06/8028283618/</span><br>CC BY 2.0 license <span>https://creativecommons.org/licenses/by/2.0/</span></div>
-</details></footer>
+<footer><a class="acid" href="papers.html">Papers ↗</a><a href="work.html">Projects ↗</a><a href="mailto:zhangchengzhucufe@gmail.com">Email ↗</a><a href="https://github.com/ChaseZhang-ai?tab=repositories">GitHub ↗</a><a href="cv.html">CV ↗</a><a href="#home">Back to top ↑</a></footer>
 <dialog id="race-viewer" aria-label="Athletics gallery">
   <div class="viewer-toolbar">
     <span class="viewer-count"></span>

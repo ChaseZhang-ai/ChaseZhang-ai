@@ -502,7 +502,7 @@ function renderer(gl) {
 // Only one GPU context is created. The enlarged view borrows the same canvas.
 const slot=document.querySelector('#gpu');
 if (!slot) return;
-if (location.hash==='#gpu-viewer' && slot.getBoundingClientRect().top>=innerHeight-30) {
+if (location.hash==='#gpu-viewer') {
   slot.scrollIntoView({behavior:'instant'});
 }
 if (!window.WebGL2RenderingContext || !window.IntersectionObserver) return;
@@ -523,7 +523,7 @@ let gl, draw, drag, animation, pendingHit=-1;
 let yaw=startYaw, pitch=startPitch, gap=1, phase=0;
 let idleUntil=0;
 let expanded=true, selected=-1, emphasis=[1,1,1,1];
-let playing=!reduced.matches, visible=false, previous=0, frame=0, timer=0;
+let manuallyPaused=false, playing=!reduced.matches, visible=false, previous=0, frame=0, timer=0;
 const clampPitch=p=>Math.min(1.46,Math.max(-1.46,p));
 
 function ready(on) {
@@ -650,7 +650,11 @@ stack.addEventListener('click',()=>{
   mark(-1);
   move(yaw,pitch,620);
 });
-rotate.addEventListener('click',()=>play(!playing));
+function toggle() {
+  manuallyPaused=playing;
+  play(!playing);
+}
+rotate.addEventListener('click',toggle);
 figure.querySelector('.gpu-reset').addEventListener('click',reset);
 
 function interrupt() {
@@ -712,7 +716,7 @@ canvas.addEventListener('keydown',e=>{
     case 'ArrowUp':pitch=clampPitch(pitch+.12);break;
     case 'ArrowDown':pitch=clampPitch(pitch-.12);break;
     case 'Home':e.preventDefault();reset();return;
-    case ' ':e.preventDefault();if(!e.repeat) play(!playing);return;
+    case ' ':e.preventDefault();if(!e.repeat) toggle();return;
     default:return;
   }
   e.preventDefault();
@@ -731,7 +735,7 @@ inspect.addEventListener('click',openViewer);
 window.addEventListener('hashchange',()=>{
   if (location.hash==='#gpu-viewer') {
     if (draw) openViewer();
-    else slot.scrollIntoView();
+    else slot.scrollIntoView({behavior:'instant'});
   } else if (viewer.open) viewer.close();
 });
 viewer.querySelector('.gpu-close').addEventListener('click',()=>viewer.close());
@@ -755,7 +759,7 @@ reduced.addEventListener('change',()=>{
   if (reduced.matches) {
     play(false);
     if (animation) tick(animation.start+animation.duration);
-  }
+  } else if (!manuallyPaused) play(true);
 });
 document.addEventListener('visibilitychange',()=>document.hidden ? stop() : queue());
 if (window.ResizeObserver) new ResizeObserver(resize).observe(stage);
