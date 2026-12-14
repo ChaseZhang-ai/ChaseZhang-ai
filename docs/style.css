@@ -43,7 +43,10 @@ p b{color:var(--ink)}
 .topics h2{font-size:clamp(17px,1.28vw,26px);margin:1.35em 0 .4em;letter-spacing:0}
 .topics:last-child h2,.topics:last-child a:hover{color:var(--iris)}
 .topics a{font-size:clamp(16px,1.16vw,24px);padding:.78em 0;border-bottom:1px solid var(--rule);line-height:1.55;transition:color .18s}
-.topics a span{color:var(--muted)}
+.topics a span[aria-hidden]{color:var(--muted);font-size:1.12em}
+.topics a .summary{display:grid;gap:4px;text-wrap:balance;min-width:0}
+.topics a small{color:var(--muted);font-size:clamp(14px,.94vw,19px);font-weight:400;line-height:1.48}
+.topics a:hover span[aria-hidden]{color:inherit}
 
 .milestones{margin-top:clamp(24px,2.2vw,48px);border-top:1px solid var(--rule)}
 .milestones a{display:flex;align-items:baseline;justify-content:space-between;gap:6px 15px;flex-wrap:wrap;padding:.85em 0;border-bottom:1px solid var(--rule);font-size:clamp(15px,1.12vw,23px)}
@@ -55,7 +58,7 @@ p b{color:var(--ink)}
 .milestones a{padding:.68em 0}
 .milestones a:nth-child(-n+2) b{color:var(--ink)}
 .milestones a:hover b{color:var(--acid)}
-.topics a{font-size:clamp(16px,1.21vw,24px);padding:.9em 0}
+.topics a{font-size:clamp(16px,1.16vw,24px);padding:.63em 0}
 .topics h2{font-size:clamp(18px,1.4vw,28px)}
 /* Project evidence and diagrams sit beside the corresponding description. */
 .project{border-top:1px solid var(--rule);padding:clamp(28px,3.1vw,62px) 0}
@@ -177,7 +180,11 @@ p b{color:var(--ink)}
 .silicon li{display:flex;align-items:center}
 .silicon li+li:before{content:'→';color:var(--iris);margin-right:clamp(8px,1.2vw,26px)}
 .silicon figcaption div{font-size:clamp(13px,.95vw,18px);color:#bbbecc;line-height:1.7}
-.silicon a{text-underline-offset:3px;text-decoration:underline}
+.photo-credit{flex-basis:100%;color:#adaeb9;font-size:14px;line-height:1.7}
+.photo-credit summary{cursor:pointer;width:fit-content;padding-block:5px}
+.photo-credit summary:hover{color:var(--ink)}
+.photo-credit div{padding-top:6px}
+.photo-credit span{overflow-wrap:anywhere;user-select:all}
 @media(max-width:900px){.silicon{max-width:600px;margin:26px auto 0}}
 @media(max-width:450px){.silicon ol{font-size:clamp(12px,3.35vw,15px)}.silicon li+li:before{margin-right:4px}}
 @media(max-width:365px){.silicon ol{display:block}.silicon li+li:before{content:'↓';padding-right:4px}.silicon li+li{margin-top:5px}}

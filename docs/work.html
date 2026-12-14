@@ -1,36 +1,86 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>项目详解 · Chengzhu Zhang</title><meta name="description" content="科研、工程与创业实践">
-<link rel="stylesheet" href="reader.css?v=9"><link rel="stylesheet" href="work.css?v=9"><link rel="stylesheet" href="diagrams.css?v=2">
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>项目详解 · Chengzhu Zhang</title>
+<meta name="description" content="GPU 算子实测、芯片自动验证、多教师模型训练，以及逐鹿 AI 和超级崽崽的产品与经营记录。">
+<link rel="stylesheet" href="reader.css?v=11">
+<link rel="stylesheet" href="diagrams.css?v=2">
 <link rel="stylesheet" href="evidence.css?v=3">
 <link rel="stylesheet" href="zai.css?v=1">
-<script src="zai.js?v=1" defer></script><style>.exchange-doc{margin-top:30px!important}.investment{margin:28px auto;max-width:620px}.investment strong{font-size:clamp(56px,6vw,88px)}
-@media(min-width:851px){aside{padding-block:30px}aside h1{margin-top:24px}aside nav{margin-top:20px}aside nav a{padding:16px 0}}
-@media(max-width:850px){nav a{padding:12px 0}nav b{font-size:19px;margin:4px 0}.mobile{z-index:2}}
-</style></head><body>
-<aside id="index"><a class="back" href="./">← 返回主页</a><h1>项目详解<span>.</span></h1>
-<div class="meta">科研、工程与创业实践</div><nav aria-label="选择项目详解"><a href="#kernels"><small>01 / GPU 性能工程</small><b>RSI-Kernel-Tune</b><p>优化大模型读入提示词和生成回答时的注意力计算，分别测量两个阶段的延迟。</p></a><a href="#eda"><small>02 / Verda AI Lab</small><b>agentEDA</b><p>从芯片规格生成电路和测试代码，运行仿真，追踪每次测试覆盖的设计版本。</p></a><a href="#distillation"><small>03 / 北京大学 PKU-DAIR</small><b>DynaMOPD</b><p>让教师模型先给短回答评分，让学生模型边生成长回答边训练。</p></a><a href="#zhulu"><small>04 / 联合创始人兼首席技术官</small><b>逐鹿 AI 营销</b><p>帮助商家分析评论、选品、生成商品文案和制作虚拟主播带货视频。</p></a><a href="#toys"><small>05 / 联合创始人兼首席技术官</small><b>超级崽崽 · 对话式毛绒玩具</b><p>把嵌入式硬件、云端模型和微信小程序接入同一产品。</p></a></nav>
-<a class="back" href="papers.html">阅读论文 ↗</a><br><a class="back" href="https://github.com/ChaseZhang-ai?tab=repositories">全部仓库 ↗</a>　<a class="back" href="cv.html">简历 ↗</a></aside>
-<main><div class="mobile"><button id="browse">☰　项目详解目录</button><span id="count"></span></div><article id="kernels" tabindex="-1"><small>01 / NVIDIA Blackwell · Triton · FlashInfer-Bench</small>
-<h2>RSI-Kernel-Tune 如何加快大模型读取提示词和生成回答</h2>
-<p class="lead">大模型先读入提示词，再逐步生成回答。这两个阶段都需要注意力计算。我在 GB300 上分别优化了两个阶段的算子。读入提示词时，算子的几何平均延迟降低了 33.6%，生成回答时降低了 36.1%。</p>
+<link rel="stylesheet" href="work.css?v=11">
+<script src="zai.js?v=1" defer></script>
+</head>
+<body>
+<aside id="index">
+<a class="back" href="./">← 返回主页</a>
+<h1>项目详解<span>.</span></h1>
+<nav aria-label="选择项目">
+  <a href="#kernels"><small>01　GPU 性能工程</small><b>RSI-Kernel-Tune</b><p>优化大模型的注意力算子</p></a>
+  <a href="#eda"><small>02　Verda AI Lab</small><b>agentEDA</b><p>根据设计规格生成并验证芯片电路</p></a>
+  <a href="#distillation"><small>03　北京大学 PKU-DAIR</small><b>DynaMOPD</b><p>并行调度大模型的生成、评分与训练</p></a>
+  <a href="#zhulu"><small>04　联合创始人兼首席技术官</small><b>逐鹿 AI 营销</b><p>从选品到带货视频制作</p></a>
+  <a href="#toys"><small>05　联合创始人兼首席技术官</small><b>超级崽崽</b><p>用云端大模型让毛绒玩具开口说话</p></a>
+</nav>
+<div class="related"><a href="papers.html">论文 ↗</a><a href="https://github.com/ChaseZhang-ai?tab=repositories">全部仓库 ↗</a><a href="cv.html">简历 ↗</a></div>
+</aside>
+<main>
+<div class="mobile"><a href="./">← 主页</a><button id="browse" aria-expanded="false" aria-controls="index">☰　项目目录</button><span id="count"></span></div>
+
+<article id="kernels" tabindex="-1">
+<header>
+<small>01　GPU 性能工程<span><i>　/　</i>NVIDIA Blackwell · Triton · FlashInfer-Bench</span></small>
+<h2><span>RSI-Kernel-Tune</span><span><i> · </i>加速大模型的注意力计算</span></h2>
+<p class="lead">我为大模型读入提示词和逐词生成回答这两个阶段分别编写 Triton 算子。前者要让多个查询共用数据，后者要让更多线程块一起处理长上下文。</p>
+</header>
+<dl class="scoreline">
+<div><dt>GB300 解码延迟降幅</dt><dd>36.1%</dd></div>
+<div><dt>GB300 预填充延迟降幅</dt><dd>33.6%</dd></div>
+<div><dt>输出与归一化项校验</dt><dd>86 / 86</dd></div>
+</dl>
+<div class="work-row">
+<div>
+<h3>同一种注意力，两种瓶颈</h3>
+<ol class="steps">
+<li><b>解码时把长序列拆开计算</b><p>生成一个词时，查询很少，却要读取大量历史键值。如果只让一个线程块处理整段历史，其他计算单元会闲着。我把序列分给多个线程块，再用两个线程束合并每个分块的 16 份局部结果，控制第二阶段的读写开销。</p></li>
+<li><b>预填充时让查询头共享数据</b><p>处理提示词时，多个查询头会用到同一组键和值。我把这些查询头放到同一线程块，复用已经读入的数据，同时限制每个位置只能访问当前和更早的词元。</p></li>
+<li><b>调优时同时检查速度和精度</b><p>我搭建了能从断点恢复的 Python 调优流程。它先找出最快的候选基线，再对新实现做配对冷缓存测试，逐项校验输出和注意力归一化项 log-sum-exp。</p></li>
+</ol>
+</div>
+<div class="in-reader"></div>
+</div>
+<div class="work-row evidence-row">
+<div>
+<h3>GB300 实测延迟</h3>
+<p>每一行都是该组负载的几何平均延迟，数值越低越快。解码与预填充分别对照各自的基线。</p>
+<table class="measure" aria-label="GB300 配对冷缓存实测，单位为微秒">
+<thead><tr><th>阶段</th><th>负载</th><th>基线</th><th>优化后</th></tr></thead>
+<tbody><tr><th>解码</th><td>48</td><td>25.02 μs</td><td>15.99 μs</td></tr>
+<tr><th>预填充</th><td>38</td><td>12.36 μs</td><td>8.21 μs</td></tr></tbody></table>
+</div>
+<div class="note"><b>B200 上的独立评测</b>
+<p>在 SOL-ExecBench v1.1 中，我为多头潜在注意力开发的分页因果预填充算子完成了全部 38 个负载的计时，单算子得分为 <strong>0.970082</strong>。评测记录对应算子 019、提交 107558。</p></div>
+</div>
 <div class="links"><a href="https://github.com/ChaseZhang-ai/RSI-Kernel-Tune">源代码 ↗</a><a href="https://github.com/ChaseZhang-ai/RSI-Kernel-Tune/blob/main/flashinfer-bench/b200-scores/README.md">B200 评测记录 ↗</a><a href="https://github.com/ChaseZhang-ai/RSI-Kernel-Tune/blob/main/flashinfer-bench/rsi-preservation/operator-handoffs-2026-12-08.md">各算子实验档案 ↗</a></div>
-<h3>解码的关键在于合并成本</h3>
-<p>逐词生成时，查询数量少，单个查询却可能要遍历很长的键值缓存。把整段历史交给一个线程块，能同时工作的线程块就很少。拆开历史序列可以提高并行度，但也会产生需要重新归一化的局部结果。</p>
-<p>我让两个线程束（warp）合并每个解码分块的 16 份局部结果。这里的取舍是，增加序列分块能够让更多计算单元参与，但分块越多，第二阶段需要读取和合并的中间结果也越多。</p>
-<h3>预填充的机会来自数据复用</h3><p>分组查询注意力允许多个查询头共用同一组键和值。如果分别处理这些查询头，多个线程块可能重复读取相同数据。我把共享键值的查询头组织在一起，在块内复用数据，同时为每个查询保留正确的因果可见范围。</p>
-<h3>性能结果如何验收</h3><p>我搭建的 Python 调优流程先测量候选基线，以最快基线设定目标，再对候选实现进行计时、精度检查和断点保存。两组实验采用配对冷缓存测试，48 个解码负载和 38 个预填充负载均通过输出及 log-sum-exp 校验。后者还能检查注意力计算的归一化项。</p>
-<div class="note"><b>另一项独立评测 · B200</b><p>多头潜在注意力的分页因果预填充内核在 SOL-ExecBench 记录中对应算子 019、提交 107558。38 个负载全部完成计时，单算子得分为 0.970082。这个分数与上面的 GB300 延迟降幅使用不同硬件和评测指标。</p></div></article><article id="eda" tabindex="-1" hidden><small>02 / Verda AI Lab · AI 实验室实习生 · 2026 年 9 月至今</small>
-<h2>agentEDA 如何根据设计规格编写电路并验证功能</h2>
-<p class="lead">我为 Verda AI Lab 的 7 nm 芯片项目独立开发了 agentEDA。工程师写下模块应该做什么，AI 智能体据此生成电路和测试代码，再用工业仿真工具检查电路是否按预期工作。</p>
-<div class="note"><b>我负责的核心设计</b><p>仿真报告中的“通过”只对当时的电路和测试有效。我把这两份输入与报告一起保存。换一个智能体接手时，它也能查到哪个版本通过了哪些测试。</p></div>
+</article>
+<article id="eda" tabindex="-1" hidden>
+<header><small>02　Verda AI Lab · AI 实验室实习生<span><i>　/　</i>2026 年 9 月至今</span></small>
+<h2><span>agentEDA</span><span><i> · </i>从设计规格到芯片电路验证</span></h2>
+<p class="lead">我为团队的 <strong>7 nm 芯片项目</strong>独立开发了 agentEDA。AI 智能体可以根据规格编写电路、运行工业仿真工具，还能查明一份“通过”的报告究竟覆盖了哪个电路版本和哪些测试。</p></header>
+<div class="work-row">
+<div>
 <h3>一次验证如何执行</h3>
-<ol class="steps"><li><b>从分层规格生成设计和测试平台</b><p>我编写了代码生成器，把架构规格转换为 SystemVerilog 模块及配套测试平台。设计模块描述电路行为，测试平台负责施加输入和检查响应。两者都决定一次仿真究竟验证了什么。</p></li>
-<li><b>让智能体调用工业级仿真工具</b><p>我接入 Cadence Xcelium 的编译与仿真流程，并整合回归测试和波形分析。回归结果用来识别哪些用例受到改动影响，波形则能将失败现象定位到具体时刻的信号变化。</p></li>
-<li><b>跨会话保留验证依据</b><p>我为每次运行建立持久化记录，将结果与当时使用的 RTL 和测试平台输入关联起来。后续智能体可以根据这条记录，识别已经不适用于当前设计的旧结果。</p></li></ol>
-<h3>怎样看出电路选对了输出？</h3>
-<p>以一个 2 位译码器为例。输入有 4 种组合，每次只有一路输出为高电平。横轴表示时间，每一行代表一根输出信号线。选择一个输入，看看哪条线会升高。</p>
+<ol class="steps">
+<li><b>生成电路和测试平台</b><p>我编写的生成器读取分层架构规格，生成两份 SystemVerilog 代码。一份描述电路行为，另一份给电路施加输入，并检查输出是否符合预期。</p></li>
+<li><b>编译、仿真，定位出错时刻</b><p>我把 Cadence Xcelium 接入智能体。回归测试找出哪些用例在改动后失败，波形则显示各条信号在什么时刻偏离了预期。</p></li>
+<li><b>把每次运行和输入版本绑定</b><p>我让系统随报告保存电路描述代码（RTL）和测试平台的版本。下一次会话中，智能体可以先比对输入，再决定哪些验证需要重跑。</p></li>
+</ol>
+</div>
+<div class="example">
 <figure class="wave-example">
-<figcaption>译码器波形示意</figcaption>
+<figcaption>译码器测试 <span>教学示例</span></figcaption>
+<p>每行是一根输出信号，时间从左向右。点选一个二进制输入，检查哪一路应该变成高电平。</p>
 <div class="wave-grid" role="radiogroup" aria-label="选择二进制输入">
 <b>输入</b>
 <input type="radio" id="bin0" name="bits" value="00"><label for="bin0">00</label>
@@ -47,53 +97,114 @@
 <path class="pin2" d="M0 111H200V89H300V111H400"/>
 <path class="pin3" d="M0 151H300V129H400"/>
 </g></svg>
-<output aria-live="polite"><span class="read0">输入 <b>00</b> 时，仅 <b>Y0</b> 为高电平。</span><span class="read1">输入 <b>01</b> 时，仅 <b>Y1</b> 为高电平。</span><span class="read2">输入 <b>10</b> 时，仅 <b>Y2</b> 为高电平。</span><span class="read3">输入 <b>11</b> 时，仅 <b>Y3</b> 为高电平。</span></output>
+<output aria-live="polite"><span class="read0">输入 <b>00</b> 时，只有 <b>Y0</b> 为高电平。按 Y3 到 Y0 的顺序，预期输出为 <b>0001</b>。</span><span class="read1">输入 <b>01</b> 时，只有 <b>Y1</b> 为高电平。按 Y3 到 Y0 的顺序，预期输出为 <b>0010</b>。</span><span class="read2">输入 <b>10</b> 时，只有 <b>Y2</b> 为高电平。按 Y3 到 Y0 的顺序，预期输出为 <b>0100</b>。</span><span class="read3">输入 <b>11</b> 时，只有 <b>Y3</b> 为高电平。按 Y3 到 Y0 的顺序，预期输出为 <b>1000</b>。</span></output>
 </div></figure>
-<p>如果输入变成 10 后，Y1 仍为高电平，测试就应该报错。工程师可以从出错的时刻回看波形，检查输入变化和电路响应。这里用简化电路说明读图方法，未使用 Verda 的项目数据。</p>
-<p class="wave-source"><a href="https://commons.wikimedia.org/wiki/File:Decoder_Simulation.png">查看 3 位译码器的 ISim 截图 ↗</a></p><h3>为什么只记录电路版本还不够？</h3>
-<p>假设某个模块的电路描述代码（RTL）完全没变，但验证工程师给测试平台新增了一个边界用例。上一次回归全部通过，也无法证明新用例已经通过。反过来，测试平台不变、RTL 修改后，旧波形同样无法说明新电路的时序行为。</p>
-<p>这就是我把测试平台与 RTL 一起纳入运行记录的原因。智能体在新会话中可以查出哪次测试使用了哪组输入，再判断哪些结论仍然有效、哪些测试需要重新执行。</p>
-<div class="links"><a href="./#internship">查看实习经历 ↗</a></div></article><article id="distillation" tabindex="-1" hidden><small>03 / 北京大学 PKU-DAIR · 2026 年 9 月至今</small>
-<h2>DynaMOPD 如何让教师评分和学生训练提前开始</h2>
-<p class="lead">我在 Xupeng Miao 老师的课题组参与开发了 DynaMOPD。它把学生模型写完的回答先送去评分和训练，同时让长回答继续生成。这样做的目的是减少 GPU 等待，并保证这一轮的所有回答都由同一版学生模型生成。</p>
-<div class="links"><a href="https://hsword.github.io/">导师主页 ↗</a><a href="./#research">科研经历 ↗</a></div>
-<h3>为什么会出现整组 GPU 等待？</h3>
-<p>学生模型生成回答，多个教师模型为样本评分，训练进程再利用评分信号计算梯度。回答长短不同。如果所有阶段之间都设置全局同步点，一条长回答就可能推迟整轮评分和训练。</p>
-<div class="timeline"><small>一轮任务的执行示意 · 横向表示先后，不代表实测耗时</small>
-<div><b>生成</b><span style="grid-column:3/10">SGLang</span></div>
-<div><b>评分</b><span style="grid-column:5/11">教师模型</span></div>
-<div><b>梯度累积</b><span style="grid-column:7/12">FSDP2</span></div>
-<div><b>统一更新</b><span style="grid-column:12/13" aria-label="一次更新">1</span></div></div>
-<h3>调度单位从整轮变成已完成的样本</h3>
-<p>SGLang 完成一批样本后，教师模型就可以开始评分。获得评分的样本随后进入 FSDP2 梯度累积阶段。此时其他 GPU 仍在生成较长的回答。</p>
-<p>仅仅让任务提前就绪还不够。如果每组 GPU 都被少量未结束请求占用，评分任务仍然拿不到完整的计算资源。调度器在分块边界迁移未完成请求，把零散任务集中起来，从而腾出整组 GPU。</p>
-<h3>提前计算梯度，为什么不会改变采样策略？</h3>
-<p>梯度累积与参数更新可以分开。前者随样本逐步完成，后者推迟至轮末统一执行。这样，先完成和后完成的请求都使用相同的学生权重，避免一次训练轮次混入不同版本的生成策略。</p>
-<div class="note"><b>下一步想验证的取舍</b><p>我希望按回答长度分布比较开启与关闭迁移时的整轮耗时、GPU 空闲时间和请求迁移开销，找出迁移收益开始超过搬运代价的条件。</p></div></article><article id="zhulu" tabindex="-1" hidden><small>04 / 逐鹿 AI 营销 · 联合创始人兼首席技术官 · 2025 年 5 月至 2026 年 5 月</small>
-<h2>逐鹿 AI 如何帮商家把带货视频制作成本降低 96%</h2>
-<p class="lead">我负责把市场分析、商品内容生成和视频制作连成商家可以连续使用的工作流程。逐鹿服务了 10 多家企业客户，在第 5 个月实现盈利，年营收超过 100 万元。</p>
-<h3>我主导的三段产品流程</h3>
-<ol class="steps"><li><b>把评论变成选品依据</b><p>我用开源语言模型实时处理市场趋势和消费者评论，让商家在选择商品时能同时参考市场变化和实际用户反馈。</p></li>
-<li><b>把选品结果转成可分发的商品内容</b><p>我将商品文案生成和内容分发接入同一工作流程，让商家从分析结果继续完成商品上架所需的内容制作。</p></li>
-<li><b>把视频生产纳入同一套系统</b><p>我将图像生成、视频生成与虚拟主播整合到带货视频制作中。96% 的成本降幅对应这一制作环节。</p></li></ol>
-<div class="note"><b>湖南股权交易所 · 股权代码 310045HN</b><p>2025 年 6 月 4 日，湖南股权交易所审核同意逐鹿 AI 母公司长沙望城区竹昕岳科技有限公司进入大学生创新创业专板展示。</p><p>《入板通知书》文号为湖南股交所大创板〔2025〕40 号。</p></div><div class="exchange-doc" role="group" aria-label="湖南股权交易所入板通知书">
+<p>例如，输入切换到 10 并稳定后，Y2 应该拉高。如果 Y1 仍为高电平，测试就会报错。这是简化的读图示例，未使用团队电路数据。</p>
+</div></div>
+<div class="work-row evidence-row">
+<div><h3>上次通过的测试，这次还有效吗？</h3>
+<p>假设上一次只用测试 A 验证了电路 R1。即使电路没有修改，新增的边界用例 B 仍需要单独验证。如果电路已经改到 R2，就连 A 的旧结论也不能直接沿用。</p>
+<table class="measure" aria-label="仿真版本追踪示例">
+<thead><tr><th>电路</th><th>测试集</th><th>旧报告能证明什么</th></tr></thead>
+<tbody><tr><th>R1</th><td>A</td><td>A 已通过</td></tr>
+<tr><th>R1</th><td>A + B</td><td>仅 A 已通过</td></tr>
+<tr><th>R2</th><td>A</td><td>需要重新验证</td></tr></tbody></table>
+</div>
+<div class="in-reader"></div>
+</div>
+<div class="links"><a href="./#internship">查看实习经历 ↗</a><a href="https://commons.wikimedia.org/wiki/File:Decoder_Simulation.png">公开示例 · 3 位译码器的 ISim 截图 ↗</a></div>
+</article>
+<article id="distillation" tabindex="-1" hidden>
+<header><small>03　北京大学 PKU-DAIR · Xupeng Miao 老师课题组<span><i>　/　</i>2026 年 9 月至今</span></small>
+<h2><span>DynaMOPD</span><span><i> · </i>让短回答先进入训练</span></h2>
+<p class="lead">一批回答里，只要还有一条长回答没写完，等待整批生成的训练系统就无法开始评分。我参与开发的多教师在线策略蒸馏系统 DynaMOPD 让完成的样本先走完评分和梯度计算，同时让其他 GPU 继续生成长回答。</p>
+</header>
+<div class="work-row">
+<div>
+<h3>怎样腾出整组 GPU？</h3>
+<ol class="steps">
+<li><b>按已完成的样本安排评分</b><p>学生模型用 SGLang 生成回答。每完成一批，系统就可以把这些样本交给多个教师模型评分，无需等齐本轮的所有回答。</p></li>
+<li><b>在分块边界迁移长请求</b><p>如果每组 GPU 都剩下一两个长请求，就算大部分计算资源已经空闲，也很难为教师模型腾出完整的一组。调度器在生成分块结束时迁移未完成的请求，把它们集中到部分 GPU 上。</p></li>
+<li><b>分批累积梯度，轮末只更新一次</b><p>得到评分的样本立即进入 FSDP2 梯度累积。等最后一批样本完成后，各组再同步更新学生模型，确保这一轮的长短回答都由同一版模型生成。</p></li>
+</ol>
+</div>
+<div class="in-reader"></div>
+</div>
+<div class="work-row evidence-row">
+<div><h3>为什么不能每批算完就更新？</h3><p>假设短回答已经完成，长回答才写到一半。如果这时改变学生模型的参数，先后生成的词就可能来自不同版本。把“计算梯度”和“应用梯度”分开，既能提前启动训练，又能保持本轮的采样策略一致。</p></div>
+<div><table class="measure" aria-label="两种训练调度的区别">
+<thead><tr><th>执行阶段</th><th>整批等待</th><th>DynaMOPD</th></tr></thead>
+<tbody><tr><th>教师评分</th><td>全部生成后</td><td>一批完成即开始</td></tr><tr><th>梯度计算</th><td>整批评分后</td><td>随评分分批累积</td></tr><tr><th>参数更新</th><td>轮末</td><td>轮末同步一次</td></tr></tbody></table></div>
+</div>
+<div class="links"><a href="./#research">查看科研经历 ↗</a><a href="https://hsword.github.io/">导师主页 ↗</a></div>
+</article>
+<article id="zhulu" tabindex="-1" hidden>
+<header><small>04　联合创始人兼首席技术官<span><i>　/　</i>2025 年 5 月至 2026 年 5 月</span></small>
+<h2><span>逐鹿 AI</span><span><i> · </i>从消费者评论到带货视频</span></h2>
+<p class="lead">我和团队为电商商家开发了逐鹿 AI。商家可以从评论里找出顾客在意的功能，选定商品，再用这些卖点生成文案和虚拟主播讲解视频。作为联合创始人兼首席技术官，我主导了从选品到内容分发的技术开发。</p></header>
+<dl class="scoreline four" aria-label="经营与产品成果">
+<div><dt>年营收</dt><dd>超 100 万元</dd></div>
+<div><dt>开始盈利</dt><dd>第 5 个月</dd></div>
+<div><dt>服务企业客户</dt><dd>超 10 家</dd></div>
+<div><dt>带货视频制作成本降幅</dt><dd>96%</dd></div>
+</dl>
+<div class="work-row">
+<div>
+<h3>从一条评论到一段带货视频</h3>
+<ol class="steps">
+<li><b>用消费者的反馈辅助选品</b><p>我用开源语言模型实时分析市场趋势和消费者评论。以选购水杯为例，如果便携水杯的关注度上升，评论里又反复出现“放进包里会漏水”，商家就能把密封性作为筛选具体款式的条件。</p></li>
+<li><b>把选品依据带进商品文案</b><p>我把评论分析结果接入文案生成环节。以水杯为例，商家确认商品的密封性能后，文案就可以从通勤者把杯子装进背包的使用场景切入，讲清楚杯盖的设计解决了什么问题。</p></li>
+<li><b>用生成式素材和虚拟主播制作视频</b><p>我把图像生成、视频生成和虚拟主播接入同一套制作流程，商家可以用同一份商品信息生成图文和讲解视频，再分发到推广渠道。带货视频的制作成本降低了 <strong>96%</strong>。按原成本为 100 折算，新流程只需 4。</p></li>
+</ol>
+</div>
+<div class="in-reader"></div>
+</div>
+<div class="work-row evidence-row">
+<div class="admission-copy">
+<small>2025 年 6 月 4 日　/　入板获批</small>
+<h3>湖南股权交易所</h3>
+<p>逐鹿 AI 的母公司长沙望城区竹昕岳科技有限公司获准进入湖南股权交易所大学生创新创业专板展示。</p>
+<dl class="record"><div><dt>公司简称</dt><dd>竹昕岳</dd></div><div><dt>股权代码</dt><dd><strong>310045HN</strong></dd></div><div><dt>通知书文号</dt><dd>湖南股交所大创板〔2025〕40 号</dd></div></dl>
+</div>
+<div class="exchange-doc" role="group" aria-label="湖南股权交易所入板通知书">
 <input type="radio" name="notice-lang" id="notice-cn" checked><label for="notice-cn">中文原件</label>
 <input type="radio" name="notice-lang" id="notice-en"><label for="notice-en" lang="en">English translation</label>
 <a class="notice-scan version-cn" href="hunan-notice.jpg" target="_blank" rel="noopener"><img src="hunan-notice.jpg" width="1330" height="1669" loading="lazy" alt="湖南股权交易所入板通知书，竹昕岳获准在大学生创新创业专板展示，股权代码 310045HN"><span>放大查看《入板通知书》↗</span></a>
 <a class="notice-scan version-en" href="hunan-notice-en.png" target="_blank" rel="noopener" lang="en"><img src="hunan-notice-en.png" width="1440" height="2036" loading="lazy" alt="English translation of the Hunan Equity Exchange notice dated June 4, 2025, approving Zhuxinyue for display on the University Student Innovation and Entrepreneurship Board, equity code 310045HN"><span>View full English translation ↗</span></a>
-</div></article><article id="toys" tabindex="-1" hidden><small>05 / Beijing Jiegou Weilai Technology Co., Ltd. · 联合创始人兼首席技术官 · 2023 年 12 月至 2024 年 7 月</small>
-<h2>超级崽崽如何让毛绒玩具和人对话</h2>
-<p class="lead">在手机上选一个角色，再对着毛绒玩具说话，它就会用这个角色的身份回答。作为联合创始人兼首席技术官，我主导了玩具硬件、云端服务和微信小程序的集成，设计并上线了 20 多个交互角色。配套小程序累计有 3 万名用户。</p>
+</div>
+</div>
+<div class="links"><a href="./#zhulu">查看创业经历 ↗</a><a href="#toys">超级崽崽 ↗</a></div>
+</article>
+<article id="toys" tabindex="-1" hidden>
+<header><small>05　Beijing Jiegou Weilai Technology Co., Ltd.<span><i>　/　</i>2023 年 12 月至 2024 年 7 月</span></small>
+<h2><span>超级崽崽</span><span><i> · </i>让毛绒玩具和人对话</span></h2>
+<p class="lead">用户在手机上选择角色，就能对着毛绒玩具提问，听它用这个角色的身份回答。我作为联合创始人兼首席技术官，主导了嵌入式控制器、云端大模型和微信小程序的集成，也负责角色设计与上线。</p></header>
+<dl class="scoreline">
+<div><dt>已上线交互角色</dt><dd>20 多个</dd></div>
+<div><dt>微信小程序用户</dt><dd>3 万人</dd></div>
+<div><dt>公司获科大讯飞投资</dt><dd>150 万元</dd></div>
+</dl>
+<div class="work-row">
+<div>
+<h3>手机、玩具和云端各做什么？</h3>
+<ol class="steps">
+<li><b>手机负责选择角色</b><p>我将角色设计接入微信小程序。用户可以给同一只玩具选择不同的对话角色，切换角色无需更换玩具或控制器。</p></li>
+<li><b>嵌入式硬件负责听和说</b><p>我打通了玩具里的控制器和云端服务。用户对着玩具提问时，控制器发起对话请求，再把云端返回的内容通过玩具播放出来。</p></li>
+<li><b>云端负责生成符合角色的回答</b><p>团队自研的千代大模型结合角色和当前问题组织回复。把语言生成留在云端，玩具端就无需承担运行大模型所需的计算和存储。</p></li>
+</ol>
+</div>
 <div data-zai id="super-zaizai" role="group"></div>
+</div>
 <div class="investment" role="group" aria-label="投资与投资方简介">
-<img src="iflytek.svg" width="168" height="33" alt="iFLYTEK">
+<div><img src="iflytek.svg" width="168" height="33" alt="iFLYTEK">
 <div class="fund-title">超级崽崽所属公司获科大讯飞投资</div>
-<strong>150 <span>万元人民币</span></strong>
+<strong>150 <span>万元人民币</span></strong></div>
+<div>
 <p>科大讯飞是深交所上市的人工智能公司（002230），研发语音识别和语音合成技术，让设备能把语音转成文字，再把文字读出来。其开放平台已汇聚超过 1,000 万个开发者团队。</p>
 <p class="valuation">截至 <time datetime="2026-12-11">2026 年 12 月 11 日</time>收盘，科大讯飞总市值约 <b>844 亿元</b>。</p>
 <div class="source-links"><a href="https://challenge.xfyun.cn/about">讯飞开放平台数据 ↗</a><a href="https://finance.sina.com.cn/money/fund/aiassistant/zcgyd/2026-12-11/doc-inkctvit6381062.shtml">收盘市值出处 ↗</a></div>
-</div><h3>一次对话背后的分工</h3>
-<ol class="steps"><li><b>手机上选择角色</b><p>微信小程序提供角色入口。同一只玩具可以扮演不同的角色，我负责把角色设计接入小程序和对话流程。</p></li>
-<li><b>玩具接收问题、播放回答</b><p>我将嵌入式控制器与云端服务连接起来。用户对着玩具说话，控制器发送请求，收到回复后再由玩具把回答说出来。</p></li>
-<li><b>千代大模型在云端组织语言</b><p>选择的角色和当前问题共同决定回答。大模型运行在云端，玩具里的控制器只需负责设备端的交互，无需在本地运行大模型。</p></li></ol>
-<div class="links"><a href="work.html#zhulu">逐鹿 AI 的创业经历 ↗</a><a href="./#ventures">创业概览 ↗</a></div></article><footer><button id="prev">← 上一篇</button><button id="top">回到顶部 ↑</button><button id="next">下一篇 →</button></footer></main><script src="reader.js?v=11"></script><script src="diagrams.js?v=5"></script></body></html>
+</div>
+</div>
+<div class="links"><a href="#zhulu">逐鹿 AI 的创业经历 ↗</a><a href="./#ventures">创业概览 ↗</a></div>
+</article>
+<footer><button id="prev">← 上一篇</button><button id="top">回到顶部 ↑</button><button id="next">下一篇 →</button></footer></main><script src="reader.js?v=12"></script><script src="diagrams.js?v=6"></script></body></html>

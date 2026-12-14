@@ -1,75 +1,287 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>论文精读 · Chengzhu Zhang</title><meta name="description" content="2026 年 · 六篇第一作者手稿">
-<link rel="stylesheet" href="reader.css?v=9"><link rel="stylesheet" href="diagrams.css?v=2"><style>nav h3{font:700 15px/1.6 Consolas,monospace;color:var(--lime);margin:24px 0 10px}nav a{padding:14px 0}nav b{margin:4px 0}nav p{font-size:14px}nav{margin-top:20px}figure button{scroll-margin-top:90px}@media(max-width:850px){nav p{display:none}nav a{padding:10px 0}nav b{font-size:18px}}</style></head><body>
-<aside id="index"><a class="back" href="./">← 返回主页</a><h1>论文精读<span>.</span></h1>
-<div class="meta">2026 年 · 六篇第一作者手稿</div><nav aria-label="选择论文精读"><h3>ECE / GPU 架构</h3><a href="#translation"><small>01 / 地址翻译</small><b>16 GiB 的性能断崖</b><p>数据表只增加 256 MiB，随机读取吞吐为何接近减半？</p></a><a href="#tensor"><small>02 / 张量存储器</small><b>Blackwell Ultra 异步流水线</b><p>读写不同区域，为什么仍会相互拖慢？</p></a><a href="#overlap"><small>03 / 计算与通信</small><b>隔离 SM 之后的干扰</b><p>拷贝引擎不占用计算单元，矩阵乘法为何仍会变慢？</p></a><h3>CS / 大模型</h3><a href="#readout"><small>04 / 推理机制</small><b>两种回答方式，共用一组注意力头</b><p>写完推理过程后，模型从哪里读出答案？</p></a>
-<a href="#optimizer"><small>05 / 持续强化学习</small><b>AdamW 看不到的遗忘</b><p>新任务上策略变化很小，旧任务为何仍会退步？</p></a>
-<a href="#isothermal"><small>06 / 策略梯度</small><b>学习新任务时保留探索能力</b><p>练习数学题，会让模型写代码时也更倾向于单一答案吗？</p></a></nav>
-<a class="back" href="work.html">浏览项目 ↗</a><br><a class="back" href="https://github.com/ChaseZhang-ai?tab=repositories">全部仓库 ↗</a>　<a class="back" href="cv.html">简历 ↗</a></aside>
-<main><div class="mobile"><button id="browse">☰　论文精读目录</button><span id="count"></span></div><article id="translation" tabindex="-1"><small>01 / Grace–Blackwell · 存储体系结构</small>
-<h2>16 GiB 之后，地址翻译如何限制 GPU 吞吐</h2>
-<p class="lead">在 GB300 上使用 64 KiB 页时，随机读取的数据表从 16 GiB 增至 16.25 GiB，吞吐就接近减半。增至 20 GiB 时，吞吐降至原来的约 1/29。我用地址翻译缓存的有效覆盖范围和页表遍历速率解释这段陡降。</p>
-<div class="links"><a download="16-GiB-Translation-Cliff.pdf" href="16-GiB-Translation-Cliff.pdf">下载英文原文 ↓</a><a href="https://github.com/ChaseZhang-ai/grace-blackwell-ats-tlb-page-walk-regimes">代码与数据 ↗</a><a href="https://github.com/ChaseZhang-ai/grace-blackwell-ats-tlb-page-walk-regimes/blob/main/docs/reproduce.md">复现说明 ↗</a></div><details><summary>查看英文原题</summary><p>The 16 GiB Translation Cliff: Dissecting ATS vs. GMMU Reach, 64 KB/512 MB Page Regimes, and the Translation Roofline on Grace-Blackwell</p></details>
-<h3>为什么拐点出现在 16 GiB？</h3>
-<p>GPU 随机读取一张表时，先要把虚拟地址转换为物理地址。地址翻译缓存（TLB）保存近期用过的映射。如果访问的页太多，缓存装不下，更多请求就需要遍历页表。</p>
-<p>使用 64 KiB 页时，16 GiB 对应 262,144 个虚拟页。我在拐点附近逐步增加工作集，并对比普通内存映射、注册过的主机缓冲区以及 CUDA 分配的主机内存。几种映射方式都在相近位置出现吞吐下降，但越过拐点后的表现并不完全相同。</p>
-<figure data-labels="16.125 GiB|16.25 GiB|16.5 GiB|17 GiB|20 GiB|64 GiB|96 GiB" data-values="3.508|1.863|0.940|0.437|0.124|0.0324|0.0290" data-unit=" Gops/s" data-initial="1">
-<figcaption>64 KiB 页上的随机读取吞吐</figcaption><p>点击表容量，对比各实测点。1 Gops/s 表示每秒十亿次操作。</p></figure>
-<h3>如何从吞吐反推页表遍历上限？</h3>
-<p>假设请求均匀随机分布在容量为 W GiB 的表中。当 W 大于 16 时，模型估计翻译缓存未命中率约为 <b>1 − 16/W</b>。以 20 GiB 为例，大约每五次访问就有一次未命中。把实测的每秒 1.24 亿次操作乘以 20%，得到每秒约 2,480 万次页表遍历。</p>
-<p>在 20 至 96 GiB 的八个测量点上，估计的平均遍历速率为每秒 2,468 万次。以此建立的地址翻译屋顶线模型在这八个拟合点上的平均绝对百分比误差为 1.27%。</p>
-<h3>换页大小和增加 GPU，分别改变了什么？</h3>
-<p>使用 512 MiB 透明大页后，每条缓存映射能覆盖更多数据，随机读取吞吐维持在每秒约 37.5 亿次。96 GiB 时，吞吐从 0.0290 提高到 3.7339 Gops/s。32 GiB 时，嵌入查询、图聚合和重排序三类负载获得 16.6 至 33.9 倍加速。</p>
-<p>另一组实验固定 64 GiB 工作集和 64 KiB 页，同一处理器插槽上的两块 GPU 达到单卡吞吐的 1.99 倍。这项对比关注多卡扩展，和改变页大小的实验分开进行。</p>
-<div class="note"><b>对系统设计的启示</b><p>排查大表查询的性能突降时，可以先联合扫描表容量和页大小，检查拐点是否随映射覆盖范围改变。16 GiB 是从这台机器的时延与吞吐推断出的有效范围，不能据此确定物理 TLB 的条目数。</p></div></article><article id="tensor" tabindex="-1" hidden><small>02 / Blackwell Ultra · GPU 微架构</small>
-<h2>张量存储器的端口竞争，如何放大协作停顿</h2>
-<p class="lead">我在两套 GB300 计算托盘上编写内联 PTX 微基准，发现张量核心与消费线程束即使读写不同区域，仍然会相互干扰。只改变矩阵操作数 A 的来源，就能把一组测试中的额外读取周期从 33.80% 降至 9.72%。</p>
-<div class="links"><a download="Blackwell-Tensor-Memory-Pipeline.pdf" href="Blackwell-Tensor-Memory-Pipeline.pdf">下载英文原文 ↓</a><a href="https://github.com/ChaseZhang-ai/blackwell-ctap">代码与数据 ↗</a><a href="https://github.com/ChaseZhang-ai/blackwell-ctap/blob/main/docs/experiments.md">复现说明 ↗</a></div><details><summary>查看英文原题</summary><p>Anatomy of Blackwell Ultra’s Asynchronous Tensor Memory Pipeline: Modeling TMEM Port Contention and 2-CTA Cooperative Stall Amplification</p></details>
-<h3>把地址冲突与共享资源竞争分开</h3>
-<p>Blackwell 的张量存储器（TMEM）用于承载张量核心运算中的数据。矩阵乘加指令可以异步执行，消费线程束同时读取上一批结果。即使两者使用不同的存储区域，访存路径仍可能竞争共享资源。</p>
-<p>我先测量各操作单独执行的周期，再测并发执行的周期。下图固定四个消费线程束、N = 128 和 x32 读取配置，仅切换操作数 A 来自共享内存还是 TMEM。</p>
-<figure data-labels="共享内存|张量存储器" data-values="33.80|9.72" data-unit="%" data-initial="1">
-<figcaption>并发执行时，TMEM 读取多花了多少周期？</figcaption><p>点击操作数 A 的来源。数值为相对独立读取增加的周期比例，越低越好。</p></figure>
-<h3>一个线程块的延迟，为什么会传给另一个？</h3>
-<p>两个线程块协作执行时，双方都就绪才能继续。假设每个线程块独立地以概率 p 遇到一次停顿，至少一方停顿的概率就是 <b>2p − p²</b>。例如，每个线程块的停顿概率为 10%，两者协作后，整对等待的概率就达到 19%。</p>
-<p>若每次延迟固定为 Δ，配对引入的额外期望等待为 <b>p(1 − p)Δ</b>。当这项代价超过无停顿时的协作收益，增加协作就可能适得其反。我建立的 CTAP 模型把这类停顿放大与流水线内部的资源竞争放在一起分析。</p>
-<h3>模型预测与全卡实验</h3>
-<p>两套托盘各测了 18 个引入延迟的配置。单线程块与双线程块每分块周期比的平均绝对百分比误差分别为 0.468% 和 0.562%。单次读取预测则更难，留出测试中最大的读取误差为 19.242%。</p>
-<p>在使用 152 个流式多处理器的全卡注意力代理负载上，固定 x32 配置，把消费线程束从 4 个增至 8 个，吞吐提高了 40%。</p>
-<div class="note"><b>如何用这些结果调整内核</b><p>先测操作数放置对并发读取的影响，再测协作双方就绪时间不一致的代价。CTAP 使用独立执行时的实测周期作为输入。图中的 33.80% 和 9.72% 描述读取开销，整卡吞吐提升来自另一组实验。</p></div></article><article id="overlap" tabindex="-1" hidden><small>03 / 四块 NVIDIA GB300 · 性能建模</small>
-<h2>拷贝引擎不占用 SM，矩阵乘法为什么仍会变慢？</h2>
-<p class="lead">我在四块 GB300 上开展了 2,800 多次实验。即使通信交给专用拷贝引擎，在带宽匹配的条件下，仅改变传输方向，矩阵乘法的额外周期就从 3.04% 变成了 13.64%。</p>
-<div class="links"><a download="Beyond-SM-Isolation.pdf" href="Beyond-SM-Isolation.pdf">下载英文原文 ↓</a><a href="https://github.com/ChaseZhang-ai/gb300-sm-isolation">代码与数据 ↗</a><a href="https://github.com/ChaseZhang-ai/gb300-sm-isolation/blob/main/docs/hardware.md">复现说明 ↗</a></div><details><summary>查看英文原题</summary><p>Beyond SM Isolation: Dissecting Non-SM Compute–Communication Interference Across Memory, L2 Cache, Dual-Die Topology, and Module Power on 4× NVIDIA GB300</p></details>
-<h3>计算资源隔离后，还有哪些资源被共享？</h3>
-<p>流式多处理器（SM）负责运行计算线程。拷贝引擎能独立搬运数据，但通信仍会改变内存读写流量、二级缓存可用容量和模组功耗。我把周期数和时钟频率分开记录，以区分执行需要更多周期和时钟变慢这两种影响。</p>
-<h3>四组对照实验</h3>
-<ul><li><b>传输方向。</b>在 M = 256 的冷缓存 NVFP4 矩阵乘法中，接收流量增加了 13.64% 的周期，发送流量增加了 3.04%。仅用总带宽解释不了这 10.6 个百分点的差距。</li>
-<li><b>缓存容量。</b>有接收流量时，有效带宽的下降拐点提前了约 16.6 MiB。即使计算任务自身的工作集不变，通信也可能把它推过容量边界。</li>
-<li><b>双芯粒放置。</b>使用 48 个 SM 时，均衡与偏置放置的性能差距从单独执行时的 0.92% 增至并发拷贝时的 7.55%。</li>
-<li><b>模组功耗。</b>并发拷贝期间，在一侧对 72 个 Grace CPU 核心施加负载，观察到同模组 GPU 时钟下降 4.58%，另一模组变化为 0.09%。</li></ul>
-<figure data-labels="线性带宽模型|C4 v1|C4 v2" data-values="10.09|4.26|2.11" data-unit="%" data-initial="2">
-<figcaption>运行时间预测误差</figcaption><p>点击模型，对比 60 个留出矩阵乘法配置的平均绝对百分比误差，越低越好。</p></figure>
-<p>我开发了 C4-Roofline，用来估计并发通信下大语言模型矩阵乘法的运行时间。相较线性显存带宽模型，C4 v2 将平均绝对百分比误差从 10.09% 降至 2.11%。</p>
-<h3>预测更准，实际运行能快多少？</h3>
-<p>在另一组四路张量并行层实验中，按 15 种精度与批量组合取几何平均，C4 策略相对朴素拷贝引擎基线加速 1.350 倍，相对未分区 NCCL 加速 1.012 倍，相对 NVLink Switch 重叠方案加速 1.003 倍。</p>
-<div class="note"><b>为什么必须同时看三个基线</b><p>大部分实际收益来自选对通信路径。对比已经采用 NVLink Switch 重叠的方案，新增收益很小。2.11% 衡量预测误差，不能当作应用提速。</p></div></article><article id="readout" tabindex="-1" hidden><small>04 / 大模型 · 推理机制</small>
-<h2>写完推理过程后，模型从哪里读出答案？</h2><p class="lead">直接回答和先推理再回答，最后一步可能依赖同一组注意力头。在 Qwen3-32B 上，把这组头在答案读出位置的输出置零，直接回答 ARC-Challenge 的准确率从 95.2% 降到 8.4%。</p>
-<div class="links"><a href="https://github.com/ChaseZhang-ai/shared-readout-bottleneck/blob/main/paper/shared-readout-bottleneck-v02.pdf">阅读英文原文 ↗</a><a href="https://github.com/ChaseZhang-ai/shared-readout-bottleneck">代码与数据 ↗</a></div>
-<details><summary>查看英文原题与署名</summary><p lang="en">One Bottleneck, Two Modes: Shared Answer-Readout Circuits and Post-&lt;/think&gt; Attention Routing Across 50× Scale in Reasoning Models</p><p>原稿署名为 Anonymous Author(s)。</p></details>
-<h3>怎样区分读取推理过程和生成答案？</h3><p>先根据各注意力头从推理文本中读出答案的贡献，选出排名前 5% 的头。随后只切断这些头从思考结束后的词元回看推理文本的连接，再与全模型切断同类连接的效果比较。这样可以保留其他信息通路。</p>
-<figure data-labels="0.6B|1.7B|4B|8B|32B" data-values="35.3|43.5|68.8|64.9|99.7" data-unit="%" data-hints="0.6B 上，局部干预引起的变化约占三分之一。|1.7B 上，这组头捕获的变化仍不到一半。|4B 上，局部干预的变化为 12.04，全模型为 17.50。|8B 的比例低于 4B，增长并不单调。|32B 上，两种干预的平均变化分别为 7.04 和 7.06，几乎相同。" data-initial="4"><figcaption>5% 的头能解释多少输出变化？</figcaption><p>ARC-Challenge · 250 道题。选择 Qwen3 的不同规模，查看局部干预与全模型干预的平均 logit 变化之比。（原文表 2）</p></figure>
-<h3>为什么结束标记值得单独测试？</h3><p>单独阻断 &lt;/think&gt; 位置回看推理文本，在所测的 18 组模型与任务组合中，效应都不到 0.6%。答案前缀和最终读出位置仍能直接访问推理文本。</p><div class="note"><b>读图时要区分两种指标</b><p>99.7% 衡量干预引起的输出分数变化占比。开头的 95.2% 和 8.4% 才是答题准确率，来自另一项置零实验。</p></div></article>
-<article id="optimizer" tabindex="-1" hidden><small>05 / 大模型 · 持续强化学习</small>
-<h2>新任务上策略变化很小，旧任务为何仍会退步？</h2><p class="lead">同一个参数，对当前任务的影响很小，却可能决定旧任务的答案。只在新任务上测量策略变化，就容易漏掉沿这些方向发生的遗忘。</p>
-<div class="links"><a download="optimizer-kl-blindspot-continual-rl-v03.pdf" href="optimizer-kl-blindspot-continual-rl-v03.pdf">下载英文原文 ↓</a></div>
-<details><summary>查看英文原题与署名</summary><p lang="en">The Adaptive-Optimizer Blindspot in Continual Self-Improvement: Theory and Joint-Metric Preconditioning</p><p>原稿署名为 Anonymous Author(s)。</p></details>
-<h3>怎样让优化器记住旧任务的敏感方向？</h3><p>AdamW 用梯度平方的移动平均调整每个参数的步长。当新任务上的梯度很小时，噪声也可能被放大。JM-Adam 额外保留旧任务的二阶矩估计，将它加入更新分母，让曾经敏感的参数走得更小。整个过程无需回放旧样本。</p>
-<figure data-labels="AdamW|JM-Adam" data-values="38.6|65.7" data-unit="%" data-hints="AdamW 的平均准确率为 38.6%（±12.0），旧任务表现平均下降 23.1 个百分点。|JM-Adam 使用 max 聚合、α = 1，平均准确率为 65.7%（±7.0），旧任务表现平均下降 0.2 个百分点。" data-initial="1"><figcaption>四项任务学完后，还能答对多少？</figcaption><p>Qwen2.5-3B-Instruct 依次学习 GSM8K、MBPP、Countdown 和 ARC-Challenge。图中是三个随机种子的最终平均准确率。（原文表 3）</p></figure>
-<h3>换一个更强的对照，差距还有多大？</h3><p>固定随机种子为 42，降低学习率的 AdamW 达到 64.6%，带参考模型的 GRPO-KL 达到 69.2%，使用求和聚合的 JM-Adam 达到 70.0%。后两者只差 0.8 个百分点。</p><div class="note"><b>结果能推广到哪些模型？</b><p>三个种子下的 27.1 个百分点增益来自 3B 模型和同学习率的 AdamW 对比。1.5B 和 7B 实验出现了首任务训练不稳定，不能据此推断其他规模也有同等收益。</p></div></article>
-<article id="isothermal" tabindex="-1" hidden><small>06 / 大模型 · 策略梯度</small>
-<h2>练习数学题，会让模型写代码时也更倾向于单一答案吗？</h2><p class="lead">训练可能让模型在一道题上更确定，也让它在无关任务上更少尝试其他答案。四个模型的实验显示，不同任务上改变输出熵的梯度方向往往相近，尤其是在靠后的网络层。</p>
-<div class="links"><a download="isothermal-policy-gradient-v01.pdf" href="isothermal-policy-gradient-v01.pdf">下载英文原文 ↓</a></div>
-<details><summary>查看英文原题与署名</summary><p lang="en">Isothermal Policy Gradients: Eliminating Cross-Task Mode-Sharpening Collapse in Continual LLM Self-Improvement</p><p>原稿署名为 RSI-Science Research Collective。</p></details>
-<h3>如何把学习和分布变尖分开？</h3><p>固定已经生成的前缀，计算下一词元分布的熵。L-IPG 在每一层去掉策略梯度沿熵梯度的分量，保留与它正交的部分。这样既能继续优化奖励，又能在一阶近似下保持这些前缀上的条件熵。</p>
-<figure data-labels="Qwen 1.5B|Qwen 3B|Llama 3B" data-values="59.28|54.95|61.23" data-unit="%" data-hints="Qwen2.5-1.5B 从 49.84% 提高到 59.28%，增加 9.44 个百分点。|Qwen2.5-3B 从 45.18% 提高到 54.95%，增加 9.77 个百分点。|Llama-3.2-3B 从 55.99% 提高到 61.23%，增加 5.24 个百分点。" data-initial="1"><figcaption>连续学习三个任务后的 Pass@1</figcaption><p>依次训练 Countdown-3、GSM8K 和 ARC-Challenge，每个任务用 128 条留出样本评估。柱长表示 L-IPG 的三任务平均 Pass@1，选择模型对比标准 GRPO。（原文表 2）</p></figure>
-<h3>第一次答对和多次尝试有什么区别？</h3><p>在 Qwen2.5-1.5B 上，L-IPG 的平均 Pass@1 高于带 KL 约束的 GRPO，但平均 Pass@8 为 79.43%，低于后者的 84.90%。允许多次尝试时，方法的排名会改变。</p><div class="note"><b>等熵约束的范围</b><p>投影约束的是固定前缀上一次更新的一阶变化。经过多步训练，模型会生成新的前缀，未见任务上的输出分布仍可能改变。</p></div></article><footer><button id="prev">← 上一篇</button><button id="top">回到顶部 ↑</button><button id="next">下一篇 →</button></footer></main><script src="reader.js?v=10"></script><script src="diagrams.js?v=2"></script></body></html>
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>论文精读 · Chengzhu Zhang</title>
+<meta name="description" content="Chengzhu Zhang 的六篇第一作者手稿。查看 GPU 体系结构和大模型研究中的方法、对照实验、关键数据与复现材料。">
+<link rel="stylesheet" href="diagrams.css?v=2">
+<link rel="stylesheet" href="reader.css?v=11">
+<link rel="stylesheet" href="papers.css?v=2">
+</head>
+<body>
+<aside id="index">
+<a class="back" href="./">← 返回主页</a>
+<h1>论文精读<span>.</span></h1>
+<div class="meta">2026 年 · 六篇第一作者手稿</div>
+<nav aria-label="选择论文">
+<h3>GPU 体系结构</h3>
+<a href="#translation"><small>01　地址翻译</small><b>16 GiB 的性能断崖</b></a>
+<a href="#tensor"><small>02　张量存储器</small><b>Blackwell 的流水线竞争</b></a>
+<a href="#overlap"><small>03　计算与通信</small><b>隔离 SM 后的性能干扰</b></a>
+<h3>大模型推理与持续学习</h3>
+<a href="#readout"><small>04　推理机制</small><b>两种回答方式的共同读出路径</b></a>
+<a href="#optimizer"><small>05　持续强化学习</small><b>AdamW 遗忘旧任务的原因</b></a>
+<a href="#isothermal"><small>06　策略梯度</small><b>跨任务训练中的探索能力</b></a>
+</nav>
+<div class="related"><a href="work.html">项目 ↗</a><a href="https://github.com/ChaseZhang-ai?tab=repositories">全部仓库 ↗</a><a href="cv.html">简历 ↗</a></div>
+</aside>
+<main>
+<div class="mobile"><a href="./">← 主页</a><button id="browse" aria-expanded="false" aria-controls="index">☰　论文目录</button><span id="count"></span></div>
+<article id="translation" tabindex="-1">
+<header><small>01 / Grace–Blackwell · 存储体系结构</small>
+<h2><span>数据表多出 256 MiB，</span><span>吞吐为何几乎减半？</span></h2>
+<p class="lead">在 Grace–Blackwell 上，GPU 随机读取的数据表刚超过 16 GiB，吞吐就急剧下降，此时互连带宽仍有余量。我发现<strong>瓶颈出在虚拟地址到物理地址的翻译速度</strong>，并建立地址翻译屋顶线模型，判断哪些数据表值得换用大页。</p>
+<div class="paper-tools"><div class="links"><a download="16-GiB-Translation-Cliff.pdf" href="16-GiB-Translation-Cliff.pdf">下载英文原文 ↓</a><a href="https://github.com/ChaseZhang-ai/grace-blackwell-ats-tlb-page-walk-regimes">代码与数据 ↗</a><a href="https://github.com/ChaseZhang-ai/grace-blackwell-ats-tlb-page-walk-regimes/blob/main/docs/reproduce.md">复现说明 ↗</a></div><details><summary>查看英文原题</summary><p>The 16 GiB Translation Cliff: Dissecting ATS vs. GMMU Reach, 64 KB/512 MB Page Regimes, and the Translation Roofline on Grace-Blackwell</p></details></div>
+</header>
+<dl class="scoreline" aria-label="研究结果">
+<div><dt>64 KiB 页下测得的有效覆盖范围</dt><dd>16 GiB</dd></div>
+<div><dt>32 GiB 下三类负载的加速比</dt><dd>16.6–33.9×</dd></div>
+<div><dt>模型在 8 个拟合点上的平均误差</dt><dd>1.27%</dd></div>
+</dl>
+<div class="work-row primary">
+<div class="insight"><h3>把地址翻译和数据传输分开测</h3>
+<p>我让 GB300 随机访问 Grace 内存中的数据表，逐步扩大表容量。使用 64 KiB 页时，16 GiB 以内的吞吐维持在每秒约 36 亿次。到 16.25 GiB，吞吐已降至每秒 18.63 亿次。</p>
+<p>在同一条互连上换用 512 MiB 大页后，96 GiB 工作集仍能达到约 3.734 Gops/s，而小页只有 0.0290 Gops/s。传输硬件相同，改变映射粒度就消除了这段陡降。</p>
+<h3>固定主机内存能避开断崖吗？</h3>
+<p>我比较了普通内存映射、CUDA 注册的主机缓冲区和 CUDA 分配的主机内存。三种路径在 64 KiB 页下都出现了相近的拐点，但超过拐点后，处理地址翻译请求的速度有所不同。</p></div>
+<figure class="paper-chart" data-labels="16 GiB|16.125 GiB|16.25 GiB|16.5 GiB|17 GiB|20 GiB|64 GiB|96 GiB" data-values="3.599|3.508|1.863|0.940|0.437|0.124|0.0324|0.0290" data-max="3.599" data-unit="" data-initial="2" data-hints="16 GiB 对应 262,144 个 64 KiB 页。这是测得的有效覆盖范围。|仅多出 128 MiB，此时仍保留 16 GiB 时约 97.5% 的吞吐。|表容量只增大 1.56%，吞吐就降到 16 GiB 时的约 52%。|再增加 256 MiB，吞吐从 1.863 降到 0.940 Gops/s。|超过拐点 1 GiB 时，吞吐约为 16 GiB 时的 12%。|这时约有五分之一的访问需要重新查页表，读取吞吐降至约 1/29。|同样的 64 GiB 数据，改用 512 MiB 大页后达到 3.762 Gops/s。|改用 512 MiB 页时吞吐为 3.734 Gops/s，约为小页的 129 倍。">
+<figcaption>数据表增大时的随机读取吞吐</figcaption>
+<p>GB300 读取主机内存，64 KiB 页。单位为每秒十亿次操作。选择表容量查看变化。</p>
+<div class="chart-body"></div>
+<a class="citation" href="16-GiB-Translation-Cliff.pdf#page=3" target="_blank" rel="noopener">原文第 3–4 页 · 拐点扫描与表 1 ↗</a>
+</figure>
+</div>
+<div class="work-row evidence-row">
+<div class="insight"><h3>从吞吐反推出页表遍历上限</h3>
+<p>地址翻译缓存（TLB）保存近期的页映射。把它的有效覆盖范围记为 16 GiB，在均匀随机访问假设下，容量为 W GiB 的表越过拐点后，未命中率可以近似为 <strong>1 − 16/W</strong>。</p>
+<p>以 20 GiB 为例，未命中率约为 20%。将每秒 1.24 亿次读取乘以 20%，可推得每秒约 2,480 万次页表遍历。20 至 96 GiB 的 8 个拟合点给出的平均值是每秒 2,468 万次。</p>
+<p>在 64 GiB 小页测试中，同一 CPU 插槽上的两块 GPU 合计吞吐达到单卡的 1.99 倍。这个结果也排除了“所有 GPU 都挤在同一个固定吞吐上限下”这一解释。</p></div>
+<div class="in-reader"></div>
+</div>
+<div class="work-row evidence-row">
+<div class="insight"><h3>把大页留给真正受益的数据表</h3>
+<p>我进一步测试了推荐系统的嵌入查询、图神经网络的邻居聚合和近邻搜索的候选重排。前两类测试每行读取 1 KiB，候选重排每行读取 256 B。16 GiB 时，两种页大小的性能几乎相同。到 32 GiB，三类负载都能从大页中受益。</p>
+<p>在一张大表与 100 个小张量混用的实验中，全局开启大页会把常驻内存从 70.4 GiB 推高到 115.2 GiB。按需选择大表使用大页，可以让常驻内存维持在 70.4 GiB。</p></div>
+<div class="paper-data"><h3>32 GiB 工作集的耗时对比</h3>
+<table class="measure" aria-label="32 GiB 工作集的耗时对比"><thead><tr><th scope="col">负载</th><th scope="col">64 KiB 页</th><th scope="col">512 MiB 页</th><th scope="col">加速比</th></tr></thead>
+<tbody><tr><th scope="row">嵌入查询</th><td>86.71 ms</td><td>2.556 ms</td><td>33.9×</td></tr>
+<tr><th scope="row">邻居聚合</th><td>82.68 ms</td><td>2.550 ms</td><td>32.4×</td></tr>
+<tr><th scope="row">候选重排</th><td>10.66 ms</td><td>0.644 ms</td><td>16.6×</td></tr></tbody></table>
+<a class="citation" href="16-GiB-Translation-Cliff.pdf#page=8" target="_blank" rel="noopener">原文第 8 页 · 表 3、4，均匀访问样例 ↗</a></div>
+</div>
+<div class="takeaway"><h3>先看表容量，再看页大小</h3><p>查询大表突然变慢时，可以固定访问方式，同时扫描表容量和页大小。如果性能拐点随映射粒度移动，就值得优先检查地址翻译。这里的 16 GiB 是在特定机器、页大小和访问模式下测得的有效范围，无法单凭这个数推断芯片里有多少个物理 TLB 条目。</p></div>
+</article>
+<article id="tensor" tabindex="-1" hidden>
+<header><small>02 / Blackwell Ultra · GPU 微架构</small>
+<h2><span>张量存储区分开了，</span><span>读写为何仍会互相拖慢？</span></h2>
+<p class="lead">在 Blackwell Ultra 上，即使矩阵计算和结果读取使用不同地址，也会争用张量存储器的内部通路。我用内联 PTX 编写微基准，分别测量<strong>流水线竞争和双线程块之间的等待</strong>，用 CTAP 模型判断何时值得协作，再在整张 GPU 上验证调度选择。</p>
+<div class="paper-tools"><div class="links"><a download="Blackwell-Tensor-Memory-Pipeline.pdf" href="Blackwell-Tensor-Memory-Pipeline.pdf">下载英文原文 ↓</a><a href="https://github.com/ChaseZhang-ai/blackwell-ctap">代码与数据 ↗</a><a href="https://github.com/ChaseZhang-ai/blackwell-ctap/blob/main/docs/experiments.md">复现说明 ↗</a></div><details><summary>查看英文原题</summary><p>Anatomy of Blackwell Ultra’s Asynchronous Tensor Memory Pipeline: Modeling TMEM Port Contention and 2-CTA Cooperative Stall Amplification</p></details></div>
+</header>
+<dl class="scoreline" aria-label="研究结果">
+<div><dt>4 个消费线程束的额外读取开销</dt><dd>33.80% → 9.72%</dd></div>
+<div><dt>独立托盘上的未见配置</dt><dd>15 组</dd></div>
+<div><dt>全卡注意力代理负载吞吐提升</dt><dd>+40.0%</dd></div>
+</dl>
+<div class="work-row primary">
+<div class="insight"><h3>让两组操作访问不同地址</h3>
+<p>我先单独运行张量核心的矩阵乘加和消费线程束的结果读取，再让两者并发。即使它们各用张量存储器（TMEM）中互不重叠的一半，读取仍会变慢。单靠地址冲突解释不了这个现象。</p>
+<h3>多读一次 TMEM，竞争反而更小</h3>
+<p>固定 BF16、矩阵分块宽度 N = 128 和 x32 读取指令，只改变矩阵操作数 A 的来源。A 从共享内存改为从 TMEM 读取后，4 个消费线程束的额外读取开销减少了 <strong>24.08 个百分点</strong>。</p>
+<p>这项对照说明，安排数据放在哪里时，既要考虑存储容量，也要考虑计算和读回结果是否争用同一条数据通路。</p></div>
+<figure class="paper-chart" data-labels="4 束 · 共享内存|4 束 · TMEM|12 束 · 共享内存|12 束 · TMEM" data-values="33.80|9.72|39.22|18.10" data-max="42" data-unit="%" data-initial="1" data-hints="4 个消费线程束从 TMEM 读回结果，同时矩阵乘加从共享内存取 A，读取多耗费 33.80% 的周期。|切换 A 的来源后，同一组读取的额外开销从 33.80% 降至 9.72%，约为原来的 29%。|增加到 12 个消费线程束后，共享内存供给 A 的配置出现了 39.22% 的额外读取开销。|12 个消费线程束下，同样的切换使额外开销减少了 21.12 个百分点。">
+<figcaption>矩阵乘加并发时的额外读取周期</figcaption>
+<p>基准是相同配置单独执行读取所需的周期。选择一组配置，查看操作数 A 的来源如何影响竞争。</p>
+<div class="chart-body"></div>
+<a class="citation" href="Blackwell-Tensor-Memory-Pipeline.pdf#page=3" target="_blank" rel="noopener">原文第 3–4 页 · 操作数来源对照与表 2 ↗</a>
+</figure>
+</div>
+<div class="work-row evidence-row">
+<div class="insight"><h3>两个线程块为何会一起等待？</h3>
+<p>两个线程块（CTA）协作时，只要有一方没准备好，另一方也无法继续。即使平均访存量更少，偶发的长延迟也可能抵消协作收益。</p>
+<p>假设两个线程块各自独立地以概率 p 发生一次固定时长的停顿，至少一方停顿的概率就是 <strong>2p − p²</strong>。单个线程块的停顿概率为 10% 时，配对后会升至 19%。</p>
+<p>CTAP 把这种等待和流水线内部竞争合在一起。两套 GB300 托盘上，单、双线程块每分块周期比的平均绝对百分比误差分别约为 0.47% 和 0.56%。</p></div>
+<div class="in-reader"></div>
+</div>
+<div class="work-row evidence-row">
+<div class="insight"><h3>从微基准走到整张 GPU</h3>
+<p>我在 152 个 SM 上运行模拟注意力计算的连续矩阵乘加负载，比较不同的结果读取宽度和消费线程束数量。固定共享内存供给 A、读取宽度 x32，把消费线程束从 4 个增至 8 个，吞吐从 1,137 提高到 1,592 TFLOP/s。</p>
+<p>这个对照能直接指导内核调优。消费端已经跟上张量核心后，再增加单次读取宽度可能提高寄存器压力，吞吐未必继续增加。</p></div>
+<div class="paper-data"><h3>注意力代理负载的调度选择</h3>
+<table class="measure" aria-label="注意力代理负载的调度选择"><thead><tr><th scope="col">读取宽度</th><th scope="col">消费线程束</th><th scope="col">吞吐量</th></tr></thead>
+<tbody><tr><th scope="row">x16</th><td>4</td><td>941 TFLOP/s</td></tr>
+<tr><th scope="row">x32</th><td>4</td><td>1,137 TFLOP/s</td></tr>
+<tr><th scope="row">x64</th><td>4</td><td>1,238 TFLOP/s</td></tr>
+<tr><th scope="row">x32</th><td>8</td><td>1,592 TFLOP/s</td></tr></tbody></table>
+<a class="citation" href="Blackwell-Tensor-Memory-Pipeline.pdf#page=6" target="_blank" rel="noopener">原文第 6 页 · 图 4，托盘 10，A 来自共享内存 ↗</a></div>
+</div>
+<div class="takeaway"><h3>预测值和实测值相差多少？</h3><p>在另一套托盘的 15 个未见配置上，矩阵乘加和并发读取的预测误差均值分别为 0.048% 和 4.08%，单个读取配置的最大误差约为 19.24%。40% 的吞吐提升来自特定的注意力代理负载，不能直接换算成整模型加速。</p></div>
+</article>
+<article id="overlap" tabindex="-1" hidden>
+<header><small>03 / 四块 NVIDIA GB300 · 性能建模</small>
+<h2><span>通信交给拷贝引擎后，</span><span>计算为何仍会变慢？</span></h2>
+<p class="lead">即使通信不占用计算单元，<strong>同等带宽下，接收数据对矩阵乘法的干扰也可能超过发送的四倍</strong>。我在 4 块 GB300 上做了 2,800 多次对照实验，把传输方向、缓存和功耗等因素纳入 C4-Roofline，用它预测耗时并选择通信路径。</p>
+<div class="paper-tools"><div class="links"><a download="Beyond-SM-Isolation.pdf" href="Beyond-SM-Isolation.pdf">下载英文原文 ↓</a><a href="https://github.com/ChaseZhang-ai/gb300-sm-isolation">代码与数据 ↗</a><a href="https://github.com/ChaseZhang-ai/gb300-sm-isolation/blob/main/docs/hardware.md">复现说明 ↗</a></div><details><summary>查看英文原题</summary><p>Beyond SM Isolation: Dissecting Non-SM Compute–Communication Interference Across Memory, L2 Cache, Dual-Die Topology, and Module Power on 4× NVIDIA GB300</p></details></div>
+</header>
+<dl class="scoreline" aria-label="研究结果">
+<div><dt>四块 GB300 上的受控实验</dt><dd>2,800+</dd></div>
+<div><dt>60 个留出配置的耗时预测误差</dt><dd>10.09% → 2.11%</dd></div>
+<div><dt>优于未分区 NCCL 的层级测试配置</dt><dd>13 / 15</dd></div>
+</dl>
+<div class="work-row primary">
+<div class="insight"><h3>只改变数据方向，计算开销就变了</h3>
+<p>我用专用拷贝引擎传输数据，避免通信内核占用流式多处理器（SM）。在冷缓存的 NVFP4 矩阵乘法中，令 M = 256，收发带宽相差不到 0.1%。发送时矩阵乘法多花了 3.04% 的周期，接收时则多花了 13.64%，两者相差 <strong>10.6 个百分点</strong>。</p>
+<h3>找到决定误差的关键因素</h3>
+<p>我先用大模型工作负载以外的矩阵校准 C4-Roofline，再用 5 种未参与拟合的矩阵形状、3 种精度和 4 种批量组合出 60 组测试。和线性带宽模型相比，新模型的平均绝对百分比误差降低了约 79%。</p>
+<p>去掉传输方向这一项，误差就回升至 8.71%。这项消融实验检验了模型为什么能预测得更准。</p></div>
+<figure class="paper-chart" data-labels="线性带宽模型|C4 v1|C4 v2|去掉方向项|去掉芯粒缓存项|去掉频率项" data-values="10.09|4.26|2.11|8.71|3.16|3.13" data-max="11" data-unit="%" data-initial="2" data-hints="只按显存带宽线性估算，无法区分读写方向不同、总流量接近的两次传输。|第一版 C4 降低了平均误差，但还难以解释不同矩阵之间的减速差异。|完整 C4 v2 的平均误差为 2.11%，比线性带宽模型低 7.98 个百分点。|去掉方向项，误差增加 6.60 个百分点，是这里影响最大的一项。|忽略每个芯粒的缓存重新加载，误差增加 1.05 个百分点。|忽略动态电压和频率调整，误差增加 1.02 个百分点。">
+<figcaption>哪些因素影响预测准确度？</figcaption>
+<p>60 个留出配置上的运行时间预测误差，越低越好。选择模型或移除一项机制，查看变化。</p>
+<div class="chart-body"></div>
+<a class="citation" href="Beyond-SM-Isolation.pdf#page=8" target="_blank" rel="noopener">原文第 8 页 · 表 6 ↗</a>
+</figure>
+</div>
+<div class="work-row evidence-row">
+<div class="insight"><h3>缓存、芯粒和功耗影响有多大？</h3>
+<p><strong>缓存容量。</strong> 接收流量使二级缓存的性能拐点提前了 15.22 MiB。双向传输时，提前量达到 16.57 MiB。计算任务的数据量没有变，也可能突然跨过容量边界。</p>
+<p><strong>双芯粒放置。</strong> 都使用 48 个 SM 时，均衡放置和偏向单个芯粒的性能差距，在单独计算时为 0.92%，并发拷贝时扩大到 7.55%。</p>
+<p><strong>模组功耗。</strong> 我分别记录运行周期和时钟频率。给同一模组上的 Grace CPU 增加负载时，观察到 GPU 频率下降 4.58%，另一模组的变化仅为 0.09%。</p></div>
+<div class="in-reader"></div>
+</div>
+<div class="work-row evidence-row">
+<div class="insight"><h3>预测更准，能否改变实际调度？</h3>
+<p>我把选择通信路径的策略放进四卡张量并行的 Llama-3-70B 层级测试，用 3 种精度和 5 种矩阵规模组成 15 组对照。</p>
+<p>相对朴素拷贝引擎方案，C4 调度的几何平均加速比为 1.350×。对照已经使用 NVLink Switch 的重叠方案时，增益缩小到 1.003×。这说明最大的机会来自识别当前负载适合哪条通信路径。</p></div>
+<div class="paper-data"><h3>同一策略，对照五种调度方式</h3>
+<table class="measure" aria-label="同一策略，对照五种调度方式"><thead><tr><th scope="col">对照方案</th><th scope="col">C4 调度的几何平均加速比</th></tr></thead>
+<tbody><tr><th scope="row">朴素拷贝引擎</th><td>1.350×</td></tr>
+<tr><th scope="row">顺序执行</th><td>1.167×</td></tr>
+<tr><th scope="row">静态划分 SM</th><td>1.141×</td></tr>
+<tr><th scope="row">未分区 NCCL</th><td>1.012×</td></tr>
+<tr><th scope="row">NVLink Switch 重叠</th><td>1.003×</td></tr></tbody></table>
+<a class="citation" href="Beyond-SM-Isolation.pdf#page=9" target="_blank" rel="noopener">原文第 9–10 页 · 表 7 与策略对照 ↗</a></div>
+</div>
+<div class="takeaway"><h3>什么情况下值得换通信路径？</h3><p>拷贝引擎能腾出 SM，但显存、缓存和功耗预算仍有可能被共享。2.11% 衡量留出配置上的耗时预测误差。层级测试的加速比取决于所选基线，无法据此断言整个模型都会获得相同提速。</p></div>
+</article>
+<article id="readout" tabindex="-1" hidden>
+<header><small>04 / 大模型 · 推理机制</small>
+<h2><span>直接回答和分步推理，</span><span>共用哪些注意力头？</span></h2>
+<p class="lead">我在推理模式下选出对答案贡献最大的 5% 注意力头，再切换到直接回答模式检验它们。在 Qwen3-32B 上，关掉这组头后，ARC-Challenge 直接回答的准确率从 95.2% 降至 8.4%，<strong>随机关掉同样多的头却仍有 94.0%</strong>。这说明两种回答方式共用一条关键的答案读出路径。</p>
+<div class="paper-tools"><div class="links"><a href="https://github.com/ChaseZhang-ai/shared-readout-bottleneck/blob/main/paper/shared-readout-bottleneck-v02.pdf">阅读英文原文 ↗</a><a href="https://github.com/ChaseZhang-ai/shared-readout-bottleneck">代码与数据 ↗</a></div><details><summary>查看英文原题与署名</summary><p lang="en">One Bottleneck, Two Modes: Shared Answer-Readout Circuits and Post-&lt;/think&gt; Attention Routing Across 50× Scale in Reasoning Models</p><p>原稿署名为 Anonymous Author(s)。</p></details></div>
+</header>
+<dl class="scoreline" aria-label="研究结果">
+<div><dt>涵盖 Qwen3 与蒸馏版 Llama</dt><dd>6 个模型</dd></div>
+<div><dt>在 Qwen3-32B 上选出的注意力头</dt><dd>205 / 4,096</dd></div>
+<div><dt>选定头置零后的直接回答准确率降幅</dt><dd>86.8 <span>个百分点</span></dd></div>
+</dl>
+<div class="work-row primary">
+<div class="insight"><h3>随机关掉同样多的头，结果会怎样？</h3>
+<p>如果准确率下降只是因为关掉了太多注意力头，随机选同样多的头也应该出现类似损失。在相同的 250 道留出题上，原模型答对 238 道，随机置零后答对 235 道，而关闭按推理贡献选出的头后只答对 21 道。</p>
+<p>实验只在读出答案的位置把所选头的输出置零。选头用的是推理模式，测试用的是直接回答模式。这种跨模式干预支持两条路径共用一组关键读出部件的解释。</p>
+<h3>能否推广到其他模型？</h3>
+<p>五种规模的 Qwen3 和一款 DeepSeek-R1 蒸馏版 Llama 都出现了同方向的准确率下降。不同模型依赖这些头的程度有明显差异。</p></div>
+<figure class="paper-chart" data-labels="原模型|随机置零 5%|选定头置零 5%" data-values="95.2|94.0|8.4" data-max="100" data-unit="%" data-initial="2" data-hints="未干预时，Qwen3-32B 答对 238 / 250 道题。|随机选取同样数量的头置零，答对 235 道，比原模型少 3 道。该对照使用一次随机抽样。|按推理模式下的贡献选择 205 个头，再在直接回答模式置零。只答对 21 道，比随机置零少 214 道。">
+<figcaption>直接回答的准确率</figcaption>
+<p>ARC-Challenge，250 道留出题。选择干预方式，比较答对的题数。</p>
+<div class="chart-body"></div>
+<span class="citation">原文第 7 页 · 表 1</span>
+</figure>
+</div>
+<div class="work-row evidence-row">
+<div class="insight"><h3>只阻断回看推理文本会怎样？</h3>
+<p>我进一步保留这些头的其他功能，只阻断推理结束后的词元通过它们读取推理文本，再与对全模型进行同类阻断的结果比较。</p>
+<p>在 Qwen3-32B 上，局部干预引起的平均输出分数（logit）变化为 7.04，全模型干预为 7.06，两者之比是 <strong>99.7%</strong>。把 ARC 上选出的头直接用于其他测试，这个比例在 GPQA 上为 86.2%，在 MMLU-Pro 上为 96.9%。</p>
+<p>不同规模间并非逐级上升。例如从 4B 到 8B，ARC 上的比例从 68.8% 降到 64.9%。</p></div>
+<div class="paper-data"><h3>5% 的头能解释多少读出变化？</h3>
+<table class="measure" aria-label="5% 的头能解释多少读出变化？"><thead><tr><th scope="col">Qwen3</th><th scope="col">仅选定头</th><th scope="col">全部头</th><th scope="col">变化之比</th></tr></thead>
+<tbody><tr><th scope="row">0.6B</th><td>4.91</td><td>13.91</td><td>35.3%</td></tr>
+<tr><th scope="row">1.7B</th><td>7.86</td><td>18.07</td><td>43.5%</td></tr>
+<tr><th scope="row">4B</th><td>12.04</td><td>17.50</td><td>68.8%</td></tr>
+<tr><th scope="row">8B</th><td>8.15</td><td>12.56</td><td>64.9%</td></tr>
+<tr><th scope="row">32B</th><td>7.04</td><td>7.06</td><td>99.7%</td></tr></tbody></table>
+<span class="citation">原文第 9 页 · 表 2，ARC 平均 logit 变化</span></div>
+</div>
+
+<div class="takeaway"><h3>答案只靠推理结束标记传递吗？</h3><p>在选出的 5% 注意力头内，我比较了两种干预。第一种只阻止推理结束标记读取推理文本，第二种把阻断范围扩大到推理结束后的所有读出位置。在 18 组模型和任务的组合中，前者的影响都不到后者的 0.6%。答案前缀和最终读出位置仍能直接读取推理过程。这里研究的是模型如何取用已有信息，无法由此断定推理过程本身可有可无。</p></div>
+</article>
+<article id="optimizer" tabindex="-1" hidden>
+<header><small>05 / 大模型 · 持续强化学习</small>
+<h2><span>学会了新任务，</span><span>模型为何忘了旧任务？</span></h2>
+<p class="lead">有些参数几乎不影响当前任务，却对旧任务很重要。AdamW 可能在这些参数上走得太远。我提出 <strong>JM-Adam，用旧任务的梯度历史调节步长</strong>。在相同学习率下，Qwen2.5-3B 连续学完四项任务后的平均准确率从 38.6% 提高到 65.7%。</p>
+<div class="paper-tools"><div class="links"><a download="optimizer-kl-blindspot-continual-rl-v03.pdf" href="optimizer-kl-blindspot-continual-rl-v03.pdf">下载英文原文 ↓</a></div><details><summary>查看英文原题与署名</summary><p lang="en">The Adaptive-Optimizer Blindspot in Continual Self-Improvement: Theory and Joint-Metric Preconditioning</p><p>原稿署名为 Anonymous Author(s)。</p></details></div>
+</header>
+<dl class="scoreline" aria-label="研究结果">
+<div><dt>同学习率下的四任务平均准确率增益</dt><dd>+27.1 <span>个百分点</span></dd></div>
+<div><dt>旧任务准确率平均降幅（百分点）</dt><dd>23.1 → 0.2</dd></div>
+<div><dt>额外的参考模型前向计算</dt><dd>0 次</dd></div>
+</dl>
+<div class="work-row primary">
+<div class="insight"><h3>只看新任务，会漏掉什么？</h3>
+<p>当前任务对某个参数不敏感时，梯度和梯度平方的移动平均可能都很小。AdamW 用后者调整步长，微弱的随机扰动仍可能带来明显的参数移动。如果旧任务恰好依赖这个参数，它就会退步。</p>
+<p>仅在当前任务上约束输出分布的变化（KL 散度），很难发现这种方向上的损害。</p>
+<h3>用一个历史缓冲区控制步长</h3>
+<p>每学完一个任务，JM-Adam 就将梯度二阶矩合并到历史记录。下一任务训练时，对旧任务影响大的参数会采用更小的更新步长。只需额外保存一份与参数量成正比的统计量，无需回放旧样本或保留整份旧模型。</p></div>
+<figure class="paper-chart" data-labels="AdamW|JM-Adam" data-values="38.6|65.7" data-max="100" data-unit="%" data-initial="1" data-hints="AdamW 的平均准确率为 38.6%（标准差 12.0 个百分点），旧任务表现平均下降 23.1 个百分点。|JM-Adam 采用逐参数最大值聚合，α = 1。平均准确率为 65.7%（标准差 7.0 个百分点），旧任务平均下降 0.2 个百分点。">
+<figcaption>连续学完四项任务后的平均准确率</figcaption>
+<p>Qwen2.5-3B-Instruct，学习率 2 × 10⁻⁵。三次训练分别使用随机种子 42、101、202。选择方法查看波动和遗忘幅度。</p>
+<div class="chart-body"></div>
+<a class="citation" href="optimizer-kl-blindspot-continual-rl-v03.pdf#page=9" target="_blank" rel="noopener">原文第 9 页 · 表 3，三次训练汇总 ↗</a>
+</figure>
+</div>
+<div class="work-row evidence-row">
+<div class="insight"><h3>保住旧能力，新任务学得如何？</h3>
+<p>在单独的数学到代码实验中，模型先学 GSM8K，再学 MBPP。保持学习率相同，JM-Adam 在旧数学任务上达到 <strong>75.0%</strong>，高于 AdamW 的 46.7%。新代码任务也从 68.3% 提高到 72.5%。</p>
+<p>四任务实验继续加入 Countdown 和 ARC-Challenge。固定随机种子 42，把 AdamW 的学习率降到 5 × 10⁻⁶，最终准确率就能达到 64.6%。加入参考模型的 GRPO-KL 达到 69.2%，求和聚合的 JM-Adam 达到 70.0%。</p>
+<p>这组更强的对照显示，JM-Adam 的实际价值还包括省去参考模型和额外前向计算。</p></div>
+<div class="paper-data"><h3>固定随机种子为 42 的四任务结果</h3>
+<table class="measure" aria-label="固定种子 42 后的四任务结果"><thead><tr><th scope="col">配置</th><th scope="col">需要参考模型</th><th scope="col">平均准确率</th></tr></thead>
+<tbody><tr><th scope="row">AdamW</th><td>否</td><td>43.3%</td></tr>
+<tr><th scope="row">低学习率 AdamW</th><td>否</td><td>64.6%</td></tr>
+<tr><th scope="row">JM-Adam · 最大值</th><td>否</td><td>67.7%</td></tr>
+<tr><th scope="row">GRPO-KL</th><td>是</td><td>69.2%</td></tr>
+<tr><th scope="row">JM-Adam · 求和</th><td>否</td><td>70.0%</td></tr></tbody></table>
+<a class="citation" href="optimizer-kl-blindspot-continual-rl-v03.pdf#page=9" target="_blank" rel="noopener">原文第 9 页 · 表 3，单次训练对照 ↗</a></div>
+</div>
+
+<div class="takeaway"><h3>哪些结果经得起重复训练？</h3><p>27.1 个百分点来自同学习率、3B 模型的三次训练均值。70.0% 和 69.2% 则只相差 0.8 个百分点，来自单个种子。1.5B 和 7B 的部分实验在首任务就已不稳定，其他模型能获得多大收益仍需单独验证。</p></div>
+</article>
+<article id="isothermal" tabindex="-1" hidden>
+<header><small>06 / 大模型 · 策略梯度</small>
+<h2><span>训练模型解数学题，</span><span>如何保留探索能力？</span></h2>
+<p class="lead">当模型在数学题上更倾向于某一种解法时，它在编程题上也可能更少尝试其他解法。我提出<strong>逐层等熵策略梯度（L-IPG）</strong>，在每一层减弱训练对答案分布集中程度的影响。和标准 GRPO 相比，三款模型在连续学习后的首次答对率都提高了。</p>
+<div class="paper-tools"><div class="links"><a download="isothermal-policy-gradient-v01.pdf" href="isothermal-policy-gradient-v01.pdf">下载英文原文 ↓</a></div><details><summary>查看英文原题与署名</summary><p lang="en">Isothermal Policy Gradients: Eliminating Cross-Task Mode-Sharpening Collapse in Continual LLM Self-Improvement</p><p>原稿署名为 RSI-Science Research Collective。</p></details></div>
+</header>
+<dl class="scoreline" aria-label="研究结果">
+<div><dt>用于分析跨任务梯度方向</dt><dd>4 个模型</dd></div>
+<div><dt>首次答对率高于 GRPO 的训练模型</dt><dd>3 / 3</dd></div>
+<div><dt>三任务平均 Pass@1 增益（百分点）</dt><dd>+5.24 至 +9.77</dd></div>
+</dl>
+<div class="work-row primary">
+<div class="insight"><h3>一道数学题为什么会影响写代码？</h3>
+<p>我分别计算了算术搜索、数学解题、科学问答和 Python 编程中的熵梯度。熵衡量模型把概率分给了多少种可能的答案。两个任务的熵梯度越接近，在其中一个任务上改变分布的集中程度，就越容易同时影响另一个任务。</p>
+<p>在测试的 4 个模型上，后半层的跨任务梯度方向相似度是前半层的 1.05 至 2.63 倍。这让我把干预位置从整套模型细化到了每一层。</p>
+<h3>逐层保留能提高奖励的更新</h3>
+<p>对已经生成的前缀，L-IPG 在每层去掉策略梯度沿熵梯度的分量，保留其余方向。训练时无需额外保留一个参考模型，也无需为熵奖励选择权重。</p></div>
+<figure class="paper-chart" data-labels="Qwen2.5-1.5B|Qwen2.5-3B|Llama-3.2-3B" data-values="59.28|54.95|61.23" data-max="100" data-unit="%" data-initial="1" data-hints="提升 9.44 个百分点。按题目配对重采样得到的 95% 置信区间为 7.19 至 11.75 个百分点。|提升 9.77 个百分点，95% 置信区间为 7.03 至 12.50 个百分点。|提升 5.24 个百分点，95% 置信区间为 3.29 至 7.26 个百分点。" data-baseline="49.84|45.18|55.99" data-series="标准 GRPO|L-IPG">
+<figcaption>连续训练后三任务平均 Pass@1</figcaption>
+<p>依次学习 Countdown-3、GSM8K 和 ARC-Challenge，每项任务用 128 道留出题评估。选择模型查看提升幅度。</p>
+<div class="chart-body"></div>
+<a class="citation" href="isothermal-policy-gradient-v01.pdf#page=7" target="_blank" rel="noopener">原文第 7 页 · 表 2，置信区间见第 14 页表 5 ↗</a>
+</figure>
+</div>
+<div class="work-row evidence-row">
+<div class="insight"><h3>多给七次机会，谁答得更好？</h3>
+<p>在 Qwen2.5-1.5B 上，和加入 KL 约束的 GRPO 相比，L-IPG 的首次答对率高出 <strong>6.09 个百分点</strong>。但允许尝试 8 次、只要有一次答对就算成功时，带 KL 约束的方案反而更高。</p>
+<p>我还用训练中没见过的 MBPP 编程题检查输出分布。这个模型的初始熵为 0.56，标准 GRPO 训练后为 0.35，L-IPG 训练后为 0.54。分布更接近初始状态，并不保证每一种评价指标都会提高。</p></div>
+<div class="paper-data"><h3>同一模型，不同答题预算</h3>
+<table class="measure" aria-label="同一模型，不同答题预算"><thead><tr><th scope="col">训练方法</th><th scope="col">Pass@1</th><th scope="col">Pass@8</th></tr></thead>
+<tbody><tr><th scope="row">标准 GRPO</th><td>49.84%</td><td>68.49%</td></tr>
+<tr><th scope="row">GRPO + KL</th><td>53.19%</td><td>84.90%</td></tr>
+<tr><th scope="row">L-IPG</th><td>59.28%</td><td>79.43%</td></tr>
+<tr><th scope="row">L-IPG + KL</th><td>56.77%</td><td>86.72%</td></tr></tbody></table>
+<a class="citation" href="isothermal-policy-gradient-v01.pdf#page=7" target="_blank" rel="noopener">原文第 7 页 · 表 2，Qwen2.5-1.5B ↗</a></div>
+</div>
+
+<div class="takeaway"><h3>等熵约束能保证什么？</h3><p>理论保证针对固定前缀和单步更新的一阶近似。随着训练继续，模型会生成新的前缀，未见任务上的分布仍可能改变。图表说明中的置信区间来自对测试题的重复抽样，刻画的是测试题差异，不能衡量不同训练种子的波动。</p></div>
+</article>
+<footer><button id="prev">← 上一篇</button><button id="top">回到顶部 ↑</button><button id="next">下一篇 →</button></footer></main><script src="reader.js?v=12"></script><script src="diagrams.js?v=6"></script></body></html>

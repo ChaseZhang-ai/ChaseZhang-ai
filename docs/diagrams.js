@@ -262,12 +262,15 @@ if(home){
 }else{
  document.querySelectorAll('article').forEach(a=>{
   if(!entries[a.id])return;
-  const slot=document.createElement('div');slot.className='in-reader';
-  const old=a.querySelector('.timeline');
-  if(old)old.replaceWith(slot);else (a.querySelector('.links')?.previousElementSibling?.classList.contains('lead')?a.querySelector('.links'):a.querySelector('.lead')).after(slot);
+  let slot=a.querySelector('.in-reader');
+  if(!slot){
+   slot=document.createElement('div');
+   slot.className='in-reader';
+   const old=a.querySelector('.timeline');
+   if(old)old.replaceWith(slot);
+   else (a.querySelector('.links')?.previousElementSibling?.classList.contains('lead')?a.querySelector('.links'):a.querySelector('.lead')).after(slot);
+  }
   player(slot,a.id);
-
-
  })
 }
 })();
