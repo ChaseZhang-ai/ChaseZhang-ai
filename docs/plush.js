@@ -1,4 +1,4 @@
-/* Super ZaiZai. Interactive concept model and local material study.
+/* Super ZaiZai. One interactive network of three models.
    Local mesh data only. Nothing is recorded or transmitted. */
 (() => {
 'use strict';
@@ -26,8 +26,8 @@ function sew() {
   }
   // Packed geometry is generated once in the worker. The surface carries UV
   // coordinates for the embroidery and knit. Each strand is a pair of compact vertices.
-  const stride=13,points=new Float32Array(83000*stride),
-    indices=new Uint32Array(630000);
+  const stride=13,points=new Float32Array(125000*stride),
+    indices=new Uint32Array(900000);
   let fibers,locations,directions,tufts=0;
   let pi=0,ii=0,fi=0;
   const layers=[],grids=[];
@@ -456,14 +456,17 @@ function sew() {
   for(const layer of layers)coat(...layer);
   const count=ii;
   // Use the same vertices and seams with a coarser triangulation in motion.
-  for(const [start,nu,nv,side] of grids) {
-    const sw=nu>14?2:1,sh=nv>12?2:1;
-    for(let j=0;j<nv;j+=sh)for(let i=0;i<nu;i+=sw) {
-      const a=start+j*(nu+1)+i,b=a+Math.min(sw,nu-i);
-      const d=a+Math.min(sh,nv-j)*(nu+1),c=d+b-a;
-      indices.set(side<0?[a,c,b,a,d,c]:[a,b,c,a,c,d],ii);ii+=6;
+  function coarse(patches){
+    for(const [start,nu,nv,side] of patches) {
+      const sw=nu>14?2:1,sh=nv>12?2:1;
+      for(let j=0;j<nv;j+=sh)for(let i=0;i<nu;i+=sw) {
+        const a=start+j*(nu+1)+i,b=a+Math.min(sw,nu-i);
+        const d=a+Math.min(sh,nv-j)*(nu+1),c=d+b-a;
+        indices.set(side<0?[a,c,b,a,d,c]:[a,b,c,a,c,d],ii);ii+=6;
+      }
     }
   }
+  coarse(grids);
   const low=ii-count;
   // Elliptical layers approximate a softbox shadow and the much narrower
   // contact patches under the torso, haunches and tail.
@@ -485,8 +488,144 @@ function sew() {
     const [x,y,z]=tail(i*.1);
     contact(x,z,.47,.144,i<8?.45:.24,.028);
   }
+  const shadows=ii-count-low;
+  // Pack the other solids into the same indexed mesh, after the kitten.
+  // Keep the full and reduced kitten ranges independent of the diagram.
+  const ranges={};
+  function part(name,build){
+    const offset=ii,first=grids.length;
+    build();
+    ranges[name]=[ii-offset,offset*4];
+    if(name==='cloud'){
+      const start=ii;
+      coarse(grids.slice(first));
+      ranges.fastCloud=[ii-start,start*4];
+    }
+  }
+  const STEEL=0,GLASS_CASE=1,DISPLAY=2,ENAMEL=3,PEARL=4,GILT=5,
+    LENS=6,SHAFT=7,TIP=8,SHADOW_PLANE=9,CASE=10;
+  const steel=[.735,.709,.665],slate=[.109,.12,.123],graphite=[.058,.058,.064],
+    jade=[.114,.366,.36],porcelain=[1.,.949,.806],gold=[.907,.715,.413];
+  // Rounded-rectangle cross sections and a curved edge profile. The screen,
+  // rails, rear camera island and back cover have distinct bevels and finishes.
+  function slab(center,w,h,d,corner,bevel,tint,mat,n=7){
+    const seg=n+1,total=seg*4;
+    function outline(u,inset,z,scale=1){
+      const step=Math.min(u*total,total-.00001),i=Math.floor(step/seg);
+      const k=step-i*seg,a=(i+Math.min(k/n,1))*PI/2,r=corner-inset;
+      let x=(i===0||i===3?1:-1)*(w*.5-corner)+cos(a)*r;
+      let y=(i<2?1:-1)*(h*.5-corner)+sin(a)*r;
+      if(k>n){
+        if(i%2)y*=1-2*(k-n);
+        else x*=1-2*(k-n);
+      }
+      return [center[0]+x*scale,center[1]+y*scale,center[2]+z];
+    }
+    patch((u,v)=>{
+      const s=v<.5?-1:1;
+      const a=Math.max(0,(abs(v-.5)*2-.25)/.75)*PI/2;
+      return outline(u,bevel*(1-cos(a)),s*(d*.5-bevel+bevel*sin(a)));
+    },total,8,tint,16,mat);
+    for(const s of [-1,1])patch((u,v)=>outline(u,bevel,s*d*.5,.0001+.9999*v),
+      total,1,tint,16,mat,-s);
+  }
+  part('phone',()=>{
+    slab([0,0,0],1.438,2.818,.195,.275,.032,steel,STEEL,15);
+    slab([0,0,.1],1.405,2.782,.038,.262,.016,graphite,GLASS_CASE,11);
+    slab([0,0,.122],1.306,2.675,.009,.219,.004,cream,DISPLAY,11);
+    slab([0,0,-.104],1.398,2.77,.03,.255,.012,[.20,.332,.32],CASE,10);
+    slab([.302,.973,-.154],.691,.697,.09,.183,.028,[.35,.486,.468],STEEL);
+    for(const [x,y] of [[.445,1.112],[.165,.835]]){
+      ball([x,y,-.204],[.17,.17,.048],steel,16,{material:STEEL,n:28});
+      ball([x,y,-.227],[.147,.147,.038],graphite,16,{material:GLASS_CASE,n:28});
+      ball([x,y,-.249],[.102,.102,.031],slate,16,{material:LENS,n:28});
+    }
+    ball([.161,1.119,-.202],[.058,.058,.017],porcelain,16,{material:PEARL,n:18});
+    ball([.449,.849,-.202],[.025,.025,.008],graphite,16,{material:GLASS_CASE,n:12});
+    for(const [x,y,h] of [[-.721,.666,.136],[-.721,.34,.255],[-.721,.021,.255],[.721,.283,.44]])
+      ball([x,y,0],[.032,h*.5,.043],steel,16,{material:STEEL,n:22,exponent:4});
+    // Speaker holes and the charging port in the lower rail.
+    for(const side of [-1,1])for(let j=0;j<5;j++)
+      ball([side*(.196+j*.054),-1.407,0],[.016,.008,.016],graphite,16,{n:9,material:GLASS_CASE});
+    ball([0,-1.408,0],[.133,.006,.038],graphite,16,{n:14,material:GLASS_CASE,exponent:3.9});
+  });
+  // The ceramic cloud is the smooth union of a capsule and three domes.
+  // Trace its surface both radially (the shell) and along Z (the raised inlay).
+  function blend(a,b,r){
+    const d=Math.max(r-abs(a-b),0);
+    return Math.min(a,b)-.25*d*d/r;
+  }
+  function fieldCloud(x,y,z){
+    const k=1.29*z*z;
+    const dx=Math.max(abs(x)-.843,0);
+    const floor=sqrt(dx*dx+(y+.464)**2+k)-.413;
+    const left=sqrt((x+.832)**2+(y+.242)**2+k)-.57;
+    const right=sqrt((x-.723)**2+(y+.183)**2+k)-.669;
+    const crown=sqrt((x+.082)**2+(y-.254)**2+k)-.717;
+    return blend(blend(floor,left,.131),blend(right,crown,.065),.094);
+  }
+  function surfaceDepth(x,y,z,front=false){
+    let lo=0,hi=1.68;
+    for(let i=0;i<20;i++){
+      const t=(lo+hi)/2;
+      const d=front?fieldCloud(x,y,t):fieldCloud(x*t,y*t,z*t);
+      if(d>0)hi=t;else lo=t;
+    }
+    return .5*(lo+hi);
+  }
+  const ports=[[0,.531,.118],[-.841,-.254,.099],[.841,-.254,.099],[0,-.097,.142],[0,-.581,.092]];
+  const paths=[[0,1],[0,2],[0,3],[1,3],[2,3],[1,4],[2,4],[3,4]];
+  function glaze(u,v,[x,y,z]){
+    let light=1-.15*Math.max(-y,0);
+    for(const [cx,cy,r] of ports)
+      light*=1-.4*spot((x-cx)/(r*1.3),(y-cy+.029)/(r*1.28));
+    for(const [i,j] of paths){
+      const a=ports[i],b=ports[j],dx=b[0]-a[0],dy=b[1]-a[1];
+      const t=clamp(((x-a[0])*dx+(y-a[1])*dy)/(dx*dx+dy*dy));
+      light*=1-.246*spot((x-a[0]-t*dx)/.053,(y-a[1]-t*dy+.028)/.059);
+    }
+    return mul(jade,light);
+  }
+  part('cloud',()=>{
+    patch((u,v)=>{
+      const a=u*TAU,b=(v-.5)*(PI-.0001);
+      const x=sin(a)*cos(b),y=sin(b),z=cos(a)*cos(b);
+      const r=surfaceDepth(x,y,z);
+      return [x*r,y*r,z*r];
+    },122,78,glaze,17,ENAMEL);
+    for(const side of [-1,1]){
+      for(const [x,y,r] of ports){
+        const z=surfaceDepth(x,y,0,true);
+        ball([x,y,side*(z+.014)],[r*1.074,r*1.074,r*.685],gold,17,{n:24,material:GILT});
+        ball([x,y,side*(z+.061)],[r,r,r*.92],porcelain,17,{n:26,material:PEARL});
+      }
+      for(const [i,j] of paths){
+        const a=ports[i],b=ports[j];
+        tube(t=>{
+          const x=linear(a[0],b[0],t),y=linear(a[1],b[1],t);
+          return [x,y,side*(surfaceDepth(x,y,0,true)+.02)];
+        },.024,[.968,.863,.622],17,17,8,PEARL);
+      }
+    }
+  });
+  // Each link is a circular rod with a turned arrowhead at BOTH ends.
+  // Distances along the rod are scaled to its endpoints in the shader.
+  part('link',()=>{
+    patch((u,v)=>[2*v-1,.386*cos(TAU*u),.386*sin(TAU*u)],20,1,steel,0,SHAFT);
+    for(const end of [-1,1]){
+      const lathe=[[.0,.022],[.05,.114],[2.476,1.515],[2.586,1.53],[2.65,1.445],[2.65,.26]];
+      for(let j=1;j<lathe.length;j++){
+        const [a,b]=lathe[j-1],[c,d]=lathe[j];
+        patch((u,v)=>{
+          const r=linear(b,d,v);
+          return [linear(a,c,v),r*cos(TAU*u),r*sin(TAU*u)];
+        },25,1,steel,end,TIP,-end);
+      }
+    }
+  });
+  part('floor',()=>patch((u,v)=>[2*u-1,2*v-1,0],1,1,steel,0,SHADOW_PLANE));
   if(pi>points.length||ii>indices.length||fi>fibers.length)throw new RangeError('Plush geometry exceeds the allocated buffers');
-  return {count,low,points:points.subarray(0,pi),indices:indices.subarray(0,ii),fibers:fibers.subarray(0,fi)};
+  return {ranges,shadows,count,low,points:points.subarray(0,pi),indices:indices.subarray(0,ii),fibers:fibers.subarray(0,fi)};
 }
 
 
@@ -734,7 +873,162 @@ void main(){
   c=min(c,vec3(.882))+.118*(1.-exp(-over*8.475));
   pixel=vec4(c,1.);
 }`;
-function renderer(gl,{points,indices,fibers,count,low}) {
+const objectVertex=`#version 300 es
+layout(location=0) in vec3 position;
+layout(location=1) in vec3 norm;
+layout(location=2) in vec3 dye;
+layout(location=3) in vec2 tag;
+uniform vec4 frame;  // yaw, pitch, roll and size
+uniform vec4 at;     // projected centre, half length, emphasis
+out vec3 N,base,loc,eye;
+flat out int mat;
+mat2 turn(float a){
+  float s=sin(a),c=cos(a);
+  return mat2(c,s,-s,c);
+}
+void main(){
+  mat=int(tag.y);
+  vec3 p=position,n=norm;
+  loc=p;base=dye;
+  float k=1.;
+  if(mat==9){
+    p.xy=turn(frame.z)*(p.xy*frame.xy);
+  }else if(mat==7||mat==8){
+    p.x=mat==7?p.x*(at.z-2.45):tag.x*(at.z-p.x);
+    loc.x=p.x;
+    p.xy=turn(frame.z)*p.xy;
+    n.xy=turn(frame.z)*n.xy;
+  }else{
+    p.xz=turn(-frame.x)*p.xz;
+    n.xz=turn(-frame.x)*n.xz;
+    p.yz=turn(frame.y)*p.yz;
+    n.yz=turn(frame.y)*n.yz;
+    p.xy=turn(frame.z)*p.xy;
+    n.xy=turn(frame.z)*n.xy;
+    k=1.-p.z/10.5;
+  }
+  eye=vec3(0.,0.,10.5)-p;
+  N=n;
+  vec2 origin=vec2(at.x-50.,32.5-at.y);
+  gl_Position=vec4((origin*k+frame.w*p.xy)*vec2(.02,2./65.),mat==9?.98:-p.z*.22,k);
+}`;
+const objectFragment=`#version 300 es
+precision highp float;
+uniform vec4 at;
+uniform sampler2D portrait;
+uniform float phase;
+in vec3 N,base,loc,eye;
+flat in int mat;
+out vec4 pixel;
+float sat(float v){return clamp(v,0.,1.);}
+float ring(float d,float r,float a){return 1.-smoothstep(r-a,r+a,d);}
+float rr(vec2 p,vec2 s,float r){
+  vec2 v=abs(p)-s+r;
+  return min(max(v.x,v.y),0.)+length(max(v,0.))-r;
+}
+float mask(float d){return 1.-smoothstep(-.007,.007,d);}
+float shine(vec3 r,vec3 d,float f){return pow(max(dot(r,normalize(d)),0.),f);}
+vec3 chrome(vec3 r){
+  float sky=smoothstep(-.45,.8,r.y);
+  vec3 c=mix(vec3(.34,.28,.23),vec3(.94,.982,1.),sky);
+  c*=.78+.22*sin(6.*r.x+3.*r.y);
+  c+=.22+.24*sin(r.x*11.+r.y*9.-r.z*4.);
+  c+=1.05*shine(r,vec3(-.7,.3,.43),16.)+.72*shine(r,vec3(.84,.3,.4),22.);
+  c-=.35*ring(abs(r.x+.13*r.z-.43),.14,.081);
+  c+=.9*ring(abs(r.y+.064*r.x+.55),.078,.047);
+  return max(vec3(.064),c);
+}
+// The display has a real texture and a glass cover, with a speech waveform.
+vec3 screen(vec2 p,vec3 r){
+  vec3 c=mix(vec3(.644,.81,.779),vec3(1.,.988,.94),sat(.6+.38*p.y-.21*p.x));
+  vec2 uv=vec2(p.x,-p.y+.273)/1.174+.5;
+  if(uv.y>0. && uv.y<1. && uv.x>0. && uv.x<1.){
+    vec4 ink=texture(portrait,uv);
+    c=mix(c,ink.rgb,ink.a);
+  }
+  float bar=rr(p-vec2(0.,1.183),vec2(.217,.058),.058);
+  float home=rr(p-vec2(0.,-1.207),vec2(.238,.019),.019);
+  c=mix(c,vec3(.032,.042,.039),mask(min(home,bar)));
+  c+=.25*ring(length(p-vec2(.153,1.185)),.026,.009);
+  vec2 q=p+vec2(0.,.699);
+  float pill=rr(q,vec2(.51,.226),.225);
+  c=mix(c,vec3(.044,.324,.3)+.226*(q.y+.06),mask(pill));
+  float j=floor(q.x/.085+.5);
+  float height=.025+.107*pow(.5+.5*sin(j*4.76+3.),2.)+.037*cos(j*.79);
+  if(abs(j)<4.5)c=mix(c,vec3(.973,1.,.991),mask(rr(q-vec2(j*.085,0.),vec2(.02,max(.03,height)),.02)));
+  return c+.041*ring(abs(p.y-.58*p.x-.94),.38,.11)+.08*shine(r,vec3(-.45,.5,.44),14.);
+}
+float stamp(vec2 p){
+  p*=4.;
+  float edge=abs(length(vec2(p.x,max(0.,p.y)))-.8);
+  float rim=abs(p.y+.73-.062*cos(p.x*12.));
+  float mark=min(max(edge,-p.y-.72),max(abs(p.x)-.8,rim));
+  mark=min(mark,max(abs(p.x)-.318,abs(p.y+.172-.98*p.x*p.x)));
+  return max(mask(mark-.076),ring(length(p-vec2(0.,.203)),.236,.019));
+}
+void main(){
+  if(mat==9){
+    vec2 p=loc.xy;
+    float a=at.z*max(0.,exp(-dot(p,p)*3.95)-.021);
+    pixel=vec4(vec3(.166,.111,.064)*a,a);return;
+  }
+  vec3 n=normalize(N),v=normalize(eye),r=reflect(-v,n);
+  vec3 key=normalize(vec3(-.6,.9,.66));
+  float sun=sat(dot(n,key)),grazing=1.-sat(dot(n,v));
+  float edge=pow(grazing,2.);
+  float skylight=.5+.5*n.y;
+  float box=shine(r,vec3(-.54,.65,.68),32.);
+  float side=shine(r,vec3(.732,.48,.46),21.);
+  float glint=shine(r,vec3(-.42,.478,.6),127.);
+  vec3 c;
+  if(mat==7||mat==8){
+    // Machined two-headed links with a mirrored pulse along each shaft.
+    float strip=.52+.48*sun+.11*skylight;
+    float brushed=.881+.247*skylight+.018*cos(loc.x*7.4);
+    vec3 tint=mix(vec3(.217,.284,.279),vec3(.01,.446,.37),at.w);
+    c=tint*(strip+.18)*brushed+.097*edge+.076*side;
+    c+=vec3(1.,.988,.918)*(.134*pow(sun,5.)+.097*pow(max(0.,1.-abs(n.z-.63)),8.));
+    if(mat==7){
+      float u=(at.z-abs(loc.x));
+      float width=max(0.,1.-smoothstep(.075,.154,abs(u-3.29)));
+      c=mix(c,vec3(.765,.59,.379)*strip,width);
+      if(phase>=0.){
+        float d=abs(loc.x)-(at.z-2.395)*phase;
+        float flash=exp(-d*d*.775)*sin(3.14159*phase);
+        c=mix(c,vec3(.958,1.,.916),flash*.93);
+      }
+    }
+    if(mat==8)c+=.018+.194*pow(abs(n.z),6.);
+  }else if(mat==2){
+    c=screen(loc.xy,r)+.14*edge;
+  }else if(mat==3){
+    vec3 fill=vec3(.136,.184,.199)*(.58+.42*n.x);
+    vec3 dye=base*(.44+sun*.768+.16*skylight)+fill*.37;
+    float fresnel=pow(grazing,3.);
+    c=dye*(.884+.116*skylight)+vec3(.022,.052,.054);
+    c+=vec3(.056,.088,.079)*skylight;
+    c+=vec3(.63,.625,.57)*(box*.376+glint*.729+side*.39);
+    c+=.276*shine(r,vec3(-1.,.9,.135),24.);
+    c+=vec3(.115,.127,.111)*ring(abs(r.y+.047*r.x-.653),.105,.08)*smoothstep(.07,.456,r.z);
+    c+=.35*shine(r,vec3(.57,.03,-.61),19.);
+    c=mix(c,vec3(.356,.656,.613),.625*fresnel);
+    c+=vec3(.02,.085,.068)*at.w;
+  }else if(mat==4){
+    c=base*(.717+.293*sun+.068*skylight)+vec3(.07,.085,.057)*(box+side)+.09*edge;
+  }else if(mat==0||mat==5){
+    c=base*chrome(r)*(.673+.36*skylight)+.16*edge;
+  }else if(mat==10){
+    c=base*(.584+.449*sun)+.103*edge+.067*box;
+    if(loc.z<-.117)c=mix(c,vec3(.89,.788,.612),.924*stamp(loc.xy));
+  }else if(mat==6){
+    float surface=shine(r,vec3(-.495,.398,.8),22.);
+    c=vec3(.019,.025,.027)+surface*vec3(.152,.278,.459)+.31*glint+.12*edge;
+  }else{
+    c=base*.73+.07*chrome(r)+.11*edge;
+  }
+  pixel=vec4(clamp(c,0.,1.),1.);
+}`;
+function program(gl,vertex,fragment){
   const prog=gl.createProgram();
   for(const [kind,src] of [[gl.VERTEX_SHADER,vertex],[gl.FRAGMENT_SHADER,fragment]]) {
     const shader=gl.createShader(kind);
@@ -745,7 +1039,22 @@ function renderer(gl,{points,indices,fibers,count,low}) {
   }
   gl.linkProgram(prog);
   if(!gl.getProgramParameter(prog,gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(prog));
-  gl.useProgram(prog);
+  return prog;
+}
+function renderer(gl,{points,indices,fibers,count,low,shadows,ranges},portrait){
+  const prog=program(gl,vertex,fragment);
+  const props=program(gl,objectVertex,objectFragment);
+  const frame=gl.getUniformLocation(props,'frame'),at=gl.getUniformLocation(props,'at');
+  const phase=gl.getUniformLocation(props,'phase');
+  gl.useProgram(props);
+  gl.activeTexture(gl.TEXTURE0);
+  gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,portrait);
+  gl.generateMipmap(gl.TEXTURE_2D);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+  gl.uniform1i(gl.getUniformLocation(props,'portrait'),0);
   const scene=gl.getUniformLocation(prog,'scene'),action=gl.getUniformLocation(prog,'action');
   const blink=gl.getUniformLocation(prog,'blink');
   function buffer(type,data){
@@ -768,21 +1077,67 @@ function renderer(gl,{points,indices,fibers,count,low}) {
     gl.enableVertexAttribArray(i);
     gl.vertexAttribPointer(i,size,type,scaled,16,offset);
   });
-  const strands=fibers.length/32,shadowCount=indices.length-count-low;
+  const strands=fibers.length/32;
   gl.enable(gl.DEPTH_TEST);
   gl.depthFunc(gl.LEQUAL);
   gl.enable(gl.BLEND);
   gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
-  return (x,y,pose,lids=0,moving=false,light=false)=>{
-    const w=gl.canvas.width,h=gl.canvas.height,k=2*Math.min(w/4.09,h/3.75);
-    gl.viewport(0,0,w,h);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
-    gl.uniform4f(scene,x,y,k/w,k/h);
-    gl.uniform4fv(action,pose);
-    gl.uniform1f(blink,lids);
+
+  function solid(name){
+    const [vertices,offset]=ranges[name];
+    gl.drawElements(gl.TRIANGLES,vertices,gl.UNSIGNED_INT,offset);
+  }
+  function floor(x,y,w,h,opacity,roll=0){
+    gl.uniform4f(frame,w,h,roll,1);
+    gl.uniform4f(at,x,y,opacity,0);
+    solid('floor');
+  }
+  return function paint(nodes,links,pose,lids,pulse,active,moving,light){
+    const {width:w,height:h}=gl.canvas;
+    gl.viewport(0,0,w,h);
+    gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+    gl.useProgram(props);
     gl.bindVertexArray(surface);
     gl.enable(gl.BLEND);
     gl.depthMask(false);
-    gl.drawElements(gl.TRIANGLES,shadowCount,gl.UNSIGNED_INT,4*(count+low));
+    const {phone,toy,cloud}=nodes;
+    for(const item of [phone,cloud]){
+      const handset=item===phone;
+      const scale=item.size;
+      const x=item.x+(handset?.95:.2);
+      const y=item.y+scale*(handset?1.36:1.125);
+      floor(x,y,scale*(handset?1.27:1.61),scale*.262,.276);
+      floor(x+.5,y-.2,scale*(handset?.747:1.04),scale*.126,handset?.233:.108);
+    }
+    for(const {x,y,len,roll} of links)floor(x+.21,y+.82,len*.75,1.6,.125,roll);
+    gl.disable(gl.BLEND);
+    gl.depthMask(true);
+    gl.enable(gl.CULL_FACE);
+    for(const {a,b,x,y,len,roll} of links){
+      gl.uniform4f(frame,0,0,roll,1);
+      const highlighted=active===a || active===b;
+      gl.uniform4f(at,x,y,len/2,highlighted?1:0);
+      gl.uniform1f(phase,active && !highlighted?-1:pulse);
+      solid('link');
+    }
+    for(const name of ['phone','cloud']){
+      const node=nodes[name];
+      gl.uniform4f(frame,node.yaw,node.pitch,node.roll,node.size);
+      gl.uniform4f(at,node.x,node.y,0,active===name?1:0);
+      solid(light && name==='cloud'?'fastCloud':name);
+    }
+    // The knitted toy keeps its own material and skeletal animation in this
+    // context. Its viewport is centred on the same projected point as its label.
+    gl.useProgram(prog);
+    const unit=w/100,tw=Math.round(unit*toy.size*4.09),th=Math.round(unit*toy.size*3.75);
+    gl.viewport(Math.round(unit*toy.x-tw/2),Math.round(h-unit*toy.y-th/2),tw,th);
+    gl.uniform4f(scene,toy.yaw,toy.pitch,2/4.09,2/3.75);
+    gl.uniform4fv(action,pose);
+    gl.uniform1f(blink,lids);
+    gl.disable(gl.CULL_FACE);
+    gl.enable(gl.BLEND);
+    gl.depthMask(false);
+    gl.drawElements(gl.TRIANGLES,shadows,gl.UNSIGNED_INT,4*(count+low));
     gl.depthMask(true);
     gl.disable(gl.BLEND);
     gl.enable(gl.CULL_FACE);
@@ -794,178 +1149,193 @@ function renderer(gl,{points,indices,fibers,count,low}) {
   };
 }
 
-const head=card.querySelector('.zz-head');
-const brand=head.querySelector('.zz-brand span'), brandText=brand.textContent;
-const originalLabel=card.getAttribute('aria-label');
-const views=document.createElement('div');
-views.className='zz-views';
-views.innerHTML=`
-  <div class="zz-story" id="zai-story"></div>
-  <div class="zz-scene" id="zai-model" hidden>
-    <div class="zz-stage">
-      <canvas tabindex="0" role="group" aria-label="3D concept of the Super ZaiZai plush character" aria-describedby="toy-controls"></canvas>
-      <span hidden id="toy-controls">Drag or use the arrow keys to turn the toy. Press Home to reset the view or Enter to wave.</span>
-    </div>
-    <div class="zz-controls">
-      <span class="zz-drag"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round" viewBox="0 0 36 36"><path d="M9 23C4.6 21.9 2 19.9 2 17.5c0-3.2 5.1-5.8 12-6.5m8 0c7 .7 12 3.3 12 6.5 0 3.7-7.2 6.7-16 6.7h-5"/><path d="m18 19.7-5 4.5 5 4.5M29 7l-6.8 4 4.4 5.5"/><path d="M18 6v10" stroke-dasharray="1.5 3"/></svg>Drag to rotate</span>
-      <button type="button" class="zz-pose zz-wave"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.8 13.8 4.3 9.2A1.5 1.5 0 0 1 7.1 8l1.7 3.9-2.7-7a1.45 1.45 0 0 1 2.7-1.1l2.8 7L9.1 4a1.45 1.45 0 1 1 2.7-1l2.7 6.7-1.6-4.3a1.46 1.46 0 0 1 2.7-1l2.8 7.4 1-2.1c.9-1.7 3.4-.7 2.8 1.1L20 17a7.2 7.2 0 0 1-13.2.1Z"/><path d="M2 16a10 10 0 0 0 3.4 5M18.7 1.9a7.3 7.3 0 0 1 2.1 3.9"/></svg>Wave</button>
-      <button type="button" class="zz-pose zz-reset" title="Reset view" aria-label="Reset toy view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 4v6h6M4.25 10a8 8 0 1 1 .7 6"/></svg></button>
-    </div>
-  </div>`;
-const story=views.querySelector('.zz-story'),scene=views.querySelector('.zz-scene');
-story.append(card.querySelector('.zz-map'),card.querySelector('.zz-caption'));
-card.append(views);
-const button=document.createElement('button');
-button.type='button';button.className='zz-switch';button.hidden=true;
-button.setAttribute('aria-controls','zai-story zai-model');
-button.innerHTML='<span></span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 10h15M10 3l7 7-7 7"/></svg>';
-head.append(button);
-const canvas=scene.querySelector('canvas'),stage=scene.querySelector('.zz-stage');
+
+// Positions in the illustration use a 100 by 65 frame. Project once for the
+// meshes, the three links and the HTML buttons, so their hit areas stay aligned.
+const stage=card.querySelector('.zz-stage'),canvas=stage.querySelector('canvas');
+const tools=card.querySelector('.zz-tools'),portrait=card.querySelector('.zz-toy img');
+const nodes=Object.fromEntries([...card.querySelectorAll('.zz-node')].map(el=>[el.dataset.part,el]));
+const ids=Object.keys(nodes);
+const guide=card.querySelector('.zz-guide'),original=guide.textContent;
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-const home=card.closest('.project')!==null;
-let gl,draw,drag,motion,frame=0,seen=false,visible=false,requested=home;
-const frontYaw=-.19,frontPitch=.135;
-const poster=story.querySelector('.zz-toy img').cloneNode();
-poster.alt='Cream and ginger plush kitten in a knitted scarf';
-poster.className='zz-poster';
-function finishLoading(){
-  if(!poster.isConnected)return;
-  poster.remove();
-  scene.removeAttribute('aria-busy');
+const clamp=(x,a,b)=>Math.max(a,Math.min(x,b));
+const turnKeys=['map',...ids];
+const angles=Object.fromEntries(turnKeys.map(k=>[k,[0,0]]));
+const active=()=>ids[Number(card.dataset.stage)-1];
+function layout(intro){
+  const az=angles.map[0]+.212*intro,el=angles.map[1]-.046*intro;
+  function project(name,x,y,z,yaw,pitch,roll,size){
+    const u=x*cos(az)+z*sin(az),v=z*cos(az)-x*sin(az);
+    const k=300/(300+z-v*cos(el)-y*sin(el));
+    const cx=clamp(50+u*k,15.05,84.95);
+    const cy=clamp(32.5-(y*cos(el)-v*sin(el))*k,name==='toy'?16.25:46.2,name==='toy'?18.4:50.3);
+    const [spin,lift]=angles[name];
+    const target=nodes[name];
+    target.style.setProperty('--x',cx+'%');
+    target.style.setProperty('--y',cy*100/65+'%');
+    return {x:cx,y:cy,yaw:yaw+spin+az,pitch:clamp(pitch+lift+el,-.48,.59),roll,size:size*k};
+  }
+  const phone=project('phone',-33.5,-15.6,4,.458+.24*intro,.083,.124,8.37);
+  const toy=project('toy',0,15.86,-8,-.19,.135,0,8.68);
+  const cloud=project('cloud',33.5,-15.6,4,-.294-.452*intro,.048,-.017,8.5);
+  const scene={toy,phone,cloud};
+  function link(a,b,x1,y1,x2,y2){
+    const start=scene[a],end=scene[b];
+    const x=start.x+x1,y=start.y+y1,dx=end.x+x2-x,dy=end.y+y2-y;
+    return {a,b,x:x+dx/2,y:y+dy/2,roll:Math.atan2(-dy,dx),len:Math.hypot(dx,dy)};
+  }
+  const links=[
+    link('phone','toy',8.4,-8.4,-13.5,6.98),
+    link('toy','cloud',13.5,6.98,-8.4,-8.4),
+    link('phone','cloud',10.35,0,-14.25,0)
+  ];
+  return [scene,links];
 }
-let yaw=frontYaw,pitch=frontPitch;
-const clamp=a=>Math.max(-.55,Math.min(.55,a));
+
+let draw,drag,motion,frame=0,visible=false,seen=false,ready=false;
 function queue(){
-  if(!frame && !scene.hidden && visible && draw && !document.hidden)frame=requestAnimationFrame(render);
+  if(!frame && visible && draw && !document.hidden)frame=requestAnimationFrame(render);
 }
-// Lower the render cost only when a device actually misses consecutive frames.
-// A resting toy always gets all of its fibres and the full pixel budget.
 let light=false,lastDraw=0,slow=0,hold=0;
 function sizeBuffer(){
-  if(scene.hidden || !draw)return;
   const {width:w,height:h}=stage.getBoundingClientRect();
   if(!w || !h)return;
-  const pixels=light ? 185000 : 1070000;
-  const ratio=Math.min(Math.max(devicePixelRatio,1.5),2.5,Math.sqrt(pixels/(w*h)));
+  const pixels=light ? 205000 : 1650000;
+  const ratio=Math.min(Math.max(devicePixelRatio,1.9),3,Math.sqrt(pixels/(w*h)));
   const W=Math.round(w*ratio),H=Math.round(h*ratio);
   if(canvas.width!==W)canvas.width=W;
   if(canvas.height!==H)canvas.height=H;
 }
 function resize(){
-  sizeBuffer();
-  queue();
+  if(visible && draw)queue();
 }
-function faceForward(wave=false){
-  const delta=yaw-frontYaw;
-  const from=frontYaw+Math.atan2(sin(delta),cos(delta));
-  if(reduced.matches){
-    yaw=frontYaw;pitch=frontPitch;
-  }
-  motion={from,tilt:pitch,start:performance.now(),wave};
+function animate(kind){
+  if(!draw)return;
   clearTimeout(hold);
-  if(reduced.matches && wave)hold=setTimeout(queue,880);
+  const from={};
+  const reset=kind==='reset'?turnKeys:kind==='wave'?['toy']:[];
+  for(const key of reset){
+    const [x,y]=angles[key];
+    from[key]=[Math.atan2(sin(x),cos(x)),y];
+    if(reduced.matches)angles[key]=[0,0];
+  }
+  const wave=kind==='wave'||kind==='welcome';
+  motion=reduced.matches?null:{kind,start:performance.now(),from,wave};
+  if(reduced.matches && wave){
+    motion={still:true};
+    hold=setTimeout(()=>{motion=null;queue()},850);
+  }
   queue();
 }
+
 function render(now){
   frame=0;
-  if(scene.hidden||!visible||!draw||document.hidden)return;
-  let tilt=0,ear=0,tail=0,paw=0,lids=0;
-  if(motion){
+  if(!draw || !visible || document.hidden)return;
+  let intro=0,blink=0,pulse=-1,paw=0,ear=0,tail=0,tilt=0;
+  if(motion?.still)paw=1.12;
+  else if(motion){
     const t=Math.max(0,now-motion.start);
-    const progress=reduced.matches?1:Math.min(1,t/495);
-    const eased=progress*progress*(3-2*progress);
-    yaw=motion.from+(frontYaw-motion.from)*eased;
-    pitch=motion.tilt+(frontPitch-motion.tilt)*eased;
+    const u=Math.min(1,t/480),s=1-u*u*(3-2*u);
+    for(const [name,[x,y]] of Object.entries(motion.from))angles[name]=[x*s,y*s];
+    if(motion.kind==='welcome'){
+      const p=Math.min(1,t/1330);
+      intro=(1-p)**3*(1+3*p);
+    }
+    const duration=motion.wave?1890:motion.kind==='reset'?480:1080;
+    if(motion.kind!=='reset')pulse=Math.min(1,t/duration);
     if(motion.wave){
-      const b=Math.min(1,t/(reduced.matches?850:1720));
-      const s=sin(b*PI),raise=Math.min(1,b*3.6,(1-b)*3.3);
-      if(reduced.matches)paw=b===1?0:1.13;
-      else {
-        paw=(1.11+.255*sin(b*PI*6))*raise*raise*(3-2*raise);
-        tilt=.095*s;
-        const blink=Math.max(0,Math.min(1,(.128-abs(b-.575))/.063));
-        lids=blink*blink*(3-2*blink);
-        ear=.137*sin(b*PI*5)*s;
-        tail=.34*sin(b*PI*4)*s;
-      }
-      if(b===1)motion=null;
-    }else if(progress===1)motion=null;
+      const b=clamp((t-110)/1670,0,1),lift=Math.min(1,b*3.6,(1-b)*3.3);
+      paw=(1.11+.255*sin(b*PI*6))*lift*lift*(3-2*lift);
+      tilt=.095*sin(b*PI);
+      const lid=clamp((.128-abs(b-.575))/.063,0,1);
+      blink=lid*lid*(3-2*lid);
+      ear=.137*sin(b*PI*5)*sin(b*PI);
+      tail=.34*sin(b*PI*4)*sin(b*PI);
+    }
+    if(t>=duration)motion=null;
   }
   const moving=!!drag?.moved || !!motion && !reduced.matches;
   if(moving && lastDraw && now-lastDraw>42 && now-lastDraw<380)slow++;
   else slow=0;
   lastDraw=moving?now:0;
-  const adapt=moving && (light || slow>=2);
-  if(light!==adapt){
-    light=adapt;
-    sizeBuffer();
+  light=moving && (light || slow>=2);
+  sizeBuffer();
+  const [models,links]=layout(intro);
+  draw(models,links,[tilt,ear,tail,paw],blink,pulse,active(),moving,light);
+  if(!ready){
+    if(gl.getError()!==gl.NO_ERROR)return fallback();
+    ready=true;
+    stage.classList.add('is-3d');
+    card.classList.add('zz-live');
+    guide.textContent='Drag between the models to turn the whole view. Select a model to see its two connections.';
+    tools.hidden=false;
+    for(const node of Object.values(nodes))node.setAttribute('aria-describedby','zai-keys');
   }
-  draw(yaw,pitch,[tilt,ear,tail,paw],lids,moving,light);
-  finishLoading();
   if(motion && !reduced.matches)queue();
 }
-function setMode(model){
-  button.hidden=!model && !draw;
-  button.dataset.mode=model?'model':'walkthrough';
-  button.querySelector('span').textContent=model?'How it works':'View in 3D';
-  brand.textContent=model?'3D concept model':brandText;
-  story.toggleAttribute('inert',model);
-  story.setAttribute('aria-hidden',String(model));
-  scene.hidden=!model;
-  card.setAttribute('aria-label',model?'Super ZaiZai · 3D concept model':originalLabel);
-  if(model){
-    visible=inView();
-    resize();
-    if(draw && visible && !seen){
-      seen=true;
-      if(!reduced.matches)faceForward(true);
-    }
-  } else {
-    drag=motion=null;
-  }
+
+// A short press explores a component. Horizontal touch drags turn it, and
+// vertical swipes stay available for scrolling through the portfolio.
+let suppressClick=false;
+function setAngles(key,x,y){
+  angles[key]=key==='map'?[clamp(x,-.46,.46),clamp(y,-.173,.173)]:
+    [Math.atan2(sin(x),cos(x)),clamp(y,-.56,.47)];
 }
-button.addEventListener('click',()=>{requested=scene.hidden;setMode(requested)});
-scene.querySelector('.zz-wave').addEventListener('click',()=>faceForward(true));
-scene.querySelector('.zz-reset').addEventListener('click',()=>faceForward());
-
-
-// Keep vertical scroll available on touchscreens. Only a deliberate drag turns the model.
-canvas.addEventListener('pointerdown',e=>{
-  if(!e.isPrimary || e.button!==0)return;
-  canvas.setPointerCapture(e.pointerId);
-  drag={id:e.pointerId,x:e.clientX,y:e.clientY,yaw,pitch,moved:false};
+stage.addEventListener('pointerdown',e=>{
+  suppressClick=false;
+  if(!ready || !e.isPrimary || e.button!==0)return;
+  const node=e.target.closest('.zz-node'),key=node?.dataset.part||'map';
+  drag={key,id:e.pointerId,x:e.clientX,y:e.clientY,start:angles[key],moved:false,
+    capture:node||stage,scale:stage.clientWidth};
+  drag.capture.setPointerCapture(e.pointerId);
 });
-canvas.addEventListener('pointermove',e=>{
+stage.addEventListener('pointermove',e=>{
   if(!drag || e.pointerId!==drag.id)return;
   const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
-  if(!drag.moved && (Math.hypot(dx,dy)<5 || (e.pointerType==='touch' && abs(dy)>abs(dx))))return;
-  drag.moved=true;
-  motion=null;
-  const speed=5.4/Math.max(250,Math.min(stage.clientHeight,stage.clientWidth));
-  yaw=drag.yaw+dx*speed;
-  pitch=clamp(drag.pitch+dy*speed);
+  if(!drag.moved){
+    if(Math.hypot(dx,dy)<5 || e.pointerType==='touch' && abs(dy)>abs(dx))return;
+    drag.moved=true;
+    stage.classList.add('turning');
+    clearTimeout(hold);
+    motion=null;
+  }
+  const scale=drag.key==='map'?1.18/drag.scale:4.3/Math.max(98,drag.scale*.32);
+  setAngles(drag.key,drag.start[0]+dx*scale,drag.start[1]+dy*scale*.68);
   queue();
 });
-canvas.addEventListener('pointerup',e=>{
+function release(e){
   if(!drag || e.pointerId!==drag.id)return;
-  if(!drag.moved && Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<5)faceForward(true);
-  drag=null;queue();
+  suppressClick=drag.moved;
+  if(drag.moved)queue();
+  drag=null;
+  stage.classList.remove('turning');
+}
+for(const ev of ['pointerup','pointercancel','lostpointercapture'])stage.addEventListener(ev,release);
+stage.addEventListener('click',e=>{
+  if(suppressClick && e.detail>0){e.stopPropagation();e.preventDefault()}
+  suppressClick=false;
+},true);
+card.addEventListener('zai-select',e=>{
+  if(ready)animate(e.detail==='toy'?'wave':'flash');
 });
-for(const name of ['pointercancel','lostpointercapture'])canvas.addEventListener(name,e=>{
-  if(drag && drag.id===e.pointerId){drag=null;queue();}
-});
-canvas.addEventListener('keydown',e=>{
-  if(e.metaKey || e.ctrlKey || e.altKey)return;
-  switch(e.key){
-    case 'ArrowLeft':yaw-=PI/12;break;
-    case 'ArrowRight':yaw+=PI/12;break;
-    case 'ArrowUp':pitch=clamp(pitch-.11);break;
-    case 'ArrowDown':pitch=clamp(pitch+.11);break;
-    case 'Home':case 'Enter':case ' ':
-      e.preventDefault();if(!e.repeat)faceForward(e.key!=='Home');return;
-    default:return;
+card.querySelector('.zz-wave').addEventListener('click',()=>animate('wave'));
+card.querySelector('.zz-reset').addEventListener('click',()=>animate('reset'));
+stage.addEventListener('keydown',e=>{
+  if(!ready || e.ctrlKey || e.altKey || e.metaKey)return;
+  const key=e.shiftKey?'map':e.target.closest('.zz-node')?.dataset.part;
+  if(!key)return;
+  if(e.key==='Home'){
+    e.preventDefault();
+    if(!e.repeat)animate('reset');
+    return;
   }
-  e.preventDefault();motion=null;queue();
+  const v={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];
+  if(!v)return;
+  e.preventDefault();
+  clearTimeout(hold);
+  motion=null;
+  setAngles(key,angles[key][0]+v[0]*(key==='map'?.093:PI/12),angles[key][1]+v[1]*.109);
+  queue();
 });
 
 new ResizeObserver(resize).observe(stage);
@@ -973,27 +1343,39 @@ function inView(pad=0){
   const box=card.getBoundingClientRect();
   return box.height>0 && box.top<innerHeight+pad && box.bottom>-pad;
 }
+function wake(){
+  if(!visible || !draw || document.hidden)return;
+  if(!seen){
+    seen=true;
+    if(!reduced.matches && !active())animate('welcome');
+  }
+  queue();
+}
 function setVisible(next){
   if(visible===next)return;
   visible=next;
-  if(draw && visible && !scene.hidden){
-    if(!seen && !reduced.matches)faceForward(true);
-    seen=true;
-    resize();
-  }
+  if(visible)wake();
 }
 new IntersectionObserver(([entry])=>setVisible(entry.isIntersecting)).observe(card);
-document.addEventListener('visibilitychange',queue);
-reduced.addEventListener?.('change',()=>{motion=null;queue()});
+document.addEventListener('visibilitychange',wake);
+reduced.addEventListener?.('change',()=>{motion=null;clearTimeout(hold);queue()});
 
-let generation=0;
+let generation=0,gl;
 function fallback(){
   generation++;
-  draw=null;
-  finishLoading();
-  const focused=scene.contains(document.activeElement)||button===document.activeElement;
-  setMode(false);
-  if(focused)(story.querySelector('.zz-node[aria-pressed="true"]')||story.querySelector('.zz-node')).focus({preventScroll:true});
+  ready=false;
+  draw=drag=motion=null;
+  clearTimeout(hold);
+  stage.classList.remove('is-3d','turning');
+  for(const node of Object.values(nodes)){
+    node.removeAttribute('aria-describedby');
+    node.style.removeProperty('--x');
+    node.style.removeProperty('--y');
+  }
+  if(tools.contains(document.activeElement))(nodes[active()]||nodes.toy).focus({preventScroll:true});
+  tools.hidden=true;
+  card.classList.remove('zz-live');
+  guide.textContent=original;
 }
 canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();fallback()});
 canvas.addEventListener('webglcontextrestored',setup);
@@ -1002,13 +1384,13 @@ async function setup(){
   try{
     gl=canvas.getContext('webgl2',{alpha:true,antialias:true,powerPreference:'low-power'});
     if(!gl || gl.isContextLost())return fallback();
-    const data=await geometry();
+    portrait.loading='eager';
+    const [data]=await Promise.all([geometry(),portrait.decode()]);
     if(id!==generation || gl.isContextLost())return;
-    draw=renderer(gl,data);
+    draw=renderer(gl,data,portrait);
     if(gl.getError()!==gl.NO_ERROR)throw Error('3D renderer unavailable');
-    // Never interrupt a reader who already started exploring the walkthrough.
-    if(story.contains(document.activeElement) || card.dataset.stage!=='0')requested=false;
-    setMode(requested);
+    visible=inView();
+    wake();
   }catch{
     if(id===generation)fallback();
   }
@@ -1023,21 +1405,15 @@ function prepare(){
 }
 const nearby=new IntersectionObserver(([entry])=>{
   if(entry.isIntersecting)prepare();
-},{rootMargin:'500px 0px'});
+},{rootMargin:'760px 0px'});
 // A jump to a fragment can complete between layout and the first observer delivery.
 function checkViewport(){
-  if(!started && inView(500))prepare();
+  if(!started && inView(760))prepare();
   setVisible(inView());
 }
 window.addEventListener('pageshow',checkViewport);
 document.addEventListener('scrollend',checkViewport);
 window.addEventListener('hashchange',checkViewport);
-// Keep the same pose and framing on screen while the worker prepares the fur.
-if(home && !story.contains(document.activeElement) && card.dataset.stage==='0'){
-  scene.setAttribute('aria-busy','true');
-  stage.append(poster);
-  setMode(true);
-}
 nearby.observe(card);
 checkViewport();
 })();

@@ -8,14 +8,14 @@
 <link rel="stylesheet" href="style.css?v=scroll1">
 <link rel="stylesheet" href="diagrams.css?v=en1">
 <link rel="stylesheet" href="evidence.css?v=en1">
-<link rel="stylesheet" href="zai.css?v=studio1">
+<link rel="stylesheet" href="zai.css?v=network1">
 <link rel="stylesheet" href="athletics.css?v=results2">
 <link rel="stylesheet" href="package.css?v=4">
 <script src="package.js?v=4" defer></script>
 <link rel="stylesheet" href="keydeck.css?v=1">
 <script src="keydeck.js?v=2" defer></script>
-<script src="zai.js?v=studio1" defer></script>
-<script src="plush.js?v=studio1" defer></script>
+<script src="zai.js?v=network1" defer></script>
+<script src="plush.js?v=network1" defer></script>
 <link rel="stylesheet" href="reader.css?v=scroll1">
 <link rel="stylesheet" href="papers.css?v=scroll1">
 <link rel="stylesheet" href="work.css?v=scroll1">
@@ -507,7 +507,49 @@
 <p>I led the integration of the controller, the cloud model and the Mini Program, and designed and launched the interactive characters.</p>
 <div class="stats funding"><div><b>20+</b>Characters launched</div><div><b>30,000</b>Mini Program users</div><div><a href="#iflytek"><b>RMB 1.5M</b>From iFLYTEK ↓</a></div></div>
 </div>
-<div data-zai id="super-zaizai" role="group"></div>
+<div data-zai id="super-zaizai" role="group" aria-label="Super ZaiZai · Two-way connections" data-stage="0">
+  <div class="zz-head">
+    <div class="zz-brand"><img src="zai-mark.svg?v=en1" alt="" width="48" height="48">
+      <div><b>Super ZaiZai</b><span class="zz-subtitle">Two-way connections</span><span class="zz-compact"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round" viewBox="0 0 36 36"><path d="M9 23C4.6 21.9 2 19.9 2 17.5c0-3.2 5.1-5.8 12-6.5m8 0c7 .7 12 3.3 12 6.5 0 3.7-7.2 6.7-16 6.7h-5"/><path d="m18 19.7-5 4.5 5 4.5M29 7l-6.8 4 4.4 5.5"/><path d="M18 6v10" stroke-dasharray="1.5 3"/></svg>Drag to rotate</span></div>
+    </div>
+    <div class="zz-tools" hidden>
+      <span class="zz-drag"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round" viewBox="0 0 36 36"><path d="M9 23C4.6 21.9 2 19.9 2 17.5c0-3.2 5.1-5.8 12-6.5m8 0c7 .7 12 3.3 12 6.5 0 3.7-7.2 6.7-16 6.7h-5"/><path d="m18 19.7-5 4.5 5 4.5M29 7l-6.8 4 4.4 5.5"/><path d="M18 6v10" stroke-dasharray="1.5 3"/></svg>Drag to rotate</span>
+      <button type="button" class="zz-pose zz-wave" title="Make the toy wave" aria-label="Wave"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.8 13.8 4.3 9.2A1.5 1.5 0 0 1 7.1 8l1.7 3.9-2.7-7a1.45 1.45 0 0 1 2.7-1.1l2.8 7L9.1 4a1.45 1.45 0 1 1 2.7-1l2.7 6.7-1.6-4.3a1.46 1.46 0 0 1 2.7-1l2.8 7.4 1-2.1c.9-1.7 3.4-.7 2.8 1.1L20 17a7.2 7.2 0 0 1-13.2.1Z"/><path d="M2 16a10 10 0 0 0 3.4 5M18.7 1.9a7.3 7.3 0 0 1 2.1 3.9"/></svg><span>Wave</span></button>
+      <button type="button" class="zz-pose zz-reset" title="Reset view" aria-label="Reset 3D view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 4v6h6M4.25 10a8 8 0 1 1 .7 6"/></svg></button>
+    </div>
+  </div>
+  <div class="zz-map" role="group" aria-label="The phone, smart toy and cloud language model each communicate with both of the others.">
+    <div class="zz-stage">
+      <canvas aria-hidden="true"></canvas>
+      <svg class="zz-connections" viewBox="0 0 100 65" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <g data-pair="phone toy"><path d="M24.4 39.8l12.1-16.5m-12.4 14 .3 2.5 2.5-.3m7.1-15.9 2.5-.3.3 2.5"/></g>
+        <g data-pair="toy cloud" transform="translate(100 0) scale(-1 1)"><path d="M24.4 39.8l12.1-16.5m-12.4 14 .3 2.5 2.5-.3m7.1-15.9 2.5-.3.3 2.5"/></g>
+        <g data-pair="phone cloud"><path d="M27 48.1h42m-40-2-2 2 2 2m38-4 2 2-2 2"/></g>
+      </svg>
+      <button type="button" class="zz-node zz-phone" data-part="phone" aria-controls="zai-caption" aria-pressed="false" disabled>
+        <i><img alt="" src="zai-phone.svg?v=studio1" width="320" height="320" loading="lazy"><img class="zz-portrait" alt="" src="zai-plush.webp?v=studio1" width="648" height="648" loading="lazy"></i>
+        <span>Phone</span>
+      </button>
+      <button type="button" class="zz-node zz-toy" data-part="toy" aria-controls="zai-caption" aria-pressed="false" disabled>
+        <i><img src="zai-plush.webp?v=studio1" alt="" width="648" height="648" loading="lazy"></i>
+        <span>Smart toy</span>
+      </button>
+      <button type="button" class="zz-node zz-cloud" data-part="cloud" aria-controls="zai-caption" aria-pressed="false" disabled>
+        <i><img alt="" src="zai-cloud.svg?v=studio1" width="320" height="320" loading="lazy"></i>
+        <span>Cloud LLM</span>
+      </button>
+    </div>
+    <span id="zai-keys" hidden>Drag a model or use its arrow keys to rotate it. Drag between models or use Shift and the arrow keys to turn the whole view. Press Home to reset the view. Press Escape to clear the selection.</span>
+  </div>
+  <div class="zz-caption" id="zai-caption">
+    <div class="zz-answer" aria-live="polite" aria-atomic="true">
+      <div><b>All three communicate both ways</b><span><span class="zz-guide" hidden>Select the phone, toy or cloud model to see how it works with the other two.</span><noscript>The phone, smart toy and cloud model form a two-way network.</noscript></span></div>
+      <div aria-hidden="true"><b>WeChat Mini Program</b><span>Choose a character in the Mini Program. It exchanges data with both the toy and Qiandai, the cloud model.</span></div>
+      <div aria-hidden="true"><b>Embedded controller</b><span>The toy connects to your phone and Qiandai. It sends your question to the model and plays the reply aloud.</span></div>
+      <div aria-hidden="true"><b>Qiandai</b><span>Qiandai exchanges data with the phone and the toy. It answers your question in the voice of your chosen character.</span></div>
+    </div>
+  </div>
+</div>
 <details id="toys-details" class="fold project-fold">
 <summary><span class="fold-action"><i class="sign" aria-hidden="true"></i><span class="more">Expand</span><span class="less">Collapse</span></span><span class="project-hint"><b>Super ZaiZai</b><span>Product design and iFLYTEK investment</span></span></summary>
 <div class="fold-body project-body"><div class="method">
