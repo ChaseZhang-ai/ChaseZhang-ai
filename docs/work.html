@@ -2,10 +2,10 @@
 <title>项目详解 · Chengzhu Zhang</title><meta name="description" content="科研、工程与创业实践">
 <link rel="stylesheet" href="reader.css?v=9"><link rel="stylesheet" href="work.css?v=9"><link rel="stylesheet" href="diagrams.css?v=2"></head><body>
 <aside id="index"><a class="back" href="./">← 返回主页</a><h1>项目详解<span>.</span></h1>
-<div class="meta">科研、工程与创业实践</div><nav aria-label="选择项目详解"><a href="#kernels"><small>01 / GPU 性能工程</small><b>RSI-Kernel-Tune</b><p>解码和预填充，为什么要用两种不同的并行策略？</p></a><a href="#eda"><small>02 / Verda AI Lab</small><b>agentEDA</b><p>为 7 nm 芯片项目打通架构规格、RTL 生成与工业仿真。</p></a><a href="#distillation"><small>03 / 北京大学 PKU-DAIR</small><b>DynaMOPD</b><p>学生模型还在生成回答，训练怎样提前开始？</p></a><a href="#chip"><small>04 / 开源芯片设计</small><b>AME-Chip</b><p>从 25 次矩阵向量运算到门级仿真，逐层检查解码结果。</p></a><a href="#zhulu"><small>05 / 联合创始人兼首席技术官</small><b>逐鹿 AI 营销</b><p>从商品评论到带货视频，如何降低内容生产成本？</p></a><a href="#toys"><small>06 / 首席技术官</small><b>对话式毛绒玩具</b><p>把嵌入式硬件、云端模型和微信小程序接入同一产品。</p></a></nav>
+<div class="meta">科研、工程与创业实践</div><nav aria-label="选择项目详解"><a href="#kernels"><small>01 / GPU 性能工程</small><b>RSI-Kernel-Tune</b><p>优化大模型读入提示词和生成回答时的注意力计算，分别测量两个阶段的延迟。</p></a><a href="#eda"><small>02 / Verda AI Lab</small><b>agentEDA</b><p>从芯片规格生成电路和测试代码，运行仿真，追踪每次测试覆盖的设计版本。</p></a><a href="#distillation"><small>03 / 北京大学 PKU-DAIR</small><b>DynaMOPD</b><p>让教师模型先给短回答评分，让学生模型边生成长回答边训练。</p></a><a href="#chip"><small>04 / 开源芯片设计</small><b>AME-Chip</b><p>设计语言模型解码芯片，用同一段程序检查电路设计与综合后的输出是否一致。</p></a><a href="#zhulu"><small>05 / 联合创始人兼首席技术官</small><b>逐鹿 AI 营销</b><p>帮助商家分析评论、选品、生成商品文案和制作虚拟主播带货视频。</p></a><a href="#toys"><small>06 / 首席技术官</small><b>对话式毛绒玩具</b><p>把嵌入式硬件、云端模型和微信小程序接入同一产品。</p></a></nav>
 <a class="back" href="papers.html">阅读论文 ↗</a><br><a class="back" href="https://github.com/ChaseZhang-ai?tab=repositories">全部仓库 ↗</a>　<a class="back" href="cv.html">简历 ↗</a></aside>
 <main><div class="mobile"><button id="browse">☰　项目详解目录</button><span id="count"></span></div><article id="kernels" tabindex="-1"><small>01 / NVIDIA Blackwell · Triton · FlashInfer-Bench</small>
-<h2>把长序列拆开算，让多个查询头共享数据</h2>
+<h2>RSI-Kernel-Tune 如何加快大模型读取提示词和生成回答</h2>
 <p class="lead">我在 GB300 上优化了分页分组查询注意力。解码时，我把一条长序列交给多个线程块并行处理，几何平均延迟降低 36.1%。预填充时，我把共享数据的查询头放在一起，延迟降低 33.6%。</p>
 <div class="links"><a href="https://github.com/ChaseZhang-ai/RSI-Kernel-Tune">源代码 ↗</a><a href="https://github.com/ChaseZhang-ai/RSI-Kernel-Tune/blob/main/flashinfer-bench/b200-scores/README.md">B200 评测记录 ↗</a><a href="https://github.com/ChaseZhang-ai/RSI-Kernel-Tune/blob/main/flashinfer-bench/rsi-preservation/operator-handoffs-2026-12-08.md">各算子实验档案 ↗</a></div>
 <h3>解码的关键在于合并成本</h3>
@@ -14,7 +14,7 @@
 <h3>预填充的机会来自数据复用</h3><p>分组查询注意力允许多个查询头共用同一组键和值。如果分别处理这些查询头，多个线程块可能重复读取相同数据。我把共享键值的查询头组织在一起，在块内复用数据，同时为每个查询保留正确的因果可见范围。</p>
 <h3>性能结果如何验收</h3><p>我搭建的 Python 调优流程先测量候选基线，以最快基线设定目标，再对候选实现进行计时、精度检查和断点保存。两组实验采用配对冷缓存测试，48 个解码负载和 38 个预填充负载均通过输出及 log-sum-exp 校验。后者还能检查注意力计算的归一化项。</p>
 <div class="note"><b>另一项独立评测 · B200</b><p>多头潜在注意力的分页因果预填充内核在 SOL-ExecBench 记录中对应算子 019、提交 107558。38 个负载全部完成计时，单算子得分为 0.970082。这个分数与上面的 GB300 延迟降幅使用不同硬件和评测指标。</p></div></article><article id="eda" tabindex="-1" hidden><small>02 / Verda AI Lab · AI 实验室实习生 · 2026 年 9 月至今</small>
-<h2>agentEDA：面向 7 nm 芯片设计的智能体验证框架</h2>
+<h2>agentEDA 如何根据设计规格编写电路并验证功能</h2>
 <p class="lead">我独立设计并实现了 agentEDA。智能体可以从分层架构规格生成 SystemVerilog 设计与测试代码，调用 Cadence Xcelium 完成仿真，并在后续会话中追溯每次验证使用的设计版本和测试条件。</p>
 <div class="note"><b>我负责的核心设计</b><p>我把设计生成和结果追踪放在同一条流程中。向前，从架构规格生成待测模块与测试平台。向后，从一次仿真结果追溯当时使用的两组输入。即使设计和测试分别更新，接手的智能体也能判断一次“通过”究竟覆盖了什么。</p></div>
 <h3>一次验证如何执行</h3>
@@ -25,7 +25,7 @@
 <p>假设某个模块的 RTL 完全没变，但验证工程师给测试平台新增了一个边界用例。上一次回归全部通过，也无法证明新用例已经通过。反过来，测试平台不变、RTL 修改后，旧波形同样无法说明新电路的时序行为。</p>
 <p>这就是我把测试平台与 RTL 一起纳入运行记录的原因。智能体在新会话中可以查出哪次测试使用了哪组输入，再判断哪些结论仍然有效、哪些测试需要重新执行。</p>
 <div class="links"><a href="./#internship">查看实习经历 ↗</a><a href="work.html#chip">独立开源案例 · AME-Chip ↗</a></div></article><article id="distillation" tabindex="-1" hidden><small>03 / 北京大学 PKU-DAIR · 2026 年 9 月至今</small>
-<h2>让短回答先进入训练，长回答继续生成</h2>
+<h2>DynaMOPD 如何让教师评分和学生训练提前开始</h2>
 <p class="lead">我在 Xupeng Miao 老师的课题组参与开发 DynaMOPD。多教师在线策略蒸馏要同时解决两个问题：减少不同长度回答引起的 GPU 空等，并让同一轮样本始终由同一版本的学生模型生成。</p>
 <div class="links"><a href="https://hsword.github.io/">导师主页 ↗</a><a href="./#research">科研经历 ↗</a></div>
 <h3>为什么会出现整组 GPU 等待？</h3>
@@ -41,7 +41,7 @@
 <h3>提前计算梯度，为什么不会改变采样策略？</h3>
 <p>梯度累积与参数更新可以分开。前者随样本逐步完成，后者推迟至轮末统一执行。这样，先完成和后完成的请求都使用相同的学生权重，避免一次训练轮次混入不同版本的生成策略。</p>
 <div class="note"><b>下一步想验证的取舍</b><p>我希望按回答长度分布比较开启与关闭迁移时的整轮耗时、GPU 空闲时间和请求迁移开销，找出迁移收益开始超过搬运代价的条件。</p></div></article><article id="chip" tabindex="-1" hidden><small>04 / 开源硬件 · SkyWater 130 nm · AI 智能体协作</small>
-<h2>AME-Chip：让一轮 Transformer 解码跑通到门级网表</h2>
+<h2>AME-Chip 如何在芯片仿真中验证语言模型的解码结果</h2>
 <p class="lead">这个公开项目把五级流水线 RV32IM 处理器、16 路 INT8 乘加引擎、二维 DMA 和键值缓存控制器集成在一块 4.524 mm² 的候选版图中。验证工作贯穿算术单元、指令执行、整芯片 RTL 与综合后网表。</p>
 <div class="links"><a href="https://github.com/ChaseZhang-ai/chipDesign">项目与版图 ↗</a><a href="https://github.com/ChaseZhang-ai/chipDesign/blob/main/docs/PROCESS.md">设计过程 ↗</a><a href="https://github.com/ChaseZhang-ai/chipDesign/blob/main/reports/SIGNOFF_REPORT.md">时序报告 ↗</a></div>
 <h3>一次解码如何穿过整颗芯片</h3>
@@ -52,7 +52,7 @@
 <li><b>综合后网表</b><p>相同程序在门级仿真中输出 46 字节串口数据，与 RTL 结果的 MD5 及运行周期数均一致。该测试覆盖这条程序路径，完整形式等价验证仍是后续目标。</p></li></ol>
 <h3>智能体如何分工</h3><p>项目记录了 10 轮、19 个智能体会话。预先约定接口后，五个 RTL 会话可并行工作，验证由独立会话承担。后端检查还发现了启动 ROM 回归和 SRAM 总线位序问题，并逐位检查了 1,263 个宏单元连接。</p>
 <div class="note"><b>结果的适用范围</b><p>公开报告给出的设计签核频率为 94.78 MHz，时序余量为 0.40 ns。100 MHz 目标仍有 7 个端点未达标。这些数据来自开源 130 nm 设计流程及仿真，与 Verda 的 7 nm 实习项目分开，未作为实体芯片实测结果。</p></div></article><article id="zhulu" tabindex="-1" hidden><small>05 / 逐鹿 AI 营销 · 联合创始人兼首席技术官 · 2025 年 5 月至 2026 年 5 月</small>
-<h2>从消费者评论到带货视频，制作成本降低 96%</h2>
+<h2>逐鹿 AI 如何帮商家把带货视频制作成本降低 96%</h2>
 <p class="lead">我负责把市场分析、商品内容生成和视频制作连成商家可以连续使用的工作流程。逐鹿服务了 10 多家企业客户，在第 5 个月实现盈利，年营收超过 100 万元。</p>
 <h3>我主导的三段产品流程</h3>
 <ol class="steps"><li><b>把评论变成选品依据</b><p>我用开源语言模型实时处理市场趋势和消费者评论，让商家在选择商品时能同时参考市场变化和实际用户反馈。</p></li>
@@ -65,4 +65,4 @@
 <ol class="steps"><li><b>设备端：把交互带到实物上</b><p>玩具中的嵌入式控制器承担设备侧交互。我的工作包括将这部分硬件能力与云端对话系统衔接，使角色能够通过实体玩具与用户互动。</p></li>
 <li><b>云端：把语言能力接到设备上</b><p>语言模型运行在云端，设备控制器运行在玩具内。集成的关键是让一次对话能够跨越这两个运行环境，从设备发起，再把模型响应带回实体交互。</p></li>
 <li><b>应用端：让角色进入用户手中</b><p>微信小程序提供配套软件入口。我同时负责角色设计与上线，把同一套软硬件能力用于 20 多个不同角色。3 万人指小程序用户规模。</p></li></ol>
-<div class="links"><a href="work.html#zhulu">下一段创业经历 ↗</a><a href="./#ventures">创业概览 ↗</a></div></article><footer><button id="prev">← 上一篇</button><button id="top">回到顶部 ↑</button><button id="next">下一篇 →</button></footer></main><script src="reader.js?v=9"></script><script src="diagrams.js?v=2"></script></body></html>
+<div class="links"><a href="work.html#zhulu">下一段创业经历 ↗</a><a href="./#ventures">创业概览 ↗</a></div></article><footer><button id="prev">← 上一篇</button><button id="top">回到顶部 ↑</button><button id="next">下一篇 →</button></footer></main><script src="reader.js?v=10"></script><script src="diagrams.js?v=2"></script></body></html>

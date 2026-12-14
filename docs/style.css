@@ -155,3 +155,27 @@ p{letter-spacing:0;line-height:1.76;font-size:clamp(16px,1.23vw,23px)}
 .venture-link b{line-height:1.5}
 .stats b{letter-spacing:-.03em;font-size:clamp(20px,2vw,42px)}
 @media(max-width:760px){body[data-part=home] figure{top:max(500px,59svh);width:min(76vw,34svh)}#home{min-height:max(860px,100svh)}}
+
+/* Keep the reading column and the active diagram on the same grid. */
+main section p{max-width:42em}
+main section article h3{text-wrap:balance;overflow-wrap:anywhere}
+#ventures .recognition{padding:clamp(16px,1.4vw,26px)}
+#ventures .recognition h4{font-size:clamp(21px,1.5vw,32px);margin:6px 0}
+#ventures .recognition p{font-size:clamp(15px,1vw,20px)}
+#ventures .proof{margin-top:12px}
+@media(min-width:901px){
+ :root{--spread:min(92vw,2080px);--gutter:clamp(36px,4vw,92px);--diagram:calc(var(--spread) * .43);--pad:calc((100% - var(--spread)) / 2)}
+ main section .wrap{width:calc(var(--spread) - var(--diagram) - var(--gutter))}
+ body .dock{width:var(--diagram);right:var(--pad)}
+ .dock .viz{transform-origin:left center}
+ .dock .viz svg{max-height:36vh}
+ .dock .viz[data-scene=zhulu] svg{max-height:30vh}
+ #home h1{font-size:min(9.5vw,18vh,208px)}
+ main section article p{font-size:clamp(17px,1.3vw,25px)}
+ main section article h3{font-size:clamp(26px,2.1vw,44px)}
+}
+@media(min-width:1800px){
+ .dock .vizrow,.dock .compare>div,.dock .vizname,.case{font-size:18px}
+ .dock .vizdesc{font-size:21px}
+}
+@media(max-width:480px){#ventures .stats:not(.funding) b{font-size:clamp(16px,4.6vw,21px)}}
