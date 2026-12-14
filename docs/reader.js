@@ -1,122 +1,184 @@
-const select = q => document.querySelector(q);
-const articles = [...document.querySelectorAll('article')];
-const entries = [...document.querySelectorAll('#index nav a')];
-const mobile = matchMedia('(max-width:850px)');
-const menu = select('#index'), browse = select('#browse'), main = select('main');
-const papers = document.body.classList.contains('papers');
-const pageTitle = document.title;
-const homeSections = {kernels:'kernels', eda:'internship', distillation:'research', zhulu:'zhulu', toys:'toys'};
-let active = -1;
-let previousHash;
-const isOpen = () => document.body.classList.contains('menu-open');
-
-function showMenu(open) {
-  const modal = mobile.matches && open && active >= 0;
-  document.body.classList.toggle('menu-open', modal);
-  menu.hidden = active >= 0 && mobile.matches && !modal;
-  main.inert = modal;
-  browse.setAttribute('aria-expanded', String(modal));
-  if (modal) {
-    menu.setAttribute('role', 'dialog');
-    menu.setAttribute('aria-modal', 'true');
-    menu.setAttribute('aria-label', browse.textContent.trim());
-    entries[active].focus({preventScroll:true});
-    entries[active].scrollIntoView({block:'nearest'});
-  } else {
-    menu.removeAttribute('role');
-    menu.removeAttribute('aria-modal');
-    menu.removeAttribute('aria-label');
-  }
-}
-function dismiss() {
-  showMenu(false);
-  browse.focus({preventScroll:true});
-}
-function beside(delta) {
-  return (active + delta + articles.length) % articles.length;
-}
-function linkButton(button, delta, label) {
-  const hint = document.createElement('span');
-  hint.textContent = label;
-  button.replaceChildren(hint, entries[beside(delta)].querySelector('b').textContent);
-}
-function route(restore = false) {
-  previousHash = location.hash;
-  active = articles.findIndex(article => '#' + article.id === location.hash);
-  const catalog = active < 0;
-  document.body.classList.toggle('collection', catalog);
-  showMenu(false);
-  articles.forEach((article, i) => {
-    article.hidden = i !== active;
-    if (i === active) entries[i].setAttribute('aria-current', 'page');
-    else entries[i].removeAttribute('aria-current');
-  });
-  document.title = catalog ? pageTitle : articles[active].querySelector('h2').textContent + ' · Chengzhu Zhang';
-  const origin = catalog ? './' : './#' + (papers ? 'publications' : homeSections[articles[active].id]);
-  select('.back').href = origin;
-  select('.mobile a').href = origin;
-  if (!catalog) {
-    select('#count').textContent = (active + 1) + ' / ' + articles.length;
-    linkButton(select('#prev'), -1, papers ? '← Previous paper' : '← Previous project');
-    linkButton(select('#next'), 1, papers ? 'Next paper →' : 'Next project →');
-    if (!mobile.matches) entries[active].scrollIntoView({block:'nearest'});
-  }
-  const destination = catalog ? menu : articles[active];
-  destination.focus({preventScroll:true});
-  window.scrollTo(0, restore ? (history.state?.readerY || 0) : 0);
-}
-function savePosition() {
-  if (previousHash === location.hash && history.state?.readerY !== window.scrollY) {
-    history.replaceState({...history.state, readerY:window.scrollY}, '');
-  }
-}
-function navigate(hash) {
-  if (location.hash !== hash) {
-    savePosition();
-    history.pushState(null, '', hash);
-  }
-  route();
-}
-document.addEventListener('click', event => {
-  const anchor = event.target.closest('a[href]');
-  if (anchor && !anchor.getAttribute('href').startsWith('#')) savePosition();
-  const link = event.target.closest('a[href^="#"]');
-  if (!link || event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button) return;
-  if (link.hash !== '#index' && !articles.some(article => link.hash === '#' + article.id)) return;
-  event.preventDefault();
-  navigate(link.hash);
+// The whole portfolio is in the document. Native disclosures also work offline.
+(() => {
+'use strict';
+const header=document.querySelector('body>header');
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+const groups={papers:[...document.querySelectorAll('.paper-fold')],projects:[...document.querySelectorAll('.project-fold')]};
+const folds=[...document.querySelectorAll('details.fold')];
+const masters=[...document.querySelectorAll('button[data-bulk]')];
+const shortcuts=Array.from(document.querySelectorAll('#selected .milestones a'),link=>{
+  const fold=document.querySelector(link.hash+' .project-fold');
+  link.setAttribute('aria-controls',fold.id);
+  return {fold,label:link.querySelector('.shortcut-action')};
 });
-select('#prev').onclick = () => navigate('#' + articles[beside(-1)].id);
-select('#next').onclick = () => navigate('#' + articles[beside(1)].id);
-select('#top').onclick = () => {
-  window.scrollTo(0, 0);
-  articles[active].focus({preventScroll:true});
-};
-browse.onclick = () => showMenu(true);
-select('#dismiss').onclick = dismiss;
-document.addEventListener('keydown', event => {
-  if (!isOpen()) return;
-  if (event.key === 'Escape') dismiss();
-  if (event.key === 'Tab') {
-    const stops = [...menu.querySelectorAll('button,a[href]')].filter(el=>el.offsetWidth);
-    const first = stops[0], last = stops.at(-1);
-    if (document.activeElement === (event.shiftKey ? first : last)) {
-      event.preventDefault();
-      (event.shiftKey ? last : first).focus();
+const toc=[...header.querySelectorAll('a[href^="#"]')];
+const sections=[...document.querySelectorAll('main>section')];
+const meter=header.querySelector('.reading-progress');
+const aliases={papers:'publications',projects:'selected',work:'selected',startups:'ventures',resume:'cv'};
+const byHash=hash=>document.getElementById(aliases[hash.slice(1)] || hash.slice(1));
+const primary=fold=>fold.querySelector('summary');
+const body=fold=>fold.querySelector('.fold-body');
+
+let active,frame=0;
+function track(){
+  frame=0;
+  const limit=document.documentElement.scrollHeight-innerHeight;
+  const y=window.scrollY;
+  const edge=Math.max(header.offsetHeight+32,innerHeight*.29);
+  let id='home';
+  for(const section of sections) {
+    if(section.getBoundingClientRect().top>edge)break;
+    id=section.id;
+  }
+  if(id==='systems')id='selected';
+  if(limit>0 && y>=limit-3)id='cv';
+  if(id!==active){
+    active=id;
+    for(const link of toc){
+      const match=link.hash==='#'+id;
+      link.classList.toggle('current',match);
+      if(match)link.setAttribute('aria-current','location');
+      else link.removeAttribute('aria-current');
     }
   }
-});
-history.scrollRestoration = 'manual';
-window.addEventListener('popstate', () => route(true));
-window.addEventListener('hashchange', () => { if (previousHash !== location.hash) route(); });
-mobile.addEventListener('change', () => {
-  showMenu(false);
-  if (!mobile.matches && active >= 0) {
-    const y = window.scrollY;
-    entries[active].scrollIntoView({block:'nearest'});
-    window.scrollTo(0,y);
+  meter.style.transform='scaleX('+Math.max(0,Math.min(1,y/(limit||1)))+')';
+}
+function schedule(){if(!frame)frame=requestAnimationFrame(track)}
+window.addEventListener('scroll',schedule,{passive:true});
+window.addEventListener('resize',schedule);
+if('ResizeObserver' in window)new ResizeObserver(schedule).observe(document.querySelector('main'));
+
+function refresh(){
+  for(const {fold,label} of shortcuts){
+    label.classList.toggle("revealed",fold.open);
+    label.textContent=fold.open?"View ↓":"Expand";
   }
+  for(const master of masters){
+    const all=groups[master.dataset.bulk].every(f=>f.open);
+    master.classList.toggle('is-open',all);
+    const label=all?'Collapse all':'Expand all';
+    master.querySelector('span').textContent=label;
+    master.setAttribute('aria-label',label+' '+master.dataset.bulk);
+  }
+  schedule();
+}
+function destFold(el){
+  if(!el)return null;
+  if(el.matches('article.project, #cv'))return el.querySelector('details.fold');
+  return el.closest('details.fold');
+}
+function reveal(el){
+  const fold=destFold(el);
+  if(!fold||fold.open)return false;
+  fold.open=true;
+  return true;
+}
+function move(el,animate=true){
+  const dist=Math.abs(el.getBoundingClientRect().top-header.offsetHeight);
+  const smooth=animate && !reduced.matches && dist<innerHeight*1.65;
+  el.scrollIntoView({behavior:smooth?'smooth':'instant',block:'start'});
+  schedule();
+}
+function focusStart(el){
+  const start=el.matches('details')?primary(el):el;
+  if(!start.hasAttribute('tabindex') && !start.matches('summary,a,button,input'))start.tabIndex=-1;
+  start.focus({preventScroll:true});
+}
+// A link can expand an earlier item and change the document height. Save the
+// item at the top of the viewport and its offset, not just a global pixel count.
+let restoring=false;
+function remember(){
+  if(restoring || location.hash==='#gpu-viewer')return;
+  const first=document.elementFromPoint(innerWidth*.45,header.offsetHeight+28);
+  const ref=first?.closest('main>section,article[id],details.fold');
+  const pos={y:scrollY,id:ref?.id || '',top:ref?.getBoundingClientRect().top || 0,
+    expanded:!!ref?.closest('details.fold[open]')};
+  history.replaceState({...history.state,portfolio:true,pos},'');
+}
+function route(el,hash){
+  if(location.hash!==hash){
+    history.scrollRestoration='manual';
+    remember();
+    history.pushState({portfolio:true},'',hash);
+  }
+  restoring=false;
+  reveal(el);
+  focusStart(el);
+  move(el);
+}
+document.addEventListener('click',event=>{
+  const link=event.target.closest('a[href^="#"]');
+  if(!link || event.defaultPrevented || event.button!==0 || event.metaKey || event.ctrlKey ||
+    event.shiftKey || event.altKey || link.hasAttribute('download') || link.target)return;
+  const el=byHash(link.hash);
+  if(!el||el.matches('dialog'))return;
+  event.preventDefault();
+  const viewer=link.closest('dialog[open]');
+  if(viewer) viewer.close();
+  route(el,link.hash);
 });
+for(const master of masters){
+  const items=groups[master.dataset.bulk];
+  master.hidden=false;
+  master.setAttribute('aria-controls',items.map(f=>f.id).join(' '));
+  master.addEventListener('click',()=>{
+    const show=items.some(f=>!f.open);
+    for(const fold of items)fold.open=show;
+    refresh();
+  });
+}
+for(const fold of folds){
+  const close=fold.querySelector('.fold-close');
+  close.hidden=false;
+  close.addEventListener('click',()=>{
+    fold.open=false;
+    focusStart(fold);
+    move(fold,false);
+  });
+  const trigger=primary(fold);
+  // Leave headings in place when there is room to read. If the button was
+  // near the bottom, bring the start of the newly exposed text into view.
+  trigger.addEventListener('click',()=>{
+    if(fold.open)return;
+    requestAnimationFrame(()=>{
+      if(fold.open && body(fold).getBoundingClientRect().top>innerHeight*.52)move(fold);
+    });
+  });
+  fold.addEventListener('toggle',()=>{
+    if(!fold.open && destFold(byHash(location.hash))===fold)
+      history.replaceState(history.state,'',location.pathname+location.search);
+    refresh();
+  });
+}
+// Opening a bookmark also opens the corresponding disclosure. Browser history
+// restores the actual reading position and leaves unrelated disclosures alone.
+function followHash(){
+  const el=byHash(location.hash);
+  if(!el || el.matches('dialog'))return;
+  if(reveal(el)||el.id!==location.hash.slice(1))move(el,false);
+}
+window.addEventListener('hashchange',()=>{if(!restoring)followHash()});
+window.addEventListener('popstate',event=>{
+  if(!event.state?.portfolio)return;
+  const pos=event.state.pos;
+  const el=byHash(location.hash);
+  const ref=pos?.id && document.getElementById(pos.id);
+  restoring=true;
+  reveal(el);
+  if(ref && pos.expanded)reveal(ref);
+  requestAnimationFrame(()=>{
+    if(!restoring)return;
+    if(pos){
+      const top=ref ? scrollY + ref.getBoundingClientRect().top - pos.top : pos.y;
+      window.scrollTo({top,behavior:'instant'});
+    }else if(el)move(el,false);
+    restoring=false;
+    schedule();
+  });
+});
+window.addEventListener('scrollend',()=>{if(history.state?.portfolio)remember()});
+window.addEventListener('pageshow',schedule);
+
 // The labels, measurements and explanatory text live next to each figure.
 function makeChart(fig) {
   const {labels,values,unit,initial,hints,baseline,series}=fig.dataset;
@@ -168,13 +230,6 @@ function makeChart(fig) {
   buttons[Number(initial)||0].click();
 }
 document.querySelectorAll('figure[data-labels][data-values]').forEach(makeChart);
-const initialURL = location.href;
-const initialPosition = history.state?.readerY;
-route();
-// Restore after the charts and process illustrations have acquired their height.
-window.addEventListener('pageshow', event => {
-  if (!event.persisted && initialURL === location.href && initialPosition != null) {
-    window.scrollTo(0, initialPosition);
-  }
-  window.addEventListener('scrollend', savePosition);
-}, {once:true});
+followHash();
+refresh();
+})();

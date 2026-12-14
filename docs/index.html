@@ -5,68 +5,362 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Chengzhu Zhang | Computer Architecture and AI Systems</title>
 <meta name="description" content="Chengzhu Zhang’s work on GPU architecture, language models, distributed training, chip verification and AI products.">
-<link rel="stylesheet" href="style.css?v=labs1">
-<script>
-if(['#papers','#translation','#tensor','#overlap','#readout','#optimizer','#isothermal'].includes(location.hash))
- location.replace('papers.html'+(location.hash==='#papers'?'':location.hash));
-</script>
-
+<link rel="stylesheet" href="style.css?v=scroll1">
 <link rel="stylesheet" href="diagrams.css?v=en1">
 <link rel="stylesheet" href="evidence.css?v=en1">
 <link rel="stylesheet" href="zai.css?v=plush1">
 <link rel="stylesheet" href="athletics.css?v=results2">
-<link rel="stylesheet" href="package.css?v=3">
-<script src="package.js?v=3" defer></script>
+<link rel="stylesheet" href="package.css?v=4">
+<script src="package.js?v=4" defer></script>
 <link rel="stylesheet" href="keydeck.css?v=1">
-<script src="keydeck.js?v=1" defer></script>
+<script src="keydeck.js?v=2" defer></script>
 <script src="zai.js?v=en1" defer></script>
 <script src="plush.js?v=1" defer></script>
+<link rel="stylesheet" href="reader.css?v=scroll1">
+<link rel="stylesheet" href="papers.css?v=scroll1">
+<link rel="stylesheet" href="work.css?v=scroll1">
+<link rel="stylesheet" href="resume.css?v=scroll1">
 </head>
 <body>
-<header><div class="brand"><a class="logo" href="#home" aria-label="Home">CZ<b>.</b></a><a class="mobile-cv" href="cv.html">CV ↗</a></div>
-<nav aria-label="Main navigation"><a href="papers.html">Papers</a><a href="work.html" data-section="systems">Projects</a><a href="#experience">Experience</a><a href="#ventures">Startups</a><a href="#about">About</a><a class="acid" href="https://github.com/ChaseZhang-ai?tab=repositories">GitHub ↗</a></nav>
-<a class="mono acid" href="cv.html">CV ↗</a></header>
+<a class="skip" href="#publications">Skip to research papers</a>
+<header><div class="brand"><a class="logo" href="#home" aria-label="Home">CZ<b>.</b></a><a class="mobile-cv" href="#cv">CV ↓</a></div>
+<nav aria-label="Main navigation"><a href="#publications">Papers</a><a href="#selected">Projects</a><a href="#experience">Experience</a><a href="#ventures">Startups</a><a href="#about">About</a><a class="acid" href="https://github.com/ChaseZhang-ai?tab=repositories" target="_blank" rel="noopener">GitHub ↗</a></nav>
+<a class="mono acid" href="#cv">CV ↓</a><span class="reading-progress" aria-hidden="true"></span></header>
 
 <main>
 <section id="home"><div class="wrap">
 <div class="field">Computer architecture &amp; AI systems</div>
 <h1>Chengzhu<br>Zhang<span>.</span></h1>
 <p>I study GPU architecture and build systems for training and running language models. I also develop chip verification tools. As an undergraduate, I co-founded two AI companies.</p>
-<div class="actions"><a class="primary" href="#publications">Papers ↓</a><a href="#selected">Projects ↓</a><a href="cv.html">View CV ↗</a></div>
+<div class="actions"><a class="primary" href="#publications">Papers ↓</a><a href="#selected">Projects ↓</a><a href="#cv">View CV ↓</a></div>
 </div>
 <div class="keydeck" role="navigation" aria-label="Portfolio shortcuts">
   <canvas class="deck-art" aria-hidden="true"></canvas>
   <div class="deck-screen" aria-hidden="true"><i></i><span>Click a key to navigate</span></div>
   <div class="deck-badge" aria-hidden="true">CZ<span>.</span></div>
-  <a class="deck-key" href="papers.html" data-hint="Open research papers"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M10 7h18l7 7v25H10zM28 7v8h7M16 21h13M16 27h13M16 33h7"/><path d="M5 12v32h25"/></svg><b>Papers</b></a>
-  <a class="deck-key" href="work.html" data-hint="Open project details"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="m22 4 18 9-18 9-18-9zM4 22l18 9 18-9M4 31l18 9 18-9"/></svg><b>Projects</b></a>
-  <a class="deck-key" href="cv.html" data-hint="Open the full CV"><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="4" y="8" width="36" height="28" rx="4"/><circle cx="15.5" cy="19" r="4"/><path d="M9 29c1-6 12-6 13 0M27 17h7M27 23h7M27 29h4"/></svg><b>CV</b></a>
+  <a class="deck-key" href="#publications" data-hint="Go to papers"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M10 7h18l7 7v25H10zM28 7v8h7M16 21h13M16 27h13M16 33h7"/><path d="M5 12v32h25"/></svg><b>Papers</b></a>
+  <a class="deck-key" href="#selected" data-hint="Go to projects"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="m22 4 18 9-18 9-18-9zM4 22l18 9 18-9M4 31l18 9 18-9"/></svg><b>Projects</b></a>
+  <a class="deck-key" href="#cv" data-hint="View the full CV"><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="4" y="8" width="36" height="28" rx="4"/><circle cx="15.5" cy="19" r="4"/><path d="M9 29c1-6 12-6 13 0M27 17h7M27 23h7M27 29h4"/></svg><b>CV</b></a>
   <a class="deck-key" href="#internship" data-hint="Go to internship"><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="9" y="9" width="26" height="26" rx="4"/><path d="M16 9V4M22 9V4M28 9V4M16 35v5M22 35v5M28 35v5M9 16H4M9 22H4M9 28H4M35 16h5M35 22h5M35 28h5M15.5 22l4.5 4.5L28.5 18"/></svg><b>Internship</b></a>
   <a class="deck-key" href="#ventures" data-hint="Go to startups"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M15 18c6-8 14-12 24-13-1 11-5 19-13 24l-6 3-8-8zM15 18l-6 1-5 5 8 1M26 29l-1 6-5 5-1-8M13 31l-6 6M9 29l-4 4M15 35l-4 4"/><circle cx="28" cy="16" r="3.4"/></svg><b>Startups</b></a>
   <a class="deck-key" href="#athletics" data-hint="Go to athletics"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M17 24 6 5h10l6 11M27 24 38 5H28L17 24"/><circle cx="22" cy="30" r="10.5"/><path d="m19 29 3-2v7m-3 0h6"/></svg><b>Athletics</b></a>
 </div>
-<aside id="publications" class="reading" aria-label="Research papers">
-<div class="readhead"><a href="papers.html"><b>Research papers ↗</b></a><span>2026 · 6 first-author manuscripts</span></div>
-<div class="topics"><h2>GPU architecture</h2><a href="papers.html#translation"><span class="summary"><b>Why does GPU throughput drop just past 16 GiB?</b><small>At 32 GiB, larger pages sped up three workloads by 16.6–33.9×.</small></span><span aria-hidden="true">↗</span></a>
-<a href="papers.html#tensor"><span class="summary"><b>Why do reads and writes to separate addresses compete?</b><small>Doubling the consumer warps raised attention proxy throughput by 40%.</small></span><span aria-hidden="true">↗</span></a>
-<a href="papers.html#overlap"><span class="summary"><b>Why can data transfers slow down matrix multiplication?</b><small>C4 cut prediction error from 10.09% to 2.11% on 60 held-out cases.</small></span><span aria-hidden="true">↗</span></a></div>
-<div class="topics"><h2>LLM reasoning and continual learning</h2><a href="papers.html#readout"><span class="summary"><b>Do direct answers and reasoning use the same heads?</b><small>Ablating 5% of heads cut direct-answer accuracy from 95.2% to 8.4%.</small></span><span aria-hidden="true">↗</span></a>
-<a href="papers.html#optimizer"><span class="summary"><b>Why does a model forget earlier tasks?</b><small>At the same learning rate, JM-Adam raised mean accuracy from 38.6% to 65.7%.</small></span><span aria-hidden="true">↗</span></a>
-<a href="papers.html#isothermal"><span class="summary"><b>Can a model learn math and keep exploring other solutions?</b><small>L-IPG improved pass@1 by 5.24–9.77 points over GRPO across three models.</small></span><span aria-hidden="true">↗</span></a></div>
-</aside>
-<div id="selected"><div class="readhead"><a href="work.html"><b>Selected projects ↗</b></a></div>
-<div class="milestones"><a href="#kernels"><span>RSI-Kernel-Tune</span><b>36.1% lower decode latency on GB300 ↘</b></a><a href="#internship"><span>Verda AI Lab</span><b>Automated verification for a 7 nm chip ↘</b></a><a href="#research"><span>PKU-DAIR</span><b>Overlapping generation and training ↘</b></a><a href="#zhulu"><span>Zhulu AI</span><b>96% lower video production costs ↘</b></a><a href="#toys"><span>Super ZaiZai</span><b>RMB 1.5M investment from iFLYTEK ↘</b></a></div></div>
+</section>
+<section id="publications" class="reading" aria-labelledby="research-heading">
+<div class="readhead"><h2 id="research-heading">Research papers</h2><span>2026 · 6 first-author manuscripts</span><button type="button" class="bulk" data-bulk="papers" hidden><i class="sign" aria-hidden="true"></i><span>Expand all</span></button></div>
+<div class="subject hardware">
+<h3>GPU architecture</h3>
+<details class="fold paper-fold" id="translation">
+<summary><span class="paper-number">01</span><b class="paper-question">Why does GPU throughput drop just past 16 GiB?</b><span class="paper-result">At 32 GiB, larger pages sped up three workloads by <strong>16.6–33.9×</strong>.</span><span class="fold-action"><i class="sign" aria-hidden="true"></i><span class="more">Expand</span><span class="less">Collapse</span></span></summary>
+<div class="fold-body paper-body"><div class="paper-topic">Grace–Blackwell · Memory systems</div>
+<p class="lead">On Grace–Blackwell, random GPU reads slow sharply as a table grows past 16 GiB, even with bandwidth to spare on the interconnect. I traced the bottleneck to <strong>address translation</strong> and built a roofline model to predict which tables benefit from large pages.</p>
+<div class="paper-tools"><div class="links"><a href="16-GiB-Translation-Cliff.pdf" target="_blank" rel="noopener">Read paper ↗</a><a href="16-GiB-Translation-Cliff.pdf" download>Download PDF ↓</a><a href="https://github.com/ChaseZhang-ai/grace-blackwell-ats-tlb-page-walk-regimes" target="_blank" rel="noopener">Code and data ↗</a><a href="https://github.com/ChaseZhang-ai/grace-blackwell-ats-tlb-page-walk-regimes/blob/main/docs/reproduce.md" target="_blank" rel="noopener">Reproduction guide ↗</a></div><details><summary>Full paper title</summary><p>The 16 GiB Translation Cliff: Dissecting ATS vs. GMMU Reach, 64 KB/512 MB Page Regimes, and the Translation Roofline on Grace-Blackwell</p></details></div>
+
+<dl class="scoreline" aria-label="Key results">
+<div><dt>Effective reach with 64 KiB pages</dt><dd>16 GiB</dd></div>
+<div><dt>Speedup across three workloads at 32 GiB</dt><dd>16.6–33.9×</dd></div>
+<div><dt>Mean error on eight fitting points</dt><dd>1.27%</dd></div>
+</dl>
+<div class="work-row primary">
+<div class="insight"><h4>Separating translation from data transfer</h4>
+<p>I increased the size of a table in Grace memory and measured random reads from a GB300 GPU. With 64 KiB pages, throughput held near 3.6 billion reads per second up to 16 GiB. At 16.25 GiB, it dropped to 1.863 billion.</p>
+<p>With 512 MiB pages on the same interconnect, a 96 GiB working set sustained 3.734 Gops/s, compared with 0.0290 Gops/s on small pages. Changing the mapping granularity eliminated the drop.</p>
+<h4>Does pinning host memory help?</h4>
+<p>I compared ordinary memory mappings, CUDA-registered host buffers and CUDA-allocated host memory. With 64 KiB pages, all three reached the cliff at roughly the same table size. Beyond it, they served translation requests at different rates.</p></div>
+<figure class="paper-chart" data-labels="16 GiB|16.125 GiB|16.25 GiB|16.5 GiB|17 GiB|20 GiB|64 GiB|96 GiB" data-values="3.599|3.508|1.863|0.940|0.437|0.124|0.0324|0.0290" data-max="3.599" data-unit="" data-initial="2" data-hints="16 GiB spans 262,144 pages of 64 KiB each. This is the measured effective reach.|Adding 128 MiB retains about 97.5% of the throughput at 16 GiB.|Increasing table size by just 1.56% cuts throughput to about 52% of its level at 16 GiB.|Another 256 MiB brings throughput down from 1.863 to 0.940 Gops/s.|One GiB beyond the cliff, throughput is about 12% of its level at 16 GiB.|About one in five reads requires a page walk. Throughput is about 1/29 of its level at 16 GiB.|The same 64 GiB table reaches 3.762 Gops/s with 512 MiB pages.|With 512 MiB pages, throughput reaches 3.734 Gops/s, about 129× the small-page result.">
+<figcaption>Random reads by table size</figcaption>
+<p>GB300 reads from host memory with 64 KiB pages, in billions of operations per second. Select a table size to inspect the result.</p>
+<div class="chart-body"><noscript><ul><li>16 GiB · 3.599</li><li>16.125 GiB · 3.508</li><li>16.25 GiB · 1.863</li><li>16.5 GiB · 0.940</li><li>17 GiB · 0.437</li><li>20 GiB · 0.124</li><li>64 GiB · 0.0324</li><li>96 GiB · 0.0290</li></ul></noscript></div>
+<a class="citation" href="16-GiB-Translation-Cliff.pdf#page=3" target="_blank" rel="noopener">Paper, pp. 3–4 · Size sweep and Table 1 ↗</a>
+</figure>
+</div>
+<div class="work-row evidence-row">
+<div class="insight"><h4>Inferring the page-walk limit</h4>
+<p>The translation lookaside buffer (TLB) caches recent mappings. Assume it covers 16 GiB and accesses are uniformly random. For a table of W GiB beyond that point, the approximate miss rate is <strong>1 − 16/W</strong>.</p>
+<p>At 20 GiB, about 20% of reads miss. Multiplying 124 million reads per second by 20% gives 24.8 million page walks per second. The eight points from 20 to 96 GiB used to fit the model average 24.68 million.</p>
+<p>At 64 GiB with small pages, two GPUs on the same CPU socket delivered 1.99× the throughput of one GPU. That result argues against a single fixed throughput limit shared by all GPUs in this test.</p></div>
+<div class="in-reader" data-project="translation"></div>
+</div>
+<div class="work-row evidence-row">
+<div class="insight"><h4>Which tables deserve large pages?</h4>
+<p>I tested embedding lookups for recommendations, neighbor aggregation for graph neural networks and candidate reranking for nearest-neighbor search. The first two read 1 KiB per row and the third read 256 B. At 16 GiB, the two page sizes performed almost identically. At 32 GiB, large pages helped all three workloads.</p>
+<p>In a workload with one large table and 100 small tensors, enabling large pages everywhere raised resident memory from 70.4 to 115.2 GiB. Using them only for the large table kept the footprint at 70.4 GiB.</p></div>
+<div class="paper-data"><h4>Runtime at 32 GiB</h4>
+<table class="measure" aria-label="Runtime for a 32 GiB working set"><thead><tr><th scope="col">Workload</th><th scope="col">64 KiB pages</th><th scope="col">512 MiB pages</th><th scope="col">Speedup</th></tr></thead>
+<tbody><tr><th scope="row">Embedding lookup</th><td>86.71 ms</td><td>2.556 ms</td><td>33.9×</td></tr>
+<tr><th scope="row">Neighbor aggregation</th><td>82.68 ms</td><td>2.550 ms</td><td>32.4×</td></tr>
+<tr><th scope="row">Candidate reranking</th><td>10.66 ms</td><td>0.644 ms</td><td>16.6×</td></tr></tbody></table>
+<a class="citation" href="16-GiB-Translation-Cliff.pdf#page=8" target="_blank" rel="noopener">Paper, p. 8 · Tables 3 and 4, uniform access ↗</a></div>
+</div>
+<div class="takeaway"><h4>Diagnosing a sudden slowdown</h4><p>Hold the access pattern fixed and sweep both table size and page size. If the cliff shifts with mapping granularity, check translation first. The 16 GiB figure measures effective reach for this machine, page size and access pattern. It cannot reveal the physical number of TLB entries on its own.</p></div>
+<div class="fold-end"><button type="button" class="fold-close" hidden aria-label="Collapse paper 1"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 11 5-5 5 5"/></svg>Collapse paper</button></div>
+</div></details>
+<details class="fold paper-fold" id="tensor">
+<summary><span class="paper-number">02</span><b class="paper-question">Why do reads and writes to separate addresses compete?</b><span class="paper-result">Doubling the consumer warps raised attention proxy throughput by <strong>40%</strong>.</span><span class="fold-action"><i class="sign" aria-hidden="true"></i><span class="more">Expand</span><span class="less">Collapse</span></span></summary>
+<div class="fold-body paper-body"><div class="paper-topic">Blackwell Ultra · GPU microarchitecture</div>
+<p class="lead">On Blackwell Ultra, matrix operations and result loads compete for internal tensor memory (TMEM) paths even at distinct addresses. I wrote inline PTX microbenchmarks to isolate <strong>pipeline contention and stalls between paired thread blocks</strong>. I then used the CTAP model to decide when to cooperate and tested the schedules on a full GPU.</p>
+<div class="paper-tools"><div class="links"><a href="Blackwell-Tensor-Memory-Pipeline.pdf" target="_blank" rel="noopener">Read paper ↗</a><a href="Blackwell-Tensor-Memory-Pipeline.pdf" download>Download PDF ↓</a><a href="https://github.com/ChaseZhang-ai/blackwell-ctap" target="_blank" rel="noopener">Code and data ↗</a><a href="https://github.com/ChaseZhang-ai/blackwell-ctap/blob/main/docs/experiments.md" target="_blank" rel="noopener">Reproduction guide ↗</a></div><details><summary>Full paper title</summary><p>Anatomy of Blackwell Ultra’s Asynchronous Tensor Memory Pipeline: Modeling TMEM Port Contention and 2-CTA Cooperative Stall Amplification</p></details></div>
+
+<dl class="scoreline" aria-label="Key results">
+<div><dt>Extra load cycles with four consumer warps</dt><dd>33.80% → 9.72%</dd></div>
+<div><dt>Unseen configurations on a separate tray</dt><dd>15</dd></div>
+<div><dt>Throughput gain on a full-GPU attention proxy</dt><dd>+40.0%</dd></div>
+</dl>
+<div class="work-row primary">
+<div class="insight"><h4>Separating the addresses</h4>
+<p>I timed Tensor Core matrix multiply-accumulate (MMA) operations and result loads by consumer warps, first separately and then together. Loads slowed down even when each operation used a disjoint half of TMEM. Address conflicts alone cannot explain this slowdown.</p>
+<h4>An extra TMEM read reduced contention</h4>
+<p>I fixed the precision at BF16, the tile width at N = 128 and the load instruction at x32. Switching the source of operand A from shared memory to TMEM reduced the extra load cost for four consumer warps by <strong>24.08 percentage points</strong>.</p>
+<p>This makes the path that operands take through the hardware a factor in data placement alongside storage capacity.</p></div>
+<figure class="paper-chart" data-labels="4 warps · SMEM|4 warps · TMEM|12 warps · SMEM|12 warps · TMEM" data-values="33.80|9.72|39.22|18.10" data-max="42" data-unit="%" data-initial="1" data-hints="With four consumer warps reading TMEM while MMA takes A from shared memory (SMEM), loads take 33.80% more cycles.|Taking A from TMEM cuts the extra load cost from 33.80% to 9.72%, about 29% of the previous overhead.|With 12 consumer warps and A in shared memory, concurrent loads cost 39.22% more cycles.|With 12 warps, switching the source of A to TMEM reduces overhead by 21.12 percentage points.">
+<figcaption>Extra load cycles during concurrent MMA</figcaption>
+<p>Each configuration uses its own load-only run as the baseline. Select a configuration to compare the two sources of operand A.</p>
+<div class="chart-body"><noscript><ul><li>4 warps · SMEM · 33.80%</li><li>4 warps · TMEM · 9.72%</li><li>12 warps · SMEM · 39.22%</li><li>12 warps · TMEM · 18.10%</li></ul></noscript></div>
+<a class="citation" href="Blackwell-Tensor-Memory-Pipeline.pdf#page=3" target="_blank" rel="noopener">Paper, pp. 3–4 · Operand-source comparison and Table 2 ↗</a>
+</figure>
+</div>
+<div class="work-row evidence-row">
+<div class="insight"><h4>Why can two blocks stall together?</h4>
+<p>When two cooperative thread arrays (CTAs) work as a pair, each must wait for the other to be ready. An occasional long stall can outweigh the benefit of lower average memory traffic.</p>
+<p>Suppose each block independently stalls for a fixed duration with probability p. The chance that at least one stalls is <strong>2p − p²</strong>. At a 10% stall probability per block, a pair has a 19% chance of stalling.</p>
+<p>CTAP combines this waiting penalty with pipeline contention. On two GB300 trays, the mean absolute percentage errors for the ratio of cycles per tile between single- and dual-CTA schedules were 0.47% and 0.56%.</p></div>
+<div class="in-reader" data-project="tensor"></div>
+</div>
+<div class="work-row evidence-row">
+<div class="insight"><h4>From microbenchmarks to a full GPU</h4>
+<p>I ran back-to-back matrix operations as an attention proxy on 152 streaming multiprocessors (SMs). With operand A in shared memory and x32 loads, raising the consumer count from four to eight warps increased throughput from 1,137 to 1,592 TFLOP/s.</p>
+<p>Once consumers keep up with the Tensor Cores, wider loads can increase register pressure without improving throughput.</p></div>
+<div class="paper-data"><h4>Scheduling the attention proxy</h4>
+<table class="measure" aria-label="Scheduling the attention proxy"><thead><tr><th scope="col">Load width</th><th scope="col">Consumer warps</th><th scope="col">Throughput</th></tr></thead>
+<tbody><tr><th scope="row">x16</th><td>4</td><td>941 TFLOP/s</td></tr>
+<tr><th scope="row">x32</th><td>4</td><td>1,137 TFLOP/s</td></tr>
+<tr><th scope="row">x64</th><td>4</td><td>1,238 TFLOP/s</td></tr>
+<tr><th scope="row">x32</th><td>8</td><td>1,592 TFLOP/s</td></tr></tbody></table>
+<a class="citation" href="Blackwell-Tensor-Memory-Pipeline.pdf#page=6" target="_blank" rel="noopener">Paper, p. 6 · Figure 4, tray 10, A in shared memory ↗</a></div>
+</div>
+<div class="takeaway"><h4>How close were the predictions?</h4><p>Across 15 unseen configurations on another tray, mean errors were 0.048% for MMA and 4.08% for concurrent loads. The largest load error was about 19.24%. The 40% throughput gain applies to this attention proxy. End-to-end model speedup remains unmeasured here.</p></div>
+<a class="connections" href="#kernels">Related project · Two Triton attention kernels across 86 workloads ↓</a>
+<div class="fold-end"><button type="button" class="fold-close" hidden aria-label="Collapse paper 2"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 11 5-5 5 5"/></svg>Collapse paper</button></div>
+</div></details>
+<details class="fold paper-fold" id="overlap">
+<summary><span class="paper-number">03</span><b class="paper-question">Why can data transfers slow down matrix multiplication?</b><span class="paper-result">C4 cut prediction error from <strong>10.09% to 2.11%</strong> on 60 held-out cases.</span><span class="fold-action"><i class="sign" aria-hidden="true"></i><span class="more">Expand</span><span class="less">Collapse</span></span></summary>
+<div class="fold-body paper-body"><div class="paper-topic">Four NVIDIA GB300 GPUs · Performance modeling</div>
+<p class="lead">Even when communication uses no compute units, <strong>receiving data can slow matrix multiplication more than four times as much as sending it</strong> at the same bandwidth. I ran over 2,800 controlled experiments on four GB300 GPUs to build C4-Roofline, which uses direction, cache pressure and power to predict runtime and select a communication path.</p>
+<div class="paper-tools"><div class="links"><a href="Beyond-SM-Isolation.pdf" target="_blank" rel="noopener">Read paper ↗</a><a href="Beyond-SM-Isolation.pdf" download>Download PDF ↓</a><a href="https://github.com/ChaseZhang-ai/gb300-sm-isolation" target="_blank" rel="noopener">Code and data ↗</a><a href="https://github.com/ChaseZhang-ai/gb300-sm-isolation/blob/main/docs/hardware.md" target="_blank" rel="noopener">Reproduction guide ↗</a></div><details><summary>Full paper title</summary><p>Beyond SM Isolation: Dissecting Non-SM Compute–Communication Interference Across Memory, L2 Cache, Dual-Die Topology, and Module Power on 4× NVIDIA GB300</p></details></div>
+
+<dl class="scoreline" aria-label="Key results">
+<div><dt>Controlled experiments on four GB300 GPUs</dt><dd>2,800+</dd></div>
+<div><dt>Runtime prediction error on 60 held-out cases</dt><dd>10.09% → 2.11%</dd></div>
+<div><dt>Layer tests faster than unpartitioned NCCL</dt><dd>13 / 15</dd></div>
+</dl>
+<div class="work-row primary">
+<div class="insight"><h4>Reversing the transfer direction</h4>
+<p>I moved data through dedicated copy engines so communication kernels occupied no SMs. For cold-cache NVFP4 matrix multiplication with M = 256, send and receive bandwidth differed by less than 0.1%. Sending added 3.04% to the cycle count and receiving added 13.64%, a gap of <strong>10.6 percentage points</strong>.</p>
+<h4>What made the model more accurate?</h4>
+<p>I calibrated C4-Roofline on matrices outside the LLM workload and tested it on five unseen matrix shapes, three precisions and four batch sizes. Across these 60 cases, mean absolute percentage error fell by about 79% relative to a linear bandwidth model.</p>
+<p>Removing transfer direction alone pushed error back up to 8.71%. This ablation isolates the factor that explained the largest share of the improvement.</p></div>
+<figure class="paper-chart" data-labels="Linear bandwidth|C4 v1|C4 v2|No direction term|No per-die cache term|No frequency term" data-values="10.09|4.26|2.11|8.71|3.16|3.13" data-max="11" data-unit="%" data-initial="2" data-hints="A linear memory-bandwidth model cannot distinguish opposite transfer directions at similar traffic volumes.|The first C4 version lowers mean error but still struggles to explain the variation in slowdown across matrices.|The full C4 v2 model has 2.11% mean error, 7.98 percentage points below the linear bandwidth model.|Removing transfer direction raises error by 6.60 percentage points, the largest increase here.|Ignoring per-die cache reloads raises error by 1.05 percentage points.|Ignoring dynamic voltage and frequency scaling raises error by 1.02 percentage points.">
+<figcaption>Which terms matter most?</figcaption>
+<p>Runtime prediction error on 60 held-out cases. Lower is better. Select a model or remove one term to see the effect.</p>
+<div class="chart-body"><noscript><ul><li>Linear bandwidth · 10.09%</li><li>C4 v1 · 4.26%</li><li>C4 v2 · 2.11%</li><li>No direction term · 8.71%</li><li>No per-die cache term · 3.16%</li><li>No frequency term · 3.13%</li></ul></noscript></div>
+<a class="citation" href="Beyond-SM-Isolation.pdf#page=8" target="_blank" rel="noopener">Paper, p. 8 · Table 6 ↗</a>
+</figure>
+</div>
+<div class="work-row evidence-row">
+<div class="insight"><h4>Cache capacity, die placement and power</h4>
+<p><strong>Cache capacity.</strong> Incoming traffic moved the L2 performance cliff earlier by 15.22 MiB. With bidirectional traffic the shift reached 16.57 MiB, enough to push an unchanged compute workload past the capacity limit.</p>
+<p><strong>Placement across two dies.</strong> With 48 SMs, the gap between a balanced placement and one skewed toward a single die grew from 0.92% in isolation to 7.55% during concurrent copies.</p>
+<p><strong>Module power.</strong> I recorded cycles and clock frequency separately. Loading the Grace CPU on the same module reduced GPU frequency by 4.58%. On the other module the change was only 0.09%.</p></div>
+<div class="in-reader" data-project="overlap"></div>
+</div>
+<div class="work-row evidence-row">
+<div class="insight"><h4>Do better predictions lead to better schedules?</h4>
+<p>I applied the communication policy to a Llama-3-70B layer benchmark with four-way tensor parallelism. Three precisions and five matrix sizes gave 15 comparisons.</p>
+<p>C4 delivered a geometric mean speedup of 1.350× over a naive copy-engine schedule. Against a schedule that already overlapped work using NVLink Switch, the gain narrowed to 1.003×. The opportunity lies in choosing the right path for each workload.</p></div>
+<div class="paper-data"><h4>One policy against five baselines</h4>
+<table class="measure" aria-label="One policy against five scheduling baselines"><thead><tr><th scope="col">Baseline</th><th scope="col">C4 geometric mean speedup</th></tr></thead>
+<tbody><tr><th scope="row">Naive copy engine</th><td>1.350×</td></tr>
+<tr><th scope="row">Sequential execution</th><td>1.167×</td></tr>
+<tr><th scope="row">Static SM partitioning</th><td>1.141×</td></tr>
+<tr><th scope="row">Unpartitioned NCCL</th><td>1.012×</td></tr>
+<tr><th scope="row">NVLink Switch overlap</th><td>1.003×</td></tr></tbody></table>
+<a class="citation" href="Beyond-SM-Isolation.pdf#page=9" target="_blank" rel="noopener">Paper, pp. 9–10 · Table 7 and policy comparisons ↗</a></div>
+</div>
+<div class="takeaway"><h4>When should the communication path change?</h4><p>Copy engines free up SMs, but memory bandwidth, cache capacity and power can still be shared. The 2.11% figure measures runtime prediction error on held-out cases. Layer speedups depend on the baseline and do not establish a whole-model speedup.</p></div>
+<a class="connections" href="#research">Related project · How DynaMOPD overlaps generation and training across GPUs ↓</a>
+<div class="fold-end"><button type="button" class="fold-close" hidden aria-label="Collapse paper 3"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 11 5-5 5 5"/></svg>Collapse paper</button></div>
+</div></details>
+</div>
+<div class="subject models">
+<h3>LLM reasoning and continual learning</h3>
+<details class="fold paper-fold" id="readout">
+<summary><span class="paper-number">04</span><b class="paper-question">Do direct answers and reasoning use the same heads?</b><span class="paper-result">Ablating 5% of heads cut direct-answer accuracy from <strong>95.2% to 8.4%</strong>.</span><span class="fold-action"><i class="sign" aria-hidden="true"></i><span class="more">Expand</span><span class="less">Collapse</span></span></summary>
+<div class="fold-body paper-body"><div class="paper-topic">Language models · Mechanistic interpretability</div>
+<p class="lead">I selected the top 5% of attention heads by their contribution to answers in reasoning mode. Silencing them when Qwen3-32B answered directly cut ARC-Challenge accuracy from 95.2% to 8.4%. <strong>Silencing the same number of random heads left accuracy at 94.0%</strong>. This points to a shared path for reading out the answer.</p>
+<div class="paper-tools"><div class="links"><a href="https://github.com/ChaseZhang-ai/shared-readout-bottleneck/blob/main/paper/shared-readout-bottleneck-v02.pdf" target="_blank" rel="noopener">Read paper ↗</a><a href="https://raw.githubusercontent.com/ChaseZhang-ai/shared-readout-bottleneck/main/paper/shared-readout-bottleneck-v02.pdf" download>Download PDF ↓</a><a href="https://github.com/ChaseZhang-ai/shared-readout-bottleneck" target="_blank" rel="noopener">Code and data ↗</a></div><details><summary>Full title and byline</summary><p lang="en">One Bottleneck, Two Modes: Shared Answer-Readout Circuits and Post-&lt;/think&gt; Attention Routing Across 50× Scale in Reasoning Models</p><p>The manuscript carries the byline “Anonymous Author(s)”.</p></details></div>
+
+<dl class="scoreline" aria-label="Key results">
+<div><dt>Qwen3 and a distilled Llama variant</dt><dd>6 models</dd></div>
+<div><dt>Heads selected in Qwen3-32B</dt><dd>205 / 4,096</dd></div>
+<div><dt>Drop in direct-answer accuracy after ablation</dt><dd>86.8 <span>pp</span></dd></div>
+</dl>
+<div class="work-row primary">
+<div class="insight"><h4>What if we silence 5% of heads at random?</h4>
+<p>If the loss came simply from removing too many heads, a random set of equal size should cause a similar drop. On the same 250 held-out questions, the intact model answered 238 correctly. It got 235 right with a random set silenced and just 21 with the selected heads silenced.</p>
+<p>I zeroed the outputs of those heads only at the answer readout position. Selecting heads in reasoning mode and testing them in direct mode makes this a cross-mode test of shared readout components.</p>
+<h4>Does the effect generalize?</h4>
+<p>Accuracy fell in the same direction across five Qwen3 sizes and a DeepSeek-R1 distilled Llama model. The size of the effect varied considerably across models.</p></div>
+<figure class="paper-chart" data-labels="Intact model|Random 5% off|Selected 5% off" data-values="95.2|94.0|8.4" data-max="100" data-unit="%" data-initial="2" data-hints="Qwen3-32B answers 238 of 250 questions correctly without intervention.|Silencing one random sample of the same size leaves 235 correct answers, three fewer than the intact model.|Silencing the 205 heads selected in reasoning mode leaves just 21 correct direct answers, 214 fewer than the random control.">
+<figcaption>Direct-answer accuracy</figcaption>
+<p>ARC-Challenge, 250 held-out questions. Select an intervention to compare the number of correct answers.</p>
+<div class="chart-body"><noscript><ul><li>Intact model · 95.2%</li><li>Random 5% off · 94.0%</li><li>Selected 5% off · 8.4%</li></ul></noscript></div>
+<a class="citation" href="https://github.com/ChaseZhang-ai/shared-readout-bottleneck/blob/main/paper/shared-readout-bottleneck-v02.pdf" target="_blank" rel="noopener">Paper, p. 7 · Table 1 ↗</a>
+</figure>
+</div>
+<div class="work-row evidence-row">
+<div class="insight"><h4>What if we only block access to the reasoning trace?</h4>
+<p>I prevented tokens after the reasoning trace from reading it through the selected heads, leaving their other functions intact. I then compared the effect with the same intervention across all heads.</p>
+<p>On Qwen3-32B, the mean logit change was 7.04 for the selected heads and 7.06 for all heads, a ratio of <strong>99.7%</strong>. Reusing the heads selected on ARC gave ratios of 86.2% on GPQA and 96.9% on MMLU-Pro.</p>
+<p>The ratio did not grow consistently with model size. On ARC it fell from 68.8% at 4B to 64.9% at 8B.</p></div>
+<div class="paper-data"><h4>How much of the logit change do 5% of heads capture?</h4>
+<table class="measure" aria-label="Fraction of the logit change captured by 5% of heads"><thead><tr><th scope="col">Qwen3</th><th scope="col">Selected heads</th><th scope="col">All heads</th><th scope="col">Ratio</th></tr></thead>
+<tbody><tr><th scope="row">0.6B</th><td>4.91</td><td>13.91</td><td>35.3%</td></tr>
+<tr><th scope="row">1.7B</th><td>7.86</td><td>18.07</td><td>43.5%</td></tr>
+<tr><th scope="row">4B</th><td>12.04</td><td>17.50</td><td>68.8%</td></tr>
+<tr><th scope="row">8B</th><td>8.15</td><td>12.56</td><td>64.9%</td></tr>
+<tr><th scope="row">32B</th><td>7.04</td><td>7.06</td><td>99.7%</td></tr></tbody></table>
+<a class="citation" href="https://github.com/ChaseZhang-ai/shared-readout-bottleneck/blob/main/paper/shared-readout-bottleneck-v02.pdf" target="_blank" rel="noopener">Paper, p. 9 · Table 2, mean logit change on ARC ↗</a></div>
+</div>
+
+<div class="takeaway"><h4>Does the end-of-reasoning token carry the answer?</h4><p>For the selected 5% of heads, I first blocked only the end-of-reasoning token from reading the trace. I then extended the block to every readout position after reasoning. Across all 18 model–task combinations, the first effect was less than 0.6% of the second. The answer prefix and final readout position can still access the trace directly. This experiment identifies how the model retrieves information. It leaves open how much reasoning it needs to produce that information.</p></div>
+<div class="fold-end"><button type="button" class="fold-close" hidden aria-label="Collapse paper 4"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 11 5-5 5 5"/></svg>Collapse paper</button></div>
+</div></details>
+<details class="fold paper-fold" id="optimizer">
+<summary><span class="paper-number">05</span><b class="paper-question">Why does a model forget earlier tasks?</b><span class="paper-result">At the same learning rate, JM-Adam raised mean accuracy from <strong>38.6% to 65.7%</strong>.</span><span class="fold-action"><i class="sign" aria-hidden="true"></i><span class="more">Expand</span><span class="less">Collapse</span></span></summary>
+<div class="fold-body paper-body"><div class="paper-topic">Language models · Continual reinforcement learning</div>
+<p class="lead">Some parameters barely affect a new task but matter a great deal to an earlier one. AdamW can move too far along those directions. I proposed <strong>JM-Adam, which uses past gradients to scale each update</strong>. At the same learning rate, Qwen2.5-3B’s mean accuracy after four successive tasks rose from 38.6% to 65.7%.</p>
+<div class="paper-tools"><div class="links"><a href="optimizer-kl-blindspot-continual-rl-v03.pdf" target="_blank" rel="noopener">Read paper ↗</a><a href="optimizer-kl-blindspot-continual-rl-v03.pdf" download>Download PDF ↓</a></div><details><summary>Full title and byline</summary><p lang="en">The Adaptive-Optimizer Blindspot in Continual Self-Improvement: Theory and Joint-Metric Preconditioning</p><p>The manuscript carries the byline “Anonymous Author(s)”.</p></details></div>
+
+<dl class="scoreline" aria-label="Key results">
+<div><dt>Four-task accuracy gain at the same learning rate</dt><dd>+27.1 <span>pp</span></dd></div>
+<div><dt>Mean loss on earlier tasks, percentage points</dt><dd>23.1 → 0.2</dd></div>
+<div><dt>Extra reference-model forward passes</dt><dd>0</dd></div>
+</dl>
+<div class="work-row primary">
+<div class="insight"><h4>What does the current task miss?</h4>
+<p>If a task is insensitive to a parameter, both the moving average of its gradient and the moving average of its squared gradient can be small. AdamW scales the update using the latter, so even weak noise can move the parameter substantially. An earlier skill that relies on it can then deteriorate.</p>
+<p>A constraint on changes in the current task’s output distribution, measured by KL divergence, can miss this damage.</p>
+<h4>One buffer for past gradients</h4>
+<p>After each task, JM-Adam merges the second moments of its gradients into a running record. On the next task, parameters that mattered to earlier ones take smaller steps. The optimizer stores one extra statistic per parameter and needs neither old examples nor a frozen copy of the model.</p></div>
+<figure class="paper-chart" data-labels="AdamW|JM-Adam" data-values="38.6|65.7" data-max="100" data-unit="%" data-initial="1" data-hints="AdamW averages 38.6% accuracy with a standard deviation of 12.0 percentage points. Earlier tasks lose 23.1 points on average.|JM-Adam uses the per-parameter maximum with α = 1. Mean accuracy is 65.7%, with a standard deviation of 7.0 percentage points. Earlier tasks lose 0.2 points on average.">
+<figcaption>Mean accuracy after four tasks</figcaption>
+<p>Qwen2.5-3B-Instruct at a learning rate of 2 × 10⁻⁵, with seeds 42, 101 and 202. Select a method to inspect variation and forgetting.</p>
+<div class="chart-body"><noscript><ul><li>AdamW · 38.6%</li><li>JM-Adam · 65.7%</li></ul></noscript></div>
+<a class="citation" href="optimizer-kl-blindspot-continual-rl-v03.pdf#page=9" target="_blank" rel="noopener">Paper, p. 9 · Table 3, three-run summary ↗</a>
+</figure>
+</div>
+<div class="work-row evidence-row">
+<div class="insight"><h4>Can the model still learn the new task?</h4>
+<p>In a separate experiment, the model learned GSM8K math followed by MBPP code. At the same learning rate, JM-Adam retained <strong>75.0%</strong> accuracy on math, versus 46.7% for AdamW. Accuracy on the new coding task also rose from 68.3% to 72.5%.</p>
+<p>The four-task experiment added Countdown and ARC-Challenge. With seed 42, simply lowering AdamW’s learning rate to 5 × 10⁻⁶ brought final accuracy to 64.6%. GRPO-KL with a reference model reached 69.2%, and JM-Adam with sum aggregation reached 70.0%.</p>
+<p>Against these stronger baselines, one practical advantage of JM-Adam is that it avoids storing and running a reference model.</p></div>
+<div class="paper-data"><h4>Four-task results with seed 42</h4>
+<table class="measure" aria-label="Four-task results at seed 42"><thead><tr><th scope="col">Configuration</th><th scope="col">Reference model</th><th scope="col">Mean accuracy</th></tr></thead>
+<tbody><tr><th scope="row">AdamW</th><td>No</td><td>43.3%</td></tr>
+<tr><th scope="row">Lower-rate AdamW</th><td>No</td><td>64.6%</td></tr>
+<tr><th scope="row">JM-Adam · maximum</th><td>No</td><td>67.7%</td></tr>
+<tr><th scope="row">GRPO-KL</th><td>Yes</td><td>69.2%</td></tr>
+<tr><th scope="row">JM-Adam · sum</th><td>No</td><td>70.0%</td></tr></tbody></table>
+<a class="citation" href="optimizer-kl-blindspot-continual-rl-v03.pdf#page=9" target="_blank" rel="noopener">Paper, p. 9 · Table 3, single-run comparison ↗</a></div>
+</div>
+
+<div class="takeaway"><h4>Which gains held up across runs?</h4><p>The gain of 27.1 percentage points comes from three runs of the 3B model at a matched learning rate. The 0.8-point gap between 70.0% and 69.2% comes from one seed. Some 1.5B and 7B runs were unstable on the first task, so the magnitude of the gain at other scales remains open.</p></div>
+<div class="fold-end"><button type="button" class="fold-close" hidden aria-label="Collapse paper 5"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 11 5-5 5 5"/></svg>Collapse paper</button></div>
+</div></details>
+<details class="fold paper-fold" id="isothermal">
+<summary><span class="paper-number">06</span><b class="paper-question">Can a model learn math and keep exploring other solutions?</b><span class="paper-result">L-IPG improved pass@1 by <strong>5.24–9.77 points</strong> over GRPO across three models.</span><span class="fold-action"><i class="sign" aria-hidden="true"></i><span class="more">Expand</span><span class="less">Collapse</span></span></summary>
+<div class="fold-body paper-body"><div class="paper-topic">Language models · Policy gradients</div>
+<p class="lead">As a model settles on a narrower set of math solutions, it may also try fewer ways to write code. I proposed <strong>layerwise isothermal policy gradients (L-IPG)</strong> to limit how much each layer’s update sharpens the output distribution. All three models trained with L-IPG improved their first-attempt success rate over standard GRPO after sequential training.</p>
+<div class="paper-tools"><div class="links"><a href="isothermal-policy-gradient-v01.pdf" target="_blank" rel="noopener">Read paper ↗</a><a href="isothermal-policy-gradient-v01.pdf" download>Download PDF ↓</a></div><details><summary>Full title and byline</summary><p lang="en">Isothermal Policy Gradients: Eliminating Cross-Task Mode-Sharpening Collapse in Continual LLM Self-Improvement</p><p>The manuscript credits the RSI-Science Research Collective.</p></details></div>
+
+<dl class="scoreline" aria-label="Key results">
+<div><dt>Models in the cross-task gradient analysis</dt><dd>4 models</dd></div>
+<div><dt>Trained models with higher pass@1 than GRPO</dt><dd>3 / 3</dd></div>
+<div><dt>Gain in mean pass@1 across three tasks, percentage points</dt><dd>+5.24 to +9.77</dd></div>
+</dl>
+<div class="work-row primary">
+<div class="insight"><h4>How can a math problem affect code generation?</h4>
+<p>I computed entropy gradients for arithmetic search, math problems, science questions and Python programming. Entropy measures how broadly the model spreads probability over possible outputs. The closer two tasks’ entropy gradients are, the more readily an update that sharpens one distribution can sharpen the other.</p>
+<p>Across four models, cross-task gradient similarity was 1.05–2.63× as high in the later layers as in the earlier ones. That observation led me to intervene one layer at a time.</p>
+<h4>Preserving directions that improve reward</h4>
+<p>For an already generated prefix, L-IPG removes the component of the policy gradient along the entropy gradient in each layer. It keeps the remaining directions. Training requires no separate reference model or entropy-bonus weight.</p></div>
+<figure class="paper-chart" data-labels="Qwen2.5-1.5B|Qwen2.5-3B|Llama-3.2-3B" data-values="59.28|54.95|61.23" data-max="100" data-unit="%" data-initial="1" data-hints="Gain of 9.44 percentage points. The paired bootstrap 95% confidence interval over questions is 7.19 to 11.75 points.|Gain of 9.77 percentage points, with a 95% confidence interval of 7.03 to 12.50 points.|Gain of 5.24 percentage points, with a 95% confidence interval of 3.29 to 7.26 points." data-baseline="49.84|45.18|55.99" data-series="Standard GRPO|L-IPG">
+<figcaption>Mean pass@1 after three tasks</figcaption>
+<p>The models learned Countdown-3, GSM8K and ARC-Challenge in sequence. Each test used 128 held-out questions. Select a model to inspect the gain.</p>
+<div class="chart-body"><noscript><ul><li>Qwen2.5-1.5B · Standard GRPO 49.84%, L-IPG 59.28%</li><li>Qwen2.5-3B · Standard GRPO 45.18%, L-IPG 54.95%</li><li>Llama-3.2-3B · Standard GRPO 55.99%, L-IPG 61.23%</li></ul></noscript></div>
+<a class="citation" href="isothermal-policy-gradient-v01.pdf#page=7" target="_blank" rel="noopener">Paper, p. 7 · Table 2 and p. 14 · Table 5 for confidence intervals ↗</a>
+</figure>
+</div>
+<div class="work-row evidence-row">
+<div class="insight"><h4>What changes with eight attempts?</h4>
+<p>On Qwen2.5-1.5B, L-IPG beat KL-regularized GRPO on pass@1 by <strong>6.09 percentage points</strong>. With eight attempts and just one correct answer needed for success, the KL-regularized method scored higher.</p>
+<p>I also checked the distribution on unseen MBPP coding problems. Entropy started at 0.56 and fell to 0.35 with standard GRPO, compared with 0.54 with L-IPG. Keeping entropy close to its initial value does not guarantee an improvement on every metric.</p></div>
+<div class="paper-data"><h4>One model, two answer budgets</h4>
+<table class="measure" aria-label="One model with two answer budgets"><thead><tr><th scope="col">Training method</th><th scope="col">pass@1</th><th scope="col">Pass@8</th></tr></thead>
+<tbody><tr><th scope="row">Standard GRPO</th><td>49.84%</td><td>68.49%</td></tr>
+<tr><th scope="row">GRPO + KL</th><td>53.19%</td><td>84.90%</td></tr>
+<tr><th scope="row">L-IPG</th><td>59.28%</td><td>79.43%</td></tr>
+<tr><th scope="row">L-IPG + KL</th><td>56.77%</td><td>86.72%</td></tr></tbody></table>
+<a class="citation" href="isothermal-policy-gradient-v01.pdf#page=7" target="_blank" rel="noopener">Paper, p. 7 · Table 2, Qwen2.5-1.5B ↗</a></div>
+</div>
+
+<div class="takeaway"><h4>What does the constraint guarantee?</h4><p>The guarantee holds to first order for a single update at a fixed prefix. As the model generates new prefixes during training, the distribution on unseen tasks can still change. The chart’s confidence intervals capture variation across resampled test questions. They do not measure variation across training seeds.</p></div>
+<div class="fold-end"><button type="button" class="fold-close" hidden aria-label="Collapse paper 6"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 11 5-5 5 5"/></svg>Collapse paper</button></div>
+</div></details>
+</div>
+</section>
+<section id="selected" aria-labelledby="projects-heading"><div class="readhead"><h2 id="projects-heading">Selected projects</h2><span>Engineering, research and startups</span><button type="button" class="bulk" data-bulk="projects" hidden><i class="sign" aria-hidden="true"></i><span>Expand all</span></button></div>
+<div class="milestones"><a href="#kernels"><span>RSI-Kernel-Tune</span><b>36.1% lower decode latency on GB300</b><span class="shortcut-action">View details ↓</span></a><a href="#internship"><span>Verda AI Lab</span><b>Automated verification for a 7 nm chip</b><span class="shortcut-action">View details ↓</span></a><a href="#research"><span>PKU-DAIR Lab</span><b>Overlapping generation and training</b><span class="shortcut-action">View details ↓</span></a><a href="#zhulu"><span>Zhulu AI</span><b>96% lower video production costs</b><span class="shortcut-action">View details ↓</span></a><a href="#toys"><span>Super ZaiZai</span><b>RMB 1.5M investment from iFLYTEK</b><span class="shortcut-action">View details ↓</span></a></div>
 </section>
 <section id="systems"><div class="wrap"><h2>GPU engineering</h2>
-<article id="kernels" class="project"><div class="copy"><small>Performance engineering / Triton</small><h3>RSI-Kernel-Tune · Faster attention on GB300</h3>
+<article id="kernels" class="project">
+<div class="copy"><small>Performance engineering / Triton</small><h3>RSI-Kernel-Tune · Faster attention on GB300</h3>
 <p>A language model first reads a prompt, then generates one token at a time. I wrote separate Triton kernels for these two stages of paged grouped-query attention.</p>
 <p><b>During prefill,</b> I grouped query heads so they could reuse the same keys and values. <b>During decoding,</b> I split the context across thread blocks and merged their partial results.</p>
 <div class="stats"><div><b>−36.1%</b>Decode latency</div><div><b>−33.6%</b>Prefill latency</div><div><b>86 / 86</b>Workloads verified</div></div>
-<p>I built a Python pipeline to time the kernels and verify their outputs. Geometric mean latency fell from <b>25.02 to 15.99 µs</b> across 48 decode workloads and from <b>12.36 to 8.21 µs</b> across 38 prefill workloads. These are kernel-level timings.</p><p>On B200, my prefill kernel for multi-head latent attention earned a <b>SOL-ExecBench score of 0.9701</b>.</p>
-<div class="actions"><a class="primary" href="work.html#kernels">Explore the benchmarks ↗</a><a href="https://github.com/ChaseZhang-ai/RSI-Kernel-Tune">Source code ↗</a></div></div><div class="project-visual" data-project="kernels"></div></article>
+<p>On B200, my prefill kernel for multi-head latent attention earned a <b>SOL-ExecBench score of 0.9701</b>.</p>
+</div><div class="project-visual" data-project="kernels"></div>
+<details id="kernel-details" class="fold project-fold">
+<summary><span class="fold-action"><i class="sign" aria-hidden="true"></i><span class="more">Expand</span><span class="less">Collapse</span></span><span class="project-hint"><b>RSI-Kernel-Tune</b><span>Benchmarks and kernel design</span></span></summary>
+<div class="fold-body project-body"><div class="method">
+<h4>One attention mechanism, two bottlenecks</h4>
+<ol class="steps">
+<li><b>Split the sequence during decoding</b><p>Generating one token involves few queries but many past keys and values. Assigning the whole history to one block leaves other compute units idle. I distributed the sequence across blocks, then used two warps to merge 16 partial results per tile.</p></li>
+<li><b>Reuse keys and values during prefill</b><p>Multiple query heads use the same keys and values. I placed those heads in one block so they could share a single read. A causal mask keeps each token from attending to later positions.</p></li>
+<li><b>Check speed and accuracy together</b><p>My Python tuning pipeline resumes from checkpoints. It finds the fastest baseline, runs paired cold-cache tests and verifies both the output and the log-sum-exp normalization term for each workload.</p></li>
+</ol>
+</div>
+<div class="work-row evidence-row">
+<div>
+<h4>Measured latency on GB300</h4>
+<p>I compared decode against the AKO4X kernel and prefill against direct launch on matched workloads. Each value is the geometric mean latency per kernel call with a cold cache. Lower is faster.</p>
+<table class="measure" aria-label="Paired cold-cache GB300 latency in microseconds">
+<thead><tr><th>Stage</th><th>Cases</th><th>Baseline</th><th>Tuned</th></tr></thead>
+<tbody><tr><th>Decode</th><td>48</td><td>25.02 μs</td><td>15.99 μs</td></tr>
+<tr><th>Prefill</th><td>38</td><td>12.36 μs</td><td>8.21 μs</td></tr></tbody></table>
+</div>
+<div class="note"><b>Independent B200 benchmark</b>
+<p>My paged causal prefill kernel for multi-head latent attention completed all 38 SOL-ExecBench v1.1 workloads. It scored <strong>0.970082</strong> on operator 019, submission 107558. The GB300 measurements cover paged grouped-query attention, a different workload.</p></div>
+</div>
+<div class="links"><a href="https://github.com/ChaseZhang-ai/RSI-Kernel-Tune" target="_blank" rel="noopener">Source code ↗</a><a href="https://github.com/ChaseZhang-ai/RSI-Kernel-Tune/blob/main/flashinfer-bench/rsi-preservation/operator-handoffs-2026-12-08.md" target="_blank" rel="noopener">Kernel experiment records ↗</a></div>
+<a class="connections" href="#tensor">Related paper · Why do tensor operations and reads compete on Blackwell? ↑</a>
+<div class="fold-end"><button type="button" class="fold-close" hidden aria-label="Collapse RSI-Kernel-Tune"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 11 5-5 5 5"/></svg>Collapse project</button></div></div>
+</details>
+</article>
 </div></section>
 <section id="experience"><div class="wrap"><h2>Research &amp; industry</h2>
-<article id="internship" class="project"><div class="copy eda-intro"><div class="lab-meta"><b>AI Lab Intern</b><span>Sep 2026–present</span></div>
+<article id="internship" class="project">
+<div class="copy eda-intro"><div class="lab-meta"><b>AI Lab Intern</b><span>Sep 2026–present</span></div>
 <h3>Verda AI Lab</h3>
 <h4>agentEDA · From chip specifications to simulation</h4>
 </div>
@@ -94,74 +388,180 @@ if(['#papers','#translation','#tensor','#overlap','#readout','#optimizer','#isot
 </div>
 <div class="copy eda-detail"><p>I independently built <b>agentEDA</b> for the team’s <b>7 nm chip project</b>. An AI agent can turn a design specification into SystemVerilog modules and testbenches, then run them in Cadence Xcelium.</p>
 <p>Each simulation report links to the exact circuit and testbench that produced it. An agent picking up the work can tell which results still apply, what needs a new test and where a waveform first departed from the expected behavior.</p>
-<a class="case" href="work.html#eda">Try the waveform example ↗</a></div></article>
-<article id="research" class="project"><div class="copy"><div class="lab-meta"><a href="https://hsword.github.io/">Prof. Xupeng Miao’s group ↗</a><span>Sep 2026–present</span></div>
+</div>
+<details id="eda" class="fold project-fold">
+<summary><span class="fold-action"><i class="sign" aria-hidden="true"></i><span class="more">Expand</span><span class="less">Collapse</span></span><span class="project-hint"><b>agentEDA</b><span>Verification workflow and waveform demo</span></span></summary>
+<div class="fold-body project-body"><div class="work-row">
+<div>
+<h4>How a verification run works</h4>
+<ol class="steps">
+<li><b>Generate the circuit and its testbench</b><p>I wrote a generator that reads a hierarchical specification and produces two kinds of SystemVerilog code. The design modules describe the circuit. The testbench drives its inputs and checks the outputs.</p></li>
+<li><b>Locate the first incorrect signal</b><p>I integrated compilation and simulation in Cadence Xcelium. Regression tests identify which cases broke after a change. The waveform shows when a signal first deviated from its expected value.</p></li>
+<li><b>Keep a record of the inputs</b><p>Each report stores the versions of the register-transfer level (RTL) design and testbench. An agent in a later session can compare the inputs and decide which tests to rerun.</p></li>
+</ol>
+</div>
+<div class="example">
+<figure class="wave-example">
+<figcaption>Decoder test <span>Demo</span></figcaption>
+<p>Each row is an output signal. Time runs from left to right. Pick a two-bit input to see which output should go high.</p>
+<div class="wave-grid" role="radiogroup" aria-label="Choose a two-bit input">
+<b>Input</b>
+<input type="radio" id="bin0" name="bits" value="00"><label for="bin0">00</label>
+<input type="radio" id="bin1" name="bits" value="01"><label for="bin1">01</label>
+<input type="radio" id="bin2" name="bits" value="10" checked><label for="bin2">10</label>
+<input type="radio" id="bin3" name="bits" value="11"><label for="bin3">11</label>
+<div class="pins" aria-hidden="true"><span>Y0</span><span>Y1</span><span>Y2</span><span>Y3</span></div>
+<svg class="signal" viewBox="0 0 400 160" preserveAspectRatio="none" aria-hidden="true">
+<rect class="selection" width="100" height="160" fill="#c2ff39" opacity=".08"/>
+<path d="M100 0V160M200 0V160M300 0V160" stroke="#585864" stroke-dasharray="3 4"/>
+<g fill="none" stroke="#9894ac" stroke-width="2">
+<path class="pin0" d="M0 9H100V31H400"/>
+<path class="pin1" d="M0 71H100V49H200V71H400"/>
+<path class="pin2" d="M0 111H200V89H300V111H400"/>
+<path class="pin3" d="M0 151H300V129H400"/>
+</g></svg>
+<output aria-live="polite"><span class="read0">For input <b>00</b>, only <b>Y0</b> is high. The expected output from Y3 to Y0 is <b>0001</b>.</span><span class="read1">For input <b>01</b>, only <b>Y1</b> is high. The expected output from Y3 to Y0 is <b>0010</b>.</span><span class="read2">For input <b>10</b>, only <b>Y2</b> is high. The expected output from Y3 to Y0 is <b>0100</b>.</span><span class="read3">For input <b>11</b>, only <b>Y3</b> is high. The expected output from Y3 to Y0 is <b>1000</b>.</span></output>
+</div></figure>
+<p>For example, once input 10 settles, Y2 should go high. The test fails if Y1 stays high. This teaching example uses a simple decoder and no project data.</p>
+</div></div>
+<div class="work-row evidence-row">
+<div><h4>Does the previous result still apply?</h4>
+<p>Suppose the previous run tested circuit R1 only with test A. A new boundary case B needs a separate run even if the circuit stays the same. If the circuit changes to R2, test A needs to run again too.</p>
+<table class="measure" aria-label="Example of tracking simulation versions">
+<thead><tr><th>Design</th><th>Tests</th><th>What the report establishes</th></tr></thead>
+<tbody><tr><th>R1</th><td>A</td><td>A passed</td></tr>
+<tr><th>R1</th><td>A + B</td><td>A passed, B untested</td></tr>
+<tr><th>R2</th><td>A</td><td>Rerun required</td></tr></tbody></table>
+</div>
+<div class="in-reader" data-project="eda"></div>
+</div>
+<div class="links"><a href="https://commons.wikimedia.org/wiki/File:Decoder_Simulation.png" target="_blank" rel="noopener">Example · 3-bit decoder in ISim ↗</a></div>
+<div class="fold-end"><button type="button" class="fold-close" hidden aria-label="Collapse agentEDA"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 11 5-5 5 5"/></svg>Collapse project</button></div></div>
+</details>
+</article>
+<article id="research" class="project">
+<div class="copy"><div class="lab-meta"><a href="https://hsword.github.io/" target="_blank" rel="noopener">Prof. Xupeng Miao’s group ↗</a><span>Sep 2026–present</span></div>
 <h3>PKU-DAIR Lab <span>Peking University</span></h3>
 <h4>DynaMOPD · Training with multiple teachers</h4>
 <p>Some answers take a few tokens. Others need a long chain of reasoning. If training waits for every answer to finish, the GPUs that score the short ones sit idle.</p>
 <p>I co-developed <b>DynaMOPD</b>, a distributed system for on-policy distillation. It consolidates unfinished requests on fewer GPUs. Several teacher models score completed answers on the GPUs that become available. The student accumulates gradients as scores arrive and updates its weights once at the end of the round.</p>
-<a class="case" href="work.html#distillation">Follow a training round ↗</a></div><div class="project-visual" data-project="distillation"></div></article></div></section>
+</div><div class="project-visual" data-project="distillation"></div>
+<details id="distillation" class="fold project-fold">
+<summary><span class="fold-action"><i class="sign" aria-hidden="true"></i><span class="more">Expand</span><span class="less">Collapse</span></span><span class="project-hint"><b>DynaMOPD</b><span>Training schedule and GPU allocation</span></span></summary>
+<div class="fold-body project-body"><div class="method">
+<h4>How to free a whole GPU group</h4>
+<ol class="steps">
+<li><b>Score responses as they finish</b><p>The student uses SGLang to generate responses. As soon as one batch finishes, multiple teacher models can score it while generation continues elsewhere.</p></li>
+<li><b>Move unfinished requests between chunks</b><p>A single unfinished request on each GPU group can prevent the scheduler from freeing any complete group. At generation chunk boundaries, the scheduler consolidates remaining requests on fewer groups.</p></li>
+<li><b>Accumulate now, update once</b><p>FSDP2 accumulates gradients as each batch receives its scores. All groups synchronize the weight update at the end of the round, so every response comes from the same student policy.</p></li>
+</ol>
+</div>
+<div class="work-row evidence-row">
+<div><h4>Why wait to update the weights?</h4><p>Imagine a long answer is halfway through when the short answers finish. A weight update at that point could cause the student to generate the rest of the answer under a different policy. Separating gradient computation from the update lets training start early and keeps the policy fixed.</p></div>
+<div><table class="measure" aria-label="Two training schedules compared">
+<thead><tr><th>Stage</th><th>Full-batch schedule</th><th>DynaMOPD</th></tr></thead>
+<tbody><tr><th>Teacher scoring</th><td>After generation ends</td><td>As batches finish</td></tr><tr><th>Gradients</th><td>After all scoring</td><td>As scores arrive</td></tr><tr><th>Weights</th><td>End of round</td><td>One shared update</td></tr></tbody></table>
+<p>Moving requests also takes time. The larger the gap between short and long generation times, the more opportunity there is for earlier scoring to offset migration costs.</p></div>
+</div>
+<div class="links"><a href="https://hsword.github.io/" target="_blank" rel="noopener">Advisor’s website ↗</a></div>
+<a class="connections" href="#overlap">Related paper · What limits the benefit of overlapping computation and communication? ↑</a>
+<div class="fold-end"><button type="button" class="fold-close" hidden aria-label="Collapse DynaMOPD"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 11 5-5 5 5"/></svg>Collapse project</button></div></div>
+</details>
+</article></div></section>
 <section id="ventures"><div class="wrap"><h2>Startups</h2>
-<article id="zhulu" class="project"><div class="copy"><small>Co-founder &amp; CTO / May 2025–May 2026</small><h3>Zhulu AI · From customer reviews to product videos</h3>
+<article id="zhulu" class="project">
+<div class="copy"><small>Co-founder &amp; CTO / May 2025–May 2026</small><h3>Zhulu AI · From customer reviews to product videos</h3>
 <div class="admission"><b>Hunan Equity Exchange</b><p>On June 4, 2025, the exchange approved Zhulu AI’s parent company, Changsha Wangcheng District Zhuxinyue Technology Co., Ltd., for display on its University Student Innovation and Entrepreneurship Board.</p><strong>Equity code 310045HN</strong></div>
 <p>Zhulu AI helps merchants decide what to sell. The platform analyzes product reviews and market trends, writes product copy and combines images, video and virtual presenters into promotional clips.</p>
 <p>I led the engineering work that connected open-source language models, product selection and content distribution. With this workflow, <b>video production costs fell by 96%</b>.</p>
 <div class="stats"><div><b>RMB 1M+</b>Annual revenue</div><div><b>Month 5</b>First profit</div><div><b>10+</b>Business clients</div></div>
 
-<a class="case" href="work.html#zhulu">Explore the production workflow ↗</a></div><div class="exchange-doc" role="group" aria-label="Hunan Equity Exchange notice of admission">
+</div><div class="exchange-doc" role="group" aria-label="Hunan Equity Exchange notice of admission">
 <input type="radio" name="notice-lang" id="notice-en" checked><label for="notice-en" lang="en">English translation</label>
 <input type="radio" name="notice-lang" id="notice-cn"><label for="notice-cn">Original (Chinese)</label>
 <a class="notice-scan version-cn" href="hunan-notice.jpg" target="_blank" rel="noopener"><img src="hunan-notice.jpg" width="1330" height="1669" loading="lazy" alt="Original notice approving Zhuxinyue for display on the student innovation board, equity code 310045HN"><span>Open the original notice ↗</span></a>
 <a class="notice-scan version-en" href="hunan-notice-en.png" target="_blank" rel="noopener" lang="en"><img src="hunan-notice-en.png" width="1440" height="2036" loading="lazy" alt="English translation of the Hunan Equity Exchange notice dated June 4, 2025, approving Zhuxinyue for display on the University Student Innovation and Entrepreneurship Board, equity code 310045HN"><span>Open English translation ↗</span></a>
-</div></article>
-<article id="toys" class="project"><div class="copy"><small>Co-founder &amp; CTO / Dec 2023–Jul 2024</small><h3>Super ZaiZai · A plush toy that talks back</h3>
+</div>
+<details id="zhulu-details" class="fold project-fold">
+<summary><span class="fold-action"><i class="sign" aria-hidden="true"></i><span class="more">Expand</span><span class="less">Collapse</span></span><span class="project-hint"><b>Zhulu AI</b><span>Video production workflow and exchange notice</span></span></summary>
+<div class="fold-body project-body"><div class="work-row">
+<div>
+<h4>How a review shapes a video</h4>
+<ol class="steps">
+<li><b>Find a need in customer feedback</b><p>I used open-source language models to analyze trends and reviews in real time. For example, if portable bottles are gaining attention and customers keep mentioning leaks in their bags, a merchant can prioritize a secure seal when choosing a product.</p></li>
+<li><b>Turn a verified feature into copy</b><p>I connected the analysis to the copywriting tool. Once the merchant verifies the seal, the script can show a commuter packing a bottle in a backpack and explain how the lid prevents leaks.</p></li>
+<li><b>Produce a demonstration with a virtual presenter</b><p>I integrated image and video generation with virtual presenters. Merchants could use the same product details for still images and narrated clips. Video production costs fell by <strong>96%</strong>. On a scale where the original cost was 100, the new cost was 4.</p></li>
+</ol>
+</div>
+<div class="in-reader" data-project="zhulu"></div>
+</div>
+<div class="record-line"><h4>Hunan Equity Exchange notice</h4>
+<dl class="record"><div><dt>Short name</dt><dd>Zhuxinyue</dd></div><div><dt>Equity code</dt><dd><strong>310045HN</strong></dd></div><div><dt>Notice</dt><dd>Student Innovation and Entrepreneurship Board [2025] No. 40</dd></div></dl></div>
+<div class="fold-end"><button type="button" class="fold-close" hidden aria-label="Collapse Zhulu AI"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 11 5-5 5 5"/></svg>Collapse project</button></div></div>
+</details>
+</article>
+<article id="toys" class="project">
+<div class="copy"><small>Co-founder &amp; CTO / Dec 2023–Jul 2024</small><h3>Super ZaiZai · A plush toy that talks back</h3>
 <div class="role">Beijing Jiegou Weilai Technology Co., Ltd.</div>
 <p>Choose a character in a WeChat Mini Program and talk to the toy. An embedded controller sends the question to Qiandai, a cloud language model. The toy speaks the reply in character.</p>
 <p>I led the integration of the controller, the cloud model and the Mini Program, and designed and launched the interactive characters.</p>
 <div class="stats funding"><div><b>20+</b>Characters launched</div><div><b>30,000</b>Mini Program users</div><div><a href="#iflytek"><b>RMB 1.5M</b>From iFLYTEK ↓</a></div></div>
-<a class="case" href="work.html#toys">Product design and funding ↗</a></div>
+</div>
 <div data-zai id="super-zaizai" role="group"></div>
+<details id="toys-details" class="fold project-fold">
+<summary><span class="fold-action"><i class="sign" aria-hidden="true"></i><span class="more">Expand</span><span class="less">Collapse</span></span><span class="project-hint"><b>Super ZaiZai</b><span>Product design and iFLYTEK investment</span></span></summary>
+<div class="fold-body project-body"><div class="method">
+<h4>How the three parts work together</h4>
+<ol class="steps">
+<li><b>The phone selects a character</b><p>I built character selection into the WeChat Mini Program. Users can switch between characters without replacing the toy or its controller.</p></li>
+<li><b>The toy listens and speaks</b><p>I connected the embedded controller to the cloud service. The controller sends the question to the model and plays the answer through the toy.</p></li>
+<li><b>The cloud model replies in character</b><p>Qiandai, the cloud language model, combines the current question with the selected character. Running the model in the cloud keeps its computing and storage requirements off the toy.</p></li>
+</ol>
+</div>
 <div class="investment" id="iflytek" role="group" aria-label="Funding and investor background">
 <div><img src="iflytek.svg" width="168" height="33" alt="iFLYTEK">
 <div class="fund-title">iFLYTEK invested in the company behind Super ZaiZai</div>
 <strong><span>RMB</span> 1.5M</strong></div>
 <div class="investor"><p>iFLYTEK develops speech recognition and speech synthesis technology. It trades on the Shenzhen Stock Exchange (002230). More than 10 million developer teams have joined its open platform.</p>
 <p class="valuation">At the close of trading on <time datetime="2026-12-11">December 11, 2026</time>, iFLYTEK’s market capitalization was approximately <b>RMB 84.4 billion</b>.</p>
-<div class="source-links"><a href="https://challenge.xfyun.cn/about">iFLYTEK platform figures ↗</a><a href="https://finance.sina.com.cn/money/fund/aiassistant/zcgyd/2026-12-11/doc-inkctvit6381062.shtml">Market data ↗</a></div></div>
-</div></article></div></section>
+<div class="source-links"><a href="https://challenge.xfyun.cn/about" target="_blank" rel="noopener">iFLYTEK platform figures ↗</a><a href="https://finance.sina.com.cn/money/fund/aiassistant/zcgyd/2026-12-11/doc-inkctvit6381062.shtml" target="_blank" rel="noopener">Market data ↗</a></div></div>
+</div>
+<div class="fold-end"><button type="button" class="fold-close" hidden aria-label="Collapse Super ZaiZai"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 11 5-5 5 5"/></svg>Collapse project</button></div></div>
+</details>
+</article></div></section>
 <section id="about">
 <div class="wrap">
 <h2>About me</h2>
 <p>I majored in accounting at the Central University of Finance and Economics and minored in economics at Peking University. While studying, I helped build a conversational toy and later led the engineering team at Zhulu AI.</p>
 <p>At PKU-DAIR, I work on training language models while longer answers are still being generated. At Verda AI Lab, I built agentEDA to generate circuits and verify them in simulation.</p>
-<div class="actions"><a class="primary" href="cv.html">View CV ↗</a><a href="#education">Education</a><a href="#skills">Skills</a><a href="#athletics">Athletics</a></div>
+<div class="actions"><a class="primary" href="#cv">View CV ↓</a><a href="#education">Education</a><a href="#skills">Skills</a><a href="#athletics">Athletics</a></div>
 </div>
 <article id="education"><h3>Education</h3>
 <div class="school">
-<a class="campus" href="https://engineering.nyu.edu/" aria-label="NYU Tandon School of Engineering website"><img width="88" height="88" src="nyu.png" alt=""></a>
+<a class="campus" href="https://engineering.nyu.edu/" aria-label="NYU Tandon School of Engineering website" target="_blank" rel="noopener"><img width="88" height="88" src="nyu.png" alt=""></a>
 <div class="course"><div class="dates">Jun–Nov 2026</div><h4>NYU Tandon School of Engineering</h4><p>Computer Science Bridge Program (nondegree)</p><div class="overall">Overall grade <b>96.37%</b></div></div>
 <dl class="grades" aria-label="Four NYU Bridge exam scores"><div><dt>Data Structures</dt><dd>99%</dd></div><div><dt>Networking and Operating Systems</dt><dd>97.03%</dd></div><div><dt>Discrete Mathematics</dt><dd>95.46%</dd></div><div><dt>C++ Programming</dt><dd>94%</dd></div></dl>
 </div>
 <div class="school">
-<a class="campus" href="https://www.cufe.edu.cn/" aria-label="Central University of Finance and Economics website"><img width="88" height="88" src="cufe.jpg" alt=""></a>
+<a class="campus" href="https://www.cufe.edu.cn/" aria-label="Central University of Finance and Economics website" target="_blank" rel="noopener"><img width="88" height="88" src="cufe.jpg" alt=""></a>
 <div class="course"><div class="dates">Sep 2022–Jun 2026</div><h4>Central University of Finance and Economics</h4><p>Bachelor of Management in Accounting</p></div>
 </div>
 <div class="school">
-<a class="campus" href="https://www.pku.edu.cn/" aria-label="Peking University website"><img width="88" height="88" src="pku.png" alt=""></a>
+<a class="campus" href="https://www.pku.edu.cn/" aria-label="Peking University website" target="_blank" rel="noopener"><img width="88" height="88" src="pku.png" alt=""></a>
 <div class="course"><div class="dates">Sep 2023–Jun 2026</div><h4>Peking University</h4><p>Minor in Economics</p></div>
 </div>
 </article>
 <article id="skills"><h3>Technical skills</h3>
 <dl class="skillset">
-<dt><a href="work.html#kernels">GPU performance ↗</a></dt><dd>I write Triton and CUDA kernels and use Nsight Compute, PTX and SASS to find bottlenecks.</dd>
-<dt><a href="work.html#eda">Chip design and verification ↗</a></dt><dd>I write SystemVerilog modules and testbenches, run Cadence Xcelium simulations and analyze waveforms.</dd>
-<dt><a href="work.html#distillation">Distributed training ↗</a></dt><dd>I use PyTorch, SGLang and FSDP2 to overlap generation, scoring and training across GPU groups.</dd>
+<dt><a href="#kernels">GPU performance ↑</a></dt><dd>I write Triton and CUDA kernels and use Nsight Compute, PTX and SASS to find bottlenecks.</dd>
+<dt><a href="#eda">Chip design and verification ↑</a></dt><dd>I write SystemVerilog modules and testbenches, run Cadence Xcelium simulations and analyze waveforms.</dd>
+<dt><a href="#distillation">Distributed training ↑</a></dt><dd>I use PyTorch, SGLang and FSDP2 to overlap generation, scoring and training across GPU groups.</dd>
 </dl>
 </article>
 <div class="contact">
   <h3>Contact</h3>
   <a href="mailto:zhangchengzhucufe@gmail.com">zhangchengzhucufe@gmail.com ↗</a>
-  <a href="https://github.com/ChaseZhang-ai">GitHub · ChaseZhang-ai ↗</a>
+  <a href="https://github.com/ChaseZhang-ai" target="_blank" rel="noopener">GitHub · ChaseZhang-ai ↗</a>
 </div>
 <article id="athletics" aria-labelledby="race-title">
 <div class="race-heading">
@@ -251,7 +651,161 @@ if(['#papers','#translation','#tensor','#overlap','#readout','#optimizer','#isot
 </a>
 </div>
 </article>
-</section></main>
+</section><section id="cv" aria-labelledby="cv-title">
+<div class="readhead"><h2 id="cv-title">Curriculum vitae</h2><a class="cv-pdf" href="Chengzhu-Zhang-CV.pdf" download>Download PDF ↓</a></div>
+<details class="fold cv-fold" id="cv-view"><summary><span class="cv-by"><b>Chengzhu Zhang</b><span>Computer architecture and AI systems</span></span><span class="fold-action"><i class="sign" aria-hidden="true"></i><span class="more">Expand CV</span><span class="less">Collapse CV</span></span></summary>
+<div class="fold-body cv-body">
+<div class="cv-contact"><a href="mailto:zhangchengzhucufe@gmail.com">zhangchengzhucufe@gmail.com</a><a href="https://github.com/ChaseZhang-ai" target="_blank" rel="noopener">github.com/ChaseZhang-ai</a></div>
+<div class="jump" aria-label="CV sections" role="navigation">
+  <a href="#cv-startups">Startups</a><a href="#cv-education">Education</a><a href="#cv-architecture">GPU research</a><a href="#cv-kernels">Kernels</a><a href="#cv-models">Language models</a><a href="#cv-skills">Skills</a><a href="#cv-athletics">Athletics</a>
+</div>
+<h3 id="cv-experience">Research and industry experience</h3>
+<article class="item">
+<div class="row"><h4><a href="#distillation">Peking University · PKU-DAIR Lab</a></h4><small class="date">Sep 2026 - present</small></div>
+<p class="cv-role">AI infrastructure and machine learning systems · Prof. Xupeng Miao’s group</p>
+<ul>
+<li>Co-developed <a href="https://github.com/pkuchensw/DynaMOPD" target="_blank" rel="noopener"><strong>DynaMOPD</strong></a> for multi-teacher on-policy distillation. It overlaps SGLang inference, teacher scoring and FSDP2 gradient accumulation so the student can start training while longer answers are still being generated.</li>
+<li>The scheduler moves unfinished requests between GPU groups at chunk boundaries, freeing GPUs for scoring and training. All requests in a round use the same student weights until one synchronized update.</li>
+</ul>
+</article>
+<article class="item">
+<div class="row"><h4><a href="#eda">Verda AI Lab</a></h4><small class="date">Sep 2026 - present</small></div>
+<p class="cv-role">AI Lab Intern · Hardware verification</p>
+<ul>
+<li>Independently designed and built <b>agentEDA</b> for the team’s <b>7 nm chip project</b>. AI agents can take a design from an architecture specification through register-transfer level (RTL) simulation.</li>
+<li>Built a generator for SystemVerilog modules and testbenches from hierarchical specifications. Integrated Cadence Xcelium compilation and simulation with regression testing and waveform analysis.</li>
+<li>Linked each run to its RTL and testbench inputs in a persistent log so agents can flag stale results across sessions.</li>
+</ul>
+</article>
+<h3 id="cv-startups">Entrepreneurial experience</h3>
+<article class="item" id="cv-zhulu">
+<div class="row"><h4><a href="#zhulu">Zhulu AI Marketing</a></h4><small class="date">May 2025 - May 2026</small></div>
+<p class="cv-role">Co-founder and Chief Technology Officer</p>
+<div class="notice">
+<div class="row"><b>Hunan Equity Exchange</b><strong>Equity code 310045HN</strong></div>
+<p>On June 4, 2025, the exchange approved Zhulu’s parent company, Changsha Wangcheng District Zhuxinyue Technology Co., Ltd., for display on its <b>University Student Innovation and Entrepreneurship Board</b>.</p>
+<div class="cv-links"><a href="hunan-notice-en.png" target="_blank" rel="noopener">English translation ↗</a><a href="hunan-notice.jpg" target="_blank" rel="noopener">Original notice ↗</a></div>
+</div>
+<ul>
+<li>Built tools that use open-source language models to analyze market trends and customer reviews in real time. Merchants used them to select products, write listings and distribute content.</li>
+<li>Combined image and video generation with virtual presenters, cutting product video production costs by <b>96%</b>.</li>
+<li>Zhulu served <b>over 10 enterprise clients</b>, exceeded <b>RMB 1 million</b> in annual revenue and turned a profit in its <b>fifth month</b>.</li>
+</ul>
+</article>
+<article class="item" id="cv-toys">
+<div class="row"><h4><a href="#toys">Beijing Jiegou Weilai Technology Co., Ltd.</a></h4><small class="date">Dec 2023 - Jul 2024</small></div>
+<p class="cv-role">Co-founder and Chief Technology Officer · Super ZaiZai</p>
+<ul>
+<li>Led the integration of an embedded controller, a cloud language model and a WeChat Mini Program for conversational plush toys. Designed and launched <b>over 20 interactive characters</b>.</li>
+<li>The Mini Program reached <b>30,000 users</b>. The company raised <a href="#iflytek"><b>RMB 1.5 million from iFLYTEK</b></a>.</li>
+</ul>
+</article>
+<h3 id="cv-education">Education</h3>
+<article class="item cv-school"><img width="46" height="46" src="nyu.png" alt=""><div><div class="row"><h4>New York University · Tandon School of Engineering</h4><small class="date">Jun 2026 - Nov 2026</small></div><p>Computer Science Bridge Program (nondegree) · Overall grade <b>96.37%</b></p></div>
+<div class="scores" aria-label="Exam scores"><span>Data Structures <b>99%</b></span><span>Networking and Operating Systems <b>97.03%</b></span><span>Discrete Mathematics <b>95.46%</b></span><span>C++ Programming <b>94%</b></span></div>
+</article>
+<article class="item cv-school"><img width="46" height="46" src="cufe.jpg" alt=""><div><div class="row"><h4>Central University of Finance and Economics</h4><small class="date">Sep 2022 - Jun 2026</small></div><p>Bachelor of Management · Accounting major</p></div></article>
+<article class="item cv-school"><img width="46" height="46" src="pku.png" alt=""><div><div class="row"><h4>Peking University</h4><small class="date">Sep 2023 - Jun 2026</small></div><p>Minor in Economics</p></div></article>
+
+
+
+<h3 id="cv-architecture">GPU architecture and AI accelerators</h3>
+<p class="interests"><b>Research interests</b> &nbsp; GPU microarchitecture, hardware-software co-design for AI accelerators, silicon photonics, optical interconnects, memory architecture, chiplets and 3D integration.</p>
+<p class="cv-group">First-author manuscripts · 2026</p>
+<article class="item cv-paper" id="cv-tensor">
+<h4><a href="#tensor">Anatomy of Blackwell Ultra’s Asynchronous Tensor Memory Pipeline: Modeling TMEM Port Contention and 2-CTA Cooperative Stall Amplification</a></h4>
+<ul>
+<li>Built inline PTX tests on two GB300 trays. With four consumer warps, moving operand A into Tensor Memory (TMEM) cut the cycle penalty for concurrent TMEM loads from <b>33.8% to 9.7%</b>.</li>
+<li>Developed the CTAP model of the coupled TMEM and tcgen05 pipelines to predict cooperative stalls. Its mean absolute percentage error for per-tile cycle ratios was <b>0.47% and 0.56%</b> on the two trays.</li>
+<li>Doubling consumer warps from four to eight raised throughput by <b>40%</b> on a 152-SM attention proxy at x32.</li>
+</ul>
+<div class="cv-links"><a href="Blackwell-Tensor-Memory-Pipeline.pdf" target="_blank" rel="noopener">Manuscript ↗</a><a href="https://github.com/ChaseZhang-ai/blackwell-ctap" target="_blank" rel="noopener">Code and data ↗</a></div>
+</article>
+<article class="item cv-paper" id="cv-translation">
+<h4><a href="#translation">The 16 GiB Translation Cliff: Dissecting ATS vs. GMMU Reach, 64 KB/512 MB Page Regimes, and the Translation Roofline on <span class="compound">Grace-Blackwell</span></a></h4>
+<ul>
+<li>Measured a <b>29-fold drop</b> in random gather throughput on GB300 as the working set grew from 16 to 20 GiB with 64 KiB pages. Switching to 512 MiB pages kept throughput near 3.75 billion operations per second.</li>
+<li>Fit a translation roofline model to eight working sets from 20 to 96 GiB with <b>1.27% mean absolute percentage error</b>. At 64 GiB with 64 KiB pages, two GPUs on one socket reached 1.99 times single-GPU throughput.</li>
+<li>At 32 GiB, larger pages sped up embedding lookups, graph aggregation and reranking by <b>16.6× to 33.9×</b>.</li>
+</ul>
+<div class="cv-links"><a href="16-GiB-Translation-Cliff.pdf" target="_blank" rel="noopener">Manuscript ↗</a><a href="https://github.com/ChaseZhang-ai/grace-blackwell-ats-tlb-page-walk-regimes" target="_blank" rel="noopener">Code and data ↗</a></div>
+</article>
+<article class="item cv-paper" id="cv-overlap">
+<h4><a href="#overlap">Beyond SM Isolation: Dissecting <span class="compound">Non-SM</span> Compute–Communication Interference Across Memory, L2 Cache, <span class="compound">Dual-Die</span> Topology, and Module Power on 4× NVIDIA GB300</a></h4>
+<ul>
+<li>Ran <b>over 2,800 trials on four GB300 GPUs</b> to isolate how memory traffic, L2 contention, die placement and shared power limits affect computation during data transfers.</li>
+<li>At matched bandwidth, incoming traffic increased cycle counts for a cold-cache NVFP4 matrix multiplication by <b>13.64%</b>. Outgoing traffic increased them by <b>3.04%</b>.</li>
+<li>Developed C4-Roofline. On <b>60 held-out</b> LLM matrix multiplication shapes, its runtime prediction error (MAPE) was <b>2.11%</b>, down from <b>10.09%</b> for a linear bandwidth model.</li>
+</ul>
+<div class="cv-links"><a href="Beyond-SM-Isolation.pdf" target="_blank" rel="noopener">Manuscript ↗</a><a href="https://github.com/ChaseZhang-ai/gb300-sm-isolation" target="_blank" rel="noopener">Code and data ↗</a></div>
+</article>
+<h3 id="cv-kernels">GPU performance engineering</h3>
+<article class="item">
+<h4><a href="#kernels">RSI-Kernel-Tune · Automated GPU kernel optimization</a></h4>
+<ul>
+<li>Built a Python pipeline that benchmarks candidate kernels, sets latency targets from the fastest baseline, checks numerical accuracy and resumes tuning from checkpoints.</li>
+<li>Optimized Triton kernels for paged grouped-query attention on NVIDIA Blackwell. For decoding, split long key/value sequences across blocks and used two warps to merge 16 partial results per tile. For causal prefill, grouped query heads to reuse keys and values.</li>
+</ul>
+<div class="cv-table"><table aria-label="Latency by attention phase">
+<caption>GB300 · FlashInfer-Bench geometric mean latency in paired cold-cache tests</caption>
+<thead><tr><th>Phase</th><th>Workloads</th><th>Baseline</th><th>Optimized</th><th>Reduction</th></tr></thead>
+<tbody><tr><th>Decode</th><td>48</td><td>25.02 µs</td><td>15.99 µs</td><td>36.1%</td></tr>
+<tr><th>Prefill</th><td>38</td><td>12.36 µs</td><td>8.21 µs</td><td>33.6%</td></tr></tbody>
+</table></div>
+<p class="benchmark">Baselines were AKO4X for decode and direct launch for prefill. All <b>86 workloads</b> passed output and log-sum-exp checks.</p>
+<p>On B200, the paged causal prefill kernel for multi-head latent attention passed all 38 workloads and earned a <b style="white-space:nowrap">SOL-ExecBench score of 0.9701</b> (submission 107558).</p>
+<div class="cv-links"><a href="https://github.com/ChaseZhang-ai/RSI-Kernel-Tune" target="_blank" rel="noopener">Source code ↗</a></div>
+</article>
+
+
+<h3 id="cv-models">Language models and continual learning</h3>
+<p class="interests"><b>Research interests</b> &nbsp; Continual learning and self-improvement, world models, reasoning and reinforcement learning.</p>
+<p class="cv-group">First-author manuscripts · 2026</p>
+<article class="item cv-paper" id="cv-optimizer">
+<h4><a href="#optimizer">The <span class="compound">Adaptive-Optimizer</span> Blindspot in Continual <span class="compound">Self-Improvement</span>: Theory and <span class="compound">Joint-Metric</span> Preconditioning</a></h4>
+<ul>
+<li>Showed how AdamW can disrupt earlier skills even when the policy changes little on the current task. Parameters with little influence on the new task can still be critical to previous ones.</li>
+<li>Developed <b>JM-Adam</b> to scale updates using second moments of earlier tasks’ gradients. It requires no storage or replay of past examples.</li>
+<li>After four tasks, <b>JM-Adam reached 65.7%</b> mean accuracy on Qwen2.5-3B-Instruct across three seeds. AdamW reached <b>38.6%</b> at the same learning rate.</li>
+</ul>
+<div class="cv-links"><a href="optimizer-kl-blindspot-continual-rl-v03.pdf" target="_blank" rel="noopener">Manuscript ↗</a></div>
+</article>
+<article class="item cv-paper" id="cv-isothermal">
+<h4><a href="#isothermal">Isothermal Policy Gradients: Eliminating <span class="compound">Cross-Task</span> <span class="compound">Mode-Sharpening</span> Collapse in Continual LLM <span class="compound">Self-Improvement</span></a></h4>
+<ul>
+<li>Found that entropy gradients align across math, science and coding tasks in four language models. Sharpening the output distribution on one task can also narrow the range of solutions sampled on others.</li>
+<li>Developed <b>layerwise isothermal policy gradients (L-IPG)</b>. The method projects each layer’s policy gradient to preserve token entropy to first order without replaying earlier tasks.</li>
+<li>After sequential training on Countdown-3, GSM8K and ARC-Challenge, L-IPG improved mean pass@1 over GRPO by <b>5.24 to 9.77 percentage points</b> across three Qwen2.5 and Llama-3.2 models.</li>
+</ul>
+<div class="cv-links"><a href="isothermal-policy-gradient-v01.pdf" target="_blank" rel="noopener">Manuscript ↗</a></div>
+</article>
+<article class="item cv-paper" id="cv-readout">
+<h4><a href="#readout">One Bottleneck, Two Modes: Shared <span class="compound">Answer-Readout</span> Circuits and <span class="compound">Post-&lt;/think&gt;</span> Attention Routing Across 50× Scale in Reasoning Models</a></h4>
+<ul>
+<li>Used logit attribution and causal interventions across <b>six models</b> to identify attention heads that extract answers from both reasoning traces and direct prompts.</li>
+<li>The top <b>5% of heads</b> accounted for <b>96.3% to 97.8%</b> of positive logit attribution from reasoning traces.</li>
+<li>On <b>250 held-out ARC-Challenge questions</b>, disabling those heads at the answer position reduced Qwen3-32B’s direct-answer accuracy from <b>95.2% to 8.4%</b>. Disabling a random 5% left accuracy at <b>94.0%</b>.</li>
+</ul>
+<div class="cv-links"><a href="https://github.com/ChaseZhang-ai/shared-readout-bottleneck/blob/main/paper/shared-readout-bottleneck-v02.pdf" target="_blank" rel="noopener">Manuscript ↗</a><a href="https://github.com/ChaseZhang-ai/shared-readout-bottleneck" target="_blank" rel="noopener">Code and data ↗</a></div>
+</article>
+<h3 id="cv-skills">Technical skills</h3>
+<dl>
+<dt>Programming</dt><dd>C++, Python, CUDA, Triton, PyTorch, Verilog and SystemVerilog</dd>
+<dt>Architecture</dt><dd>GPU microarchitecture, memory hierarchy analysis and performance modeling</dd>
+<dt>Profiling</dt><dd>PTX microbenchmarks, SASS analysis, Nsight Compute and roofline models</dd>
+<dt>Verification</dt><dd>RTL simulation, SystemVerilog testbenches, waveform analysis and Cadence Xcelium</dd>
+</dl>
+
+<h3 id="cv-athletics">Athletics and interests</h3>
+<dl class="sports">
+<dt>CUFE · 2022 - 2025</dt><dd>Won the 400 m and the 800 m at three consecutive track meets, earning six gold medals.</dd>
+<dt>Peking University · 2024 - 2025</dt><dd>Won the 400 m and finished third in the 100 m in both years, earning two gold and two bronze medals.</dd>
+<dt>Other sports</dt><dd>Competitive triathlon and rock climbing (5.10a). <a href="#athletics">Athletics gallery ↑</a></dd>
+</dl>
+<div class="fold-end"><button type="button" class="fold-close" hidden aria-label="Collapse CV"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 11 5-5 5 5"/></svg>Collapse CV</button></div></div>
+</details>
+</section>
+</main>
 <dialog id="gpu-viewer" aria-labelledby="package-title">
   <div class="gpu-bar">
     <div><b id="package-title">GPU package</b><span>Illustrative model · Not to scale</span></div>
@@ -266,10 +820,10 @@ if(['#papers','#translation','#tensor','#overlap','#readout','#optimizer','#isot
       <button type="button" aria-pressed="false" data-part="1"><b>Interposer</b><span>Fine traces on this layer connect the compute die to the memory stacks on either side.</span></button>
       <button type="button" aria-pressed="false" data-part="0"><b>Package substrate</b><span>The bottom layer carries power and signals. The solder balls underneath connect the package to the board.</span></button>
     </div>
-    <div class="gpu-links"><a href="work.html#eda">Try agentEDA’s waveform example ↗</a><a href="work.html#kernels">Attention kernels ↗</a></div>
+    <div class="gpu-links"><a href="#eda">Try agentEDA’s waveform example ↓</a><a href="#kernels">Attention kernels ↑</a></div>
   </div>
 </dialog>
-<footer><a class="acid" href="papers.html">Papers ↗</a><a href="work.html">Projects ↗</a><a href="mailto:zhangchengzhucufe@gmail.com">Email ↗</a><a href="https://github.com/ChaseZhang-ai?tab=repositories">GitHub ↗</a><a href="cv.html">CV ↗</a><a href="#home">Back to top ↑</a></footer>
+<footer><a class="acid" href="#publications">Papers ↑</a><a href="#selected">Projects ↑</a><a href="mailto:zhangchengzhucufe@gmail.com">Email ↗</a><a href="https://github.com/ChaseZhang-ai?tab=repositories" target="_blank" rel="noopener">GitHub ↗</a><a href="#cv">CV ↑</a><a href="#home">Back to top ↑</a></footer>
 <dialog id="race-viewer" aria-label="Athletics gallery">
   <div class="viewer-toolbar">
     <span class="viewer-count"></span>
@@ -283,4 +837,6 @@ if(['#papers','#translation','#tensor','#overlap','#readout','#optimizer','#isot
   <button type="button" data-step="1" aria-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5L16.5 12L9.5 19"/></svg></button>
 </dialog>
 <script src="athletics.js?v=en1" defer></script>
-<script src="diagrams.js?v=en1"></script></body></html>
+<script src="diagrams.js?v=scroll1" defer></script>
+<script src="reader.js?v=scroll1" defer></script>
+</body></html>

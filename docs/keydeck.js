@@ -272,13 +272,18 @@ function resize(){
     if(canvas.width!==w)canvas.width=w;
     if(canvas.height!==h)canvas.height=h;
   }
-  queue();
+  // ResizeObserver runs just before paint. Keep the projected links aligned
+  // with the new canvas size even during a breakpoint change.
+  if(draw && visible && !document.hidden){
+    if(frame)cancelAnimationFrame(frame);
+    render(performance.now());
+  }
 }
 function fallback(){
   draw=null;
   deck.classList.remove('built');
   for(const el of [logo,screen,...keys])el.removeAttribute('style');
-  status.textContent='Choose a key';
+  status.textContent='Click a key to navigate';
 }
 function setup(){
   try {

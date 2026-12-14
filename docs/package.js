@@ -745,7 +745,7 @@ viewer.addEventListener('close',()=>{
   slot.style.height='';
   if (selected>=0) reset();
   resize();
-  if (!inspect.hidden && !tools.hidden) inspect.focus({preventScroll:true});
+  if ((document.activeElement===document.body || document.activeElement===inspect) && !inspect.hidden && !tools.hidden) inspect.focus({preventScroll:true});
 });
 canvas.addEventListener('webglcontextlost',e=>{
   e.preventDefault();

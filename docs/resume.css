@@ -1,0 +1,61 @@
+/* The web CV shares the same anchors and reading flow as the portfolio. */
+.cv-by,.cv-contact,.cv-body .row,.cv-body .cv-links,.cv-body .jump{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 22px}
+.cv-fold>summary{justify-content:space-between;padding-block:clamp(18px,1.5vw,32px)}
+.cv-by b{font-size:clamp(20px,1.6vw,33px);color:var(--iris)}
+.cv-by>span{font-size:clamp(15px,1.16vw,22px);color:var(--muted)}
+.cv-body{max-width:1380px;margin:auto;line-height:1.65;font-size:clamp(16px,1.18vw,22px);overflow-wrap:anywhere}
+.cv-body p,.cv-body dl{font-size:1em;max-width:unset;margin-top:.35em}
+.cv-body h3{border-bottom:1px solid #605b72;padding-bottom:.38em;color:var(--iris);font-size:clamp(24px,2vw,41px);line-height:1.3;margin:1.5em 0 0;letter-spacing:-.03em}
+.cv-body h4{font-size:1.13em;line-height:1.42;letter-spacing:-.015em;margin:0}
+.cv-contact{font-size:.96em;margin-top:1em}
+.cv-body .jump{margin-top:1.1em;gap:2px 22px;background:#1c1a25;border-radius:12px;padding:.4em 1em}
+.cv-body .jump a{padding:.55em 0;min-height:42px;font-size:.95em;font-weight:700}
+.cv-body .row{justify-content:space-between;gap:.1em 1em}
+.cv-body small{color:var(--muted);font-size:.9em;white-space:nowrap;font-weight:400}
+.cv-body .item{padding-top:1.2em}
+.cv-body .item+.item{border-top:1px solid var(--rule);margin-top:1.2em}
+.cv-body .cv-role{color:var(--iris);margin:.18em 0 0}
+.cv-body ul{padding-left:1.35em;margin:.65em 0 .15em;color:var(--muted)}
+.cv-body li{padding-left:.3em;margin-bottom:.3em}
+.cv-body li::marker{color:var(--iris)}
+.cv-body li b,.cv-body dd b{color:var(--ink)}
+.cv-contact a,.cv-body .cv-links a,.cv-body li a,.cv-body dd a{color:var(--iris);text-decoration:underline;text-underline-offset:4px}
+.cv-body a:hover{color:var(--acid);text-decoration:underline;text-underline-offset:4px}
+.cv-body .cv-links{font-size:.93em;margin-top:.65em}
+.cv-body .notice{padding:1em 1.2em;margin:1em 0 0;border-left:3px solid var(--acid);background:#c2ff390a}
+.cv-body .notice strong{color:var(--acid)}
+.cv-body .cv-school{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 18px}
+.cv-body .cv-school img{background:white;border-radius:50%;width:clamp(40px,3.7vw,64px);height:auto}
+.cv-body .cv-school img[src="nyu.png"]{border-radius:9px}
+.cv-body .scores{grid-column:2;display:grid;grid-template-columns:1fr 1fr;gap:5px 28px;font-size:.93em;color:var(--muted)}
+.cv-body .scores span{display:flex;gap:12px;justify-content:space-between}
+.cv-body .scores b{color:var(--iris)}
+.cv-body .interests{margin-top:.95em}
+.cv-body .cv-group{margin-top:1.3em;color:var(--acid);font-weight:700}
+.cv-body .compound{white-space:nowrap}
+.cv-body .cv-table{margin-top:1em}
+.cv-body table{width:100%;font-variant-numeric:tabular-nums;text-align:right;border-collapse:collapse}
+.cv-body th,.cv-body td{padding:.62em .4em;border-block:1px solid var(--rule)}
+.cv-body tr>:first-child{text-align:left;padding-left:0}
+.cv-body tr>:last-child{padding-right:0;color:var(--iris)}
+.cv-body dl{display:grid;grid-template-columns:12em 1fr;gap:.54em 1.5em;margin-top:1.2em}
+.cv-body dt{font-weight:700;color:var(--ink)}
+@media(max-width:900px){
+ .cv-body .scores{grid-template-columns:1fr}
+ .cv-body dl{display:block}
+ .cv-body dt{margin-top:.8em}
+ .cv-body .cv-table{font-size:14px}
+}
+@media(max-width:560px) {
+ .cv-by{display:grid;gap:2px}
+ .cv-body .cv-school{gap:10px 13px}
+ .cv-body .scores{grid-column:1/-1}
+ .cv-body .cv-table{font-size:clamp(11px,3.08vw,14px)}
+ .cv-body th,.cv-body td{padding:.76em .16em}
+ .cv-body .jump{gap:0 14px}
+ .cv-body .notice{padding:.85em .95em}
+ .cv-body .row{display:grid;gap:4px}
+ .cv-body ul{padding-left:1em}
+ .cv-body .compound{white-space:normal}
+ .cv-body h3{font-size:22px}
+}

@@ -170,7 +170,6 @@ function draw(root,id){
  }
  return t=>anim.forEach(fn=>fn(t));
 }
-const home=!!document.querySelector('#home');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 function player(host,key){
  const root=document.createElement('div');
@@ -198,11 +197,14 @@ function player(host,key){
   const [name,result,meaning,description,...pair]=entries[id];
   const nameSlot=q('.vizname');
   nameSlot.textContent=name;
-  if(home){
+  // An overview points to its own expandable explanation, never another page.
+  const detail=host.classList.contains('project-visual') && host.closest('.project')?.querySelector('.project-fold');
+  if(detail){
    const a=document.createElement('a');
-   a.href=['translation','tensor','overlap'].includes(id)?'papers.html#'+id:'work.html#'+(id==='prefill'?'kernels':id);
-   a.textContent=name+' ↗';a.setAttribute('aria-label','Read more · '+name);
-   nameSlot.replaceChildren(a)
+   a.href='#'+detail.id;
+   a.textContent=name+' ↓';
+   a.setAttribute('aria-label','Expand project details · '+name);
+   nameSlot.replaceChildren(a);
   }
   q('.viztag').textContent=id==='zhulu'?'Base cost = 100':pair.length?'Geometric mean':'';
   q('.headline strong').textContent=result;
@@ -241,34 +243,5 @@ function player(host,key){
  reduced.addEventListener('change',()=>{if(reduced.matches){play(false);progress=1;paint()}});
  return set
 }
-if(home){
- document.querySelectorAll('[data-project]').forEach(slot=>player(slot,slot.dataset.project));
- const sections=[...document.querySelectorAll('main section')], links=[...document.querySelectorAll('header nav a[href^="#"],header nav a[data-section]')];
- let current;
- function track(){
-  const active=sections.findLast(el=>el.getBoundingClientRect().top<=innerHeight*.35)||sections[0];
-  if(current===active)return;
-  current=active;
-  links.forEach(link=>{
-   const selected=link.hash==='#'+active.id || link.dataset.section===active.id;
-   link.classList.toggle('current',selected);
-   if(selected)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current');
-  });
- }
- window.addEventListener('scroll',track,{passive:true});
- window.addEventListener('resize',track);track();
-}else{
- document.querySelectorAll('article').forEach(a=>{
-  if(!entries[a.id])return;
-  let slot=a.querySelector('.in-reader');
-  if(!slot){
-   slot=document.createElement('div');
-   slot.className='in-reader';
-   const old=a.querySelector('.timeline');
-   if(old)old.replaceWith(slot);
-   else (a.querySelector('.links')?.previousElementSibling?.classList.contains('lead')?a.querySelector('.links'):a.querySelector('.lead')).after(slot);
-  }
-  player(slot,a.id);
- })
-}
+document.querySelectorAll('[data-project]').forEach(slot=>player(slot,slot.dataset.project));
 })();

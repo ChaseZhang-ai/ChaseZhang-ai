@@ -3,7 +3,7 @@
  --spread:min(92vw,2080px);--gutter:clamp(36px,4vw,92px);--diagram:calc(var(--spread)*.43);
  --pad:calc((100% - var(--spread))/2);--header:70px;
  color:var(--ink);background:var(--bg);font:16px Arial,"Microsoft YaHei","PingFang SC",sans-serif;
- scroll-behavior:smooth;
+ scroll-behavior:auto;
 }
 *{box-sizing:border-box}
 body,h1,h2,h3,h4,p,dl,dd{margin:0}
@@ -34,20 +34,9 @@ p b{color:var(--ink)}
 #home,#about,.project{display:grid;grid-template-columns:minmax(0,1fr) var(--diagram);gap:var(--gutter);align-items:center}
 #home{min-height:100svh}
 #home h1{font:700 clamp(66px,7.9vw,172px)/.95 Arial,sans-serif;letter-spacing:-.06em;margin:.19em 0}
-#home h1 span,.topics h2{color:var(--acid)}
+#home h1 span{color:var(--acid)}
 #home p{font-size:clamp(18px,1.4vw,29px);line-height:1.62;text-wrap:pretty;max-width:30em}
-.readhead,.topics a{display:flex;align-items:center;justify-content:space-between;gap:14px}
-.readhead{border-bottom:1px solid #666671;padding-bottom:16px}
-.readhead b{font-size:clamp(26px,2vw,42px)}
-.readhead span{color:var(--muted);font-size:clamp(13px,1vw,19px)}
-.topics h2{font-size:clamp(17px,1.28vw,26px);margin:1.35em 0 .4em;letter-spacing:0}
-.topics:last-child h2,.topics:last-child a:hover{color:var(--iris)}
-.topics a{font-size:clamp(16px,1.16vw,24px);padding:.78em 0;border-bottom:1px solid var(--rule);line-height:1.55;transition:color .18s}
-.topics a span[aria-hidden]{color:var(--muted);font-size:1.12em}
-.topics a .summary{display:grid;gap:4px;text-wrap:balance;min-width:0}
-.topics a small{color:var(--muted);font-size:clamp(14px,.94vw,19px);font-weight:400;line-height:1.48}
-.topics a:hover span[aria-hidden]{color:inherit}
-
+.readhead{border-bottom:1px solid #666671}
 .milestones{margin-top:clamp(24px,2.2vw,48px);border-top:1px solid var(--rule)}
 .milestones a{display:flex;align-items:baseline;justify-content:space-between;gap:6px 15px;flex-wrap:wrap;padding:.85em 0;border-bottom:1px solid var(--rule);font-size:clamp(15px,1.12vw,23px)}
 .milestones span{color:var(--muted)}
@@ -59,8 +48,6 @@ p b{color:var(--ink)}
 .milestones a:nth-child(-n+3) b{color:var(--ink)}
 .milestones a:first-child b{color:var(--acid)}
 .milestones a:hover b{color:var(--acid)}
-.topics a{font-size:clamp(16px,1.16vw,24px);padding:.63em 0}
-.topics h2{font-size:clamp(18px,1.4vw,28px)}
 /* Project evidence and diagrams sit beside the corresponding description. */
 .project{border-top:1px solid var(--rule);padding:clamp(28px,3.1vw,62px) 0}
 .copy,.project-visual{min-width:0}
@@ -74,9 +61,6 @@ p b{color:var(--ink)}
 .stats.funding a b{color:var(--acid)}
 .funding b{color:var(--iris)}
 .project-visual .viz svg{max-height:clamp(260px,36vh,440px)}
-.case{font-weight:700;color:var(--acid);text-decoration:underline;text-underline-offset:5px}
-.case{display:inline-block;margin-top:18px;font-size:clamp(16px,1.18vw,22px);line-height:1.65}
-.case:hover,.inline-proof:hover{color:var(--iris)}
 .admission{border-left:4px solid var(--acid);padding-left:1.2em;margin:1.6em 0}
 .admission b{color:var(--acid);font-size:clamp(19px,1.5vw,32px)}
 #zhulu .admission p{font-size:clamp(16px,1.12vw,23px);margin:8px 0}
@@ -123,7 +107,7 @@ p b{color:var(--ink)}
  #home,#about,.project{display:block}
  #home{min-height:0}
  #home h1{font-size:clamp(51px,15vw,112px)}
- .reading,#education{margin-top:44px}
+ #education{margin-top:44px}
  #education{margin-bottom:32px}
  .project-visual{margin:24px auto 0;max-width:580px}
  .campus{width:80px}
@@ -194,7 +178,6 @@ p b{color:var(--ink)}
 }
 .copy p,.investment p{text-wrap:pretty}
 
-#publications{scroll-margin-top:calc(var(--header) + 20px)}
 #about .contact{min-width:0;display:flex;flex-wrap:wrap;gap:10px 26px;font-size:clamp(16px,1.15vw,22px);line-height:1.6;border-top:1px solid var(--rule);padding-top:clamp(20px,1.8vw,36px)}
 .contact h3{flex-basis:100%}
 .contact a{overflow-wrap:anywhere;color:var(--iris)}

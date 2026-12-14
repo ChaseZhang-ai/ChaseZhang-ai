@@ -3,215 +3,30 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Projects | Chengzhu Zhang</title>
-<meta name="description" content="GPU kernel measurements, chip verification, distributed training and the engineering behind Zhulu AI and Super ZaiZai.">
-<link rel="stylesheet" href="reader.css?v=en1">
-<link rel="stylesheet" href="diagrams.css?v=en1">
-<link rel="stylesheet" href="evidence.css?v=en1">
-<link rel="stylesheet" href="zai.css?v=plush1">
-<link rel="stylesheet" href="work.css?v=labs1">
-<script src="zai.js?v=en1" defer></script>
-<script src="plush.js?v=1" defer></script>
-<link rel="stylesheet" href="directory.css?v=en1">
+<title>Projects · Chengzhu Zhang</title>
+<link rel="canonical" href="./#selected">
+<meta name="robots" content="noindex">
+<script>
+// Preserve bookmarks and links in previously downloaded copies of the CV.
+const links=new Map([["kernels","kernels"],["eda","internship"],["distillation","research"],["zhulu","zhulu"],["toys","toys"],["super-zaizai","super-zaizai"],["iflytek","iflytek"]]);
+const section=links.get(location.hash.slice(1)) || 'selected';
+location.replace((location.protocol==='file:'?'index.html':'./')+location.search+'#'+section);
+</script>
+<style>body{background:#0c0c0e;color:#f6f6f0;font:18px/1.6 Arial,sans-serif;max-width:45em;margin:7vh auto;padding:0 5%}a{color:#c2ff39}li{padding:.36em 0}</style>
 </head>
-<body class="collection work">
-<aside id="index" tabindex="-1">
-<div class="directory-top"><a class="back" href="./">← Home</a><a class="all" href="#index">All projects</a><button type="button" id="dismiss" aria-label="Close project menu">Close ×</button></div>
-<div class="directory-heading">
-<h1>Projects<span>.</span></h1>
-<div class="meta">GPU kernels, chip verification, distributed training and two startups</div></div>
-<nav aria-label="Choose a project">
-  <a href="#kernels"><small>01 · GPU engineering</small><div class="entry"><b>RSI-Kernel-Tune</b><p>Faster attention on Blackwell GPUs</p><span class="synopsis">I optimized separate Triton kernels for decode and prefill. All 86 GB300 workloads passed numerical checks.</span></div><div class="key-result"><strong>36.1% / 33.6%</strong><span>Lower decode and prefill latency</span></div></a>
-  <a href="#eda"><small>02 · Verda AI Lab</small><div class="entry"><b>agentEDA</b><p>From specifications to verified RTL</p><span class="synopsis">I built a tool that generates and tests circuits. Each simulation report traces back to the circuit and tests that produced it.</span></div><div class="key-result"><strong>7 nm</strong><span>Process node for the team’s chip</span></div></a>
-  <a href="#distillation"><small>03 · PKU-DAIR Lab</small><div class="entry"><b>DynaMOPD</b><p>Overlapping generation and training</p><span class="synopsis">I co-developed a system that lets teachers score short answers while the student generates longer ones.</span></div><div class="key-result"><strong>One update</strong><span>Per round across all GPU groups</span></div></a>
-  <a href="#zhulu"><small>04 · Co-founder &amp; CTO</small><div class="entry"><b>Zhulu AI Marketing</b><p>Product research and video production</p><span class="synopsis">I connected review analysis, product selection, copywriting and video production. The business turned a profit in month five.</span></div><div class="key-result"><strong>96%</strong><span>Lower video production cost</span></div></a>
-  <a href="#toys"><small>05 · Co-founder &amp; CTO</small><div class="entry"><b>Super ZaiZai</b><p>A conversational plush toy</p><span class="synopsis">I integrated a WeChat Mini Program, an embedded controller and a cloud model so one toy could play more than 20 characters.</span></div><div class="key-result"><strong>RMB 1.5M</strong><span>Investment from iFLYTEK</span></div></a>
-</nav>
-<div class="related"><a href="papers.html">Papers ↗</a><a href="https://github.com/ChaseZhang-ai?tab=repositories">GitHub ↗</a><a href="cv.html">CV ↗</a></div>
-</aside>
+<body>
 <main>
-<div class="mobile"><a href="./#systems">← Home</a><button id="browse" aria-expanded="false" aria-controls="index">☰ Projects</button><span id="count"></span></div>
-
-<article id="kernels" tabindex="-1">
-<header>
-<small>01 · GPU engineering<span><i> / </i>NVIDIA Blackwell · Triton · FlashInfer-Bench</span></small>
-<h2><span>RSI-Kernel-Tune</span><span><i> · </i>Faster attention on GB300</span></h2>
-<p class="lead">A language model processes a prompt in parallel but generates its answer one token at a time. I wrote a Triton kernel for each stage. One shares data across queries, while the other spreads a long sequence across more thread blocks.</p>
-</header>
-<dl class="scoreline">
-<div><dt>Lower decode latency on GB300</dt><dd>36.1%</dd></div>
-<div><dt>Lower prefill latency on GB300</dt><dd>33.6%</dd></div>
-<div><dt>Output and log-sum-exp checks passed</dt><dd>86 / 86</dd></div>
-</dl>
-<div class="work-row">
-<div>
-<h3>One attention mechanism, two bottlenecks</h3>
-<ol class="steps">
-<li><b>Split the sequence during decoding</b><p>Generating one token involves few queries but many past keys and values. Assigning the whole history to one block leaves other compute units idle. I distributed the sequence across blocks, then used two warps to merge 16 partial results per tile.</p></li>
-<li><b>Reuse keys and values during prefill</b><p>Multiple query heads use the same keys and values. I placed those heads in one block so they could share a single read. A causal mask keeps each token from attending to later positions.</p></li>
-<li><b>Check speed and accuracy together</b><p>My Python tuning pipeline resumes from checkpoints. It finds the fastest baseline, runs paired cold-cache tests and verifies both the output and the log-sum-exp normalization term for each workload.</p></li>
-</ol>
-</div>
-<div class="in-reader"></div>
-</div>
-<div class="work-row evidence-row">
-<div>
-<h3>Measured latency on GB300</h3>
-<p>I compared decode against the AKO4X kernel and prefill against direct launch on matched workloads. Each value is the geometric mean latency per kernel call with a cold cache. Lower is faster.</p>
-<table class="measure" aria-label="Paired cold-cache GB300 latency in microseconds">
-<thead><tr><th>Stage</th><th>Cases</th><th>Baseline</th><th>Tuned</th></tr></thead>
-<tbody><tr><th>Decode</th><td>48</td><td>25.02 μs</td><td>15.99 μs</td></tr>
-<tr><th>Prefill</th><td>38</td><td>12.36 μs</td><td>8.21 μs</td></tr></tbody></table>
-</div>
-<div class="note"><b>Independent B200 benchmark</b>
-<p>My paged causal prefill kernel for multi-head latent attention completed all 38 SOL-ExecBench v1.1 workloads. It scored <strong>0.970082</strong> on operator 019, submission 107558. The GB300 measurements cover paged grouped-query attention, a different workload.</p></div>
-</div>
-<div class="links"><a href="https://github.com/ChaseZhang-ai/RSI-Kernel-Tune">Source code ↗</a><a href="https://github.com/ChaseZhang-ai/RSI-Kernel-Tune/blob/main/flashinfer-bench/rsi-preservation/operator-handoffs-2026-12-08.md">Kernel experiment records ↗</a></div>
-<a class="connections" href="papers.html#tensor">Related paper · Why do tensor operations and reads compete on Blackwell? ↗</a>
-</article>
-<article id="eda" tabindex="-1" hidden>
-<header><small><b class="lab-name">Verda AI Lab</b>02 · AI Lab Intern<span><i> / </i>Sep 2026–present</span></small>
-<h2><span>agentEDA</span><span><i> · </i>From specifications to verified RTL</span></h2>
-<p class="lead">I independently developed agentEDA for our team’s <strong>7 nm chip project</strong>. An AI agent can turn a specification into hardware code, run industrial simulation tools and trace a passing result back to the exact design and tests it covered.</p></header>
-<div class="work-row">
-<div>
-<h3>How a verification run works</h3>
-<ol class="steps">
-<li><b>Generate the circuit and its testbench</b><p>I wrote a generator that reads a hierarchical specification and produces two kinds of SystemVerilog code. The design modules describe the circuit. The testbench drives its inputs and checks the outputs.</p></li>
-<li><b>Locate the first incorrect signal</b><p>I integrated compilation and simulation in Cadence Xcelium. Regression tests identify which cases broke after a change. The waveform shows when a signal first deviated from its expected value.</p></li>
-<li><b>Keep a record of the inputs</b><p>Each report stores the versions of the register-transfer level (RTL) design and testbench. An agent in a later session can compare the inputs and decide which tests to rerun.</p></li>
-</ol>
-</div>
-<div class="example">
-<figure class="wave-example">
-<figcaption>Decoder test <span>Demo</span></figcaption>
-<p>Each row is an output signal. Time runs from left to right. Pick a two-bit input to see which output should go high.</p>
-<div class="wave-grid" role="radiogroup" aria-label="Choose a two-bit input">
-<b>Input</b>
-<input type="radio" id="bin0" name="bits" value="00"><label for="bin0">00</label>
-<input type="radio" id="bin1" name="bits" value="01"><label for="bin1">01</label>
-<input type="radio" id="bin2" name="bits" value="10" checked><label for="bin2">10</label>
-<input type="radio" id="bin3" name="bits" value="11"><label for="bin3">11</label>
-<div class="pins" aria-hidden="true"><span>Y0</span><span>Y1</span><span>Y2</span><span>Y3</span></div>
-<svg class="signal" viewBox="0 0 400 160" preserveAspectRatio="none" aria-hidden="true">
-<rect class="selection" width="100" height="160" fill="#c2ff39" opacity=".08"/>
-<path d="M100 0V160M200 0V160M300 0V160" stroke="#585864" stroke-dasharray="3 4"/>
-<g fill="none" stroke="#9894ac" stroke-width="2">
-<path class="pin0" d="M0 9H100V31H400"/>
-<path class="pin1" d="M0 71H100V49H200V71H400"/>
-<path class="pin2" d="M0 111H200V89H300V111H400"/>
-<path class="pin3" d="M0 151H300V129H400"/>
-</g></svg>
-<output aria-live="polite"><span class="read0">For input <b>00</b>, only <b>Y0</b> is high. The expected output from Y3 to Y0 is <b>0001</b>.</span><span class="read1">For input <b>01</b>, only <b>Y1</b> is high. The expected output from Y3 to Y0 is <b>0010</b>.</span><span class="read2">For input <b>10</b>, only <b>Y2</b> is high. The expected output from Y3 to Y0 is <b>0100</b>.</span><span class="read3">For input <b>11</b>, only <b>Y3</b> is high. The expected output from Y3 to Y0 is <b>1000</b>.</span></output>
-</div></figure>
-<p>For example, once input 10 settles, Y2 should go high. The test fails if Y1 stays high. This teaching example uses a simple decoder and no project data.</p>
-</div></div>
-<div class="work-row evidence-row">
-<div><h3>Does the previous result still apply?</h3>
-<p>Suppose the previous run tested circuit R1 only with test A. A new boundary case B needs a separate run even if the circuit stays the same. If the circuit changes to R2, test A needs to run again too.</p>
-<table class="measure" aria-label="Example of tracking simulation versions">
-<thead><tr><th>Design</th><th>Tests</th><th>What the report establishes</th></tr></thead>
-<tbody><tr><th>R1</th><td>A</td><td>A passed</td></tr>
-<tr><th>R1</th><td>A + B</td><td>A passed, B untested</td></tr>
-<tr><th>R2</th><td>A</td><td>Rerun required</td></tr></tbody></table>
-</div>
-<div class="in-reader"></div>
-</div>
-<div class="links"><a href="./#internship">Internship overview ↗</a><a href="https://commons.wikimedia.org/wiki/File:Decoder_Simulation.png">Example · 3-bit decoder in ISim ↗</a></div>
-</article>
-<article id="distillation" tabindex="-1" hidden>
-<header><small><b class="lab-name">PKU-DAIR Lab <span>Peking University</span></b>03 · Prof. Xupeng Miao’s group<span><i> / </i>Sep 2026–present</span></small>
-<h2><span>DynaMOPD</span><span><i> · </i>Training on short answers first</span></h2>
-<p class="lead">In a batch of generated answers, one long response can keep every teacher waiting. I co-developed DynaMOPD, a system for multi-teacher on-policy distillation. It scores completed responses and computes gradients while other GPUs finish longer ones.</p>
-</header>
-<div class="work-row">
-<div>
-<h3>How to free a whole GPU group</h3>
-<ol class="steps">
-<li><b>Score responses as they finish</b><p>The student uses SGLang to generate responses. As soon as one batch finishes, multiple teacher models can score it while generation continues elsewhere.</p></li>
-<li><b>Move unfinished requests between chunks</b><p>A single unfinished request on each GPU group can prevent the scheduler from freeing any complete group. At generation chunk boundaries, the scheduler consolidates remaining requests on fewer groups.</p></li>
-<li><b>Accumulate now, update once</b><p>FSDP2 accumulates gradients as each batch receives its scores. All groups synchronize the weight update at the end of the round, so every response comes from the same student policy.</p></li>
-</ol>
-</div>
-<div class="in-reader"></div>
-</div>
-<div class="work-row evidence-row">
-<div><h3>Why wait to update the weights?</h3><p>Imagine a long answer is halfway through when the short answers finish. A weight update at that point could cause the student to generate the rest of the answer under a different policy. Separating gradient computation from the update lets training start early and keeps the policy fixed.</p></div>
-<div><table class="measure" aria-label="Two training schedules compared">
-<thead><tr><th>Stage</th><th>Full-batch schedule</th><th>DynaMOPD</th></tr></thead>
-<tbody><tr><th>Teacher scoring</th><td>After generation ends</td><td>As batches finish</td></tr><tr><th>Gradients</th><td>After all scoring</td><td>As scores arrive</td></tr><tr><th>Weights</th><td>End of round</td><td>One shared update</td></tr></tbody></table>
-<p>Moving requests also takes time. The larger the gap between short and long generation times, the more opportunity there is for earlier scoring to offset migration costs.</p></div>
-</div>
-<div class="links"><a href="./#research">Research overview ↗</a><a href="https://hsword.github.io/">Advisor’s website ↗</a></div>
-<a class="connections" href="papers.html#overlap">Related paper · What limits the benefit of overlapping computation and communication? ↗</a>
-</article>
-<article id="zhulu" tabindex="-1" hidden>
-<header><small>04 · Co-founder &amp; CTO<span><i> / </i>May 2025–May 2026</span></small>
-<h2><span>Zhulu AI</span><span><i> · </i>From reviews to product videos</span></h2>
-<p class="lead">Our team built Zhulu AI for online merchants. It helps sellers identify what customers care about, select products and turn the strongest selling points into promotional videos. As co-founder and CTO, I led engineering from product research through content distribution.</p></header>
-<dl class="scoreline four" aria-label="Business and product results">
-<div><dt>Annual revenue</dt><dd>RMB 1M+</dd></div>
-<div><dt>First profit</dt><dd>Month 5</dd></div>
-<div><dt>Business clients</dt><dd>10+</dd></div>
-<div><dt>Lower video production cost</dt><dd>96%</dd></div>
-</dl>
-<div class="work-row">
-<div>
-<h3>How a review shapes a video</h3>
-<ol class="steps">
-<li><b>Find a need in customer feedback</b><p>I used open-source language models to analyze trends and reviews in real time. For example, if portable bottles are gaining attention and customers keep mentioning leaks in their bags, a merchant can prioritize a secure seal when choosing a product.</p></li>
-<li><b>Turn a verified feature into copy</b><p>I connected the analysis to the copywriting tool. Once the merchant verifies the seal, the script can show a commuter packing a bottle in a backpack and explain how the lid prevents leaks.</p></li>
-<li><b>Produce a demonstration with a virtual presenter</b><p>I integrated image and video generation with virtual presenters. Merchants could use the same product details for still images and narrated clips. Video production costs fell by <strong>96%</strong>. On a scale where the original cost was 100, the new cost was 4.</p></li>
-</ol>
-</div>
-<div class="in-reader"></div>
-</div>
-<div class="work-row evidence-row">
-<div class="admission-copy">
-<small>June 4, 2025 / Approved for display</small>
-<h3>Hunan Equity Exchange</h3>
-<p>The exchange approved Zhulu AI’s parent, Changsha Wangcheng District Zhuxinyue Technology Co., Ltd., for display on its University Student Innovation and Entrepreneurship Board.</p>
-<dl class="record"><div><dt>Short name</dt><dd>Zhuxinyue</dd></div><div><dt>Equity code</dt><dd><strong>310045HN</strong></dd></div><div><dt>Notice</dt><dd>Student Innovation and Entrepreneurship Board [2025] No. 40</dd></div></dl>
-</div>
-<div class="exchange-doc" role="group" aria-label="Hunan Equity Exchange notice of admission">
-<input type="radio" name="notice-lang" id="notice-en" checked><label for="notice-en" lang="en">English translation</label>
-<input type="radio" name="notice-lang" id="notice-cn"><label for="notice-cn">Original (Chinese)</label>
-<a class="notice-scan version-cn" href="hunan-notice.jpg" target="_blank" rel="noopener"><img src="hunan-notice.jpg" width="1330" height="1669" loading="lazy" alt="Original notice approving Zhuxinyue for display on the student innovation board, equity code 310045HN"><span>Open the original notice ↗</span></a>
-<a class="notice-scan version-en" href="hunan-notice-en.png" target="_blank" rel="noopener" lang="en"><img src="hunan-notice-en.png" width="1440" height="2036" loading="lazy" alt="English translation of the Hunan Equity Exchange notice dated June 4, 2025, approving Zhuxinyue for display on the University Student Innovation and Entrepreneurship Board, equity code 310045HN"><span>Open English translation ↗</span></a>
-</div>
-</div>
-<div class="links"><a href="./#zhulu">Startup overview ↗</a><a href="#toys">Super ZaiZai ↗</a></div>
-</article>
-<article id="toys" tabindex="-1" hidden>
-<header><small>05 · Beijing Jiegou Weilai Technology Co., Ltd.<span><i> / </i>Dec 2023–Jul 2024</span></small>
-<h2><span>Super ZaiZai</span><span><i> · </i>A plush toy that talks back</span></h2>
-<p class="lead">Choose a character on a phone, ask the toy a question and hear it reply in character. As co-founder and CTO, I led the integration of the embedded controller, cloud language model and WeChat Mini Program. I also designed and launched the characters.</p></header>
-<dl class="scoreline">
-<div><dt>Characters launched</dt><dd>20+</dd></div>
-<div><dt>WeChat Mini Program users</dt><dd>30,000</dd></div>
-<div><dt>Investment from iFLYTEK</dt><dd>RMB 1.5M</dd></div>
-</dl>
-<div class="work-row">
-<div>
-<h3>How the three parts work together</h3>
-<ol class="steps">
-<li><b>The phone selects a character</b><p>I built character selection into the WeChat Mini Program. Users can switch between characters without replacing the toy or its controller.</p></li>
-<li><b>The toy listens and speaks</b><p>I connected the embedded controller to the cloud service. The controller sends the question to the model and plays the answer through the toy.</p></li>
-<li><b>The cloud model replies in character</b><p>Qiandai, the cloud language model, combines the current question with the selected character. Running the model in the cloud keeps its computing and storage requirements off the toy.</p></li>
-</ol>
-</div>
-<div data-zai id="super-zaizai" role="group"></div>
-</div>
-<div class="investment" role="group" aria-label="Funding and investor background">
-<div><img src="iflytek.svg" width="168" height="33" alt="iFLYTEK">
-<div class="fund-title">iFLYTEK invested in the company behind Super ZaiZai</div>
-<strong><span>RMB</span> 1.5M</strong></div>
-<div>
-<p>iFLYTEK develops speech recognition and speech synthesis technology. It trades on the Shenzhen Stock Exchange (002230). More than 10 million developer teams have joined its open platform.</p>
-<p class="valuation">At the close of trading on <time datetime="2026-12-11">December 11, 2026</time>, iFLYTEK’s market capitalization was approximately <b>RMB 84.4 billion</b>.</p>
-<div class="source-links"><a href="https://challenge.xfyun.cn/about">iFLYTEK platform figures ↗</a><a href="https://finance.sina.com.cn/money/fund/aiassistant/zcgyd/2026-12-11/doc-inkctvit6381062.shtml">Market data ↗</a></div>
-</div>
-</div>
-<div class="links"><a href="#zhulu">Zhulu AI Marketing ↗</a><a href="./#ventures">Startup overview ↗</a></div>
-</article>
-<footer><button id="prev"></button><div class="reader-actions"><a href="#index">All projects</a><button id="top">Back to top ↑</button></div><button id="next"></button></footer></main><script src="reader.js?v=en1"></script><script src="diagrams.js?v=en1"></script></body></html>
+<h1><a id="index" href="./#selected">Projects · Chengzhu Zhang</a></h1>
+<p>This section is now part of the main portfolio.</p>
+<ul>
+<li><a id="kernels" href="./#kernels">RSI-Kernel-Tune</a></li>
+<li><a id="eda" href="./#internship">agentEDA</a></li>
+<li><a id="distillation" href="./#research">DynaMOPD</a></li>
+<li><a id="zhulu" href="./#zhulu">Zhulu AI</a></li>
+<li><a id="toys" href="./#toys">Super ZaiZai</a></li>
+<li><a id="super-zaizai" href="./#super-zaizai">Super ZaiZai in 3D</a></li>
+<li><a id="iflytek" href="./#iflytek">iFLYTEK investment</a></li>
+</ul>
+</main>
+</body>
+</html>
