@@ -1,133 +1,136 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chengzhu Zhang — GPU 架构与人工智能系统</title>
-<meta name="description" content="Chengzhu Zhang 的研究主页，涵盖 GPU 微架构、大模型推理机制、持续强化学习与创业经历。">
-<link rel="stylesheet" href="style.css?v=17">
+<title>Chengzhu Zhang | Computer Architecture and AI Systems</title>
+<meta name="description" content="Chengzhu Zhang’s work on GPU architecture, language models, distributed training, chip verification and AI products.">
+<link rel="stylesheet" href="style.css?v=en1">
 <script>
 if(['#papers','#translation','#tensor','#overlap','#readout','#optimizer','#isothermal'].includes(location.hash))
  location.replace('papers.html'+(location.hash==='#papers'?'':location.hash));
 </script>
 
-<link rel="stylesheet" href="diagrams.css?v=2">
-<link rel="stylesheet" href="evidence.css?v=3">
-<link rel="stylesheet" href="zai.css?v=1">
-<link rel="stylesheet" href="athletics.css?v=2">
-<script src="zai.js?v=1" defer></script>
-<header><div class="brand"><a class="logo" href="#home" aria-label="首页">CZ<b>.</b></a><a class="mobile-cv" href="cv.html">简历 ↗</a></div>
-<nav aria-label="主页导航"><a href="papers.html">论文</a><a href="work.html" data-section="systems">项目</a><a href="#experience">科研与实习</a><a href="#ventures">创业</a><a href="#about">关于我</a><a class="acid" href="https://github.com/ChaseZhang-ai?tab=repositories">代码仓库 ↗</a></nav>
-<a class="mono acid" href="cv.html">简历 ↗</a></header>
+<link rel="stylesheet" href="diagrams.css?v=en1">
+<link rel="stylesheet" href="evidence.css?v=en1">
+<link rel="stylesheet" href="zai.css?v=en1">
+<link rel="stylesheet" href="athletics.css?v=en1">
+<script src="zai.js?v=en1" defer></script>
+</head>
+<body>
+<header><div class="brand"><a class="logo" href="#home" aria-label="Home">CZ<b>.</b></a><a class="mobile-cv" href="cv.html">CV ↗</a></div>
+<nav aria-label="Main navigation"><a href="papers.html">Papers</a><a href="work.html" data-section="systems">Projects</a><a href="#experience">Experience</a><a href="#ventures">Startups</a><a href="#about">About</a><a class="acid" href="https://github.com/ChaseZhang-ai?tab=repositories">GitHub ↗</a></nav>
+<a class="mono acid" href="cv.html">CV ↗</a></header>
 
 <main>
 <section id="home"><div class="wrap">
-<div class="field">计算机体系结构　/　人工智能系统</div>
+<div class="field">Computer architecture &amp; AI systems</div>
 <h1>Chengzhu<br>Zhang<span>.</span></h1>
-<p>我在 GPU 上优化大模型的训练和推理，也为芯片团队开发自动验证电路的工具。本科期间，我参与创办了两家 AI 公司。</p>
-<div class="actions"><a class="primary" href="work.html">全部项目 ↗</a><a href="#experience">科研与实习 ↓</a><a href="cv.html">中文简历 ↗</a></div>
-<div class="milestones"><a href="#kernels"><span>RSI-Kernel-Tune</span><b>GB300 解码延迟降低 36.1% ↘</b></a><a href="#internship"><span>Verda AI Lab</span><b>为 7 nm 芯片项目开发自动验证工具 ↘</b></a><a href="#research"><span>北京大学 PKU-DAIR</span><b>让短回答先进入训练，长回答继续生成 ↘</b></a><a href="#zhulu"><span>逐鹿 AI 营销</span><b>母公司获湖南股权交易所批准入板展示 ↘</b></a><a href="#toys"><span>超级崽崽 · 对话玩具</span><b>公司获科大讯飞 150 万元投资 ↘</b></a></div>
+<p>I study GPU architecture and build systems for training and running language models. I also develop chip verification tools. As an undergraduate, I co-founded two AI companies.</p>
+<div class="actions"><a class="primary" href="work.html">All projects ↗</a><a href="#experience">Experience ↓</a><a href="cv.html">View CV ↗</a></div>
+<div class="milestones"><a href="#kernels"><span>RSI-Kernel-Tune</span><b>36.1% lower decode latency on GB300 ↘</b></a><a href="#internship"><span>Verda AI Lab</span><b>Automated verification for a 7 nm chip ↘</b></a><a href="#research"><span>PKU-DAIR</span><b>Overlapping generation and training ↘</b></a><a href="#zhulu"><span>Zhulu AI</span><b>96% lower video production costs ↘</b></a><a href="#toys"><span>Super ZaiZai</span><b>RMB 1.5M investment from iFLYTEK ↘</b></a></div>
 </div>
-<aside id="publications" class="reading" aria-label="论文精读">
-<div class="readhead"><a href="papers.html"><b>论文精读 ↗</b></a><span>2026 · 6 篇第一作者手稿</span></div>
-<div class="topics"><h2>GPU 体系结构</h2><a href="papers.html#translation"><span class="summary"><b>数据表刚超过 16 GiB，读取为何突然变慢？</b><small>32 GiB 数据表改用大页后，三类负载加速 16.6 至 33.9 倍</small></span><span aria-hidden="true">↗</span></a>
-<a href="papers.html#tensor"><span class="summary"><b>张量存储区分开了，读写为何仍会互相拖慢？</b><small>读取结果的线程束从 4 个增至 8 个，注意力模拟负载吞吐提高 40%</small></span><span aria-hidden="true">↗</span></a>
-<a href="papers.html#overlap"><span class="summary"><b>通信不占计算单元，矩阵乘法为何还会变慢？</b><small>在 60 组测试中，C4 将耗时预测误差从 10.09% 降至 2.11%</small></span><span aria-hidden="true">↗</span></a></div>
-<div class="topics"><h2>大模型推理与持续学习</h2><a href="papers.html#readout"><span class="summary"><b>直接回答和分步推理，共用哪些注意力头？</b><small>关闭关键的 5% 注意力头，直接回答准确率从 95.2% 降至 8.4%</small></span><span aria-hidden="true">↗</span></a>
-<a href="papers.html#optimizer"><span class="summary"><b>学会新任务，模型为什么会忘掉旧任务？</b><small>学习率相同，JM-Adam 将四任务平均准确率从 38.6% 提高到 65.7%</small></span><span aria-hidden="true">↗</span></a>
-<a href="papers.html#isothermal"><span class="summary"><b>训练模型解数学题，如何保留它的探索能力？</b><small>相比 GRPO，三款模型的首次答对率提高 5.24 至 9.77 个百分点</small></span><span aria-hidden="true">↗</span></a></div>
+<aside id="publications" class="reading" aria-label="Research papers">
+<div class="readhead"><a href="papers.html"><b>Research papers ↗</b></a><span>2026 · 6 first-author manuscripts</span></div>
+<div class="topics"><h2>GPU architecture</h2><a href="papers.html#translation"><span class="summary"><b>Why does GPU throughput drop just past 16 GiB?</b><small>At 32 GiB, larger pages sped up three workloads by 16.6–33.9×.</small></span><span aria-hidden="true">↗</span></a>
+<a href="papers.html#tensor"><span class="summary"><b>Why do reads and writes to separate addresses compete?</b><small>Doubling the consumer warps raised attention proxy throughput by 40%.</small></span><span aria-hidden="true">↗</span></a>
+<a href="papers.html#overlap"><span class="summary"><b>Why can data transfers slow down matrix multiplication?</b><small>C4 cut prediction error from 10.09% to 2.11% on 60 held-out cases.</small></span><span aria-hidden="true">↗</span></a></div>
+<div class="topics"><h2>LLM reasoning and continual learning</h2><a href="papers.html#readout"><span class="summary"><b>Do direct answers and reasoning use the same heads?</b><small>Ablating 5% of heads cut direct-answer accuracy from 95.2% to 8.4%.</small></span><span aria-hidden="true">↗</span></a>
+<a href="papers.html#optimizer"><span class="summary"><b>Why does a model forget earlier tasks?</b><small>At the same learning rate, JM-Adam raised mean accuracy from 38.6% to 65.7%.</small></span><span aria-hidden="true">↗</span></a>
+<a href="papers.html#isothermal"><span class="summary"><b>Can a model learn math and keep exploring other solutions?</b><small>L-IPG improved pass@1 by 5.24–9.77 points over GRPO across three models.</small></span><span aria-hidden="true">↗</span></a></div>
 </aside></section>
-<section id="systems"><div class="wrap"><h2>工程项目</h2>
-<article id="kernels" class="project"><div class="copy"><small>GPU 性能工程　/　Triton</small><h3>RSI-Kernel-Tune · 加速大模型的注意力计算</h3>
-<p>大模型回答一个问题要先读完提示词，再逐个生成词元。我为这两个阶段分别编写了 Triton 算子，缩短 GB300 上注意力计算的耗时。</p>
-<p><b>读入提示词时（预填充）</b>，我让多个查询头共用已经读入的键和值，减少重复访存。<b>生成回答时（解码）</b>，我把长上下文切成多段，交给多个线程块同时计算，再合并局部结果。</p>
-<div class="stats"><div><b>−36.1%</b>GB300 解码延迟</div><div><b>−33.6%</b>GB300 预填充延迟</div><div><b>86 / 86</b>GB300 校验通过的负载</div></div>
-<p>我用 Python 自动计时并校验计算结果。48 组解码负载的几何平均延迟从 <b>25.02 降到 15.99 微秒</b>，38 组预填充负载从 <b>12.36 降到 8.21 微秒</b>。这些数据衡量单个算子。</p><p>在 B200 上，我为另一种注意力机制开发的预填充算子获得 <a class="inline-proof" href="https://github.com/ChaseZhang-ai/RSI-Kernel-Tune/blob/main/flashinfer-bench/b200-scores/README.md">SOL-ExecBench 评分 0.9701 ↗</a>。</p>
-<div class="actions"><a class="primary" href="work.html#kernels">查看算子设计和实测对照 ↗</a><a href="https://github.com/ChaseZhang-ai/RSI-Kernel-Tune">查看代码 ↗</a></div></div><div class="project-visual" data-project="kernels"></div></article>
+<section id="systems"><div class="wrap"><h2>GPU engineering</h2>
+<article id="kernels" class="project"><div class="copy"><small>Performance engineering / Triton</small><h3>RSI-Kernel-Tune · Faster attention on GB300</h3>
+<p>A language model first reads a prompt, then generates one token at a time. I wrote separate Triton kernels for these two stages of paged grouped-query attention.</p>
+<p><b>During prefill,</b> I grouped query heads so they could reuse the same keys and values. <b>During decoding,</b> I split the context across thread blocks and merged their partial results.</p>
+<div class="stats"><div><b>−36.1%</b>Decode latency</div><div><b>−33.6%</b>Prefill latency</div><div><b>86 / 86</b>Workloads verified</div></div>
+<p>I built a Python pipeline to time the kernels and verify their outputs. Geometric mean latency fell from <b>25.02 to 15.99 µs</b> across 48 decode workloads and from <b>12.36 to 8.21 µs</b> across 38 prefill workloads. These are kernel-level timings.</p><p>On B200, my prefill kernel for multi-head latent attention earned a <a class="inline-proof" href="https://github.com/ChaseZhang-ai/RSI-Kernel-Tune/blob/main/flashinfer-bench/b200-scores/README.md">SOL-ExecBench score of 0.9701 ↗</a>.</p>
+<div class="actions"><a class="primary" href="work.html#kernels">Explore the benchmarks ↗</a><a href="https://github.com/ChaseZhang-ai/RSI-Kernel-Tune">Source code ↗</a></div></div><div class="project-visual" data-project="kernels"></div></article>
 </div></section>
-<section id="experience"><div class="wrap"><h2>科研与实习</h2>
-<article id="internship" class="project"><div class="copy"><small>产业实习　/　2026 年 9 月至今</small><h3>agentEDA · 用 AI 编写和验证芯片电路</h3>
-<div class="role">Verda AI Lab · AI 实验室实习生</div><div class="distinction">独立开发 · 用于团队的 7 nm 芯片项目</div>
-<p>芯片制造前，工程师需要先在电脑上验证电路。我独立开发了 <b>agentEDA</b>，让 AI 智能体根据设计规格生成 SystemVerilog 电路和测试代码，再调用 Cadence Xcelium 运行仿真。</p>
-<p>我把每次仿真结果和对应的电路、测试代码一起保存。即使只新增了一个测试用例，下一次接手的智能体也知道哪些结论需要重新验证。遇到错误，还能从波形中定位异常信号。</p>
-<a class="case" href="work.html#eda">查看验证流程与波形示例 ↗</a></div><figure class="silicon"><img src="wafer-rgb.jpg" alt="硅晶圆特写，表面可见重复排列的电路" width="1280" height="853" loading="lazy">
-<figcaption><b>制造之前，先在软件里验证电路</b>
-<ol><li>架构规格</li><li>生成电路与测试</li><li>仿真与波形分析</li></ol>
-<div>公开晶圆示意图，未使用 Verda 项目照片。</div></figcaption></figure></article>
-<article id="research" class="project"><div class="copy"><small>学术研究　/　2026 年 9 月至今</small>
-<h3>DynaMOPD · 用多个教师模型训练学生模型</h3><div class="role">北京大学 PKU-DAIR 实验室 · <a href="https://hsword.github.io/">Xupeng Miao 老师课题组 ↗</a></div><div class="distinction">共同开发 · 在多组 GPU 上并行生成、评分和训练</div>
-<p>学生模型同时回答一批问题时，有的只需写几行，有的需要长篇推理。如果等所有回答写完才开始训练，负责评分的 GPU 就会闲着。</p>
-<p>我参与开发的 <b>DynaMOPD</b> 把还没写完的回答集中到部分 GPU。腾出的 GPU 上，多个教师模型先给写完的回答打分，学生模型随即利用评分计算梯度。等这一轮全部写完，再统一更新模型参数。</p>
-<a class="case" href="work.html#distillation">查看一轮蒸馏任务如何调度 ↗</a></div><div class="project-visual" data-project="distillation"></div></article></div></section>
-<section id="ventures"><div class="wrap"><h2>创业经历</h2>
-<article id="zhulu" class="project"><div class="copy"><small>联合创始人兼首席技术官　/　2025 年 5 月至 2026 年 5 月</small><h3>逐鹿 AI · 为商家选品、写文案、制作带货视频</h3>
-<div class="admission"><b>湖南股权交易所 · 大学生创新创业专板</b><p>2025 年 6 月 4 日，逐鹿 AI 的母公司长沙望城区竹昕岳科技有限公司（简称“竹昕岳”）获准入板展示。</p><strong>股权代码　310045HN</strong></div>
-<p>商家可以用逐鹿分析消费者评论和市场趋势，决定推广哪些商品。选定商品后，系统生成商品文案，再把图片、视频和虚拟主播组合成带货短片，供商家分发。</p>
-<p>我负责把开源语言模型的评论分析、选品、内容生成和分发接入同一套系统。采用这套流程后，<b>带货视频制作成本降低了 96%</b>。</p>
-<div class="stats"><div><b>超 100 万元</b>年营收</div><div><b>第 5 个月</b>实现盈利</div><div><b>超 10 家</b>企业客户</div></div>
+<section id="experience"><div class="wrap"><h2>Research &amp; industry</h2>
+<article id="internship" class="project"><div class="copy"><small>Industry internship / Sep 2026–present</small><h3>agentEDA · From chip specifications to simulation</h3>
+<div class="role">AI Lab Intern · Verda AI Lab</div><div class="distinction">Built independently for the team’s 7 nm chip project</div>
+<p>I built <b>agentEDA</b> so an AI agent can turn a design specification into SystemVerilog modules and testbenches, then run them in Cadence Xcelium.</p>
+<p>Each simulation report links to the exact circuit and testbench that produced it. An agent picking up the work can tell which results still apply, what needs a new test and where a waveform first departed from the expected behavior.</p>
+<a class="case" href="work.html#eda">Try the waveform example ↗</a></div><figure class="silicon"><img src="wafer-rgb.jpg" alt="Close-up of repeating circuit patterns on a silicon wafer" width="1280" height="853" loading="lazy">
+<figcaption><b>Verifying a chip before fabrication</b>
+<ol><li>Specification</li><li>RTL and tests</li><li>Simulation</li></ol>
+<div>Illustrative wafer photograph by .RGB.</div></figcaption></figure></article>
+<article id="research" class="project"><div class="copy"><small>Academic research / Sep 2026–present</small>
+<h3>DynaMOPD · Training with multiple teachers</h3><div class="role">Peking University · PKU-DAIR · <a href="https://hsword.github.io/">Prof. Xupeng Miao’s group ↗</a></div><div class="distinction">Co-developed a distributed system for on-policy distillation</div>
+<p>Some answers take a few tokens. Others need a long chain of reasoning. If training waits for every answer to finish, the GPUs that score the short ones sit idle.</p>
+<p>I co-developed <b>DynaMOPD</b> to consolidate unfinished requests on fewer GPUs. Several teacher models score completed answers on the GPUs that become available. The student accumulates gradients as scores arrive and updates its weights once at the end of the round.</p>
+<a class="case" href="work.html#distillation">Follow a training round ↗</a></div><div class="project-visual" data-project="distillation"></div></article></div></section>
+<section id="ventures"><div class="wrap"><h2>Startups</h2>
+<article id="zhulu" class="project"><div class="copy"><small>Co-founder &amp; CTO / May 2025–May 2026</small><h3>Zhulu AI · From customer reviews to product videos</h3>
+<div class="admission"><b>Hunan Equity Exchange</b><p>On June 4, 2025, the exchange approved Zhulu AI’s parent company, Changsha Wangcheng District Zhuxinyue Technology Co., Ltd., for display on its University Student Innovation and Entrepreneurship Board.</p><strong>Equity code 310045HN</strong></div>
+<p>Zhulu AI helps merchants decide what to sell. The platform analyzes product reviews and market trends, writes product copy and combines images, video and virtual presenters into promotional clips.</p>
+<p>I led the engineering work that connected open-source language models, product selection and content distribution. With this workflow, <b>video production costs fell by 96%</b>.</p>
+<div class="stats"><div><b>RMB 1M+</b>Annual revenue</div><div><b>Month 5</b>First profit</div><div><b>10+</b>Business clients</div></div>
 
-<a class="case" href="work.html#zhulu">查看视频制作流程演示 ↗</a></div><div class="exchange-doc" role="group" aria-label="湖南股权交易所入板通知书">
-<input type="radio" name="notice-lang" id="notice-cn" checked><label for="notice-cn">中文原件</label>
-<input type="radio" name="notice-lang" id="notice-en"><label for="notice-en" lang="en">English translation</label>
-<a class="notice-scan version-cn" href="hunan-notice.jpg" target="_blank" rel="noopener"><img src="hunan-notice.jpg" width="1330" height="1669" loading="lazy" alt="湖南股权交易所入板通知书，竹昕岳获准在大学生创新创业专板展示，股权代码 310045HN"><span>放大查看《入板通知书》↗</span></a>
-<a class="notice-scan version-en" href="hunan-notice-en.png" target="_blank" rel="noopener" lang="en"><img src="hunan-notice-en.png" width="1440" height="2036" loading="lazy" alt="English translation of the Hunan Equity Exchange notice dated June 4, 2025, approving Zhuxinyue for display on the University Student Innovation and Entrepreneurship Board, equity code 310045HN"><span>View full English translation ↗</span></a>
+<a class="case" href="work.html#zhulu">Explore the production workflow ↗</a></div><div class="exchange-doc" role="group" aria-label="Hunan Equity Exchange notice of admission">
+<input type="radio" name="notice-lang" id="notice-en" checked><label for="notice-en" lang="en">English translation</label>
+<input type="radio" name="notice-lang" id="notice-cn"><label for="notice-cn">Original (Chinese)</label>
+<a class="notice-scan version-cn" href="hunan-notice.jpg" target="_blank" rel="noopener"><img src="hunan-notice.jpg" width="1330" height="1669" loading="lazy" alt="Original notice approving Zhuxinyue for display on the student innovation board, equity code 310045HN"><span>Open the original notice ↗</span></a>
+<a class="notice-scan version-en" href="hunan-notice-en.png" target="_blank" rel="noopener" lang="en"><img src="hunan-notice-en.png" width="1440" height="2036" loading="lazy" alt="English translation of the Hunan Equity Exchange notice dated June 4, 2025, approving Zhuxinyue for display on the University Student Innovation and Entrepreneurship Board, equity code 310045HN"><span>Open English translation ↗</span></a>
 </div></article>
-<article id="toys" class="project"><div class="copy"><small>联合创始人兼首席技术官　/　2023 年 12 月至 2024 年 7 月</small><h3>超级崽崽 · 能和人对话的毛绒玩具</h3>
+<article id="toys" class="project"><div class="copy"><small>Co-founder &amp; CTO / Dec 2023–Jul 2024</small><h3>Super ZaiZai · A plush toy that talks back</h3>
 <div class="role">Beijing Jiegou Weilai Technology Co., Ltd.</div>
-<p>用户在微信小程序选好角色，就能直接和毛绒玩具聊天。玩具里的控制器把问题送到云端，由团队自研的千代大模型生成回答，再通过玩具说出来。</p>
-<p>我主导了硬件、云端模型和微信小程序的集成，并负责对话角色的设计与上线。</p>
-<div class="stats funding"><div><b>20 多个</b>已上线交互角色</div><div><b>3 万人</b>微信小程序用户</div><div><a href="#iflytek"><b>150 万元</b>科大讯飞投资 ↓</a></div></div>
-<a class="case" href="work.html#toys">查看产品设计与融资经历 ↗</a></div>
+<p>Choose a character in a WeChat Mini Program and talk to the toy. An embedded controller sends the question to Qiandai, a cloud language model. The toy speaks the reply in character.</p>
+<p>I led the integration of the controller, the cloud model and the Mini Program, and designed and launched the interactive characters.</p>
+<div class="stats funding"><div><b>20+</b>Characters launched</div><div><b>30,000</b>Mini Program users</div><div><a href="#iflytek"><b>RMB 1.5M</b>From iFLYTEK ↓</a></div></div>
+<a class="case" href="work.html#toys">Product design and funding ↗</a></div>
 <div data-zai id="super-zaizai" role="group"></div>
-<div class="investment" id="iflytek" role="group" aria-label="投资与投资方简介">
+<div class="investment" id="iflytek" role="group" aria-label="Funding and investor background">
 <div><img src="iflytek.svg" width="168" height="33" alt="iFLYTEK">
-<div class="fund-title">超级崽崽所属公司获科大讯飞投资</div>
-<strong>150 <span>万元人民币</span></strong></div>
-<div class="investor"><p>科大讯飞是深交所上市的人工智能公司（002230），研发语音识别和语音合成技术，让设备能把语音转成文字，再把文字读出来。其开放平台已汇聚超过 1,000 万个开发者团队。</p>
-<p class="valuation">截至 <time datetime="2026-12-11">2026 年 12 月 11 日</time>收盘，科大讯飞总市值约 <b>844 亿元</b>。</p>
-<div class="source-links"><a href="https://challenge.xfyun.cn/about">讯飞开放平台数据 ↗</a><a href="https://finance.sina.com.cn/money/fund/aiassistant/zcgyd/2026-12-11/doc-inkctvit6381062.shtml">收盘市值出处 ↗</a></div></div>
+<div class="fund-title">iFLYTEK invested in the company behind Super ZaiZai</div>
+<strong><span>RMB</span> 1.5M</strong></div>
+<div class="investor"><p>iFLYTEK develops speech recognition and speech synthesis technology. It trades on the Shenzhen Stock Exchange (002230). More than 10 million developer teams have joined its open platform.</p>
+<p class="valuation">At the close of trading on <time datetime="2026-12-11">December 11, 2026</time>, iFLYTEK’s market capitalization was approximately <b>RMB 84.4 billion</b>.</p>
+<div class="source-links"><a href="https://challenge.xfyun.cn/about">iFLYTEK platform figures ↗</a><a href="https://finance.sina.com.cn/money/fund/aiassistant/zcgyd/2026-12-11/doc-inkctvit6381062.shtml">Market data ↗</a></div></div>
 </div></article></div></section>
 <section id="about">
 <div class="wrap">
-<h2>关于我</h2>
-<p>我在中央财经大学主修会计学，在北京大学辅修经济学。本科期间，我把云端大模型接进毛绒玩具，后来又带团队为电商商家开发了逐鹿 AI。</p>
-<p>现在，我在北京大学 PKU-DAIR 实验室做分布式训练，研究怎样利用等待长回答生成的时间训练模型。在 Verda AI Lab，我开发的 agentEDA 能生成电路并调用仿真工具验证结果。</p>
-<div class="actions"><a class="primary" href="cv.html">中文简历 ↗</a><a href="#education">教育经历</a><a href="#skills">技术能力</a><a href="#athletics">运动相册</a></div>
+<h2>About me</h2>
+<p>I majored in accounting at the Central University of Finance and Economics and minored in economics at Peking University. While studying, I helped build a conversational toy and later led the engineering team at Zhulu AI.</p>
+<p>At PKU-DAIR, I work on training language models while longer answers are still being generated. At Verda AI Lab, I built agentEDA to generate circuits and verify them in simulation.</p>
+<div class="actions"><a class="primary" href="cv.html">View CV ↗</a><a href="#education">Education</a><a href="#skills">Skills</a><a href="#athletics">Athletics</a></div>
 </div>
-<article id="education"><h3>教育经历</h3>
+<article id="education"><h3>Education</h3>
 <div class="school">
-<a class="campus" href="https://engineering.nyu.edu/" aria-label="纽约大学坦登工程学院官网"><img width="88" height="88" src="nyu.png" alt=""></a>
-<div class="course"><div class="dates">2026 年 6 月至 11 月</div><h4>纽约大学坦登工程学院</h4><p>计算机科学桥梁课程（非学位）</p><div class="overall">课程总评 <b>96.37%</b></div></div>
-<dl class="grades" aria-label="NYU 四门单元考试成绩"><div><dt>数据结构</dt><dd>99%</dd></div><div><dt>计算机网络与操作系统</dt><dd>97.03%</dd></div><div><dt>离散数学</dt><dd>95.46%</dd></div><div><dt>C++ 程序设计</dt><dd>94%</dd></div></dl>
-</div>
-<div class="school">
-<a class="campus" href="https://www.cufe.edu.cn/" aria-label="中央财经大学官网"><img width="88" height="88" src="cufe.jpg" alt=""></a>
-<div class="course"><div class="dates">2022 年 9 月至 2026 年 6 月</div><h4>中央财经大学</h4><p>会计学专业 · 管理学学士</p></div>
+<a class="campus" href="https://engineering.nyu.edu/" aria-label="NYU Tandon School of Engineering website"><img width="88" height="88" src="nyu.png" alt=""></a>
+<div class="course"><div class="dates">Jun–Nov 2026</div><h4>NYU Tandon School of Engineering</h4><p>Computer Science Bridge Program (nondegree)</p><div class="overall">Overall grade <b>96.37%</b></div></div>
+<dl class="grades" aria-label="Four NYU Bridge exam scores"><div><dt>Data Structures</dt><dd>99%</dd></div><div><dt>Networking and Operating Systems</dt><dd>97.03%</dd></div><div><dt>Discrete Mathematics</dt><dd>95.46%</dd></div><div><dt>C++ Programming</dt><dd>94%</dd></div></dl>
 </div>
 <div class="school">
-<a class="campus" href="https://www.pku.edu.cn/" aria-label="北京大学官网"><img width="88" height="88" src="pku.png" alt=""></a>
-<div class="course"><div class="dates">2023 年 9 月至 2026 年 6 月</div><h4>北京大学</h4><p>经济学辅修</p></div>
+<a class="campus" href="https://www.cufe.edu.cn/" aria-label="Central University of Finance and Economics website"><img width="88" height="88" src="cufe.jpg" alt=""></a>
+<div class="course"><div class="dates">Sep 2022–Jun 2026</div><h4>Central University of Finance and Economics</h4><p>Bachelor of Management in Accounting</p></div>
+</div>
+<div class="school">
+<a class="campus" href="https://www.pku.edu.cn/" aria-label="Peking University website"><img width="88" height="88" src="pku.png" alt=""></a>
+<div class="course"><div class="dates">Sep 2023–Jun 2026</div><h4>Peking University</h4><p>Minor in Economics</p></div>
 </div>
 </article>
-<article id="skills"><h3>技术能力</h3>
+<article id="skills"><h3>Technical skills</h3>
 <dl class="skillset">
-<dt><a href="work.html#kernels">GPU 性能优化 ↗</a></dt><dd>用 Triton 和 CUDA 编写算子，借助 Nsight Compute、PTX 和 SASS 定位瓶颈。</dd>
-<dt><a href="work.html#eda">芯片设计与验证 ↗</a></dt><dd>用 SystemVerilog 编写电路和测试平台，在 Cadence Xcelium 中仿真并分析波形。</dd>
-<dt><a href="work.html#distillation">分布式训练 ↗</a></dt><dd>用 PyTorch、SGLang 和 FSDP2 在多组 GPU 上并行生成、评分和训练。</dd>
+<dt><a href="work.html#kernels">GPU performance ↗</a></dt><dd>I write Triton and CUDA kernels and use Nsight Compute, PTX and SASS to find bottlenecks.</dd>
+<dt><a href="work.html#eda">Chip design and verification ↗</a></dt><dd>I write SystemVerilog modules and testbenches, run Cadence Xcelium simulations and analyze waveforms.</dd>
+<dt><a href="work.html#distillation">Distributed training ↗</a></dt><dd>I use PyTorch, SGLang and FSDP2 to overlap generation, scoring and training across GPU groups.</dd>
 </dl>
 </article>
 <div class="contact">
-  <h3>联系我</h3>
+  <h3>Contact</h3>
   <a href="mailto:zhangchengzhucufe@gmail.com">zhangchengzhucufe@gmail.com ↗</a>
   <a href="https://github.com/ChaseZhang-ai">GitHub · ChaseZhang-ai ↗</a>
 </div>
 <article id="athletics" aria-labelledby="race-title">
 <div class="race-heading">
-  <h3 id="race-title">竞技体育</h3>
-  <span>两校运动会 · <b>8 次夺冠</b></span>
+  <h3 id="race-title">Athletics</h3>
+  <span>Two universities · <b>8 titles</b></span>
 </div>
-<a class="race-shot finish" href="track-sprint-2400.webp" data-shot="sprint" data-caption="身穿北大队服，在直道冲刺" aria-label="放大查看直道冲刺">
-  <span class="frame"><img src="track-sprint-1440.webp" srcset="track-sprint-800.webp 800w, track-sprint-1440.webp 1440w, track-sprint-2400.webp 2400w" sizes="(max-width: 900px) 90vw, (max-width: 2260px) 51vw, 1144px" width="1440" height="960" loading="lazy" decoding="async" alt="田径场直道上，身穿北京大学红色背心的运动员与同场选手冲向终点"></span>
-  <span class="shot-label">直道冲刺</span>
+<a class="race-shot finish" href="track-sprint-2400.webp" data-shot="sprint" data-caption="Final sprint in Peking University colors" aria-label="Enlarge the sprint photo">
+  <span class="frame"><img src="track-sprint-1440.webp" srcset="track-sprint-800.webp 800w, track-sprint-1440.webp 1440w, track-sprint-2400.webp 2400w" sizes="(max-width: 900px) 90vw, (max-width: 2260px) 51vw, 1144px" width="1440" height="960" loading="lazy" decoding="async" alt="Runners charging down the home straight, with a Peking University sprinter in red at the center"></span>
+  <span class="shot-label">Final sprint</span>
 </a>
 <div class="race-copy">
   <svg aria-hidden="true" width="0" height="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg">
@@ -159,73 +162,71 @@ if(['#papers','#translation','#tensor','#overlap','#readout','#optimizer','#isot
   </svg>
   <dl class="results">
     <div>
-      <dt>中央财经大学运动会</dt>
-      <dd class="streak"><strong>连续三届双冠</strong><span>2022 至 2025 年</span></dd>
+      <dt>CUFE track meet</dt>
+      <dd class="streak"><strong>Double gold</strong><span>3 straight meets · 2022–25</span></dd>
       <dd class="placings">
         <span class="race-result">
-          <b>400 米</b><span>冠军</span>
-          <span class="medals" role="img" aria-label="3 枚金牌"><svg aria-hidden="true" viewBox="0 0 32 40"><use href="#race-first"/></svg><svg aria-hidden="true" viewBox="0 0 32 40"><use href="#race-first"/></svg><svg aria-hidden="true" viewBox="0 0 32 40"><use href="#race-first"/></svg></span>
+          <b>400 m</b><span>Gold</span>
+          <span class="medals" role="img" aria-label="3 gold medals"><svg aria-hidden="true" viewBox="0 0 32 40"><use href="#race-first"/></svg><svg aria-hidden="true" viewBox="0 0 32 40"><use href="#race-first"/></svg><svg aria-hidden="true" viewBox="0 0 32 40"><use href="#race-first"/></svg></span>
         </span>
         <span class="race-result">
-          <b>800 米</b><span>冠军</span>
-          <span class="medals" role="img" aria-label="3 枚金牌"><svg aria-hidden="true" viewBox="0 0 32 40"><use href="#race-first"/></svg><svg aria-hidden="true" viewBox="0 0 32 40"><use href="#race-first"/></svg><svg aria-hidden="true" viewBox="0 0 32 40"><use href="#race-first"/></svg></span>
+          <b>800 m</b><span>Gold</span>
+          <span class="medals" role="img" aria-label="3 gold medals"><svg aria-hidden="true" viewBox="0 0 32 40"><use href="#race-first"/></svg><svg aria-hidden="true" viewBox="0 0 32 40"><use href="#race-first"/></svg><svg aria-hidden="true" viewBox="0 0 32 40"><use href="#race-first"/></svg></span>
         </span>
       </dd>
     </div>
     <div>
-      <dt>北京大学运动会</dt>
-      <dd class="streak"><strong>连续两届夺冠</strong><span>2024、2025 年</span></dd>
+      <dt>Peking University</dt>
+      <dd class="streak"><strong>Gold &amp; bronze</strong><span>Both meets · 2024–25</span></dd>
       <dd class="placings">
         <span class="race-result">
-          <b>400 米</b><span>冠军</span>
-          <span class="medals" role="img" aria-label="2 枚金牌"><svg aria-hidden="true" viewBox="0 0 32 40"><use href="#race-first"/></svg><svg aria-hidden="true" viewBox="0 0 32 40"><use href="#race-first"/></svg></span>
+          <b>400 m</b><span>Gold</span>
+          <span class="medals" role="img" aria-label="2 gold medals"><svg aria-hidden="true" viewBox="0 0 32 40"><use href="#race-first"/></svg><svg aria-hidden="true" viewBox="0 0 32 40"><use href="#race-first"/></svg></span>
         </span>
         <span class="race-result bronze">
-          <b>100 米</b><span>季军</span>
-          <span class="medals" role="img" aria-label="2 枚铜牌"><svg aria-hidden="true" viewBox="0 0 32 40"><use href="#race-third"/></svg><svg aria-hidden="true" viewBox="0 0 32 40"><use href="#race-third"/></svg></span>
+          <b>100 m</b><span>Bronze</span>
+          <span class="medals" role="img" aria-label="2 bronze medals"><svg aria-hidden="true" viewBox="0 0 32 40"><use href="#race-third"/></svg><svg aria-hidden="true" viewBox="0 0 32 40"><use href="#race-third"/></svg></span>
         </span>
       </dd>
     </div>
   </dl>
-  <p>跑道之外，我也参加铁人三项比赛，攀岩难度达到 <b>5.10a</b>。</p>
+  <p>I also compete in triathlons and climb routes graded <b>5.10a</b>.</p>
 </div>
 <div class="race-strip">
-<a class="race-shot thumb" href="track-blocks-1600.webp" data-shot="blocks" data-caption="第六道 · 在起跑器前准备出发" aria-label="放大查看起跑器前">
-  <span class="frame"><img src="track-blocks-640.webp" width="640" height="427" loading="lazy" decoding="async" alt="在第六道的起跑器前，双手撑地准备出发"></span>
-  <span class="shot-label">起跑器前</span>
+<a class="race-shot thumb" href="track-blocks-1600.webp" data-shot="blocks" data-caption="Lane six · Ready at the starting blocks" aria-label="Enlarge the starting blocks photo">
+  <span class="frame"><img src="track-blocks-640.webp" width="640" height="427" loading="lazy" decoding="async" alt="A runner in lane six getting into position at the starting blocks"></span>
+  <span class="shot-label">Starting blocks</span>
 </a>
-<a class="race-shot thumb" href="track-relay-1600.webp" data-shot="relay" data-caption="接力赛 · 会计队第四棒" aria-label="放大查看接力第四棒">
-  <span class="frame"><img src="track-relay-640.webp" width="640" height="960" loading="lazy" decoding="async" alt="身穿红色队服、胸前写着“会计四棒”，手握紫色接力棒冲刺"></span>
-  <span class="shot-label">接力第四棒</span>
+<a class="race-shot thumb" href="track-relay-1600.webp" data-shot="relay" data-caption="Running the anchor leg for the accounting team" aria-label="Enlarge the relay photo">
+  <span class="frame"><img src="track-relay-640.webp" width="640" height="960" loading="lazy" decoding="async" alt="A runner in red carrying a purple baton on the final relay leg"></span>
+  <span class="shot-label">Relay anchor</span>
 </a>
-<a class="race-shot thumb" href="track-podium-1920.webp" data-shot="podium" data-caption="2025 年北京大学春季运动会 · 领奖台" aria-label="放大查看北大领奖台">
-  <span class="frame"><img src="track-podium-640.webp" width="640" height="429" loading="lazy" decoding="async" alt="2025 年北京大学春季运动会，三名运动员登上领奖台"></span>
-  <span class="shot-label">北大领奖台</span>
+<a class="race-shot thumb" href="track-podium-1920.webp" data-shot="podium" data-caption="Peking University Spring Games · 2025" aria-label="Enlarge the podium photo">
+  <span class="frame"><img src="track-podium-640.webp" width="640" height="429" loading="lazy" decoding="async" alt="Three athletes on the podium at the 2025 Peking University Spring Games"></span>
+  <span class="shot-label">PKU podium</span>
 </a>
-<a class="race-shot thumb" href="track-pool-1600.webp" data-shot="pool" aria-label="放大查看泳池换气">
-  <span class="frame"><img src="track-pool-640.webp" width="640" height="427" loading="lazy" decoding="async" alt="戴着黑色泳帽和泳镜，在泳道里抬头换气"></span>
-  <span class="shot-label">泳池换气</span>
+<a class="race-shot thumb" href="track-pool-1600.webp" data-shot="pool" aria-label="Enlarge the swimming photo">
+  <span class="frame"><img src="track-pool-640.webp" width="640" height="427" loading="lazy" decoding="async" alt="A swimmer in a black cap and goggles coming up for air"></span>
+  <span class="shot-label">In the pool</span>
 </a>
 </div>
 </article>
 </section></main>
-<footer><a class="acid" href="papers.html">论文目录 ↗</a><a href="work.html">项目目录 ↗</a><a href="mailto:zhangchengzhucufe@gmail.com">邮件联系 ↗</a><a href="https://github.com/ChaseZhang-ai?tab=repositories">代码仓库 ↗</a><a href="cv.html">简历 ↗</a><a href="#home">回到顶部 ↑</a>
-<details class="photo-credit"><summary>配图署名与许可</summary>
-<div>晶圆照片《IMaGe 30988 – Silicon Wafer》由 .RGB. 拍摄，仅为示意。页面根据屏幕尺寸裁切显示。<br>
-原图　<span>https://www.flickr.com/photos/46437876@N06/8028283618/</span><br>
-许可　CC BY 2.0　<span>https://creativecommons.org/licenses/by/2.0/</span></div>
+<footer><a class="acid" href="papers.html">Papers ↗</a><a href="work.html">Projects ↗</a><a href="mailto:zhangchengzhucufe@gmail.com">Email ↗</a><a href="https://github.com/ChaseZhang-ai?tab=repositories">GitHub ↗</a><a href="cv.html">CV ↗</a><a href="#home">Back to top ↑</a>
+<details class="photo-credit"><summary>Wafer photo credit and license</summary>
+<div>“IMaGe 30988 – Silicon Wafer” by .RGB. The site crops this illustrative photo to fit the screen.<br>Original image <span>https://www.flickr.com/photos/46437876@N06/8028283618/</span><br>CC BY 2.0 license <span>https://creativecommons.org/licenses/by/2.0/</span></div>
 </details></footer>
-<dialog id="race-viewer" aria-label="运动相册">
+<dialog id="race-viewer" aria-label="Athletics gallery">
   <div class="viewer-toolbar">
     <span class="viewer-count"></span>
-    <button type="button" data-close autofocus aria-label="关闭相册"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5L19 19 M5 19L19 5"/></svg></button>
+    <button type="button" data-close autofocus aria-label="Close gallery"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5L19 19 M5 19L19 5"/></svg></button>
   </div>
   <figure>
     <div class="viewer-stage"></div>
     <figcaption aria-live="polite" aria-atomic="true"></figcaption>
   </figure>
-  <button type="button" data-step="-1" aria-label="上一张"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5L7.5 12L14.5 19"/></svg></button>
-  <button type="button" data-step="1" aria-label="下一张"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5L16.5 12L9.5 19"/></svg></button>
+  <button type="button" data-step="-1" aria-label="Previous photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5L7.5 12L14.5 19"/></svg></button>
+  <button type="button" data-step="1" aria-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5L16.5 12L9.5 19"/></svg></button>
 </dialog>
-<script src="athletics.js?v=1" defer></script>
-<script src="diagrams.js?v=7"></script></body></html>
+<script src="athletics.js?v=en1" defer></script>
+<script src="diagrams.js?v=en1"></script></body></html>

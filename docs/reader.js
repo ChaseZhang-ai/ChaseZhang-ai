@@ -57,8 +57,8 @@ function route(restore = false) {
   select('.mobile a').href = origin;
   if (!catalog) {
     select('#count').textContent = (active + 1) + ' / ' + articles.length;
-    linkButton(select('#prev'), -1, papers ? '← 上一篇' : '← 上一项');
-    linkButton(select('#next'), 1, papers ? '下一篇 →' : '下一项 →');
+    linkButton(select('#prev'), -1, papers ? '← Previous paper' : '← Previous project');
+    linkButton(select('#next'), 1, papers ? 'Next paper →' : 'Next project →');
     if (!mobile.matches) entries[active].scrollIntoView({block:'nearest'});
   }
   const destination = catalog ? menu : articles[active];
@@ -151,15 +151,15 @@ function makeChart(fig) {
       fill.style.width=100*Number(col[i])/max+'%';
       track.append(fill);
       const value=col[i]+unit;
-      description.push((names?.[j]||'')+' '+value);
+      description.push(names?.[j] ? names[j]+' '+value : value);
       line.append(track,create('b','value',value));
       lines.append(line);
     });
     button.append(lines);
-    button.setAttribute('aria-label',description.join('，'));
+    button.setAttribute('aria-label',description.join(', '));
     button.addEventListener('click',()=>{
       buttons.forEach((el,k)=>el.setAttribute('aria-pressed',String(i===k)));
-      result.textContent=notes?.[i]||description.join('，');
+      result.textContent=notes?.[i]||description.join(', ');
     });
     body.append(button);
     return button;

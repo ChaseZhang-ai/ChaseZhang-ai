@@ -1,72 +1,152 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Chengzhu Zhang · 学术简历</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chengzhu Zhang · Curriculum Vitae</title>
+<meta name="description" content="Chengzhu Zhang’s research, GPU engineering, startup experience and education. Download a two-page CV or follow the links to manuscripts and projects.">
 <style>
-*{box-sizing:border-box}body{background:#efefec;color:#19191b;font:16px/1.45 Arial,sans-serif;margin:0}nav,main{max-width:900px;margin:auto}nav,header,div{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}nav{padding:22px}main{background:white}section{padding:6%}section+section{border-top:1px solid #ccc}a{color:#46347c;text-decoration:none}a:hover{text-decoration:underline}.pdf{background:#18181b;color:#c2ff39;border:none;padding:12px 16px;font-weight:bold;border-radius:24px;cursor:pointer}
-h1,h3,p{margin:0}h1{font-size:2.4em;letter-spacing:-.055em}h2{font-size:1.06em;letter-spacing:.06em;text-transform:uppercase;color:#45357f;border-bottom:1px solid #ada7c0;margin:1.6em 0 .7em;padding-bottom:.2em}h3{font-size:1.06em;letter-spacing:-.02em}div{margin-top:1em}p{margin-top:.35em}small{font-size:.9em;color:#4b4a52}header a{overflow-wrap:anywhere}
-@page{size:A4;margin:17mm 18mm}
-@media print{nav,.photos-link{display:none}body{background:white;font:10.5pt/1.36 Arial,sans-serif}section{padding:0}section+section{break-before:page;border:none}a{color:#342264}h2{margin-top:1.35em}p,div{break-inside:avoid}div{break-after:avoid}}
-
-body{font-family:Arial,"Microsoft YaHei",sans-serif;line-height:1.65}
-h3{letter-spacing:0}nav{gap:12px}
-@media print{body{font-size:10.5pt;line-height:1.56}div{margin-top:.8em}h2{margin-top:1.12em}}
-.school-line{align-items:center;display:grid;grid-template-columns:auto 1fr auto;column-gap:14px}
-.school-line img{object-fit:contain}.school-line img[src="nyu.png"]{border-radius:8px}
-a:focus-visible{outline:2px solid #6a44bb;outline-offset:4px}
-@media(max-width:660px){.school-line{grid-template-columns:auto 1fr;row-gap:0}.school-line img{grid-row:1/3}.school-line small{grid-column:2}h1{font-size:clamp(28px,7vw,37px)}p,small,a{overflow-wrap:anywhere}}
-@media print{.school-line img{width:23px;height:23px}}
-.cv-grades{display:flex;gap:.3em 1.3em;flex-wrap:wrap}.cv-grades span{display:inline-block}.cv-grades b{color:#512087}
-@media print{.cv-grades{font-size:9.5pt}.cv-grades b{color:#342264} h3{break-after:avoid}}
-.cs-papers{margin:.5em 0 0;padding-left:1.25em}.cs-papers li+li{margin-top:.45em}.cs-papers a{font-weight:700}
-@media print{.cs-papers{font-size:9.5pt;line-height:1.3}}
-</style></head><body>
-<nav><a href="./">← 主页</a><a href="papers.html">论文</a><a href="work.html">项目</a><a class="pdf" href="Chengzhu-Zhang-CV.pdf" download>下载中文简历 ↓</a></nav>
-<main><section>
-<header><h1>Chengzhu Zhang</h1><a href="mailto:zhangchengzhucufe@gmail.com">zhangchengzhucufe@gmail.com</a></header>
-<a href="https://github.com/ChaseZhang-ai">github.com/ChaseZhang-ai</a>　·　<a href="https://chasezhang-ai.github.io/ChaseZhang-ai/">个人研究主页 ↗</a>
-<h2>第一作者研究手稿 · 2026</h2>
-<h3><a href="papers.html#translation">Grace–Blackwell 上的 16 GiB 地址翻译性能断崖</a></h3>
-<p>在 GB300 上，使用 64 KiB 页时，工作集从 16 增至 20 GiB，随机读取吞吐降至约 1/29。建立地址翻译屋顶线模型，在八个拟合点上的平均绝对百分比误差为 1.27%。在 32 GiB 工作集上，512 MiB 页使嵌入查询、图聚合和重排序加速 16.6 至 33.9 倍。</p>
-<div><h3><a href="papers.html#tensor">Blackwell Ultra 张量存储器的端口竞争与双线程块协作停顿</a></h3></div>
-<p>在两套 GB300 计算托盘上构建内联 PTX 微基准。四个消费线程束下，改变操作数 A 的来源使额外读取周期从 33.8% 降至 9.7%。建立 CTAP 模型预测协作停顿，两套托盘上的分块周期比平均绝对百分比误差为 0.47% 和 0.56%。</p>
-<div><h3><a href="papers.html#overlap">隔离 SM 之后的计算与通信干扰</a></h3></div>
-<p>在四块 GB300 上进行 2,800 多次实验，分析内存流量、二级缓存、双芯粒放置及功耗的影响。开发 C4-Roofline，将 60 个留出矩阵乘法配置的运行时间预测误差从 10.09% 降至 2.11%。</p>
-<div class="cs-refs"><h3>大模型推理与持续学习</h3></div>
-<ul class="cs-papers">
-<li><a href="papers.html#readout">答案读出机制 ↗</a>　在 Qwen3-32B 的推理模式中选出 5% 的关键注意力头。关闭它们后，直接回答 ARC-Challenge 的准确率从 95.2% 降至 8.4%，随机关掉同样多的头后仍为 94.0%。</li>
-<li><a href="papers.html#optimizer">持续强化学习 ↗</a>　提出 JM-Adam，利用旧任务梯度调节更新步长。相同学习率下，Qwen2.5-3B 四任务平均准确率从 38.6% 提高到 65.7%（三次训练均值）。</li>
-<li><a href="papers.html#isothermal">等熵策略梯度 ↗</a>　提出 L-IPG，逐层控制输出分布的变化。在三个模型上，连续学习后的三任务平均 Pass@1 比标准 GRPO 高 5.24 至 9.77 个百分点。</li>
-</ul>
-<h2>科研与产业实习</h2>
-<div><h3><a href="work.html#eda">Verda AI Lab · AI 实验室实习生</a></h3><small>2026 年 9 月至今</small></div>
-<p>面向团队 7 nm 芯片项目，独立设计并实现 agentEDA。开发从分层架构规格生成 SystemVerilog 模块与测试平台的工具，集成 Cadence Xcelium 编译、仿真、回归测试与波形分析。将运行结果与 RTL 及测试平台输入关联，支持跨会话识别过期验证结果。</p>
-<div><h3><a href="work.html#distillation">北京大学 PKU-DAIR 实验室 · AI 基础设施与机器学习系统</a></h3><small>2026 年 9 月至今</small></div>
-<p>在 Xupeng Miao 老师课题组参与开发多教师在线策略蒸馏系统 DynaMOPD，重叠执行 SGLang 生成、教师评分及 FSDP2 梯度累积。调度器在分块边界迁移请求，轮末同步更新学生模型权重。</p>
-<h2>GPU 性能工程</h2>
-<h3><a href="work.html#kernels">RSI-Kernel-Tune · 自动化 GPU 内核调优</a></h3>
-<p>搭建 Python 性能评测与调优流程，优化 GB300 上的 Triton 分页分组查询注意力。48 个解码负载的几何平均延迟从 25.02 降至 15.99 微秒，38 个预填充负载从 12.36 降至 8.21 微秒。86 项均通过精度校验。</p>
-<p>B200 多头潜在注意力预填充内核完成 38 个负载，SOL-ExecBench 得分 0.9701（提交 107558）。</p>
+*{box-sizing:border-box}
+:root{--ink:#18181d;--muted:#53535f;--accent:#4d3584;--line:#beb8cf}
+body{margin:0;color:var(--ink);background:#eeefed;font:16px/1.53 Arial,Helvetica,sans-serif}
+nav,main{width:min(100%,940px);margin:auto}
+nav,header,.row,.contact,.links,footer{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:.25em 1em}
+nav{align-items:center;font-size:.95em;padding:20px clamp(18px,4vw,36px);font-weight:700}
+nav a:not(.pdf){padding:.65em 0;color:var(--ink)}
+.pdf{background:#17171b;color:#c6ff49;padding:12px 19px;border-radius:30px}
+section{background:white;padding:clamp(20px,6vw,63px)}
+section+section{margin-top:20px}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:3px}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+h1,h2,h3,p,dl,dd{margin:0}
+h1{font-size:2.45em;letter-spacing:-.055em;line-height:1.08}
+h2{font-size:1.08em;letter-spacing:.075em;text-transform:uppercase;color:var(--accent);border-bottom:1px solid var(--line);padding-bottom:.35em;line-height:1.24;margin:1.65em 0 .67em}
+h3{font-size:1.07em;line-height:1.3;letter-spacing:-.017em}
+h3 a{color:inherit}h3{text-wrap:balance}
+h3 a::after{content:" ↗";color:var(--accent);font-weight:400;font-size:.83em}
+p{margin-top:.28em;text-wrap:pretty}
+.small,small,.links,footer{color:var(--muted);font-size:.91em}
+.kicker{font-size:.88em;letter-spacing:.1em;font-weight:bold;text-transform:uppercase;color:var(--accent)}
+h1+.small{font-size:1em;margin-top:.25em}
+.contact,.links{justify-content:flex-start;margin-top:.5em;font-size:.94em;font-weight:600}
+.item+.item{margin-top:1.15em}
+.date{white-space:nowrap;font-variant-numeric:tabular-nums}
+.school{display:grid;grid-template-columns:2.6em 1fr;gap:0 .95em;align-items:start}
+.school img{width:100%;height:auto;aspect-ratio:1;object-fit:contain}
+.school img[src="nyu.png"]{border-radius:6px}
+.scores{grid-column:2;display:grid;grid-template-columns:1fr 1.1fr;gap:.15em 1.3em;margin-top:.4em;font-size:.91em}
+.scores span{display:flex;align-items:baseline;gap:.45em;justify-content:space-between}
+.scores b{color:var(--accent);font-variant-numeric:tabular-nums}
+dl{display:grid;gap:.25em 1.1em;grid-template-columns:max-content 1fr}
+dt{font-weight:bold}
+footer{margin-top:2em;border-top:1px solid var(--line);padding-top:.75em;font-size:.85em}
+@media screen and (max-width:680px){
+ body{font-size:15.5px}h1{font-size:2em}h2{font-size:1em}h3{font-size:1.06em}
+ .scores,dl{grid-template-columns:1fr}dt:not(:first-child){margin-top:.6em}
+ nav{gap:.25em 1.15em;justify-content:flex-start}
+ nav .pdf{padding:.75em 1em}a{overflow-wrap:anywhere}
+ .school{grid-template-columns:2.2em 1fr;gap:0 .65em}
+ .scores{grid-column:1/-1;margin-top:.65em}
+ section+section{margin-top:0;padding-top:0}
+ section+section header,section:first-of-type footer{display:none}
+ section+section h2:first-of-type{margin-top:.7em}
+}
+@page{size:A4;margin:14mm 16mm}
+@media print{
+ body{background:#fff;font:10.4pt/1.34 Arial,Helvetica,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ nav{display:none}section{padding:0}section+section{margin:0;break-before:page}
+ header,footer,.item,dl{break-inside:avoid}
+ h2{margin:1.13em 0 .62em;font-size:1.02em}
+ h3{font-size:1.055em}
+ p{margin-top:.21em}
+ .item+.item{margin-top:.82em}
+ .contact,.links{margin-top:.35em}
+ section:first-of-type p{line-height:1.46}
+ section:first-of-type .item+.item{margin-top:1.23em}
+ section:first-of-type h2{margin:1.45em 0 .85em}
+ footer{margin-top:1.45em}
+}
+</style>
+</head>
+<body>
+<nav aria-label="Site navigation"><a href="./">← Home</a><a href="papers.html">Papers</a><a href="work.html">Projects</a><a class="pdf" href="Chengzhu-Zhang-CV.pdf" download>Download CV ↓</a></nav>
+<main>
+<section>
+<header><div><h1>Chengzhu Zhang</h1><p class="small">Computer architecture and AI systems</p></div><span class="kicker">Curriculum vitae</span></header>
+<div class="contact"><a href="mailto:zhangchengzhucufe@gmail.com">zhangchengzhucufe@gmail.com</a><a href="https://github.com/ChaseZhang-ai">github.com/ChaseZhang-ai</a><a href="https://chasezhang-ai.github.io/ChaseZhang-ai/">Research portfolio ↗</a></div>
+<h2>First-author manuscripts · 2026</h2>
+<article class="item">
+<h3><a href="papers.html#translation">The 16 GiB translation cliff on Grace–Blackwell</a></h3>
+<p>Identified address translation as the bottleneck when random-read throughput fell to 1/29 of its previous level as a table grew from 16 to 20 GiB with 64 KiB pages. Built a roofline model with 1.27% mean absolute percentage error on eight fitting points. At 32 GiB, 512 MiB pages sped up embedding lookups, graph aggregation and reranking by <b>16.6–33.9×</b>.</p>
+</article>
+<article class="item">
+<h3><a href="papers.html#tensor">Tensor memory contention and cooperative stalls on Blackwell Ultra</a></h3>
+<p>Built inline PTX microbenchmarks on two GB300 trays. Changing the source of operand A cut extra load cycles from <b>33.80% to 9.72%</b> with four consumer warps. The CTAP model predicted cycle ratios for single- and dual-CTA schedules with mean absolute percentage errors of 0.47% and 0.56% on the two trays.</p>
+</article>
+<article class="item">
+<h3><a href="papers.html#overlap">Compute–communication interference beyond SM isolation</a></h3>
+<p>Ran over 2,800 controlled experiments on four GB300 GPUs to isolate the effects of traffic direction, L2 cache pressure, die placement and power. Developed C4-Roofline, reducing runtime prediction error from <b>10.09% to 2.11%</b> on 60 held-out matrix multiplication configurations.</p>
+</article>
+<article class="item">
+<h3><a href="papers.html#readout">Shared answer readout in reasoning and direct-response modes</a></h3>
+<p>Selected 5% of Qwen3-32B’s attention heads in reasoning mode. Ablating them during direct answers cut ARC-Challenge accuracy from <b>95.2% to 8.4%</b>. An equal-sized random ablation left accuracy at 94.0%.</p>
+</article>
+<article class="item">
+<h3><a href="papers.html#optimizer">JM-Adam for continual reinforcement learning</a></h3>
+<p>Proposed an optimizer that uses earlier tasks’ gradient statistics to scale parameter updates. At a matched learning rate, mean accuracy across four tasks rose from <b>38.6% to 65.7%</b> on Qwen2.5-3B over three runs.</p>
+</article>
+<article class="item">
+<h3><a href="papers.html#isothermal">Layerwise isothermal policy gradients</a></h3>
+<p>Developed L-IPG to limit changes in output entropy during sequential training. Across three models, mean pass@1 on three tasks improved by <b>5.24–9.77 percentage points</b> over standard GRPO.</p>
+</article>
+<h2>Research and industry experience</h2>
+<article class="item">
+<div class="row"><h3><a href="work.html#eda">Verda AI Lab · AI Lab Intern</a></h3><small class="date">Sep 2026–present</small></div>
+<p>Independently built agentEDA for the team’s 7 nm chip project. Generated SystemVerilog modules and testbenches from hierarchical specifications and integrated Cadence Xcelium simulation, regression tests and waveform analysis. Linked each run to its RTL and testbench inputs to flag stale results across sessions.</p>
+</article>
+<article class="item">
+<div class="row"><h3><a href="work.html#distillation">Peking University · PKU-DAIR Lab</a></h3><small class="date">Sep 2026–present</small></div>
+<p>Co-developed DynaMOPD in Prof. Xupeng Miao’s AI infrastructure and machine learning systems group. The system overlaps SGLang generation, multi-teacher scoring and FSDP2 gradient accumulation. It migrates requests at chunk boundaries and synchronizes student weights once per round.</p>
+</article>
+<footer><a href="papers.html">All six manuscripts and research artifacts ↗</a><span>Chengzhu Zhang &nbsp; / &nbsp; 01</span></footer>
 </section>
-<section><header><h3>Chengzhu Zhang</h3><small>学术简历　/　02</small></header>
-<h2>技术领导与创业</h2>
-<div><h3><a href="work.html#zhulu">逐鹿 AI 营销 · 联合创始人兼首席技术官</a></h3><small>2025 年 5 月至 2026 年 5 月</small></div>
-<p>使用开源语言模型分析市场趋势与消费者评论，将选品、商品文案生成和内容分发接入同一流程。整合图像生成、视频生成和虚拟主播，使带货视频制作成本降低 96%。</p>
-<p>服务超过 10 家企业客户，年营收突破 100 万元，运营第 5 个月实现盈利。2025 年 6 月 4 日，母公司竹昕岳获湖南股权交易所批准进入大学生创新创业专板展示，股权代码为 310045HN。</p><p><a href="hunan-notice.jpg">《入板通知书》中文原件 ↗</a>　<a href="hunan-notice-en.png" lang="en">English translation ↗</a></p>
-<div><h3><a href="work.html#toys">Beijing Jiegou Weilai Technology Co., Ltd. · 联合创始人兼首席技术官</a></h3><small>2023 年 12 月至 2024 年 7 月</small></div>
-<p>为“超级崽崽”集成嵌入式控制器、云端千代大模型和微信小程序，设计并上线 20 多个玩具角色。微信小程序用户达到 3 万人，公司获得<a href="work.html#toys">科大讯飞 150 万元投资 ↗</a>。</p>
-<h2>教育经历</h2>
-<div class="school-line"><img width="46" height="46" src="nyu.png" alt=""><h3>纽约大学坦登工程学院</h3><small>2026 年 6 月至 11 月</small></div>
-<p>计算机科学桥梁课程（非学位项目），总评 96.37%。</p>
-<p class="cv-grades" aria-label="单元考试成绩"><span>数据结构 <b>99%</b></span><span>计算机网络与操作系统 <b>97.03%</b></span><span>离散数学 <b>95.46%</b></span><span>C++ 程序设计 <b>94%</b></span></p>
-<div class="school-line"><img width="46" height="46" src="cufe.jpg" alt=""><h3>中央财经大学</h3><small>2022 年 9 月至 2026 年 6 月</small></div><p>会计学专业 · 管理学学士</p>
-<div class="school-line"><img width="46" height="46" src="pku.png" alt=""><h3>北京大学</h3><small>2023 年 9 月至 2026 年 6 月</small></div><p>经济学辅修</p>
-<h2>技术能力</h2>
-<p><b>语言与工具</b>　C++、Python、CUDA、Triton、PyTorch、Verilog、SystemVerilog</p>
-<p><b>体系结构</b>　GPU 微架构、存储层次分析、性能建模</p>
-<p><b>性能分析</b>　PTX 微基准、SASS 指令分析、Nsight Compute、屋顶线模型</p>
-<p><b>硬件验证</b>　RTL 仿真、SystemVerilog 测试平台、波形分析、Cadence Xcelium</p>
-<h2>竞技体育</h2>
-<p>2022 至 2025 年间连续三届获中央财经大学运动会 400 米及 800 米冠军。2024、2025 年均获北京大学运动会 400 米冠军和 100 米季军。参加铁人三项比赛，攀岩难度 5.10a。<a class="photos-link" href="./#athletics">查看运动相册 ↗</a></p>
-</section></main></body></html>
+<section>
+<header><h3>Chengzhu Zhang</h3><span class="kicker">Computer architecture and AI systems</span></header>
+<h2>GPU performance engineering</h2>
+<article class="item">
+<h3><a href="work.html#kernels">RSI-Kernel-Tune · Automated GPU kernel tuning</a></h3>
+<p>Built a Python tuning and benchmarking pipeline for Triton paged grouped-query attention on GB300. Cut geometric mean decode latency from 25.02 to 15.99 µs across 48 workloads and prefill latency from 12.36 to 8.21 µs across 38 workloads. All 86 cases passed numerical checks.</p>
+<p>On B200, a separate prefill kernel for multi-head latent attention completed 38 workloads and scored <b>0.9701</b> on SOL-ExecBench (submission 107558).</p>
+</article>
+<h2>Entrepreneurship and technical leadership</h2>
+<article class="item">
+<div class="row"><h3><a href="work.html#zhulu">Zhulu AI Marketing · Co-founder and CTO</a></h3><small class="date">May 2025–May 2026</small></div>
+<p>Led the integration of market analysis, product selection, copywriting and content distribution using open-source language models. Combining generated imagery and video with virtual presenters reduced product video production costs by <b>96%</b>.</p>
+<p>Zhulu served over 10 business clients, surpassed RMB 1 million in annual revenue and turned a profit in month five. On June 4, 2025, the Hunan Equity Exchange approved its parent company, Zhuxinyue, for display on the University Student Innovation and Entrepreneurship Board (equity code 310045HN).</p>
+<div class="links"><a href="hunan-notice-en.png">Notice in English ↗</a><a href="hunan-notice.jpg">Original notice in Chinese ↗</a></div>
+</article>
+<article class="item">
+<div class="row"><h3><a href="work.html#toys">Beijing Jiegou Weilai Technology Co., Ltd. · Co-founder and CTO</a></h3><small class="date">Dec 2023–Jul 2024</small></div>
+<p>Led the integration of a custom embedded controller, a cloud language model and a WeChat Mini Program for Super ZaiZai, a conversational plush toy. Designed and launched over 20 characters. The Mini Program reached 30,000 users and the company raised <b>RMB 1.5 million</b> from iFLYTEK.</p>
+</article>
+<h2>Education</h2>
+<article class="item school"><img width="46" height="46" src="nyu.png" alt=""><div><div class="row"><h3>New York University · Tandon School of Engineering</h3><small class="date">Jun–Nov 2026</small></div><p>Computer Science Bridge Program (nondegree) · Overall grade <b>96.37%</b></p></div>
+<div class="scores" aria-label="Exam scores"><span>Data Structures <b>99%</b></span><span>Networking and Operating Systems <b>97.03%</b></span><span>Discrete Mathematics <b>95.46%</b></span><span>C++ Programming <b>94%</b></span></div>
+</article>
+<article class="item school"><img width="46" height="46" src="cufe.jpg" alt=""><div><div class="row"><h3>Central University of Finance and Economics</h3><small class="date">Sep 2022–Jun 2026</small></div><p>Bachelor of Management · Accounting major</p></div></article>
+<article class="item school"><img width="46" height="46" src="pku.png" alt=""><div><div class="row"><h3>Peking University</h3><small class="date">Sep 2023–Jun 2026</small></div><p>Minor in Economics</p></div></article>
+<h2>Technical skills</h2>
+<dl>
+<dt>Programming</dt><dd>C++, Python, CUDA, Triton, PyTorch, Verilog and SystemVerilog</dd>
+<dt>Architecture</dt><dd>GPU microarchitecture, memory hierarchy analysis and performance modeling</dd>
+<dt>Profiling</dt><dd>PTX microbenchmarks, SASS analysis, Nsight Compute and roofline models</dd>
+<dt>Verification</dt><dd>RTL simulation, SystemVerilog testbenches, waveform analysis and Cadence Xcelium</dd>
+</dl>
+<h2>Athletics</h2>
+<p>Won both the 400 m and 800 m at three consecutive CUFE track meets from 2022 to 2025. Won the 400 m and placed third in the 100 m at Peking University in both 2024 and 2025. Other sports include triathlon and rock climbing (5.10a). <a href="./#athletics">Athletics gallery ↗</a></p>
+<footer><a href="mailto:zhangchengzhucufe@gmail.com">zhangchengzhucufe@gmail.com</a><span>Chengzhu Zhang &nbsp; / &nbsp; 02</span></footer>
+</section>
+</main>
+</body>
+</html>

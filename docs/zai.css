@@ -9,20 +9,18 @@
 [data-zai] button{color:inherit;cursor:pointer;border:0;background:none;margin:0;line-height:1.35}
 [data-zai] button:focus-visible{outline:3px solid #633fbe;outline-offset:4px}
 [data-zai] button:hover{color:#453183}
-[data-zai] .zz-head,[data-zai] .zz-brand,.zz-lang,.zz-next,.zz-meter{display:flex;align-items:center}
+[data-zai] .zz-head,[data-zai] .zz-brand,.zz-next,.zz-meter{display:flex;align-items:center}
 .zz-head{justify-content:space-between;padding:5cqw 5cqw 1cqw;gap:6px}
 .zz-brand{gap:1.7cqw}
 .zz-brand img{width:clamp(32px,7.2cqw,64px);height:auto}
 .zz-brand b,.zz-brand span{display:block}
 .zz-brand b{font-size:clamp(20px,4.7cqw,40px);line-height:1.15;letter-spacing:-.035em}
 .zz-brand span{font-size:clamp(11px,2.1cqw,17px);color:#47405d;font-weight:700;line-height:1.25;letter-spacing:.03em;margin-top:3px}
-.zz-lang{background:#ffffff99;padding:3px;border-radius:25px}
-.zz-lang button{border-radius:22px;font-weight:700;font-size:clamp(13px,2.45cqw,18px);padding:.61em 1em;min-height:38px}
-.zz-lang button[aria-pressed=true],.zz-node[aria-pressed=true] span,[data-zai] .zz-next{background:#1f1b37;color:#fff}
+
+.zz-node[aria-pressed=true] span,[data-zai] .zz-next{background:#1f1b37;color:#fff}
 .zz-map{display:grid;grid-template-columns:29% 42% 29%;align-items:end;position:relative;padding:2cqw 2cqw 0}
 .zz-map .zz-node{display:flex;align-items:center;flex-direction:column;min-width:0;position:relative;border-radius:18px;font-weight:700}
 .zz-node img{width:100%;height:auto;display:block;transition:transform .2s ease-out;pointer-events:none}
-.zz-phone img{width:110%}
 .zz-toy img{width:88%}
 .zz-cloud img{width:98%;margin-bottom:2.5cqw}
 .zz-node:hover img,.zz-node:focus-visible img{transform:translateY(-.65cqw)}
@@ -59,7 +57,7 @@ main>article:not(.project) [data-zai]{margin:30px auto}
 @container (max-width:420px){
   .zz-brand{gap:6px}
   .zz-brand img{width:29px}
-  .zz-lang button{font-size:12px;padding:.58em .8em;min-height:34px}
+
   .zz-head{padding:6cqw 4.5cqw 3cqw}
   .zz-node span{padding:.48em .63em;font-size:clamp(12px,3.9cqw,15px)}
   .zz-connect i::after,.zz-right i::before{width:5px;height:5px;top:-4px}
@@ -70,7 +68,7 @@ main>article:not(.project) [data-zai]{margin:30px auto}
 @container (max-width:345px){
   .zz-brand b{font-size:17px}
   .zz-brand img{width:24px}
-  .zz-lang button{padding:.55em .55em}
+
   .zz-connect span{display:none}
   .zz-map .zz-node span{font-size:12px;padding:.5em .55em}
 }

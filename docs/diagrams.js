@@ -4,14 +4,14 @@ const green='#c1fa48',purple='#c3b0ff',white='#f5f6f5',muted='#afb1bf',dark='#11
 const cut=x=>Math.min(1,Math.max(0,x));
 // Each scene gives the result first, then the change responsible for it.
 const entries={
- kernels:['GB300 · 48 组负载','−36.1%','解码延迟（几何平均）','长序列拆成 16 份并行处理，再用两个线程束合并。','AKO4X 基线','25.02 μs','优化后','15.99 μs'],
- prefill:['GB300 · 38 组负载','−33.6%','预填充延迟（几何平均）','把使用相同数据的查询头放在一起，减少重复读取。','直接启动','12.36 μs','优化后','8.21 μs'],
- eda:['Verda AI Lab · agentEDA','识别过期结果','测试变更后，保留原始记录','每次仿真都记录设计和测试版本。新增用例 B 后，旧结果只能证明 A 通过。'],
- distillation:['DynaMOPD · 多教师蒸馏','边生成，边训练','短回答不用等长回答','完成一批就评分、累积梯度，所有样本仍在轮末一起更新权重。'],
- zhulu:['逐鹿 AI · 带货视频','−96%','带货视频制作成本','用生成式图像、视频和虚拟主播制作带货内容。','原制作成本','100','新流程','4'],
- translation:['地址翻译 · 512 MiB 地址范围','8,192 → 1','所需页映射条数','一个 512 MiB 大页覆盖 8,192 个 64 KiB 小页，减少地址翻译缓存的压力。'],
- tensor:['张量存储器 · 四个消费线程束','33.80% → 9.72%','读取的额外周期开销','只改变矩阵操作数 A 的来源，读取等待就明显减少。'],
- overlap:['计算与通信 · 相同带宽','10.6 个百分点','接收比发送多出的周期开销','同样的流量，传输方向不同，对矩阵乘法的干扰也不同。']
+ kernels:['GB300 · 48 workloads','−36.1%','Decode latency','Split the sequence 16 ways, then merge the partial results with two warps.','AKO4X','25.02 μs','Tuned','15.99 μs'],
+ prefill:['GB300 · 38 workloads','−33.6%','Prefill latency','Group query heads that share keys and values to avoid repeated reads.','Direct launch','12.36 μs','Tuned','8.21 μs'],
+ eda:['Verda AI Lab · agentEDA','Test history','Detecting outdated results','Each run records the design and test versions. After adding test B, the old result only establishes that A passed.'],
+ distillation:['DynaMOPD · Multi-teacher distillation','Overlap','Generation and training','Score finished batches and accumulate gradients while longer answers are still being generated. Update weights once per round.'],
+ zhulu:['Zhulu AI · Product videos','−96%','Video production cost','The production workflow combines generated images and video with a virtual presenter.','Previous','100','New process','4'],
+ translation:['Address translation · 512 MiB range','8,192 → 1','Page mappings','One 512 MiB page covers the same range as 8,192 small pages of 64 KiB each, easing pressure on the TLB.'],
+ tensor:['Tensor memory · Four consumer warps','33.80% → 9.72%','Extra load cycles','Changing only the source of matrix operand A reduces the time spent waiting for loads.'],
+ overlap:['Compute and communication · Equal bandwidth','10.6 pp','Extra cycles for receiving vs. sending','At matched bandwidth, transfer direction changes how much matrix multiplication slows down.']
 };
 const ns='http://www.w3.org/2000/svg';
 function draw(root,id){
@@ -32,7 +32,7 @@ function draw(root,id){
  }
  function at(a,b,fn){anim.push(t=>fn(cut((t-a)/(b-a))))}
  function block(x,y,w,str,c=purple,start=0,h=46){
-  const box=rect(x,y,w,h,'#20212b',10,c);text(x+w/2,y+h/2,str,c,19);
+  const box=rect(x,y,w,h,'#20212b',10,c);text(x+w/2,y+h/2,str,c,Math.min(19,(w-14)/(str.length*.54)));
   at(start,start+.1,t=>box.setAttribute('fill',t>.01&&t<1?c+'44':'#1b1d25'));
  }
  function wire(points,a,b,c=green,n=4){
@@ -71,38 +71,38 @@ function draw(root,id){
  }
  switch(id){
  case 'kernels': {
-  title(21,'顺序处理',purple);
-  text(540,21,'一次处理一块',muted,20,'end');
+  title(21,'Serial',purple);
+  text(540,21,'One block at a time',muted,20,'end');
   for(let i=0;i<16;i++)bar(18+i*33,54,28,36,purple,.025+i*.056,.081+i*.056);
-  title(139,'分块并行',green);
-  text(540,139,'同时处理多块',muted,20,'end');
+  title(139,'Parallel',green);
+  text(540,139,'Process blocks together',muted,20,'end');
   for(let j=0;j<4;j++){
    for(let i=0;i<4;i++)bar(18+i*65,176+j*32,59,25,green,.025+i*.084,.109+i*.084);
    wire([[276,188+j*32],[364,236]],.36,.56,green);
   }
-  block(364,205,78,'合并',green,.51,62);
+  block(364,205,78,'Merge',green,.51,62);
   wire([[442,236],[485,236]],.54,.68,green);
-  block(485,205,65,'结果',white,.65,62);
+  block(485,205,65,'Out',white,.65,62);
   break;
  }
  case 'prefill':
   for(let row=0;row<2;row++){
    const y=row*161,c=row?green:purple;
-   title(y+19,row?'分组复用':'重复读取',c);
-   text(540,y+19,row?'一份数据，多头共用':'每个头单独取数',muted,20,'end');
-   block(16,y+75,110,'键 / 值',c,0);
-   if(row){wire([[126,y+98],[217,y+98]],.03,.32,c);block(217,y+75,115,'块内复用',green,.29)}
+   title(y+19,row?'Grouped':'Repeated reads',c);
+   text(540,y+19,row?'Several heads share data':'One read per head',muted,20,'end');
+   block(16,y+75,110,'Key / value',c,0);
+   if(row){wire([[126,y+98],[217,y+98]],.03,.32,c);block(217,y+75,115,'Reuse KV',green,.29)}
    for(let j=0;j<3;j++){
     const yy=y+56+41*j;
     wire([[row?332:126,y+98],[429,yy]],row?.30:.02+j*.21,row?.64:.53+j*.21,c);
-    block(429,yy-17,115,'查询头 '+(j+1),c,row?.6:.48+j*.21,34)
+    block(429,yy-17,115,'Head '+(j+1),c,row?.6:.48+j*.21,34)
    }
   }break;
  case 'distillation':
   for(let j=0;j<2;j++){
    const y=161*j;
-   title(y+17,j?'分批重叠':'逐步串行',j?green:purple);
-   text(540,y+17,j?'先完成的先训练':'全部生成后才评分',muted,20,'end');
+   title(y+17,j?'Overlap':'Serial',j?green:purple);
+   text(540,y+17,j?'Train on finished batches':'Score after all answers',muted,20,'end');
    const ranges=j?[[0,.44],[.16,.36],[.28,.50],[.73,.79]]:[[0,.44],[.44,.64],[.64,.86],[.86,.92]];
    const row=(k,a,b,c)=>{
     const yy=y+45+k*29;
@@ -110,7 +110,7 @@ function draw(root,id){
    };
    ranges.forEach(([a,b],k)=>{
     const yy=y+45+k*29;
-    text(15,yy+9,['生成','评分','梯度累积','更新'][k],white,19,'start');
+    text(15,yy+9,['Generate','Score','Gradients','Update'][k],white,17,'start');
     rect(111,yy,425,18,'#252731',4);
     const color=[purple,cyan,green,white][k];
     if(k===3)row(k,a,b,color);
@@ -123,60 +123,59 @@ function draw(root,id){
    const cursor=rect(111,y+41,2,114,white,1);at(0,1,t=>cursor.setAttribute('x',111+425*t))
   }split();break;
  case 'eda':
-  title(23,'原测试：只检查 A');
-  order(16,56,['RTL + 测试 A','Xcelium','通过 · A'],purple,.01,.41);
-  text(280,130,'↓　加入新用例 B',white,19);
-  split();title(189,'新增 B：先核对版本，再重新验证',green);
-  order(16,219,['RTL + A、B','标记旧结果','重新仿真'],green,.41,.99);
-  text(280,298,'旧记录不能证明新用例 B 通过',muted,18);break;
+  title(23,'Original test suite · A only');
+  order(16,56,['RTL + test A','Xcelium','A passed'],purple,.01,.41);
+  text(280,130,'↓ Add test B',white,19);
+  split();title(189,'Check versions before running the new suite',green);
+  order(16,219,['RTL + A, B','Flag stale run','Rerun tests'],green,.41,.99);
+  text(280,298,'The previous run has no result for B',muted,18);break;
  case 'zhulu':
-  title(23,'从选品到成片',green);
-  order(16,54,['评论与趋势','选品与文案','商品内容'],purple,0,.49);
+  title(23,'From product selection to a finished video',green);
+  order(16,54,['Reviews','Select & write','Product copy'],purple,0,.49);
   wire([[466,100],[466,154]],.34,.55,green);
-  block(386,154,158,'图像与视频',green,.5);
+  block(386,154,158,'Images & video',green,.5);
   wire([[386,177],[320,177]],.53,.69,green);
-  block(187,154,133,'虚拟主播',green,.65);
+  block(187,154,133,'Presenter',green,.65);
   wire([[187,177],[128,177]],.68,.87,green);
-  block(16,154,112,'分发',green,.81);
+  block(16,154,112,'Publish',green,.81);
   break;
  case 'translation':
   for(let j=0;j<2;j++){
    const y=161*j,c=j?green:purple;
-   title(y+20,j?'512 MiB 大页 · 1 条映射':'64 KiB 小页 · 8,192 条映射',c);
+   title(y+20,j?'512 MiB pages · 1 mapping':'64 KiB pages · 8,192 mappings',c);
    for(let k=0;k<32;k++)bar(18+k*16.5,y+46,14,25,c,.04+k*.012,.12+k*.012);
    const count=j?1:16;
    for(let k=0;k<count;k++)bar(18+k*528/count,y+102,528/count-3,22,c,.48+.024*k,.58+.024*k);
-   text(280,y+143,j?'同一段地址由一条映射覆盖':'下排每格代表 512 条小页映射',muted,17)
+   text(280,y+143,j?'One mapping covers the entire range':'Each lower cell represents 512 page mappings',muted,17)
   }split();break;
  case 'tensor':
  case 'overlap':
   for(let j=0;j<2;j++){
    const y=161*j,c=j?green:purple,tm=id==='tensor';
    const value=tm?[33.8,9.72][j]:[13.64,3.04][j];
-   title(y+22,tm?(j?'A 来自 TMEM':'A 来自共享内存'):(j?'发送数据':'接收数据'),c);
-   block(16,y+51,131,tm?'矩阵乘加':'拷贝引擎',c,.05);
-   block(206,y+51,148,tm?'TMEM':'缓存与显存',white,.34);
-   block(413,y+51,131,tm?'消费线程束':'矩阵乘法',cyan,.12);
+   title(y+22,tm?(j?'A from TMEM':'A from shared memory'):(j?'Sending':'Receiving'),c);
+   block(16,y+51,131,tm?'MMA':'Copy engine',c,.05);
+   block(206,y+51,148,tm?'TMEM':'L2 and HBM',white,.34);
+   block(413,y+51,131,tm?'Consumers':'Matmul',cyan,.12);
    const left=[[147,y+74],[206,y+74]];
    for(let k=0;k<3;k++){
     wire(!tm&&j?[...left].reverse():left,.02+.27*k,.27+.27*k,c,3);
     wire([[354,y+74],[413,y+74]],.16+.27*k,.39+.27*k,cyan,3)
    }
    if(tm&&j)wire([[206,y+57],[147,y+57]],.05,.8,green);
-   text(16,y+130,'额外周期',muted,18,'start');
+   text(16,y+130,'Overhead',muted,18,'start');
    bar(110,y+121,318*value/(tm?33.8:13.64),17,c,.03,.75);
    text(542,y+129,'+'+value.toFixed(2)+'%',c,21,'end')
   }split();break;
  }
  return t=>anim.forEach(fn=>fn(t));
 }
-const home=!!document.querySelector('#home'), narrow=matchMedia('(max-width:900px)');
+const home=!!document.querySelector('#home');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-const players=[];
 function player(host,key){
  const root=document.createElement('div');
  root.className='viz';
- root.innerHTML='<div class="vizrow"><span class="vizname"></span><span class="viztag"></span></div><div class="headline"><strong></strong><span></span></div><div class="compare"></div><div class="vizdesc"></div><svg role="img"></svg><div class="vizfoot"><button class="vizplay"></button><input type="range" min="0" max="1000" aria-label="演示进度"><button class="vizreset">重播 ↻</button></div>';
+ root.innerHTML='<div class="vizrow"><span class="vizname"></span><span class="viztag"></span></div><div class="headline"><strong></strong><span></span></div><div class="compare"></div><div class="vizdesc"></div><svg role="img"></svg><div class="vizfoot"><button class="vizplay"></button><input type="range" min="0" max="1000" aria-label="Animation progress"><button class="vizreset">Replay ↻</button></div>';
  const q=s=>root.querySelector(s);
  const slider=q('input'),button=q('.vizplay');
  host.append(root);
@@ -192,7 +191,7 @@ function player(host,key){
   start();
  }
  function start(){if(!frame&&playing&&visible&&!document.hidden)frame=requestAnimationFrame(tick)}
- function play(value){playing=value;button.textContent=playing?'暂停':'播放';last=0;start()}
+ function play(value){playing=value;button.textContent=playing?'Pause':'Play';last=0;start()}
  function set(next){
   if(next===id)return;
   id=next;root.dataset.scene=id;
@@ -202,13 +201,13 @@ function player(host,key){
   if(home){
    const a=document.createElement('a');
    a.href=['translation','tensor','overlap'].includes(id)?'papers.html#'+id:'work.html#'+(id==='prefill'?'kernels':id);
-   a.textContent=name+' ↗';a.setAttribute('aria-label','查看项目详解 · '+name);
+   a.textContent=name+' ↗';a.setAttribute('aria-label','Read more · '+name);
    nameSlot.replaceChildren(a)
   }
-  q('.viztag').textContent=id==='zhulu'?'成本按 100 归一化':pair.length?'几何平均延迟':'';
+  q('.viztag').textContent=id==='zhulu'?'Base cost = 100':pair.length?'Geometric mean':'';
   q('.headline strong').textContent=result;
   q('.headline span').textContent=meaning;
-  q('svg').setAttribute('aria-label',meaning+'。'+description+' 以下为原理示意，动画时长不代表实测耗时。');
+  q('svg').setAttribute('aria-label',meaning+'. '+description+' Animation timing is illustrative.');
   q('.vizdesc').textContent=description;
   const comparison=q('.compare');
   comparison.replaceChildren();
@@ -225,7 +224,7 @@ function player(host,key){
   if(['kernels','prefill'].includes(id)){
    const modes=document.createElement('div');modes.className='mode';
    ['kernels','prefill'].forEach((mode,i)=>{
-    const b=document.createElement('button');b.textContent=i?'预填充':'解码';b.setAttribute('aria-pressed',mode===id);
+    const b=document.createElement('button');b.textContent=i?'Prefill':'Decode';b.setAttribute('aria-pressed',mode===id);
     b.onclick=()=>{set(mode)};
     modes.append(b)
    });
@@ -240,7 +239,6 @@ function player(host,key){
  new IntersectionObserver(([e])=>{visible=e.isIntersecting;last=0;if(visible){render=draw(root,id);paint();start()}}).observe(root);
  document.addEventListener('visibilitychange',()=>{last=0;start()});
  reduced.addEventListener('change',()=>{if(reduced.matches){play(false);progress=1;paint()}});
- players.push({root,set,host});
  return set
 }
 if(home){

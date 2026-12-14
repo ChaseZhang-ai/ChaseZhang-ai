@@ -49,6 +49,6 @@ canvas.onpointermove=e=>{if(!drag)return;angle+=(e.clientX-drag[0])*.012;tilt+=(
 canvas.onlostpointercapture=()=>drag=null;
 $('#shape').onclick=()=>{target=(target+1)%5;requestDraw()};
 window.addEventListener('scroll',track,{passive:true});track();
-function label(){$('#pause').textContent=paused?'播放':'暂停'}
+function label(){$('#pause').textContent=paused?'Play':'Pause'}
 $('#pause').onclick=()=>{paused=!paused;label();requestDraw()};label();
 window.addEventListener('resize',requestDraw);requestDraw()

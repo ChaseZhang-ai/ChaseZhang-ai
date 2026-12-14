@@ -23,7 +23,7 @@
     img.onerror = () => {
       if (!img.isConnected) return;
       if (fallback && img.src !== fallback) img.src = fallback;
-      else stage.textContent = '照片暂时无法加载';
+      else stage.textContent = 'Unable to load this photo.';
     };
     img.src = shot.href;
     counter.textContent = String(current + 1).padStart(2, '0') + ' / ' + String(shots.length).padStart(2, '0');
