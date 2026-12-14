@@ -3,10 +3,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Chengzhu Zhang — GPU 架构与人工智能系统</title>
-<meta name="description" content="Chengzhu Zhang 的研究主页，涵盖 GPU 微架构、芯片设计自动化、分布式训练与创业经历。">
+<meta name="description" content="Chengzhu Zhang 的研究主页，涵盖 GPU 微架构、大模型推理机制、持续强化学习与创业经历。">
 <link rel="stylesheet" href="style.css?v=9">
 <script>
-if(['#papers','#translation','#tensor','#overlap'].includes(location.hash))
+if(['#papers','#translation','#tensor','#overlap','#readout','#optimizer','#isothermal'].includes(location.hash))
  location.replace('papers.html'+(location.hash==='#papers'?'':location.hash));
 </script>
 
@@ -19,8 +19,8 @@ if(['#papers','#translation','#tensor','#overlap'].includes(location.hash))
 <section id="home"><div class="wrap">
 <div class="field">计算机体系结构　/　人工智能系统</div>
 <h1>Chengzhu<br>Zhang</h1>
-<p>我研究 GPU 为什么会变慢，以及怎样让它更快。<br>研究方向包括存储系统、算子优化和分布式训练。</p>
-<div class="actions"><a class="primary" href="papers.html">三篇一作手稿 ↗</a><a href="#experience">科研与实习 ↓</a><a href="work.html">项目详解 ↗</a></div>
+<p>我研究 GPU 上的数据移动如何限制计算性能，<br>也研究大模型如何读出答案、学习新任务并保留已有能力。</p>
+<div class="actions"><a class="primary" href="papers.html#readout">大模型论文 ↗</a><a href="papers.html#translation">GPU 论文 ↗</a><a href="work.html">项目详解 ↗</a></div>
 <a class="venture-link" href="#ventures"><span>逐鹿 AI 联合创始人兼首席技术官</span><b>母公司获批进入湖南股交所大学生创新创业专板 ↘</b></a>
 </div></section>
 <section id="experience"><div class="wrap"><h2>科研与实习</h2>

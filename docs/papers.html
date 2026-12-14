@@ -1,8 +1,10 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>论文精读 · Chengzhu Zhang</title><meta name="description" content="2026 年 · 三篇第一作者手稿">
-<link rel="stylesheet" href="reader.css?v=9"><link rel="stylesheet" href="diagrams.css?v=2"></head><body>
+<title>论文精读 · Chengzhu Zhang</title><meta name="description" content="2026 年 · 六篇第一作者手稿">
+<link rel="stylesheet" href="reader.css?v=9"><link rel="stylesheet" href="diagrams.css?v=2"><style>nav h3{font:700 15px/1.6 Consolas,monospace;color:var(--lime);margin:24px 0 10px}nav a{padding:14px 0}nav b{margin:4px 0}nav p{font-size:14px}nav{margin-top:20px}figure button{scroll-margin-top:90px}@media(max-width:850px){nav p{display:none}nav a{padding:10px 0}nav b{font-size:18px}}</style></head><body>
 <aside id="index"><a class="back" href="./">← 返回主页</a><h1>论文精读<span>.</span></h1>
-<div class="meta">2026 年 · 三篇第一作者手稿</div><nav aria-label="选择论文精读"><a href="#translation"><small>01 / 地址翻译</small><b>16 GiB 的性能断崖</b><p>数据表只增加 256 MiB，随机读取吞吐为何接近减半？</p></a><a href="#tensor"><small>02 / 张量存储器</small><b>Blackwell Ultra 异步流水线</b><p>读写不同区域，为什么仍会相互拖慢？</p></a><a href="#overlap"><small>03 / 计算与通信</small><b>隔离 SM 之后的干扰</b><p>拷贝引擎不占用计算单元，矩阵乘法为何仍会变慢？</p></a></nav>
+<div class="meta">2026 年 · 六篇第一作者手稿</div><nav aria-label="选择论文精读"><h3>ECE / GPU 架构</h3><a href="#translation"><small>01 / 地址翻译</small><b>16 GiB 的性能断崖</b><p>数据表只增加 256 MiB，随机读取吞吐为何接近减半？</p></a><a href="#tensor"><small>02 / 张量存储器</small><b>Blackwell Ultra 异步流水线</b><p>读写不同区域，为什么仍会相互拖慢？</p></a><a href="#overlap"><small>03 / 计算与通信</small><b>隔离 SM 之后的干扰</b><p>拷贝引擎不占用计算单元，矩阵乘法为何仍会变慢？</p></a><h3>CS / 大模型</h3><a href="#readout"><small>04 / 推理机制</small><b>两种回答方式，共用一组注意力头</b><p>写完推理过程后，模型从哪里读出答案？</p></a>
+<a href="#optimizer"><small>05 / 持续强化学习</small><b>AdamW 看不到的遗忘</b><p>新任务上策略变化很小，旧任务为何仍会退步？</p></a>
+<a href="#isothermal"><small>06 / 策略梯度</small><b>学习新任务时保留探索能力</b><p>练习数学题，会让模型写代码时也更倾向于单一答案吗？</p></a></nav>
 <a class="back" href="work.html">浏览项目 ↗</a><br><a class="back" href="https://github.com/ChaseZhang-ai?tab=repositories">全部仓库 ↗</a>　<a class="back" href="cv.html">简历 ↗</a></aside>
 <main><div class="mobile"><button id="browse">☰　论文精读目录</button><span id="count"></span></div><article id="translation" tabindex="-1"><small>01 / Grace–Blackwell · 存储体系结构</small>
 <h2>16 GiB 之后，地址翻译如何限制 GPU 吞吐</h2>
@@ -50,4 +52,24 @@
 <p>我开发了 C4-Roofline，用来估计并发通信下大语言模型矩阵乘法的运行时间。相较线性显存带宽模型，C4 v2 将平均绝对百分比误差从 10.09% 降至 2.11%。</p>
 <h3>预测更准，实际运行能快多少？</h3>
 <p>在另一组四路张量并行层实验中，按 15 种精度与批量组合取几何平均，C4 策略相对朴素拷贝引擎基线加速 1.350 倍，相对未分区 NCCL 加速 1.012 倍，相对 NVLink Switch 重叠方案加速 1.003 倍。</p>
-<div class="note"><b>为什么必须同时看三个基线</b><p>大部分实际收益来自选对通信路径。对比已经采用 NVLink Switch 重叠的方案，新增收益很小。2.11% 衡量预测误差，不能当作应用提速。</p></div></article><footer><button id="prev">← 上一篇</button><button id="top">回到顶部 ↑</button><button id="next">下一篇 →</button></footer></main><script src="reader.js?v=9"></script><script src="diagrams.js?v=2"></script></body></html>
+<div class="note"><b>为什么必须同时看三个基线</b><p>大部分实际收益来自选对通信路径。对比已经采用 NVLink Switch 重叠的方案，新增收益很小。2.11% 衡量预测误差，不能当作应用提速。</p></div></article><article id="readout" tabindex="-1" hidden><small>04 / 大模型 · 推理机制</small>
+<h2>写完推理过程后，模型从哪里读出答案？</h2><p class="lead">直接回答和先推理再回答，最后一步可能依赖同一组注意力头。在 Qwen3-32B 上，把这组头在答案读出位置的输出置零，直接回答 ARC-Challenge 的准确率从 95.2% 降到 8.4%。</p>
+<div class="links"><a href="https://github.com/ChaseZhang-ai/shared-readout-bottleneck/blob/main/paper/shared-readout-bottleneck-v02.pdf">阅读英文原文 ↗</a><a href="https://github.com/ChaseZhang-ai/shared-readout-bottleneck">代码与数据 ↗</a></div>
+<details><summary>查看英文原题与署名</summary><p lang="en">One Bottleneck, Two Modes: Shared Answer-Readout Circuits and Post-&lt;/think&gt; Attention Routing Across 50× Scale in Reasoning Models</p><p>原稿署名为 Anonymous Author(s)。</p></details>
+<h3>怎样区分读取推理过程和生成答案？</h3><p>先根据各注意力头从推理文本中读出答案的贡献，选出排名前 5% 的头。随后只切断这些头从思考结束后的词元回看推理文本的连接，再与全模型切断同类连接的效果比较。这样可以保留其他信息通路。</p>
+<figure data-labels="0.6B|1.7B|4B|8B|32B" data-values="35.3|43.5|68.8|64.9|99.7" data-unit="%" data-hints="0.6B 上，局部干预引起的变化约占三分之一。|1.7B 上，这组头捕获的变化仍不到一半。|4B 上，局部干预的变化为 12.04，全模型为 17.50。|8B 的比例低于 4B，增长并不单调。|32B 上，两种干预的平均变化分别为 7.04 和 7.06，几乎相同。" data-initial="4"><figcaption>5% 的头能解释多少输出变化？</figcaption><p>ARC-Challenge · 250 道题。选择 Qwen3 的不同规模，查看局部干预与全模型干预的平均 logit 变化之比。（原文表 2）</p></figure>
+<h3>为什么结束标记值得单独测试？</h3><p>单独阻断 &lt;/think&gt; 位置回看推理文本，在所测的 18 组模型与任务组合中，效应都不到 0.6%。答案前缀和最终读出位置仍能直接访问推理文本。</p><div class="note"><b>读图时要区分两种指标</b><p>99.7% 衡量干预引起的输出分数变化占比。开头的 95.2% 和 8.4% 才是答题准确率，来自另一项置零实验。</p></div></article>
+<article id="optimizer" tabindex="-1" hidden><small>05 / 大模型 · 持续强化学习</small>
+<h2>新任务上策略变化很小，旧任务为何仍会退步？</h2><p class="lead">同一个参数，对当前任务的影响很小，却可能决定旧任务的答案。只在新任务上测量策略变化，就容易漏掉沿这些方向发生的遗忘。</p>
+<div class="links"><a download="optimizer-kl-blindspot-continual-rl-v03.pdf" href="optimizer-kl-blindspot-continual-rl-v03.pdf">下载英文原文 ↓</a></div>
+<details><summary>查看英文原题与署名</summary><p lang="en">The Adaptive-Optimizer Blindspot in Continual Self-Improvement: Theory and Joint-Metric Preconditioning</p><p>原稿署名为 Anonymous Author(s)。</p></details>
+<h3>怎样让优化器记住旧任务的敏感方向？</h3><p>AdamW 用梯度平方的移动平均调整每个参数的步长。当新任务上的梯度很小时，噪声也可能被放大。JM-Adam 额外保留旧任务的二阶矩估计，将它加入更新分母，让曾经敏感的参数走得更小。整个过程无需回放旧样本。</p>
+<figure data-labels="AdamW|JM-Adam" data-values="38.6|65.7" data-unit="%" data-hints="AdamW 的平均准确率为 38.6%（±12.0），旧任务表现平均下降 23.1 个百分点。|JM-Adam 使用 max 聚合、α = 1，平均准确率为 65.7%（±7.0），旧任务表现平均下降 0.2 个百分点。" data-initial="1"><figcaption>四项任务学完后，还能答对多少？</figcaption><p>Qwen2.5-3B-Instruct 依次学习 GSM8K、MBPP、Countdown 和 ARC-Challenge。图中是三个随机种子的最终平均准确率。（原文表 3）</p></figure>
+<h3>换一个更强的对照，差距还有多大？</h3><p>固定随机种子为 42，降低学习率的 AdamW 达到 64.6%，带参考模型的 GRPO-KL 达到 69.2%，使用求和聚合的 JM-Adam 达到 70.0%。后两者只差 0.8 个百分点。</p><div class="note"><b>结果能推广到哪些模型？</b><p>三个种子下的 27.1 个百分点增益来自 3B 模型和同学习率的 AdamW 对比。1.5B 和 7B 实验出现了首任务训练不稳定，不能据此推断其他规模也有同等收益。</p></div></article>
+<article id="isothermal" tabindex="-1" hidden><small>06 / 大模型 · 策略梯度</small>
+<h2>练习数学题，会让模型写代码时也更倾向于单一答案吗？</h2><p class="lead">训练可能让模型在一道题上更确定，也让它在无关任务上更少尝试其他答案。四个模型的实验显示，不同任务上改变输出熵的梯度方向往往相近，尤其是在靠后的网络层。</p>
+<div class="links"><a download="isothermal-policy-gradient-v01.pdf" href="isothermal-policy-gradient-v01.pdf">下载英文原文 ↓</a></div>
+<details><summary>查看英文原题与署名</summary><p lang="en">Isothermal Policy Gradients: Eliminating Cross-Task Mode-Sharpening Collapse in Continual LLM Self-Improvement</p><p>原稿署名为 RSI-Science Research Collective。</p></details>
+<h3>如何把学习和分布变尖分开？</h3><p>固定已经生成的前缀，计算下一词元分布的熵。L-IPG 在每一层去掉策略梯度沿熵梯度的分量，保留与它正交的部分。这样既能继续优化奖励，又能在一阶近似下保持这些前缀上的条件熵。</p>
+<figure data-labels="Qwen 1.5B|Qwen 3B|Llama 3B" data-values="59.28|54.95|61.23" data-unit="%" data-hints="Qwen2.5-1.5B 从 49.84% 提高到 59.28%，增加 9.44 个百分点。|Qwen2.5-3B 从 45.18% 提高到 54.95%，增加 9.77 个百分点。|Llama-3.2-3B 从 55.99% 提高到 61.23%，增加 5.24 个百分点。" data-initial="1"><figcaption>连续学习三个任务后的 Pass@1</figcaption><p>依次训练 Countdown-3、GSM8K 和 ARC-Challenge，每个任务用 128 条留出样本评估。柱长表示 L-IPG 的三任务平均 Pass@1，选择模型对比标准 GRPO。（原文表 2）</p></figure>
+<h3>第一次答对和多次尝试有什么区别？</h3><p>在 Qwen2.5-1.5B 上，L-IPG 的平均 Pass@1 高于带 KL 约束的 GRPO，但平均 Pass@8 为 79.43%，低于后者的 84.90%。允许多次尝试时，方法的排名会改变。</p><div class="note"><b>等熵约束的范围</b><p>投影约束的是固定前缀上一次更新的一阶变化。经过多步训练，模型会生成新的前缀，未见任务上的输出分布仍可能改变。</p></div></article><footer><button id="prev">← 上一篇</button><button id="top">回到顶部 ↑</button><button id="next">下一篇 →</button></footer></main><script src="reader.js?v=10"></script><script src="diagrams.js?v=2"></script></body></html>

@@ -1,6 +1,8 @@
 <a href="https://chasezhang-ai.github.io/ChaseZhang-ai/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="still.png?v=zh1"><img src="motion.gif?v=zh1" width="100%" alt="Chengzhu Zhang · GPU 架构与人工智能系统 · 进入个人主页"></picture></a>
 
-<a href="https://chasezhang-ai.github.io/ChaseZhang-ai/papers.html"><img width="100%" src="panels/papers.svg?v=zh1" alt="论文精读 · 三篇第一作者手稿  /  2026"></a>
+<a href="https://chasezhang-ai.github.io/ChaseZhang-ai/papers.html#readout"><img width="100%" src="panels/models.svg?v=1" alt="大模型研究 · 答案读出  /  持续强化学习  /  等熵策略梯度"></a>
+
+<a href="https://chasezhang-ai.github.io/ChaseZhang-ai/papers.html#translation"><img width="100%" src="panels/papers.svg?v=zh2" alt="GPU 体系结构 · 地址翻译  /  张量存储器  /  计算与通信"></a>
 
 <a href="https://chasezhang-ai.github.io/ChaseZhang-ai/#experience"><img width="100%" src="panels/experience.svg?v=zh1" alt="科研与实习 · Verda AI Lab  /  北京大学 PKU-DAIR"></a>
 
