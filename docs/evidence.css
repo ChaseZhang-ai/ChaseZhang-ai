@@ -15,9 +15,9 @@ article .investment p b{color:#0d3552;white-space:nowrap}
 
 .exchange-doc{width:min(100%,clamp(355px,34vw,565px));margin:auto;display:grid;grid-template-columns:auto auto;gap:12px 0;position:relative;text-align:center}
 .exchange-doc input{position:absolute;opacity:0;width:1px;height:1px;margin:0;pointer-events:none}
-.exchange-doc label{cursor:pointer;padding:12px 8px;color:inherit;font:bold clamp(14px,1.05vw,18px)/1.4 Arial,"Microsoft YaHei",sans-serif;border:1px solid #777581;border-radius:25px 0 0 25px}
+.exchange-doc label{cursor:pointer;padding:12px 8px;color:inherit;font:bold clamp(14px,1.05vw,18px)/1.4 var(--copy);border:1px solid #777581;border-radius:25px 0 0 25px}
 .exchange-doc label:last-of-type{border-radius:0 25px 25px 0}
-.exchange-doc input:checked+label{background:#c2ff39;color:#101012;border-color:#c2ff39}
+.exchange-doc input:checked+label{background:var(--acid);color:#101012;border-color:var(--acid)}
 .exchange-doc input:focus-visible+label{outline:3px solid #9675dd;outline-offset:3px}
 .exchange-doc label:hover{box-shadow:inset 0 0 0 2px #9981df}
 .exchange-doc .notice-scan{display:none;grid-column:1/-1;color:inherit;text-align:center;cursor:zoom-in}
@@ -32,29 +32,29 @@ article .investment p b{color:#0d3552;white-space:nowrap}
 .wave-grid label{font:700 clamp(16px,1.5vw,23px)/1.35 Consolas,monospace;color:#d5caff;background:#292632;text-align:center;cursor:pointer;border-radius:9px;margin:0 2px;padding:11px 0}
 .wave-grid input:focus-visible+label{outline:2px solid white;outline-offset:2px}
 .wave-grid label:hover{background:#403850}
-.wave-grid input:checked+label{background:#c2ff39;color:#101012}
+.wave-grid input:checked+label{background:var(--acid);color:#101012}
 .wave-grid .pins{display:grid;grid-template-rows:repeat(4,1fr);align-items:center;color:#bebfc9;font:700 17px Consolas,monospace}
 .wave-grid .signal,.wave-grid .pins{height:clamp(155px,17vw,252px);margin-top:10px}
 .wave-grid .signal{width:100%;grid-column:2/-1}
 .wave-grid svg path{vector-effect:non-scaling-stroke}
 .wave-grid output{grid-column:1/-1;color:white;font-size:clamp(15px,1.12vw,20px);border-color:#434450;line-height:1.6}
-.wave-grid output b{color:#c2ff39}
+.wave-grid output b{color:var(--acid)}
 .wave-grid output span{display:none}
 #bin0:checked~.signal .selection{transform:translateX(0px)}
-#bin0:checked~.signal .pin0{stroke:#c2ff39;stroke-width:3}
-#bin0:checked~.pins span:nth-child(1){color:#c2ff39}
+#bin0:checked~.signal .pin0{stroke:var(--acid);stroke-width:3}
+#bin0:checked~.pins span:nth-child(1){color:var(--acid)}
 #bin0:checked~output .read0{display:inline}
 #bin1:checked~.signal .selection{transform:translateX(100px)}
-#bin1:checked~.signal .pin1{stroke:#c2ff39;stroke-width:3}
-#bin1:checked~.pins span:nth-child(2){color:#c2ff39}
+#bin1:checked~.signal .pin1{stroke:var(--acid);stroke-width:3}
+#bin1:checked~.pins span:nth-child(2){color:var(--acid)}
 #bin1:checked~output .read1{display:inline}
 #bin2:checked~.signal .selection{transform:translateX(200px)}
-#bin2:checked~.signal .pin2{stroke:#c2ff39;stroke-width:3}
-#bin2:checked~.pins span:nth-child(3){color:#c2ff39}
+#bin2:checked~.signal .pin2{stroke:var(--acid);stroke-width:3}
+#bin2:checked~.pins span:nth-child(3){color:var(--acid)}
 #bin2:checked~output .read2{display:inline}
 #bin3:checked~.signal .selection{transform:translateX(300px)}
-#bin3:checked~.signal .pin3{stroke:#c2ff39;stroke-width:3}
-#bin3:checked~.pins span:nth-child(4){color:#c2ff39}
+#bin3:checked~.signal .pin3{stroke:var(--acid);stroke-width:3}
+#bin3:checked~.pins span:nth-child(4){color:var(--acid)}
 #bin3:checked~output .read3{display:inline}
 .wave-source a{font-size:16px;color:#524174;font-weight:700;text-decoration:underline;text-underline-offset:4px}
 @media(max-width:900px){.exchange-doc{margin-top:28px;width:min(100%,520px)}}

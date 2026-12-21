@@ -7,16 +7,22 @@
   const input = document.getElementById('portfolio-query');
   const list = dialog.querySelector('.search-results');
   const status = dialog.querySelector('.search-count');
-  const keys = document.querySelector('.explorer-launch kbd');
+  const menu = document.getElementById('portfolio-menu');
+  const menuButton = document.querySelector('.header-menu');
+  menuButton.hidden = false;
+  menuButton.addEventListener('click', () => {
+    menuButton.focus({preventScroll: true});
+    menu.showModal();
+  });
+
   const openers = document.querySelectorAll('[data-explore]');
   const mac = /Mac/.test(navigator.platform);
-  keys.textContent = mac ? '⌘ K' : 'Ctrl K';
   for (const opener of openers) {
     opener.setAttribute('aria-keyshortcuts', mac ? 'Meta+K' : 'Control+K');
+    opener.title = mac ? 'Search (⌘ K)' : 'Search (Ctrl K)';
     opener.hidden = false;
     opener.addEventListener('click', openSearch);
   }
-  document.getElementById('hero-explorer').hidden = false;
 
   const paperEntries = Array.from(document.querySelectorAll('.paper-fold'), paper => {
     const title = paper.querySelector('.paper-question').textContent;
@@ -33,9 +39,11 @@
   });
 
   const entries = [
+    { id: 'highlights', title: 'In focus', label: 'Highlights', keywords: 'featured highlights' },
     { id: 'publications', title: 'Research papers', label: 'Section', keywords: 'manuscripts publications GPU architecture LLM language models' },
     { id: 'selected', title: 'Selected projects', label: 'Section', keywords: 'engineering demos systems portfolio' },
     { id: 'internship', title: 'Verda AI Lab and the 3D GPU package', label: 'Experience', keywords: 'internship hardware chip verification agentEDA Blackwell HBM interposer' },
+    { id: 'about', title: 'About Chengzhu Zhang', label: 'Profile', keywords: 'contact email github bio' },
     { id: 'research', title: 'PKU-DAIR Lab · DynaMOPD', label: 'Experience', keywords: 'Peking University research distillation inference LLM language models' },
     { id: 'kernels', title: 'RSI-Kernel-Tune', label: 'Project', keywords: 'GPU engineering Triton attention GB300 Blackwell performance' },
     { id: 'zhulu', title: 'Zhulu AI', label: 'Startup', keywords: 'startups companies cofounder product video customer reviews' },

@@ -1,28 +1,28 @@
 .dock{position:fixed;right:3.4vw;top:calc(50% + 35px);transform:translateY(-50%);width:min(39vw,675px);z-index:1}
 .inline-viz{display:none}
-.viz{box-sizing:border-box;font:15px/1.5 Arial,"Microsoft YaHei",sans-serif;color:#f5f6f6;background:linear-gradient(140deg,#1a1c22,#101115 74%);border:1px solid #34373d;border-radius:24px;padding:clamp(16px,1.85vw,30px)}
+.viz{box-sizing:border-box;font:15px/1.5 var(--copy);color:#f5f6f6;background:linear-gradient(140deg,#1a1c22,#101115 74%);border:1px solid #34373d;border-radius:7px;padding:clamp(16px,1.85vw,30px)}
 .vizrow,.vizfoot,.mode,.headline{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .vizrow{color:#aeafbb;font-size:13px}
 .vizname{font-weight:700;font-size:15px;color:#efeff6}
 .headline{justify-content:flex-start;gap:12px;flex-wrap:wrap;margin:18px 0}
-.headline strong{display:block;color:#c2ff39;font-size:clamp(32px,3.15vw,54px);letter-spacing:-.045em;line-height:1.18}
+.headline strong{display:block;color:var(--acid);font-size:clamp(32px,3.15vw,54px);letter-spacing:-.045em;line-height:1.18}
 .headline span{font-weight:600;font-size:clamp(16px,1.3vw,22px)}
 .viz[data-scene=eda] .headline,.viz[data-scene=distillation] .headline,.viz[data-scene=tensor] .headline,.viz[data-scene=translation] .headline,.viz[data-scene=overlap] .headline{align-items:start;flex-direction:column;gap:7px}
 .viz[data-scene=eda] .headline strong,.viz[data-scene=distillation] .headline strong{letter-spacing:0;font-size:clamp(26px,2.4vw,40px)}
 .compare:not(:empty){display:grid;gap:12px;margin-bottom:18px}
 .compare>div{display:grid;align-items:center;grid-template-columns:6.2em 1fr 5.6em;gap:10px;font-size:15px;line-height:1.2;font-variant-numeric:tabular-nums}
 .compare>div>div{border-radius:10px;background:#30313b}
-.compare i{height:13px;display:block;border-radius:10px;background:#c3b0ff}
-.compare>div+div i{background:#c2ff39}
+.compare i{height:13px;display:block;border-radius:10px;background:var(--iris)}
+.compare>div+div i{background:var(--acid)}
 .compare b{text-align:right}
-.compare>div+div b{color:#c2ff39}
+.compare>div+div b{color:var(--acid)}
 .vizdesc{border-top:1px solid #393a44;padding-top:16px;color:#dcdee7;font-size:clamp(15px,1.12vw,19px);line-height:1.55}
 .viz svg{display:block;width:100%;margin:14px auto}
 .vizfoot{border-top:1px solid #34353e;padding-top:12px}
 .vizfoot:before{content:'Illustration';font-size:12px;color:#b3b3bf}
-.viz button{color:#dedee7;font:600 13px Arial,"Microsoft YaHei",sans-serif;padding:9px 12px;border-radius:20px;white-space:nowrap;border:1px solid #51515b;cursor:pointer}
-.viz button:hover,.viz button[aria-pressed=true]{color:#0c0c0e;background:#c1fa48;border-color:#c1fa48}
-.viz input{margin:0;min-width:25px;width:auto;flex:1;accent-color:#c1fa48;cursor:pointer}
+.viz button{color:#dedee7;font:600 13px var(--copy);padding:9px 12px;border-radius:20px;white-space:nowrap;border:1px solid #51515b;cursor:pointer}
+.viz button:hover,.viz button[aria-pressed=true]{color:#0c0c0e;background:var(--acid);border-color:var(--acid)}
+.viz input{margin:0;min-width:25px;width:auto;flex:1;accent-color:var(--acid);cursor:pointer}
 .mode{gap:0;border-radius:22px;background:#292a31;padding:3px}
 .mode button{border:0;padding:7px 14px}
 .in-reader{margin:26px auto 32px;max-width:640px}
@@ -50,6 +50,6 @@
  .headline strong{font-size:29px}
 }
 
-.vizname a{color:inherit;text-decoration:none}.vizname a:hover{color:#c2ff39;text-decoration:underline}
+.vizname a{color:inherit;text-decoration:none}.vizname a:hover{color:var(--acid);text-decoration:underline}
 .viz[data-scene=zhulu] svg{max-height:24vh}
 @media(max-width:480px){.headline span{font-size:14px}.vizname{font-size:12px}}

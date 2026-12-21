@@ -1,6 +1,9 @@
 /* The diagrams use a normalized clock. Measurements are shown separately. */
 (() => {
-const green='#c1fa48',purple='#c3b0ff',white='#f5f6f5',muted='#afb1bf',dark='#111217',line='#41434e',cyan='#82e5ec';
+const theme = getComputedStyle(document.documentElement);
+const accent = theme.getPropertyValue('--acid').trim();
+const reference = theme.getPropertyValue('--iris').trim();
+const white='#f5f6f5',muted='#afb1bf',dark='#111217',line='#41434e',cyan='#82e5ec';
 const cut=x=>Math.min(1,Math.max(0,x));
 // Each scene gives the result first, then the change responsible for it.
 const entries={
@@ -31,11 +34,11 @@ function draw(root,id){
   return el('text',{x,y,fill:color,'font-size':size,'font-weight':weight,'text-anchor':anchor,'dominant-baseline':'central'},str);
  }
  function at(a,b,fn){anim.push(t=>fn(cut((t-a)/(b-a))))}
- function block(x,y,w,str,c=purple,start=0,h=46){
+ function block(x,y,w,str,c=reference,start=0,h=46){
   const box=rect(x,y,w,h,'#20212b',10,c);text(x+w/2,y+h/2,str,c,Math.min(19,(w-14)/(str.length*.54)));
   at(start,start+.1,t=>box.setAttribute('fill',t>.01&&t<1?c+'44':'#1b1d25'));
  }
- function wire(points,a,b,c=green,n=4){
+ function wire(points,a,b,c=accent,n=4){
   let d='M'+points[0].join(' ');
   for(let j=1;j<points.length;j++){
    const [x,y]=points[j-1],[u,v]=points[j],m=(x+u)/2;
@@ -56,7 +59,7 @@ function draw(root,id){
   }));
  }
  function split(){rect(14,159,532,1,line,0)}
- function title(y,label,c=purple){text(16,y,label,c,23,'start')}
+ function title(y,label,c=reference){text(16,y,label,c,23,'start')}
  function bar(x,y,w,h,c,a,b){
   rect(x,y,w,h,c+'47',5);const r=rect(x,y,0,h,c,5);
   at(a,b,t=>r.setAttribute('width',t*w));
@@ -71,27 +74,27 @@ function draw(root,id){
  }
  switch(id){
  case 'kernels': {
-  title(21,'Serial',purple);
+  title(21,'Serial',reference);
   text(540,21,'One block at a time',muted,20,'end');
-  for(let i=0;i<16;i++)bar(18+i*33,54,28,36,purple,.025+i*.056,.081+i*.056);
-  title(139,'Parallel',green);
+  for(let i=0;i<16;i++)bar(18+i*33,54,28,36,reference,.025+i*.056,.081+i*.056);
+  title(139,'Parallel',accent);
   text(540,139,'Process blocks together',muted,20,'end');
   for(let j=0;j<4;j++){
-   for(let i=0;i<4;i++)bar(18+i*65,176+j*32,59,25,green,.025+i*.084,.109+i*.084);
-   wire([[276,188+j*32],[364,236]],.36,.56,green);
+   for(let i=0;i<4;i++)bar(18+i*65,176+j*32,59,25,accent,.025+i*.084,.109+i*.084);
+   wire([[276,188+j*32],[364,236]],.36,.56,accent);
   }
-  block(364,205,78,'Merge',green,.51,62);
-  wire([[442,236],[485,236]],.54,.68,green);
+  block(364,205,78,'Merge',accent,.51,62);
+  wire([[442,236],[485,236]],.54,.68,accent);
   block(485,205,65,'Out',white,.65,62);
   break;
  }
  case 'prefill':
   for(let row=0;row<2;row++){
-   const y=row*161,c=row?green:purple;
+   const y=row*161,c=row?accent:reference;
    title(y+19,row?'Grouped':'Repeated reads',c);
    text(540,y+19,row?'Several heads share data':'One read per head',muted,20,'end');
    block(16,y+75,110,'Key / value',c,0);
-   if(row){wire([[126,y+98],[217,y+98]],.03,.32,c);block(217,y+75,115,'Reuse KV',green,.29)}
+   if(row){wire([[126,y+98],[217,y+98]],.03,.32,c);block(217,y+75,115,'Reuse KV',accent,.29)}
    for(let j=0;j<3;j++){
     const yy=y+56+41*j;
     wire([[row?332:126,y+98],[429,yy]],row?.30:.02+j*.21,row?.64:.53+j*.21,c);
@@ -101,7 +104,7 @@ function draw(root,id){
  case 'distillation':
   for(let j=0;j<2;j++){
    const y=161*j;
-   title(y+17,j?'Overlap':'Serial',j?green:purple);
+   title(y+17,j?'Overlap':'Serial',j?accent:reference);
    text(540,y+17,j?'Train on finished batches':'Score after all answers',muted,20,'end');
    const ranges=j?[[0,.44],[.16,.36],[.28,.50],[.73,.79]]:[[0,.44],[.44,.64],[.64,.86],[.86,.92]];
    const row=(k,a,b,c)=>{
@@ -112,7 +115,7 @@ function draw(root,id){
     const yy=y+45+k*29;
     text(15,yy+9,['Generate','Score','Gradients','Update'][k],white,17,'start');
     rect(111,yy,425,18,'#252731',4);
-    const color=[purple,cyan,green,white][k];
+    const color=[reference,cyan,accent,white][k];
     if(k===3)row(k,a,b,color);
     else if(j){
      const starts=[[0,.16,.30],[.16,.30,.44],[.27,.41,.55]][k];
@@ -124,24 +127,24 @@ function draw(root,id){
   }split();break;
  case 'eda':
   title(23,'Original test suite · A only');
-  order(16,56,['RTL + test A','Xcelium','A passed'],purple,.01,.41);
+  order(16,56,['RTL + test A','Xcelium','A passed'],reference,.01,.41);
   text(280,130,'↓ Add test B',white,19);
-  split();title(189,'Check versions before running the new suite',green);
-  order(16,219,['RTL + A, B','Flag stale run','Rerun tests'],green,.41,.99);
+  split();title(189,'Check versions before running the new suite',accent);
+  order(16,219,['RTL + A, B','Flag stale run','Rerun tests'],accent,.41,.99);
   text(280,298,'The previous run has no result for B',muted,18);break;
  case 'zhulu':
-  title(23,'From product selection to a finished video',green);
-  order(16,54,['Reviews','Select & write','Product copy'],purple,0,.49);
-  wire([[466,100],[466,154]],.34,.55,green);
-  block(386,154,158,'Images & video',green,.5);
-  wire([[386,177],[320,177]],.53,.69,green);
-  block(187,154,133,'Presenter',green,.65);
-  wire([[187,177],[128,177]],.68,.87,green);
-  block(16,154,112,'Publish',green,.81);
+  title(23,'From product selection to a finished video',accent);
+  order(16,54,['Reviews','Select & write','Product copy'],reference,0,.49);
+  wire([[466,100],[466,154]],.34,.55,accent);
+  block(386,154,158,'Images & video',accent,.5);
+  wire([[386,177],[320,177]],.53,.69,accent);
+  block(187,154,133,'Presenter',accent,.65);
+  wire([[187,177],[128,177]],.68,.87,accent);
+  block(16,154,112,'Publish',accent,.81);
   break;
  case 'translation':
   for(let j=0;j<2;j++){
-   const y=161*j,c=j?green:purple;
+   const y=161*j,c=j?accent:reference;
    title(y+20,j?'512 MiB pages · 1 mapping':'64 KiB pages · 8,192 mappings',c);
    for(let k=0;k<32;k++)bar(18+k*16.5,y+46,14,25,c,.04+k*.012,.12+k*.012);
    const count=j?1:16;
@@ -151,7 +154,7 @@ function draw(root,id){
  case 'tensor':
  case 'overlap':
   for(let j=0;j<2;j++){
-   const y=161*j,c=j?green:purple,tm=id==='tensor';
+   const y=161*j,c=j?accent:reference,tm=id==='tensor';
    const value=tm?[33.8,9.72][j]:[13.64,3.04][j];
    title(y+22,tm?(j?'A from TMEM':'A from shared memory'):(j?'Sending':'Receiving'),c);
    block(16,y+51,131,tm?'MMA':'Copy engine',c,.05);
@@ -162,7 +165,7 @@ function draw(root,id){
     wire(!tm&&j?[...left].reverse():left,.02+.27*k,.27+.27*k,c,3);
     wire([[354,y+74],[413,y+74]],.16+.27*k,.39+.27*k,cyan,3)
    }
-   if(tm&&j)wire([[206,y+57],[147,y+57]],.05,.8,green);
+   if(tm&&j)wire([[206,y+57],[147,y+57]],.05,.8,accent);
    text(16,y+130,'Overhead',muted,18,'start');
    bar(110,y+121,318*value/(tm?33.8:13.64),17,c,.03,.75);
    text(542,y+129,'+'+value.toFixed(2)+'%',c,21,'end')
