@@ -12,39 +12,50 @@
 <link rel="stylesheet" href="athletics.css?v=results2">
 <link rel="stylesheet" href="package.css?v=4">
 <script src="package.js?v=4" defer></script>
-<link rel="stylesheet" href="keydeck.css?v=1">
-<script src="keydeck.js?v=2" defer></script>
 <script src="zai.js?v=network1" defer></script>
 <script src="plush.js?v=network1" defer></script>
 <link rel="stylesheet" href="reader.css?v=scroll1">
 <link rel="stylesheet" href="papers.css?v=scroll1">
 <link rel="stylesheet" href="work.css?v=scroll1">
 <link rel="stylesheet" href="resume.css?v=scroll1">
+<link rel="stylesheet" href="editorial.css?v=1">
+<script src="explore.js?v=1" defer></script>
 </head>
 <body>
 <a class="skip" href="#publications">Skip to research papers</a>
-<header><div class="brand"><a class="logo" href="#home" aria-label="Home">CZ<b>.</b></a><a class="mobile-cv" href="#cv">CV ↓</a></div>
-<nav aria-label="Main navigation"><a href="#publications">Papers</a><a href="#selected">Projects</a><a href="#experience">Experience</a><a href="#ventures">Startups</a><a href="#about">About</a><a class="acid" href="https://github.com/ChaseZhang-ai?tab=repositories" target="_blank" rel="noopener">GitHub ↗</a></nav>
-<a class="mono acid" href="#cv">CV ↓</a><span class="reading-progress" aria-hidden="true"></span></header>
+<header class="site-header">
+  <a class="wordmark" href="#home"><span aria-hidden="true">CZ</span><b>Chengzhu Zhang</b></a>
+  <nav aria-label="Main navigation"><a href="#publications">Research</a><a href="#selected">Projects</a><a href="#experience">Experience</a><a href="#ventures">Startups</a><a href="#about">About</a></nav>
+  <div class="header-actions">
+    <button class="header-search" type="button" data-explore aria-haspopup="dialog" aria-controls="portfolio-search" hidden><span class="search-icon" aria-hidden="true"></span> Search</button>
+    <a class="header-cv" href="#cv">CV <span aria-hidden="true">↗</span></a>
+  </div>
+  <span class="reading-progress" aria-hidden="true"></span>
+</header>
 
 <main>
-<section id="home"><div class="wrap">
-<div class="field">Computer architecture &amp; AI systems</div>
-<h1>Chengzhu<br>Zhang<span>.</span></h1>
-<p>I study GPU architecture and build systems for training and running language models. I also develop chip verification tools. As an undergraduate, I co-founded two AI companies.</p>
-<div class="actions"><a class="primary" href="#publications">Papers ↓</a><a href="#selected">Projects ↓</a><a href="#cv">View CV ↓</a></div>
-</div>
-<div class="keydeck" role="navigation" aria-label="Portfolio shortcuts">
-  <canvas class="deck-art" aria-hidden="true"></canvas>
-  <div class="deck-screen" aria-hidden="true"><i></i><span>Click a key to navigate</span></div>
-  <div class="deck-badge" aria-hidden="true">CZ<span>.</span></div>
-  <a class="deck-key" href="#publications" data-hint="Go to papers"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M10 7h18l7 7v25H10zM28 7v8h7M16 21h13M16 27h13M16 33h7"/><path d="M5 12v32h25"/></svg><b>Papers</b></a>
-  <a class="deck-key" href="#selected" data-hint="Go to projects"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="m22 4 18 9-18 9-18-9zM4 22l18 9 18-9M4 31l18 9 18-9"/></svg><b>Projects</b></a>
-  <a class="deck-key" href="#cv" data-hint="View the full CV"><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="4" y="8" width="36" height="28" rx="4"/><circle cx="15.5" cy="19" r="4"/><path d="M9 29c1-6 12-6 13 0M27 17h7M27 23h7M27 29h4"/></svg><b>CV</b></a>
-  <a class="deck-key" href="#internship" data-hint="Go to internship"><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="9" y="9" width="26" height="26" rx="4"/><path d="M16 9V4M22 9V4M28 9V4M16 35v5M22 35v5M28 35v5M9 16H4M9 22H4M9 28H4M35 16h5M35 22h5M35 28h5M15.5 22l4.5 4.5L28.5 18"/></svg><b>Internship</b></a>
-  <a class="deck-key" href="#ventures" data-hint="Go to startups"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M15 18c6-8 14-12 24-13-1 11-5 19-13 24l-6 3-8-8zM15 18l-6 1-5 5 8 1M26 29l-1 6-5 5-1-8M13 31l-6 6M9 29l-4 4M15 35l-4 4"/><circle cx="28" cy="16" r="3.4"/></svg><b>Startups</b></a>
-  <a class="deck-key" href="#athletics" data-hint="Go to athletics"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M17 24 6 5h10l6 11M27 24 38 5H28L17 24"/><circle cx="22" cy="30" r="10.5"/><path d="m19 29 3-2v7m-3 0h6"/></svg><b>Athletics</b></a>
-</div>
+<section id="home" aria-labelledby="home-title">
+  <div class="hero-copy">
+    <div class="field"><span aria-hidden="true"></span> Computer architecture &amp; AI systems</div>
+    <h1 id="home-title">Chengzhu<br><em>Zhang</em></h1>
+    <p>I study GPU architecture and build systems for training and running language models. I also develop chip verification tools and have co-founded two AI companies.</p>
+    <div class="actions">
+      <a class="primary" href="#publications">Read my research <span aria-hidden="true">↓</span></a>
+      <a href="#selected">View projects <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="hero-explorer" id="hero-explorer" hidden>
+      <button class="explorer-launch" type="button" data-explore aria-haspopup="dialog" aria-controls="portfolio-search"><span class="search-icon" aria-hidden="true"></span><span>Search papers, projects, and CV</span><kbd>Ctrl K</kbd></button>
+    </div>
+  </div>
+  <a class="hero-feature" href="#internship" aria-labelledby="feature-title">
+    <div class="feature-visual">
+      <img src="gpu-package.webp" width="1120" height="800" alt="" fetchpriority="high">
+    </div>
+    <div class="feature-caption">
+      <div><span>Interactive 3D model</span><h2 id="feature-title">Inside a GPU package</h2></div>
+      <span class="feature-arrow" aria-hidden="true">↗</span>
+    </div>
+  </a>
 </section>
 <section id="publications" class="reading" aria-labelledby="research-heading">
 <div class="readhead"><h2 id="research-heading">Research papers</h2><span>2026 · 6 first-author manuscripts</span><button type="button" class="bulk" data-bulk="papers" hidden><i class="sign" aria-hidden="true"></i><span>Expand all</span></button></div>
@@ -848,6 +859,21 @@
 </details>
 </section>
 </main>
+<dialog id="portfolio-search" class="portfolio-search" aria-labelledby="search-title">
+  <div class="search-head">
+    <h2 id="search-title">Explore the portfolio</h2>
+    <form method="dialog"><button type="submit" class="search-close" aria-label="Close search">×</button></form>
+  </div>
+  <label class="search-field"><span class="search-icon" aria-hidden="true"></span><input type="search" id="portfolio-query" aria-label="Search papers, projects, and CV" placeholder="Try Blackwell, continual learning, or education" autocomplete="off" autofocus></label>
+  <div class="search-topics" role="group" aria-label="Suggested searches">
+    <button type="button" data-query="GPU">GPU architecture</button>
+    <button type="button" data-query="LLM">Language models</button>
+    <button type="button" data-query="Startups">Startups</button>
+    <button type="button" data-query="CV">CV</button>
+  </div>
+  <p class="search-count" role="status"></p>
+  <ul class="search-results" aria-label="Portfolio results"></ul>
+</dialog>
 <dialog id="gpu-viewer" aria-labelledby="package-title">
   <div class="gpu-bar">
     <div><b id="package-title">GPU package</b><span>Illustrative model · Not to scale</span></div>
