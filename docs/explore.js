@@ -34,21 +34,22 @@
       id: paper.id,
       title,
       label: 'Paper · ' + category,
-      keywords: [fullTitle, topic, result, category.includes('LLM') ? 'language models AI' : 'GPU hardware'].join(' ')
+      category: normalize(category),
+      keywords: [fullTitle, topic, result, paper.closest('.models') ? 'LLM language models AI' : 'GPU architecture hardware'].join(' ')
     };
   });
 
   const entries = [
     { id: 'highlights', title: 'Research in focus', label: 'Highlights', keywords: 'featured highlights' },
-    { id: 'publications', title: 'Research papers', label: 'Section', keywords: 'manuscripts publications GPU architecture LLM language models' },
-    { id: 'selected', title: 'Selected projects', label: 'Section', keywords: 'engineering demos systems portfolio' },
+    { id: 'publications', title: 'My first-author research papers', label: 'Section', keywords: 'manuscripts publications GPU architecture LLM language models' },
+    { id: 'selected', title: 'Engineering projects', label: 'Section', keywords: 'engineering demos systems portfolio' },
     { id: 'internship', title: 'agentEDA · Chip design and verification', label: 'Verda AI Lab', keywords: 'AI design internship hardware RTL simulation testbench SystemVerilog Cadence Xcelium' },
     { id: 'gpu', title: 'Interactive 3D GPU package', label: 'Computer architecture', keywords: 'chip model GPU Blackwell HBM interposer hardware Verda AI Lab' },
     { id: 'about', title: 'About Chengzhu Zhang', label: 'Profile', keywords: 'contact email github bio' },
-    { id: 'research', title: 'PKU-DAIR Lab · DynaMOPD', label: 'Experience', keywords: 'Peking University research distillation inference LLM language models' },
+    { id: 'research', title: 'PKU-DAIR Lab · DynaMOPD', label: 'Experience', keywords: 'Peking University AI research distillation inference LLM language models' },
     { id: 'kernels', title: 'RSI-Kernel-Tune', label: 'Project', keywords: 'GPU engineering Triton attention GB300 Blackwell performance' },
     ...paperEntries,
-    { id: 'zhulu', title: 'Zhulu AI', label: 'Startup', keywords: 'startups companies cofounder product video customer reviews' },
+    { id: 'zhulu', title: 'Zhulu AI', label: 'Startup', keywords: 'startups companies cofounder product video customer reviews Hunan Equity Exchange 310045HN' },
     { id: 'toys', title: 'Super ZaiZai', label: 'Startup', keywords: 'startups companies cofounder toys plush iFLYTEK' },
     { id: 'cv', title: 'Curriculum vitae', label: 'CV', keywords: 'resume download experience education publication skills' },
     { id: 'education', title: 'Education', label: 'About', keywords: 'CV CUFE New York University NYU Tandon computer science bridge' },
@@ -69,12 +70,12 @@
     const query = normalize(input.value);
     const tokens = query.split(' ').filter(token => token && !stopWords.has(token));
     const matches = tokens.length
-      ? entries.filter(entry => tokens.every(token => entry.index.includes(token)))
+      ? entries.filter(entry => tokens.every(token => token === 'ai' ? /\bai\b/.test(entry.index) : entry.index.includes(token)))
         .sort((a, b) => rank(b) - rank(a))
       : entries;
 
     function rank(entry) {
-      return Number(entry.heading.includes(query)) * 4 +
+      return Number(entry.category === query) * 10 + Number(entry.heading.includes(query)) * 4 +
         tokens.filter(token => entry.heading.includes(token)).length;
     }
 

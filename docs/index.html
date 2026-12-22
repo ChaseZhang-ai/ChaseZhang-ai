@@ -3,10 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chengzhu Zhang | AI and Chip Design</title>
-<meta name="description" content="Research and projects by Chengzhu Zhang in AI, GPU architecture, language model training, chip design and verification.">
+<title>Chengzhu Zhang | Computer Architecture and AI</title>
+<meta name="description" content="Chengzhu Zhang’s research in computer architecture and AI, including GPU memory systems, language model reasoning and continual learning.">
 <meta name="theme-color" content="#07090c">
-<link rel="preload" href="cortex.webp" as="image" type="image/webp">
+<script src="signals.js?v=4" defer fetchpriority="high"></script>
+<script src="opening.js?v=3" defer fetchpriority="high"></script>
 <link rel="preload" href="fonts/newsreader-display.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css?v=scroll1">
@@ -15,25 +16,21 @@
 <link rel="stylesheet" href="zai.css?v=network2">
 <link rel="stylesheet" href="athletics.css?v=results2">
 <link rel="stylesheet" href="package.css?v=5">
-<script src="package.js?v=6" defer></script>
-<script src="zai.js?v=network1" defer></script>
-<script src="plush.js?v=network2" defer></script>
 <link rel="stylesheet" href="reader.css?v=scroll1">
-<link rel="stylesheet" href="papers.css?v=scroll1">
+<link rel="stylesheet" href="papers.css?v=2">
 <link rel="stylesheet" href="work.css?v=scroll1">
 <link rel="stylesheet" href="resume.css?v=scroll1">
-<link rel="stylesheet" href="editorial.css?v=5">
-<link rel="stylesheet" href="entrances.css?v=1">
-<script src="explore.js?v=3" defer></script>
-<script src="signals.js?v=3" defer></script>
-<script src="opening.js?v=3" defer></script>
+<link rel="stylesheet" href="editorial.css?v=6">
+<link rel="stylesheet" href="entrances.css?v=2">
+<script src="explore.js?v=4" defer></script>
+<link rel="preload" href="cortex.webp" as="image" type="image/webp">
 </head>
 <body>
 <a class="skip" href="#publications">Skip to research papers</a>
 <header class="site-header">
   <a class="wordmark" href="#home" aria-label="Chengzhu Zhang, home">
     <span class="monogram" aria-hidden="true">CZ</span>
-    <span class="discipline">AI &amp; chip design</span>
+    <span class="discipline">Computer architecture &amp; AI</span>
     <span class="byline" aria-hidden="true"><span>Chengzhu</span> <span>Zhang</span></span>
   </a>
   <div class="header-actions">
@@ -47,7 +44,7 @@
       <div class="menu-sections">
         <a href="#highlights">Research in focus</a>
         <a href="#publications">Research papers</a>
-        <a href="#selected">Projects</a>
+        <a href="#selected">Engineering projects</a>
         <a href="#experience">Experience</a>
         <a href="#about">About me</a>
       </div>
@@ -55,8 +52,8 @@
         <a href="#cv">Curriculum vitae</a>
         <a href="#gpu">Interactive GPU model</a>
         <a href="#education">Education</a>
-        <a href="#readout">AI research</a>
-        <a href="#internship">Chip design</a>
+        <a href="#architecture">Computer architecture</a>
+        <a href="#ai">AI</a>
         <a href="#ventures">Startups</a>
         <a href="https://github.com/ChaseZhang-ai" target="_blank" rel="noopener">GitHub ↗</a>
         <a href="mailto:zhangchengzhucufe@gmail.com">Email ↗</a>
@@ -69,13 +66,18 @@
 <main>
 <section id="home" aria-labelledby="home-title">
   <div class="exposure">
+    <!-- A small first frame from the live scene, included in the initial response. -->
+    <div class="first-frame" aria-hidden="true">
+      <img alt="" width="216" height="171" src="data:image/webp;base64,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">
+      <img alt="" width="216" height="171" src="data:image/webp;base64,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">
+    </div>
     <canvas aria-hidden="true"></canvas>
     <input type="range" class="field-handle neural" aria-label="Neural network size" min="70" max="125" value="100" title="Drag or use the arrow keys to resize the neural network" hidden>
     <input type="range" class="field-handle chip" aria-label="Chip size" min="70" max="125" value="100" title="Drag or use the arrow keys to resize the chip" hidden>
   </div>
   <div class="hero-copy">
     <h1 id="home-title"><span><span>Chengzhu</span></span> <span><span>Zhang</span></span></h1>
-    <p>I study how language models reason, how GPUs run them, and how AI can help design and verify chips.</p>
+    <p>I study how GPUs move data and how language models learn and reason.</p>
   </div>
   <a class="next-section" href="#highlights" aria-label="Scroll to research highlights" title="Scroll to research highlights"><span aria-hidden="true"></span></a>
   <button class="motion-toggle" type="button" hidden aria-label="Pause background animation" title="Pause background animation"><span aria-hidden="true"></span></button>
@@ -87,26 +89,21 @@
   </div>
   <div class="stories">
     <a href="#translation">
-      <span class="story-photo silicon"><img src="wafer-rgb.jpg" width="1280" height="853" alt=""></span>
-      <span class="story-topic">GPU architecture</span>
+      <span class="story-photo silicon"><img src="wafer-rgb.jpg" decoding="async" width="1280" height="853" alt=""></span>
+      <span class="story-topic">Computer architecture</span>
       <h3>Why GPU throughput drops past 16 GiB</h3>
     </a>
     <a href="#readout">
-      <span class="story-photo attention"><img src="attention.webp" width="1200" height="800" alt=""></span>
-      <span class="story-topic">AI research</span>
+      <span class="story-photo attention"><img src="attention.webp" decoding="async" width="1200" height="800" alt=""></span>
+      <span class="story-topic">AI</span>
       <h3>Which attention heads shape a model’s answer?</h3>
-    </a>
-    <a href="#internship">
-      <span class="story-photo processor"><img src="gpu-package.webp?v=2" width="1120" height="800" alt=""></span>
-      <span class="story-topic">Chip design</span>
-      <h3>From chip specifications to simulation with agentEDA</h3>
     </a>
   </div>
 </section>
 <section id="publications" class="reading" aria-labelledby="research-heading">
-<div class="readhead"><h2 id="research-heading">Research papers</h2><span>2026 · 6 first-author manuscripts</span><button type="button" class="bulk" data-bulk="papers" hidden><i class="sign" aria-hidden="true"></i><span>Expand all</span></button></div>
+<div class="readhead"><h2 id="research-heading">My first-author research papers</h2><span>2026 · 6 papers</span><button type="button" class="bulk" data-bulk="papers" hidden><i class="sign" aria-hidden="true"></i><span>Expand all</span></button></div>
 <div class="subject hardware">
-<h3>GPU architecture</h3>
+<h3 id="architecture">Computer architecture</h3>
 <details class="fold paper-fold" id="translation">
 <summary>
   <span class="paper-number">
@@ -306,7 +303,7 @@
 </div></details>
 </div>
 <div class="subject models">
-<h3>LLM reasoning and continual learning</h3>
+<h3 id="ai">AI</h3>
 <details class="fold paper-fold" id="readout">
 <summary>
   <span class="paper-number">
@@ -489,10 +486,10 @@
 </div></details>
 </div>
 </section>
-<section id="selected" aria-labelledby="projects-heading"><div class="readhead"><h2 id="projects-heading">Selected projects</h2><span>GPU kernels, chip verification and AI training</span><button type="button" class="bulk" data-bulk="projects" hidden><i class="sign" aria-hidden="true"></i><span>Expand all</span></button></div>
+<section id="selected" aria-labelledby="projects-heading"><div class="readhead"><h2 id="projects-heading">Engineering projects</h2><span>GPU kernels, chip verification and AI training</span><button type="button" class="bulk" data-bulk="projects" hidden><i class="sign" aria-hidden="true"></i><span>Expand all</span></button></div>
 <div class="milestones">
   <a href="#kernels"><span>RSI-Kernel-Tune</span><b>36.1% lower decode latency on GB300</b><span class="shortcut-action">View details ↓</span></a>
-  <a href="#internship"><span>agentEDA · Verda AI Lab</span><b>Automated verification for a 7 nm chip</b><span class="shortcut-action">View details ↓</span></a>
+  <a href="#internship"><span>agentEDA · Verda AI Lab</span><b>Automated verification for a 7&nbsp;nm chip</b><span class="shortcut-action">View details ↓</span></a>
   <a href="#research"><span>DynaMOPD · PKU-DAIR Lab</span><b>Overlapping generation and training</b><span class="shortcut-action">View details ↓</span></a>
 </div>
 </section>
@@ -535,7 +532,7 @@
 <section id="experience"><div class="wrap"><h2>Research &amp; industry</h2>
 <article id="internship" class="project">
 <div class="copy eda-intro"><div class="lab-meta"><b>AI Lab Intern</b><span>Sep 2026–present</span></div>
-<h3>Verda AI Lab</h3>
+<h3 class="lab-name"><img width="64" height="64" src="verda.svg" loading="lazy" alt="">Verda AI Lab</h3>
 <h4>agentEDA · From chip specifications to simulation</h4>
 </div>
 <div class="package-slot" id="gpu">
@@ -560,7 +557,7 @@
     </figcaption>
   </figure>
 </div>
-<div class="copy eda-detail"><p>I independently built <b>agentEDA</b> for the team’s <b>7 nm chip project</b>. An AI agent can turn a design specification into SystemVerilog modules and testbenches, then run them in Cadence Xcelium.</p>
+<div class="copy eda-detail"><p>I independently built <b>agentEDA</b> for the team’s <b>7&nbsp;nm chip project</b>. An AI agent can turn a design specification into SystemVerilog modules and testbenches, then run them in Cadence Xcelium.</p>
 <p>Each simulation report links to the exact circuit and testbench that produced it. An agent picking up the work can tell which results still apply, what needs a new test and where a waveform first departed from the expected behavior.</p>
 </div>
 <details id="eda" class="fold project-fold">
@@ -609,13 +606,12 @@
 </div>
 <div class="in-reader" data-project="eda"></div>
 </div>
-<div class="links"><a href="https://commons.wikimedia.org/wiki/File:Decoder_Simulation.png" target="_blank" rel="noopener">Example · 3-bit decoder in ISim ↗</a></div>
 <div class="fold-end"><button type="button" class="fold-close" hidden aria-label="Collapse agentEDA"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 11 5-5 5 5"/></svg>Collapse project</button></div></div>
 </details>
 </article>
 <article id="research" class="project">
 <div class="copy"><div class="lab-meta"><a href="https://hsword.github.io/" target="_blank" rel="noopener">Prof. Xupeng Miao’s group ↗</a><span>Sep 2026–present</span></div>
-<h3>PKU-DAIR Lab <span>Peking University</span></h3>
+<h3 class="lab-name"><img width="64" height="64" src="pku.png" loading="lazy" alt=""><span class="lab-title">PKU-DAIR Lab <span>Peking University</span></span></h3>
 <h4>DynaMOPD · Training with multiple teachers</h4>
 <p>Some answers take a few tokens. Others need a long chain of reasoning. If training waits for every answer to finish, the GPUs that score the short ones sit idle.</p>
 <p>I co-developed <b>DynaMOPD</b>, a distributed system for on-policy distillation. It consolidates unfinished requests on fewer GPUs. Several teacher models score completed answers on the GPUs that become available. The student accumulates gradients as scores arrive and updates its weights once at the end of the round.</p>
@@ -645,7 +641,11 @@
 <section id="ventures"><div class="wrap"><h2>Startups</h2>
 <article id="zhulu" class="project">
 <div class="copy"><small>Co-founder &amp; CTO / May 2025–May 2026</small><h3>Zhulu AI · From customer reviews to product videos</h3>
-<div class="admission"><b>Hunan Equity Exchange</b><p>On June 4, 2025, the exchange approved Zhulu AI’s parent company, Changsha Wangcheng District Zhuxinyue Technology Co., Ltd., for display on its University Student Innovation and Entrepreneurship Board.</p><strong>Equity code 310045HN</strong></div>
+<div class="admission">
+  <b>Hunan Equity Exchange</b>
+  <div class="equity-code"><span>Equity code</span> <strong>310045HN</strong></div>
+  <p>On June 4, 2025, the exchange approved Zhulu AI’s parent company, Changsha Wangcheng District Zhuxinyue Technology Co., Ltd., for display on its University Student Innovation and Entrepreneurship Board.</p>
+</div>
 <p>Zhulu AI helps merchants decide what to sell. The platform analyzes product reviews and market trends, writes product copy and combines images, video and virtual presenters into promotional clips.</p>
 <p>I led the engineering work that connected open-source language models, product selection and content distribution. With this workflow, <b>video production costs fell by 96%</b>.</p>
 <div class="stats"><div><b>RMB 1M+</b>Annual revenue</div><div><b>Month 5</b>First profit</div><div><b>10+</b>Business clients</div></div>
@@ -683,7 +683,7 @@
 </div>
 <div data-zai id="super-zaizai" role="group" aria-label="Super ZaiZai · Two-way connections" data-stage="0">
   <div class="zz-head">
-    <div class="zz-brand"><img src="zai-mark.svg?v=en1" alt="" width="48" height="48">
+    <div class="zz-brand"><img src="zai-mark.svg?v=en1" loading="lazy" alt="" width="48" height="48">
       <div><b>Super ZaiZai</b><span class="zz-subtitle">Two-way connections</span><span class="zz-compact"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round" viewBox="0 0 36 36"><path d="M9 23C4.6 21.9 2 19.9 2 17.5c0-3.2 5.1-5.8 12-6.5m8 0c7 .7 12 3.3 12 6.5 0 3.7-7.2 6.7-16 6.7h-5"/><path d="m18 19.7-5 4.5 5 4.5M29 7l-6.8 4 4.4 5.5"/><path d="M18 6v10" stroke-dasharray="1.5 3"/></svg>Drag to rotate</span></div>
     </div>
     <div class="zz-tools" hidden>
@@ -735,7 +735,7 @@
 </ul>
 </div>
 <div class="investment" id="iflytek" role="group" aria-label="Funding and investor background">
-<div><img src="iflytek.svg" width="168" height="33" alt="iFLYTEK">
+<div><img src="iflytek.svg" loading="lazy" width="168" height="33" alt="iFLYTEK">
 <div class="fund-title">iFLYTEK invested in the company behind Super ZaiZai</div>
 <strong><span>RMB</span> 1.5M</strong></div>
 <div class="investor"><p>iFLYTEK develops speech recognition and speech synthesis technology. It trades on the Shenzhen Stock Exchange (002230). More than 10 million developer teams have joined its open platform.</p>
@@ -748,22 +748,22 @@
 <section id="about">
 <div class="wrap">
 <h2>About me</h2>
-<p>My work connects AI and chip design. At PKU-DAIR, I help train language models while longer answers are still being generated. At Verda AI Lab, I built agentEDA to generate circuits and verify them in simulation.</p>
+<p>My research focuses on computer architecture and AI. At PKU-DAIR, I help train language models while longer answers are still being generated. At Verda AI Lab, I built agentEDA to generate circuits and verify them in simulation.</p>
 <p>I majored in accounting at the Central University of Finance and Economics and minored in economics at Peking University. I also co-founded two AI companies.</p>
 <div class="actions"><a class="primary" href="#cv">View CV ↓</a><a href="#education">Education</a><a href="#skills">Skills</a><a href="#athletics">Athletics</a></div>
 </div>
 <article id="education"><h3>Education</h3>
 <div class="school">
-<a class="campus" href="https://engineering.nyu.edu/" aria-label="New York University · Tandon School of Engineering website" target="_blank" rel="noopener"><img width="88" height="88" src="nyu.png" alt=""></a>
+<a class="campus" href="https://engineering.nyu.edu/" aria-label="New York University · Tandon School of Engineering website" target="_blank" rel="noopener"><img loading="lazy" decoding="async" fetchpriority="low" width="88" height="88" src="nyu.png" alt=""></a>
 <div class="course"><div class="dates">Jun–Nov 2026</div><h4>New York University · Tandon School of Engineering</h4><p>Computer Science Bridge Program (nondegree)</p><div class="overall">Overall grade <b>96.37%</b></div></div>
 <dl class="grades" aria-label="Four New York University Bridge exam scores"><div><dt>Data Structures</dt><dd>99%</dd></div><div><dt>Networking and Operating Systems</dt><dd>97.03%</dd></div><div><dt>Discrete Mathematics</dt><dd>95.46%</dd></div><div><dt>C++ Programming</dt><dd>94%</dd></div></dl>
 </div>
 <div class="school">
-<a class="campus" href="https://www.cufe.edu.cn/" aria-label="Central University of Finance and Economics website" target="_blank" rel="noopener"><img width="88" height="88" src="cufe.jpg" alt=""></a>
+<a class="campus" href="https://www.cufe.edu.cn/" aria-label="Central University of Finance and Economics website" target="_blank" rel="noopener"><img loading="lazy" decoding="async" fetchpriority="low" width="88" height="88" src="cufe.jpg" alt=""></a>
 <div class="course"><div class="dates">Sep 2022–Jun 2026</div><h4>Central University of Finance and Economics</h4><p>Bachelor of Management in Accounting</p></div>
 </div>
 <div class="school">
-<a class="campus" href="https://www.pku.edu.cn/" aria-label="Peking University website" target="_blank" rel="noopener"><img width="88" height="88" src="pku.png" alt=""></a>
+<a class="campus" href="https://www.pku.edu.cn/" aria-label="Peking University website" target="_blank" rel="noopener"><img loading="lazy" decoding="async" fetchpriority="low" width="88" height="88" src="pku.png" alt=""></a>
 <div class="course"><div class="dates">Sep 2023–Jun 2026</div><h4>Peking University</h4><p>Minor in Economics</p></div>
 </div>
 </article>
@@ -869,11 +869,11 @@
 </article>
 </section><section id="cv" aria-labelledby="cv-title">
 <div class="readhead"><h2 id="cv-title">Curriculum vitae</h2><a class="cv-pdf" href="Chengzhu-Zhang-CV.pdf?v=36d6497769" download>Download PDF ↓</a></div>
-<details class="fold cv-fold" id="cv-view"><summary><span class="cv-by"><b>Chengzhu Zhang</b><span>Computer architecture and AI systems</span></span><span class="fold-action"><i class="sign" aria-hidden="true"></i><span class="more">Expand CV</span><span class="less">Collapse CV</span></span></summary>
+<details class="fold cv-fold" id="cv-view"><summary><span class="cv-by"><b>Chengzhu Zhang</b><span>Computer architecture and AI</span></span><span class="fold-action"><i class="sign" aria-hidden="true"></i><span class="more">Expand CV</span><span class="less">Collapse CV</span></span></summary>
 <div class="fold-body cv-body">
 <div class="cv-contact"><a href="mailto:zhangchengzhucufe@gmail.com">zhangchengzhucufe@gmail.com</a><a href="https://github.com/ChaseZhang-ai" target="_blank" rel="noopener">github.com/ChaseZhang-ai</a></div>
 <div class="jump" aria-label="CV sections" role="navigation">
-  <a href="#cv-startups">Startups</a><a href="#cv-education">Education</a><a href="#cv-architecture">GPU research</a><a href="#cv-kernels">Kernels</a><a href="#cv-models">Language models</a><a href="#cv-skills">Skills</a><a href="#cv-athletics">Athletics</a>
+  <a href="#cv-startups">Startups</a><a href="#cv-education">Education</a><a href="#cv-architecture">Computer architecture</a><a href="#cv-kernels">Kernels</a><a href="#cv-models">AI</a><a href="#cv-skills">Skills</a><a href="#cv-athletics">Athletics</a>
 </div>
 <h3 id="cv-experience">Research and industry experience</h3>
 <article class="item">
@@ -888,7 +888,7 @@
 <div class="row"><h4><a href="#eda">Verda AI Lab</a></h4><small class="date">Sep 2026 - present</small></div>
 <p class="cv-role">AI Lab Intern · Hardware verification</p>
 <ul>
-<li>Independently designed and built <b>agentEDA</b> for the team’s <b>7 nm chip project</b>. AI agents can take a design from an architecture specification through register-transfer level (RTL) simulation.</li>
+<li>Independently designed and built <b>agentEDA</b> for the team’s <b>7&nbsp;nm chip project</b>. AI agents can take a design from an architecture specification through register-transfer level (RTL) simulation.</li>
 <li>Built a generator for SystemVerilog modules and testbenches from hierarchical specifications. Integrated Cadence Xcelium compilation and simulation with regression testing and waveform analysis.</li>
 <li>Linked each run to its RTL and testbench inputs in a persistent log so agents can flag stale results across sessions.</li>
 </ul>
@@ -917,15 +917,15 @@
 </ul>
 </article>
 <h3 id="cv-education">Education</h3>
-<article class="item cv-school"><img width="46" height="46" src="nyu.png" alt=""><div><div class="row"><h4>New York University · Tandon School of Engineering</h4><small class="date">Jun 2026 - Nov 2026</small></div><p>Computer Science Bridge Program (nondegree) · Overall grade <b>96.37%</b></p></div>
+<article class="item cv-school"><img loading="lazy" decoding="async" fetchpriority="low" width="46" height="46" src="nyu.png" alt=""><div><div class="row"><h4>New York University · Tandon School of Engineering</h4><small class="date">Jun 2026 - Nov 2026</small></div><p>Computer Science Bridge Program (nondegree) · Overall grade <b>96.37%</b></p></div>
 <div class="scores" aria-label="Exam scores"><span>Data Structures <b>99%</b></span><span>Networking and Operating Systems <b>97.03%</b></span><span>Discrete Mathematics <b>95.46%</b></span><span>C++ Programming <b>94%</b></span></div>
 </article>
-<article class="item cv-school"><img width="46" height="46" src="cufe.jpg" alt=""><div><div class="row"><h4>Central University of Finance and Economics</h4><small class="date">Sep 2022 - Jun 2026</small></div><p>Bachelor of Management · Accounting major</p></div></article>
-<article class="item cv-school"><img width="46" height="46" src="pku.png" alt=""><div><div class="row"><h4>Peking University</h4><small class="date">Sep 2023 - Jun 2026</small></div><p>Minor in Economics</p></div></article>
+<article class="item cv-school"><img loading="lazy" decoding="async" fetchpriority="low" width="46" height="46" src="cufe.jpg" alt=""><div><div class="row"><h4>Central University of Finance and Economics</h4><small class="date">Sep 2022 - Jun 2026</small></div><p>Bachelor of Management · Accounting major</p></div></article>
+<article class="item cv-school"><img loading="lazy" decoding="async" fetchpriority="low" width="46" height="46" src="pku.png" alt=""><div><div class="row"><h4>Peking University</h4><small class="date">Sep 2023 - Jun 2026</small></div><p>Minor in Economics</p></div></article>
 
 
 
-<h3 id="cv-architecture">GPU architecture and AI accelerators</h3>
+<h3 id="cv-architecture">Computer architecture</h3>
 <p class="interests"><b>Research interests</b> &nbsp; GPU microarchitecture, hardware-software co-design for AI accelerators, silicon photonics, optical interconnects, memory architecture, chiplets and 3D integration.</p>
 <p class="cv-group">First-author manuscripts · 2026</p>
 <article class="item cv-paper" id="cv-tensor">
@@ -974,7 +974,7 @@
 </article>
 
 
-<h3 id="cv-models">Language models and continual learning</h3>
+<h3 id="cv-models">AI</h3>
 <p class="interests"><b>Research interests</b> &nbsp; Continual learning and self-improvement, world models, reasoning and reinforcement learning.</p>
 <p class="cv-group">First-author manuscripts · 2026</p>
 <article class="item cv-paper" id="cv-optimizer">
@@ -1027,11 +1027,10 @@
     <h2 id="search-title">Explore the portfolio</h2>
     <form method="dialog"><button type="submit" class="search-close" aria-label="Close search">×</button></form>
   </div>
-  <label class="search-field"><span class="search-icon" aria-hidden="true"></span><input type="search" id="portfolio-query" aria-label="Search papers, projects, and CV" placeholder="Try Blackwell, reasoning, or chip design" autocomplete="off" autofocus></label>
+  <label class="search-field"><span class="search-icon" aria-hidden="true"></span><input type="search" id="portfolio-query" aria-label="Search papers, projects, and CV" placeholder="Try GPU memory, reasoning, or 310045HN" autocomplete="off" autofocus></label>
   <div class="search-topics" role="group" aria-label="Suggested searches">
-    <button type="button" data-query="GPU">GPU architecture</button>
-    <button type="button" data-query="LLM">Language models</button>
-    <button type="button" data-query="chip design">Chip design</button>
+    <button type="button" data-query="computer architecture">Computer architecture</button>
+    <button type="button" data-query="AI">AI</button>
     <button type="button" data-query="CV">CV</button>
   </div>
   <p class="search-count" role="status"></p>
@@ -1055,7 +1054,7 @@
   </div>
 </dialog>
 <footer>
-  <a href="#publications">Papers ↑</a><a href="#selected">Projects ↑</a>
+  <a href="#publications">Papers ↑</a><a href="#selected">Engineering projects ↑</a>
   <a href="mailto:zhangchengzhucufe@gmail.com">Email ↗</a><a href="https://github.com/ChaseZhang-ai?tab=repositories" target="_blank" rel="noopener">GitHub ↗</a>
   <a href="#cv">CV ↑</a><a href="#home">Back to top ↑</a>
   <small>Wafer photograph by <a href="https://commons.wikimedia.org/wiki/File:IMaGe_30988_%E2%80%93_Silicon_Wafer.jpg">.RGB.</a> · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a> · Cropped, tinted and animated</small>
@@ -1073,7 +1072,10 @@
   <button type="button" data-step="1" aria-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5L16.5 12L9.5 19"/></svg></button>
 </dialog>
 <script src="athletics.js?v=en1" defer></script>
-<script src="diagrams.js?v=3" defer></script>
-<script src="reader.js?v=scroll3" defer></script>
-<script src="entrances.js?v=1" defer></script>
+<script src="diagrams.js?v=4" defer></script>
+<script src="reader.js?v=scroll4" defer></script>
+<script src="entrances.js?v=2" defer></script>
+<script src="package.js?v=6" defer fetchpriority="low"></script>
+<script src="zai.js?v=network1" defer fetchpriority="low"></script>
+<script src="plush.js?v=network2" defer fetchpriority="low"></script>
 </body></html>

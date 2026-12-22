@@ -6,6 +6,8 @@
   const field = document.querySelector('.exposure');
   const hero = field.closest('#home');
   const canvas = field.querySelector('canvas');
+  const poster = field.querySelector('.first-frame');
+  const thumbnail = poster.querySelector('img');
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
   const handles = [...field.querySelectorAll('input')];
@@ -181,23 +183,21 @@
     node, id, tone: [1, 0, 2, 0, 3, 2, 4, 0, 5, 4, 3, 6][id],
     points: [], path: new Float32Array(130)
   }));
-  let cortex;
+  let cortex = thumbnail.naturalWidth ? thumbnail : null;
   // Map the cool shadows and bright contour lines to an iridescent relief.
   // Read the source once, outside the animation loop.
   function prepareCortex() {
-    const w = 864, h = 684;
+    const w = small.matches ? 480 : 864, h = w * 380 / 480;
     const image = surface(w, h);
-    const c = image.getContext('2d');
+    const c = image.getContext('2d', {willReadFrequently: true});
     c.drawImage(brain, 0, 0, w, h);
     let pixels;
     try { pixels = c.getImageData(0, 0, w, h); } catch {
       // A local file preview may not permit sampling the image.
       cortex = brain;
-      seedPoints();
       return;
     }
     const data = pixels.data;
-    seedPoints(data, w, h);
     const ramp = [[206,255,99], [72,255,173], [34,232,241], [70,147,255], [140,94,255], [255,143,189]];
     const ripple = Float32Array.from({length:w}, (_, x) => .34 * sin(x * .012) + .15 * cos(x * .027));
     for (let y = 0; y < h; y++) {
@@ -218,7 +218,16 @@
     cortex = image;
   }
 
-  function seedPoints(data, w, h) {
+  function seedPoints() {
+    // Use one small contour map for the entire page visit. Switching to the
+    // sharper texture must not move particles that are already in flight.
+    const w = thumbnail.naturalWidth, h = thumbnail.naturalHeight;
+    let data;
+    if (w && h) {
+      const c = surface(w, h).getContext('2d', {willReadFrequently: true});
+      c.drawImage(thumbnail, 0, 0);
+      try { data = c.getImageData(0, 0, w, h).data; } catch { /* Use the silhouette below. */ }
+    }
     // Deterministic ordering keeps particles attached to their original ridges
     // when the direction changes, the viewport rotates or a slider moves.
     let seed = 93;
@@ -229,7 +238,7 @@
       const u = random(), v = random();
       if (data) {
         const k = (Math.floor(v * h) * w + Math.floor(u * w)) * 4;
-        if (data[k + 3] < 150 || data[k + 1] < 77 + 65 * random()) continue;
+        if (data[k + 3] < 140 || max(data[k], data[k + 1], data[k + 2]) < 95 + 70 * random()) continue;
       } else if (((u - .5) / .44) ** 2 + ((v - .425) / .35) ** 2 > 1) continue;
       const edge = clamp(1 - u + .055 * sin(13 * v) + .04 * sin(23 * v));
       const lane = clamp(.84 * v + .16 * random());
@@ -584,7 +593,7 @@
 
   let settling = 0, distance = 0;
   function draw() {
-    if (!width || !height) return;
+    if (!cortex || !width || !height) return;
     const stacked = small.matches;
     const dx = pointer.x * (1 - phase(p, 0, .4));
     const dy = pointer.y * (1 - phase(p, 0, .4));
@@ -624,14 +633,19 @@
     neural(source, dx);
     chip(die);
     if (p > .065 && p < .84) pattern(transfer, source, die, dx);
+    // Keep both symbols in view until the canvas has painted a complete frame.
+    if (!poster.hidden) poster.hidden = true;
   }
 
   function resize() {
     distance = hero.offsetHeight - document.querySelector('.site-header').offsetHeight;
-    width = field.clientWidth;
-    height = field.clientHeight;
-    if (!width || !height) return;
-    scale = min(2, devicePixelRatio, Math.sqrt(1340000 / (width * height)));
+    const w = field.clientWidth, h = field.clientHeight;
+    if (!w || !h) return;
+    const ratio = min(2, devicePixelRatio, Math.sqrt(1340000 / (w * h)));
+    if (w === width && h === height && scale === ratio) return;
+    width = w;
+    height = h;
+    scale = ratio;
     canvas.width = round(width * scale);
     canvas.height = round(height * scale);
     ctx.setTransform(scale, 0, 0, scale, 0, 0);
@@ -700,7 +714,11 @@
     // Scroll samples drive their own frames. Suspend the ambient loop until
     // native scrolling settles so each position is rendered only once.
     clearTimeout(settling);
-    settling = setTimeout(() => { settling = 0; motion(); }, 140);
+    settling = setTimeout(() => {
+      settling = 0;
+      if (detailReady) showDetail();
+      motion();
+    }, 140);
     if (frame) motion();
     draw();
   });
@@ -719,7 +737,24 @@
   sizes.observe(field);
   sizes.observe(hero);
   seedPoints();
-  brain.addEventListener('load', () => { prepareCortex(); draw(); });
+  // The lightweight cortex can merge, resize and respond to the pointer while
+  // the higher resolution contours are still on the network.
+  if (!cortex) thumbnail.addEventListener('load', () => {
+    if (!cortex) { cortex = thumbnail; draw(); }
+  }, {once: true});
+  let detailReady = false;
+  function showDetail() {
+    // Leave the scroll handler free to draw the next position.
+    detailReady = !!(settling && cortex);
+    if (detailReady) return;
+    prepareCortex();
+    if (visible) draw();
+  }
+  brain.addEventListener('load', () => {
+    if ('requestIdleCallback' in window) window.requestIdleCallback(showDetail, {timeout: 400});
+    else showDetail();
+  }, {once: true});
+  brain.decoding = 'async';
   brain.src = 'cortex.webp';
   resize();
   motion();

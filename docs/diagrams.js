@@ -19,9 +19,6 @@ const entries={
 const ns='http://www.w3.org/2000/svg';
 function draw(root,id){
  const svg=root.querySelector('svg'), anim=[];
- svg.replaceChildren();
- // Reserve the same area for both GB300 modes so the controls stay put.
- svg.setAttribute('viewBox',id==='kernels'?'0 -10 560 328':id==='zhulu'?'0 0 560 217':'0 0 560 328');
  function el(name,attrs,content){
   const node=document.createElementNS(ns,name);
   for(const k in attrs)node.setAttribute(k,attrs[k]);
@@ -188,7 +185,13 @@ function player(host,key){
  const slider=q('input'),button=q('.vizplay'),drawing=q('svg');
  host.append(root);
  let id,render,progress,playing=!reduced.matches,visible=false,frame=0,last=0,hold=0;
- const paint=()=>{slider.value=Math.round(progress*1000);render(progress)};
+ // Measuring paths forces layout. Build each drawing once, when visible,
+ // and reuse it across pauses, replays and trips back up the page.
+ function paint(){
+  slider.value=Math.round(progress*1000);
+  if(!render && visible)render=draw(root,id);
+  if(render)render(progress);
+ }
  function tick(now){
   frame=0;
   if(!playing||!visible||document.hidden)return;
@@ -232,7 +235,11 @@ function player(host,key){
   if(!selectable)q('.viztag').textContent=id==='zhulu'?'Base cost = 100':pair.length?'Geometric mean':'';
   q('.headline strong').textContent=result;
   q('.headline span').textContent=meaning;
-  q('svg').setAttribute('aria-label',meaning+'. '+description+' Animation timing is illustrative.');
+  // Reserve the final dimensions even while a paper is collapsed.
+  drawing.setAttribute('viewBox',id==='kernels'?'0 -10 560 328':id==='zhulu'?'0 0 560 217':'0 0 560 328');
+  drawing.setAttribute('aria-label',meaning+'. '+description+' Animation timing is illustrative.');
+  drawing.replaceChildren();
+  render=null;
   q('.vizdesc').textContent=description;
   const comparison=q('.compare');
   comparison.replaceChildren();
@@ -256,7 +263,7 @@ function player(host,key){
    q('.viztag').replaceChildren(modes);
   }
   root.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===id));
-  progress=playing?0:1;render=draw(root,id);paint();introduce();play(playing)
+  progress=playing?0:1;paint();introduce();play(playing)
  }
  set(key);
  slider.oninput=()=>seek(+slider.value/1000);
@@ -271,10 +278,16 @@ function player(host,key){
   // A direct link can queue the initial offscreen and final onscreen state together.
   const e=changes[changes.length-1];
   if(!e.isIntersecting){visible=false;last=0;return}
-  if(visible||e.intersectionRatio<.12)return;
+  if(visible)return;
   visible=true;
-  render=draw(root,id);paint();start();
- },{threshold:[0,.12]}).observe(drawing);
+  paint();start();
+ }).observe(drawing);
+ window.addEventListener('beforeprint',()=>{
+  if(!render && drawing.getClientRects().length){
+   render=draw(root,id);
+   render(progress);
+  }
+ });
  document.addEventListener('visibilitychange',()=>{last=0;start()});
  reduced.addEventListener('change',()=>{if(reduced.matches)seek(1)});
  return set

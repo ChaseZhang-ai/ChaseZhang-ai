@@ -223,11 +223,95 @@ window.addEventListener('popstate',event=>{
 window.addEventListener('scrollend',()=>{if(!playing && history.state?.portfolio)remember()});
 window.addEventListener('pageshow',schedule);
 
+// Summary figures reuse the measurements in each manuscript. No second
+// list of numbers is needed when a result changes.
+function paperPreview(fig, labels, columns) {
+  const fold = fig.closest('.paper-fold');
+  if (!fold) return;
+  const rows = [...fold.querySelectorAll('.measure tbody tr')].map(row =>
+    [...row.cells].map(cell => cell.textContent.trim()));
+  const number = str => parseFloat(str.replaceAll(',', ''));
+  const paired = columns[0].map((value, i) => [labels[i], value + fig.dataset.unit]);
+  let data, heading, type, limit;
+  switch (fold.id) {
+    case 'translation':
+      heading = 'Speedup at 32 GiB';
+      data = rows.map(row => [row[0], row[3]]);
+      type = 'bars';
+      break;
+    case 'tensor':
+      heading = 'Attention proxy · TFLOP/s';
+      data = rows.filter(row => row[0] === 'x32').map(row => [row[1] + ' warps', row[2].split(' ')[0]]);
+      type = 'change';
+      break;
+    case 'overlap':
+      heading = 'Mean prediction error';
+      data = paired.slice(0, 3);
+      type = 'columns';
+      break;
+    case 'readout':
+      heading = 'Direct-answer accuracy';
+      data = paired;
+      limit = 100;
+      type = 'bars';
+      break;
+    case 'optimizer':
+      heading = 'Mean accuracy after four tasks';
+      data = paired;
+      limit = 100;
+      type = 'change';
+      break;
+    case 'isothermal':
+      heading = 'Gain over GRPO · pass@1 points';
+      data = labels.map((label, i) => [label, '+' + (columns[1][i] - columns[0][i]).toFixed(2)]);
+      type = 'columns';
+      break;
+    default: return;
+  }
+
+  const span = (name, text = '') => {
+    const el = document.createElement('span');
+    el.className = name;
+    el.textContent = text;
+    return el;
+  };
+  const plot = span('study-plot ' + type);
+  plot.setAttribute('role', 'img');
+  plot.setAttribute('aria-label', heading + '. ' + data.map(row => row.join(' ')).join(', ') + '.');
+  const graph = span('plot-body');
+  const max = limit || Math.max(...data.map(([, value]) => number(value)));
+  const levels = data.map(([, value]) => 100 * number(value) / max);
+  if (type === 'change') {
+    const ns = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(ns, 'svg');
+    svg.setAttribute('viewBox', '0 0 100 100');
+    svg.setAttribute('preserveAspectRatio', 'none');
+    const path = document.createElementNS(ns, 'path');
+    path.setAttribute('vector-effect', 'non-scaling-stroke');
+    path.setAttribute('pathLength', '1');
+    path.setAttribute('d', 'M20 ' + (100 - levels[0]) + 'L80 ' + (100 - levels[1]));
+    svg.append(path);
+    graph.append(svg);
+  }
+  data.forEach(([label, value], i) => {
+    const sample = span('plot-sample');
+    sample.style.setProperty('--share', levels[i] + '%');
+    sample.style.setProperty('--lag', 85 * i + 'ms');
+    const track = span('plot-track');
+    track.append(span('plot-ink'));
+    sample.append(span('plot-label', label), track, span('plot-value', value));
+    graph.append(sample);
+  });
+  plot.append(span('plot-title', heading), graph);
+  fold.querySelector('summary').append(plot);
+}
+
 // The labels, measurements and explanatory text live next to each figure.
 function makeChart(fig) {
   const {labels,values,unit,initial,hints,baseline,series}=fig.dataset;
   const rows=labels.split('|');
   const columns=baseline?[baseline.split('|'),values.split('|')]:[values.split('|')];
+  paperPreview(fig, rows, columns);
   const max=Number(fig.dataset.max)||Math.max(...columns.flat().map(Number));
   const notes=hints?.split('|');
   const names=series?.split('|');
