@@ -44,8 +44,8 @@ function paintSurface(c, layer) {
     for (let i = 0; i < 42; i++) for (let j = 0; j < 42; j++) {
       const x = 156 + i * 17, y = 156 + j * 17;
       if ((i%11===9 || j%11===9) && random() < .6) continue;
-      rect(x,y,9,9,random() < .13 ? '#736c67' : '#a39571');
-      rect(x,y,9,2,'#eed39d');
+      rect(x,y,9,9,random() < .13 ? '#6d778b' : '#8c9fb8');
+      rect(x,y,9,2,'#d3e6fc');
     }
     quarters(k => {
       for (let i = 0; i < 85; i++) {
@@ -53,88 +53,88 @@ function paintSurface(c, layer) {
         const y = 41 + (i%4)*6, bend = y+11+8*(i%3);
         line([[x,y],[x,bend],[x+dx,bend+Math.abs(dx)*.65],[x+dx,140]],
           i%5===0 ? '#808488' : '#51565a', 2.6);
-        rect(x-2,y-2,5,5, i%7===0 ? '#c2ff39' : '#a78a64');
+        rect(x-2,y-2,5,5, i%7===0 ? '#65b6ff' : '#7096c6');
       }
-      frame(40,40,28,28,5,'#c9b289',3);
-      if (!k) rect(47,47,14,14,'#ceff59');
-      for (let i = 0; i < 9; i++) rect(732+i*10,16,6,9,'#d9bf7a');
-      for (let i = 0; i < 4; i++) rect(201+i*12,16,7,9,'#c2ff39');
+      frame(40,40,28,28,5,'#93b5df',3);
+      if (!k) rect(47,47,14,14,'#7dc9ff');
+      for (let i = 0; i < 9; i++) rect(732+i*10,16,6,9,'#c4d7f9');
+      for (let i = 0; i < 4; i++) rect(201+i*12,16,7,9,'#65b6ff');
     });
   } else if (layer === 1) { // Interposer
-    rect(0,0,size,size,'#1f1e2b');
+    rect(0,0,size,size,'#122339');
     for (let y = 10; y < 1024; y += 9)
-      rect(14,y,996,2,y%4 ? '#40395c' : '#706b8f');
-    frame(13,13,998,998,24,'#e4d5ff',3);
-    frame(21,21,982,982,18,'#8273a0');
+      rect(14,y,996,2,y%4 ? '#284f7e' : '#4976a6');
+    frame(13,13,998,998,24,'#d8efff',3);
+    frame(21,21,982,982,18,'#709dd1');
     for (const flip of [false, true]) {
       c.save();
       if (flip) { c.translate(1024,0); c.scale(-1,1); }
       for (let i = 0; i < 3; i++) {
         const base = 72 + i*304;
-        rect(41,base,167,270,'#1b1a2b');
-        frame(41,base,167,270,5,'#9186af',2);
+        rect(41,base,167,270,'#101e30');
+        frame(41,base,167,270,5,'#82a6d1',2);
         for (let x = 50; x < 202; x += 12)
           for (let y = base+10; y < base+262; y += 12)
-            rect(x,y,6,6,random() < .15 ? '#6e638d' : '#b4aad5');
+            rect(x,y,6,6,random() < .15 ? '#5279a6' : '#9cbfe2');
         for (let n = 0; n < 30; n++) {
           const y = base+12+n*8.3, offset = (14-n)*3.8;
-          const color = n%9===1 ? '#cdff5a' : n%3 ? '#9988d3' : '#e0cefe';
+          const color = n%9===1 ? '#34abff' : n%3 ? '#5a9add' : '#cfe7ff';
           line([[208,y],[237,y],[237+Math.abs(offset),y+offset],[351,y+offset]],color,3.6);
         }
       }
       for (let n = 0; n < 9; n++) {
         const x = 52+n*16;
-        line([[x,60],[x,48-n*2],[253-n*3,48-n*2],[305+n*11,124],[305+n*11,172]],'#9684bc',2);
+        line([[x,60],[x,48-n*2],[253-n*3,48-n*2],[305+n*11,124],[305+n*11,172]],'#86accf',2);
       }
       c.restore();
     }
-    rect(338,104,348,816,'#232336');
-    frame(338,104,348,816,5,'#938ca7');
+    rect(338,104,348,816,'#112338');
+    frame(338,104,348,816,5,'#739abd');
     for (let x = 350; x < 680; x += 12)
       for (let y = 116; y < 915; y += 12)
-        rect(x,y,6,6,random() < .3 ? '#746788' : '#d5c8ec');
+        rect(x,y,6,6,random() < .3 ? '#537da7' : '#dde8f2');
   } else if (layer === 2) { // Graphics die, repeated blocks and the maker's mark
     rect(0,0,size,size,'#11131c');
     frame(10,10,1004,1004,12,'#dae6f6',5);
     frame(22,22,980,980,10,'#acb2c6',3);
     quarters(() => {
-      for (let i = 0; i < 101; i++) rect(54+i*9.1,30,5,16,i%7===0?'#e4ff87':'#b2aec4');
-      for (let i = 0; i < 7; i++) rect(53,49+3*i,918,1.4,'#9485b1');
+      for (let i = 0; i < 101; i++) rect(54+i*9.1,30,5,16,i%7===0?'#9dd7ff':'#aabace');
+      for (let i = 0; i < 7; i++) rect(53,49+3*i,918,1.4,'#75a0ca');
     });
     for (let j = 0; j < 8; j++) for (let i = 0; i < 6; i++) {
       const x = 73+i*147, y = 72+j*111;
-      const green = i===1 || i===4;
-      rect(x,y,141,104,green ? '#293629' : '#212237');
-      rect(x+2,y+3,137,3,green ? '#dfff80' : '#c3b9f8');
+      const accented = i===1 || i===4;
+      rect(x,y,141,104,accented ? '#0d345c' : '#1e2a3e');
+      rect(x+2,y+3,137,3,accented ? '#90d1ff' : '#c5d6e8');
       for (let a = 0; a < 4; a++) for (let b = 0; b < 3; b++) {
         const sx = x+6+a*33, sy = y+10+b*26;
-        rect(sx,sy,30,22, green ? (random() < .65 ? '#c2fb4d' : '#7c974e')
-                                 : (random() < .6 ? '#9f8ccc' : '#4a4078'));
-        for (let n = 1; n <= 5; n++) rect(sx+n*5,sy+1,2.6,20,green ? '#4b5e2a':'#292542');
-        rect(sx+2,sy+19,26,2,green?'#e8ff7d':'#d1c0ff');
+        rect(sx,sy,30,22, accented ? (random() < .65 ? '#3399ff' : '#1173c2')
+                                 : (random() < .6 ? '#81a0c0' : '#455974'));
+        for (let n = 1; n <= 5; n++) rect(sx+n*5,sy+1,2.6,20,accented ? '#12477f':'#1b2d49');
+        rect(sx+2,sy+19,26,2,accented?'#aadaff':'#dceaff');
       }
-      for (let m = 0; m < 16; m++) rect(x+5+m*8.4,y+91,5,8,green?'#9eb156':'#8e8cb6');
+      for (let m = 0; m < 16; m++) rect(x+5+m*8.4,y+91,5,8,accented?'#70b5ef':'#8299ba');
     }
     rect(317,358,390,308,'#11121a');
-    frame(326,367,372,290,18,'#9d96b7',3);
+    frame(326,367,372,290,18,'#80abd9',3);
     frame(337,378,350,268,12,'#494c62',2);
     c.fillStyle='#f2f3f4';
     c.font='1000 167px Arial,sans-serif';
     c.textAlign='center';
     c.fillText('CZ',494,571,238);
-    rect(626,541,31,31,'#c2ff39');
+    rect(626,541,31,31,'#65b6ff');
     for(let i = 0; i < 27; i++) rect(392+i*9,601,5,6,'#767988');
   } else { // Memory stack lids
     rect(0,0,size,size,'#151a20');
     frame(19,19,986,986,46,'#b3b9c9',7);
     frame(46,46,932,932,31,'#777890',3);
     for (let i = 0; i < 186; i++) rect(74,77+i*4.7,876,2,'#272d3a');
-    for (let i = 0; i < 32; i++) rect(84+i*27,86,15,64, i<6?'#c2ff39':'#83849e');
+    for (let i = 0; i < 32; i++) rect(84+i*27,86,15,64, i<6?'#65b6ff':'#83849e');
     for (let i = 0; i < 3; i++) rect(83,773+i*67,178,23,'#9090a5');
     c.font='bold 212px Arial,sans-serif';
-    c.fillStyle='#bcbbcf';
+    c.fillStyle='#becfdf';
     c.fillText('HBM',93,612);
-    rect(871,869,60,60,'#c4b6ff');
+    rect(871,869,60,60,'#d4e4fc');
   }
 }
 
@@ -277,7 +277,7 @@ out vec4 result;
 uniform sampler2DArray prints;
 uniform vec4 emphasis;
 uniform float opened, phase;
-const vec3 lime=vec3(.75,1.,.19), violet=vec3(.68,.60,1.);
+const vec3 electric=vec3(.21,.63,1.), frost=vec3(.79,.89,1.);
 
 float band(float p,float center,float radius) {
   return 1.-smoothstep(0.,radius,abs(p-center));
@@ -291,7 +291,7 @@ void main() {
     float alpha=(.16+.74*signal)*(1.-smoothstep(.02,.34,width))+
                 (.034+.23*signal)*(1.-smoothstep(.12,1.,width));
     alpha*=opened*emphasis[part];
-    vec3 tint=part==2?lime:violet;
+    vec3 tint=part==2?electric:frost;
     result=vec4((tint+signal*.24)*alpha,alpha);
     return;
   }
@@ -322,22 +322,22 @@ void main() {
     float dotSize=length(center);
     float aa=clamp(fwidth(dotSize),.01,.3);
     float pad=1.-smoothstep(.31-aa,.31+aa,dotSize);
-    base=mix(vec3(.07,.08,.12),vec3(.9,.65,.29)*(.83-center.y),pad);
+    base=mix(vec3(.07,.08,.12),vec3(.72,.82,.95)*(.83-center.y),pad);
     polish=.08+pad*.34;
   } else if(matId==4) {base=vec3(.081,.088,.13); polish=.26;}
   else if(matId==5) {base=vec3(.34,.37,.43);polish=.72;}
-  else if(matId==6) {base=vec3(.75,.51,.21);polish=.5;}
+  else if(matId==6) {base=vec3(.35,.58,.83);polish=.5;}
   else if(matId==7) {base=vec3(.081,.092,.17);polish=.45;}
-  else if(matId==8) {base=lime;polish=.08;}
-  else if(matId==9) {base=violet;polish=.16;}
+  else if(matId==8) {base=electric;polish=.08;}
+  else if(matId==9) {base=frost;polish=.16;}
   else {base=vec3(.28,.26,.23);polish=.72;}
 
-  // Reflections of two strip lights and a broad lavender softbox.
+  // Reflections of two strip lights and a broad silver softbox.
   float strip=band(sweep,.03,.17)+band(lightRoom.x-r.z*.45,-.58,.21);
   float soft=band(sweep,-.16,.75);
   vec3 studio = vec3(.53,.59,.7)*(.04+.22*soft)+
     vec3(.86,.94,1.)*strip*(.21+.45*max(0.,r.y))+
-    violet*.65*band(lightRoom.x,.85,.3)+lime*.51*band(lightRoom.x,-.86,.24);
+    frost*.65*band(lightRoom.x,.85,.3)+electric*.51*band(lightRoom.x,-.86,.24);
   float keyFalloff = .64+.5*smoothstep(-2.,1.8,eye.x+eye.y*.67)+.21*soft;
   vec3 color = base*(.27+.67*key+.12*n.y+.2*rim)*keyFalloff;
   if(matId==12) color+=base*.27;
@@ -355,20 +355,20 @@ void main() {
   if(matId==0){
     float shadow=1.-smoothstep(-.21,.15,max(a.x-1.98,a.y-1.54));
     color*=1.-shadow*mix(.93,.77,opened);
-    color+=violet*opened*.14*band(max(a.x-1.94,a.y-1.49),-.09,.66);
-    color+=lime*opened*.12*band(a.x,1.51,.4)*band(a.y,.75,1.04);
+    color+=frost*opened*.14*band(max(a.x-1.94,a.y-1.49),-.09,.66);
+    color+=electric*opened*.12*band(a.x,1.51,.4)*band(a.y,.75,1.04);
     color*=.52+.48*smoothstep(.0,.19, min(abs(a.x-2.18),abs(a.y-1.754)));
   }
   if(matId==1){
     float shade=1.-smoothstep(-.18,.24,max(a.x-1.,a.y-1.17));
     float underMemory=band(a.x,1.49,.59)*(1.-smoothstep(1.12,1.47,a.y));
     color*=1.-max(shade,underMemory)*mix(.9,.66,opened);
-    color+=lime*.29*opened*band(a.x,1.13,.39)*band(a.y,.76,1.17);
-    color+=violet*.19*opened*band(a.x,1.59,.45);
-    color+=lime*.08*shade*opened;
+    color+=electric*.29*opened*band(a.x,1.13,.39)*band(a.y,.76,1.17);
+    color+=frost*.19*opened*band(a.x,1.59,.45);
+    color+=electric*.08*shade*opened;
   }
   if(matId==4||matId==7||matId==5) {
-    color+=violet*.11*max(0.,n.x)+lime*.051*max(0.,-n.x);
+    color+=frost*.11*max(0.,n.x)+electric*.051*max(0.,-n.x);
   }
   color *= emphasis[part];
   result=vec4(color,1.);

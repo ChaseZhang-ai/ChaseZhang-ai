@@ -39,20 +39,21 @@
   });
 
   const entries = [
-    { id: 'highlights', title: 'In focus', label: 'Highlights', keywords: 'featured highlights' },
+    { id: 'highlights', title: 'Research in focus', label: 'Highlights', keywords: 'featured highlights' },
     { id: 'publications', title: 'Research papers', label: 'Section', keywords: 'manuscripts publications GPU architecture LLM language models' },
     { id: 'selected', title: 'Selected projects', label: 'Section', keywords: 'engineering demos systems portfolio' },
-    { id: 'internship', title: 'Verda AI Lab and the 3D GPU package', label: 'Experience', keywords: 'internship hardware chip verification agentEDA Blackwell HBM interposer' },
+    { id: 'internship', title: 'agentEDA · Chip design and verification', label: 'Verda AI Lab', keywords: 'AI design internship hardware RTL simulation testbench SystemVerilog Cadence Xcelium' },
+    { id: 'gpu', title: 'Interactive 3D GPU package', label: 'Computer architecture', keywords: 'chip model GPU Blackwell HBM interposer hardware Verda AI Lab' },
     { id: 'about', title: 'About Chengzhu Zhang', label: 'Profile', keywords: 'contact email github bio' },
     { id: 'research', title: 'PKU-DAIR Lab · DynaMOPD', label: 'Experience', keywords: 'Peking University research distillation inference LLM language models' },
     { id: 'kernels', title: 'RSI-Kernel-Tune', label: 'Project', keywords: 'GPU engineering Triton attention GB300 Blackwell performance' },
+    ...paperEntries,
     { id: 'zhulu', title: 'Zhulu AI', label: 'Startup', keywords: 'startups companies cofounder product video customer reviews' },
     { id: 'toys', title: 'Super ZaiZai', label: 'Startup', keywords: 'startups companies cofounder toys plush iFLYTEK' },
     { id: 'cv', title: 'Curriculum vitae', label: 'CV', keywords: 'resume download experience education publication skills' },
     { id: 'education', title: 'Education', label: 'About', keywords: 'CV CUFE New York University NYU Tandon computer science bridge' },
     { id: 'skills', title: 'Technical skills', label: 'About', keywords: 'CV programming Python C++ CUDA Triton' },
-    { id: 'athletics', title: 'Athletics', label: 'About', keywords: 'track sprint swimming sports medals photos gallery' },
-    ...paperEntries
+    { id: 'athletics', title: 'Athletics', label: 'About', keywords: 'track sprint swimming sports medals photos gallery' }
   ].map(entry => ({
     ...entry,
     heading: normalize(entry.title),

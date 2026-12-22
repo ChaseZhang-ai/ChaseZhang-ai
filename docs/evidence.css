@@ -9,7 +9,7 @@ article .investment .valuation{font-size:clamp(15px,1.03vw,20px);color:#254964}
 article .investment p b{color:#0d3552;white-space:nowrap}
 .source-links{border-top:1px solid #bfcfdb;display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:1.2em;padding-top:1em}
 .source-links a{color:#174e74;text-decoration:underline;text-underline-offset:4px;font-size:clamp(14px,.94vw,18px);line-height:1.55}
-.source-links a:hover{color:#381991}
+.source-links a:hover{color:#195298}
 @media(max-width:900px){.investment{margin:26px auto 0;max-width:560px}}
 @media(max-width:480px){.investment{padding:20px}.investment img{width:54%}.source-links{gap:8px 14px}}
 
@@ -18,8 +18,8 @@ article .investment p b{color:#0d3552;white-space:nowrap}
 .exchange-doc label{cursor:pointer;padding:12px 8px;color:inherit;font:bold clamp(14px,1.05vw,18px)/1.4 var(--copy);border:1px solid #777581;border-radius:25px 0 0 25px}
 .exchange-doc label:last-of-type{border-radius:0 25px 25px 0}
 .exchange-doc input:checked+label{background:var(--acid);color:#101012;border-color:var(--acid)}
-.exchange-doc input:focus-visible+label{outline:3px solid #9675dd;outline-offset:3px}
-.exchange-doc label:hover{box-shadow:inset 0 0 0 2px #9981df}
+.exchange-doc input:focus-visible+label{outline:3px solid var(--acid);outline-offset:3px}
+.exchange-doc label:hover{box-shadow:inset 0 0 0 2px var(--acid)}
 .exchange-doc .notice-scan{display:none;grid-column:1/-1;color:inherit;text-align:center;cursor:zoom-in}
 #notice-cn:checked~.version-cn,#notice-en:checked~.version-en{display:block}
 .notice-scan img{display:block;width:100%;height:auto;background:white;border:1px solid #c8c8ce;border-radius:6px}
@@ -29,9 +29,9 @@ article .investment p b{color:#0d3552;white-space:nowrap}
 .wave-example figcaption{letter-spacing:0;font-size:clamp(19px,1.72vw,25px)}
 .wave-grid{display:grid;grid-template-columns:clamp(50px,6vw,86px) repeat(4,minmax(0,1fr));align-items:center;position:relative;margin-top:20px}
 .wave-grid input{position:absolute;top:0;opacity:0;width:1px;height:1px}
-.wave-grid label{font:700 clamp(16px,1.5vw,23px)/1.35 Consolas,monospace;color:#d5caff;background:#292632;text-align:center;cursor:pointer;border-radius:9px;margin:0 2px;padding:11px 0}
+.wave-grid label{font:700 clamp(16px,1.5vw,23px)/1.35 Consolas,monospace;color:#d7eaff;background:#202c3c;text-align:center;cursor:pointer;border-radius:9px;margin:0 2px;padding:11px 0}
 .wave-grid input:focus-visible+label{outline:2px solid white;outline-offset:2px}
-.wave-grid label:hover{background:#403850}
+.wave-grid label:hover{background:#284569}
 .wave-grid input:checked+label{background:var(--acid);color:#101012}
 .wave-grid .pins{display:grid;grid-template-rows:repeat(4,1fr);align-items:center;color:#bebfc9;font:700 17px Consolas,monospace}
 .wave-grid .signal,.wave-grid .pins{height:clamp(155px,17vw,252px);margin-top:10px}
@@ -56,7 +56,7 @@ article .investment p b{color:#0d3552;white-space:nowrap}
 #bin3:checked~.signal .pin3{stroke:var(--acid);stroke-width:3}
 #bin3:checked~.pins span:nth-child(4){color:var(--acid)}
 #bin3:checked~output .read3{display:inline}
-.wave-source a{font-size:16px;color:#524174;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.wave-source a{font-size:16px;color:#164d91;font-weight:700;text-decoration:underline;text-underline-offset:4px}
 @media(max-width:900px){.exchange-doc{margin-top:28px;width:min(100%,520px)}}
 
 @media(max-width:850px){.wave-example{scroll-margin-top:78px}}

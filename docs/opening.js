@@ -7,7 +7,7 @@
   const words = [...hero.querySelectorAll('h1 > span')];
   const targets = header.querySelectorAll('.byline span');
   const intro = hero.querySelector('p');
-  const photo = hero.querySelector('.exposure');
+  const field = hero.querySelector('.exposure');
   const firstStory = document.querySelector('.story-photo.silicon');
   const pause = hero.querySelector('.motion-toggle');
   const down = hero.querySelector('.next-section');
@@ -25,17 +25,18 @@
     for (const word of words) word.style.transform = '';
     const home = hero.getBoundingClientRect();
     const card = firstStory.getBoundingClientRect();
-    const field = photo.offsetHeight;
+    const fieldCenter = field.offsetTop + field.offsetHeight / 2;
     const source = words.map(word => word.getBoundingClientRect());
     const destination = [...targets].map(word => word.getBoundingClientRect());
 
     geometry = {
+      stacked: field.offsetHeight < home.height * .8,
       width: home.width,
       height: home.height,
       distance: Math.max(1, Math.floor(home.height - header.offsetHeight)),
       // Find the picture's center in the page, even on a one-column layout.
       lightX: card.left + card.width / 2 - home.width / 2,
-      lightY: card.top - home.top + card.height / 2 - (home.height - field / 2),
+      lightY: card.top - home.top + card.height / 2 - fieldCenter,
       lightScale: card.width / home.width,
       firstY: source[0].top - home.top + source[0].height / 2,
       finalY: destination[0].top + destination[0].height / 2,
@@ -57,6 +58,9 @@
     header.classList.toggle('compact', docked);
     hero.classList.toggle('docked', docked);
     hero.classList.toggle('motion-still', paused || docked);
+    // In the middle of the transition the handles are no longer in reach.
+    const inactive = docked || (!reduce.matches && progress > .15);
+    if (field.inert !== inactive) field.inert = inactive;
     if (docked || reduce.matches) return;
 
     const {source, destination, firstY, finalY, rowHeight, gap} = geometry;
@@ -78,15 +82,21 @@
     words[1].style.transform = translate(secondX - source[1].left, secondY, scale);
     discipline.style.opacity = clamp(1 - progress * 3);
     intro.style.opacity = clamp(1 - progress * 3.2);
-    intro.style.translate = '0 ' + scroll * .65 + 'px';
+    intro.style.translate = geometry.stacked ? '' : '0 ' + scroll * .65 + 'px';
     fadeControl(down, 1 - progress * 4);
     fadeControl(pause, (.84 - progress) * 6);
 
-    // Move only the diffuse light across the section boundary. The sharp
-    // photograph stays inside its frame and comes into focus underneath.
+    // The signal field shrinks into the wafer as the photograph comes into focus.
     const focus = ease(clamp((progress - .12) / .88));
-    photo.style.transform = translate(geometry.lightX * focus, geometry.lightY * focus, mix(1, geometry.lightScale, focus));
-    photo.style.opacity = 1 - focus;
+    if (geometry.stacked) {
+      // The illustrated band starts above the name on phones.
+      field.style.transform = translate(0, -scroll * .1, 1 - .16 * progress);
+      field.style.opacity = clamp(1 - progress * 2.5);
+    } else {
+      field.style.transform = translate(geometry.lightX * focus, geometry.lightY * focus, mix(1, geometry.lightScale, focus));
+      field.style.opacity = (1 - focus) * (1 - .85 * t);
+    }
+    field.style.setProperty('--handle-opacity', clamp(1 - progress * 7));
     firstStory.style.setProperty('--zoom', 1 + .38 * (1 - focus));
   }
 
@@ -107,12 +117,12 @@
     pause.hidden = reduce.matches;
     if (reduce.matches) {
       for (const word of words) word.style.transform = '';
-      for (const el of [discipline, intro, photo]) el.style.opacity = '';
+      for (const el of [discipline, intro, field]) el.style.opacity = '';
       fadeControl(down, 1);
       fadeControl(pause, 1);
       intro.style.translate = '';
-      photo.style.translate = '';
-      photo.style.transform = '';
+      field.style.transform = '';
+      field.style.removeProperty('--handle-opacity');
       firstStory.style.removeProperty('--zoom');
     }
     docked = undefined;
@@ -127,16 +137,6 @@
     updateMotion();
   });
   reduce.addEventListener('change', updateMotion);
-  hero.addEventListener('pointermove', event => {
-    if (paused || reduce.matches || event.pointerType !== 'mouse') return;
-    const x = (event.clientX / geometry.width - .5) * 7;
-    const y = (event.clientY / geometry.height - .5) * 5;
-    photo.style.translate = x + '% ' + y + '%';
-  });
-  hero.addEventListener('pointerleave', () => {
-    if (!paused) photo.style.translate = '';
-  });
-
   window.addEventListener('scroll', requestDraw, {passive: true});
   window.addEventListener('pageshow', measure);
   window.addEventListener('resize', measure);

@@ -7,13 +7,13 @@
 #iflytek{scroll-margin-top:calc(var(--header,0px) + 18px)}
 /* One diagram, from the initial document to the fully interactive scene. */
 [data-zai] {
-  --ink:#25231f;--edge:#382b2129;--accent:#175f58;
+  --ink:#142030;--edge:#142d5129;--accent:#175a9f;
   min-width:0;width:100%;max-width:100%;position:relative;isolation:isolate;
   container-type:inline-size;border-radius:22px;overflow:hidden;
   background:
-    radial-gradient(ellipse at 18% 15%,#fffdf6aa,transparent 57%),
-    linear-gradient(174deg,#ebe8e2,#ded9d0 50%,#e8e5df 72%,#f6f4ef);
-  color:var(--ink);font:16px/1.45 Arial,sans-serif;
+    radial-gradient(ellipse at 18% 15%,#fafdffaa,transparent 57%),
+    linear-gradient(174deg,#e9f0f9,#d3dfed 50%,#e5edf7 72%,#f3f7fb);
+  color:var(--ink);font:16px/1.45 var(--copy);
   scroll-margin-top:calc(var(--header,0px) + 18px);
 }
 [data-zai]:empty{display:none}
@@ -26,11 +26,11 @@
 .zz-brand img{width:clamp(31px,6.25cqw,52px);height:auto;filter:grayscale(1)}
 .zz-brand b,.zz-brand span{display:block}
 .zz-brand b{font-size:clamp(20px,4.07cqw,34px);font-weight:700;line-height:1.12;letter-spacing:-.041em}
-.zz-brand span{font-size:clamp(12px,2.14cqw,17px);color:#5f5a53;line-height:1.3;margin-top:.24em}
+.zz-brand span{font-size:clamp(12px,2.14cqw,17px);color:#435466;line-height:1.3;margin-top:.24em}
 .zz-brand .zz-compact{display:none}
 .zz-compact svg{width:1.62em;height:1.25em}
 .zz-tools{gap:1.3cqw}
-.zz-drag{gap:.38em;font-size:clamp(13px,2.24cqw,18px);color:#4e4a44;margin-inline-end:.46em}
+.zz-drag{gap:.38em;font-size:clamp(13px,2.24cqw,18px);color:#354b62;margin-inline-end:.46em}
 .zz-drag svg{width:2.1em;height:2.1em}
 [data-zai] .zz-pose{min-width:44px;min-height:44px;justify-content:center;gap:.43em;border-radius:30px;
   font-weight:600;font-size:clamp(14px,2.25cqw,18px);background:#ffffff50;border:1px solid var(--edge);
@@ -38,13 +38,13 @@
 .zz-pose svg{width:1.29em;height:1.29em}
 [data-zai] .zz-wave{padding-inline:1.03em;background:var(--ink);color:#fff}
 [data-zai] .zz-reset{aspect-ratio:1}
-[data-zai] .zz-wave:hover{background:#24524e}
+[data-zai] .zz-wave:hover{background:#164273}
 [data-zai] .zz-reset:hover{background:#fff}
 .zz-map{width:97%;position:relative;margin:1.35cqw auto 0;padding-bottom:max(32px,5.1cqw)}
 .zz-stage{position:relative;width:100%;aspect-ratio:100/65;isolation:isolate;user-select:none}
 .zz-stage canvas,.zz-connections{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .zz-stage canvas{visibility:hidden}
-.zz-connections{color:#625e58;stroke-width:.6}
+.zz-connections{color:#445469;stroke-width:.6}
 .zz-connections .active{color:var(--accent);stroke-width:.77}
 .zz-stage .zz-node{
   width:27%;height:43%;display:block;position:absolute;left:var(--x);top:var(--y);
@@ -56,10 +56,10 @@
 .zz-cloud{--x:83.5%;--y:74%}
 .zz-stage .zz-toy{--x:50%;--y:25.6%;width:28%;height:46%}
 .zz-node span{position:absolute;top:100%;left:50%;transform:translateX(-50%);text-align:center;
-  padding:.32em .8em;border:1px solid #483a2b2e;border-radius:100px;
+  padding:.32em .8em;border:1px solid #2037502e;border-radius:100px;
   background:#fff9;font-size:clamp(13px,2.5cqw,21px)}
 .zz-toy span{top:calc(100% + 2.34cqw)}
-.zz-node[aria-pressed="true"] span{background:#164f4a;color:white;border-color:transparent}
+.zz-node[aria-pressed="true"] span{background:#154d86;color:white;border-color:transparent}
 @media(hover:hover){.zz-node:not(:disabled):hover span{background:var(--ink);color:#fff}}
 .zz-node i{display:block;width:100%;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none}
 .zz-node img{display:block;width:100%;height:auto}
@@ -75,7 +75,7 @@
 .zz-answer > div{grid-area:1 / 1}
 .zz-answer > [aria-hidden=true]{visibility:hidden}
 .zz-answer b{font-size:clamp(17px,3.26cqw,26px);line-height:1.3;letter-spacing:-.024em;display:block;margin-bottom:.26em}
-.zz-answer > div > span{font-size:clamp(14px,2.64cqw,21px);color:#49443d;line-height:1.5;display:block;text-wrap:pretty}
+.zz-answer > div > span{font-size:clamp(14px,2.64cqw,21px);color:#334963;line-height:1.5;display:block;text-wrap:pretty}
 #toys-details .method .steps li{padding-left:0}
 #toys-details .method .steps li::before{content:none}
 

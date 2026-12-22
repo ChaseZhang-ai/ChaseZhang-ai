@@ -3,34 +3,36 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chengzhu Zhang | Computer Architecture and AI Systems</title>
-<meta name="description" content="Chengzhu Zhang’s work on GPU architecture, language models, distributed training, chip verification and AI products.">
-<meta name="theme-color" content="#0c0c0c">
+<title>Chengzhu Zhang | AI and Chip Design</title>
+<meta name="description" content="Research and projects by Chengzhu Zhang in AI, GPU architecture, language model training, chip design and verification.">
+<meta name="theme-color" content="#07090c">
+<link rel="preload" href="cortex.webp" as="image" type="image/webp">
 <link rel="preload" href="fonts/newsreader-display.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css?v=scroll1">
 <link rel="stylesheet" href="diagrams.css?v=2">
-<link rel="stylesheet" href="evidence.css?v=2">
-<link rel="stylesheet" href="zai.css?v=network1">
+<link rel="stylesheet" href="evidence.css?v=3">
+<link rel="stylesheet" href="zai.css?v=network2">
 <link rel="stylesheet" href="athletics.css?v=results2">
-<link rel="stylesheet" href="package.css?v=4">
-<script src="package.js?v=4" defer></script>
+<link rel="stylesheet" href="package.css?v=5">
+<script src="package.js?v=5" defer></script>
 <script src="zai.js?v=network1" defer></script>
 <script src="plush.js?v=network1" defer></script>
 <link rel="stylesheet" href="reader.css?v=scroll1">
 <link rel="stylesheet" href="papers.css?v=scroll1">
 <link rel="stylesheet" href="work.css?v=scroll1">
 <link rel="stylesheet" href="resume.css?v=scroll1">
-<link rel="stylesheet" href="editorial.css?v=2">
-<script src="explore.js?v=2" defer></script>
-<script src="opening.js?v=1" defer></script>
+<link rel="stylesheet" href="editorial.css?v=3">
+<script src="explore.js?v=3" defer></script>
+<script src="signals.js?v=1" defer></script>
+<script src="opening.js?v=2" defer></script>
 </head>
 <body>
 <a class="skip" href="#publications">Skip to research papers</a>
 <header class="site-header">
   <a class="wordmark" href="#home" aria-label="Chengzhu Zhang, home">
     <span class="monogram" aria-hidden="true">CZ</span>
-    <span class="discipline">Computer architecture &amp; AI systems</span>
+    <span class="discipline">AI &amp; chip design</span>
     <span class="byline" aria-hidden="true"><span>Chengzhu</span> <span>Zhang</span></span>
   </a>
   <div class="header-actions">
@@ -42,18 +44,19 @@
     <form method="dialog"><button type="submit" aria-label="Close menu" autofocus><span class="close-icon" aria-hidden="true"></span>Close</button></form>
     <nav aria-label="Main navigation">
       <div class="menu-sections">
-        <a href="#highlights">Highlights</a>
+        <a href="#highlights">Research in focus</a>
         <a href="#publications">Research papers</a>
         <a href="#selected">Projects</a>
         <a href="#experience">Experience</a>
-        <a href="#ventures">Startups</a>
         <a href="#about">About me</a>
       </div>
       <div class="menu-links">
         <a href="#cv">Curriculum vitae</a>
         <a href="#gpu">Interactive GPU model</a>
         <a href="#education">Education</a>
-        <a href="#athletics">Athletics</a>
+        <a href="#readout">AI research</a>
+        <a href="#internship">Chip design</a>
+        <a href="#ventures">Startups</a>
         <a href="https://github.com/ChaseZhang-ai" target="_blank" rel="noopener">GitHub ↗</a>
         <a href="mailto:zhangchengzhucufe@gmail.com">Email ↗</a>
       </div>
@@ -64,34 +67,38 @@
 
 <main>
 <section id="home" aria-labelledby="home-title">
-  <img class="exposure" src="diffraction.webp" width="2240" height="1040" alt="" fetchpriority="high">
+  <div class="exposure">
+    <canvas aria-hidden="true"></canvas>
+    <input type="range" class="field-handle neural" aria-label="Neural network size" min="70" max="125" value="100" title="Drag or use the arrow keys to resize the neural network" hidden>
+    <input type="range" class="field-handle chip" aria-label="Chip size" min="70" max="125" value="100" title="Drag or use the arrow keys to resize the chip" hidden>
+  </div>
   <div class="hero-copy">
     <h1 id="home-title"><span><span>Chengzhu</span></span> <span><span>Zhang</span></span></h1>
-    <p>I study GPU architecture, build systems for training language models, and develop tools to verify chips.</p>
+    <p>I study how language models reason, how GPUs run them, and how AI can help design and verify chips.</p>
   </div>
   <a class="next-section" href="#highlights" aria-label="Scroll to highlights"><span aria-hidden="true"></span></a>
   <button class="motion-toggle" type="button" hidden aria-label="Pause background animation" title="Pause background animation"><span aria-hidden="true"></span></button>
 </section>
 <section id="highlights" aria-labelledby="highlights-title">
   <div class="highlights-heading">
-    <h2 id="highlights-title">In focus</h2>
-    <p>I’ve written six first-author manuscripts, co‑founded two AI companies, and won eight university titles on the track.</p>
+    <h2 id="highlights-title">Research in focus</h2>
+    <p>At PKU-DAIR, I work on training language models across multiple GPUs. At Verda AI Lab, I built agentEDA to generate and test digital circuits.</p>
   </div>
   <div class="stories">
     <a href="#translation">
       <span class="story-photo silicon"><img src="wafer-rgb.jpg" width="1280" height="853" alt=""></span>
-      <span class="story-topic">GPU research</span>
+      <span class="story-topic">GPU architecture</span>
       <h3>Why GPU throughput drops past 16 GiB</h3>
     </a>
-    <a href="#toys">
-      <span class="story-photo plush"><img src="zai-plush.webp" width="650" height="650" alt=""></span>
-      <span class="story-topic">Super ZaiZai</span>
-      <h3>Building a plush toy that talks back</h3>
+    <a href="#readout">
+      <span class="story-photo attention"><img src="attention.webp" width="1200" height="800" alt=""></span>
+      <span class="story-topic">AI research</span>
+      <h3>Which attention heads shape a model’s answer?</h3>
     </a>
-    <a href="#athletics">
-      <span class="story-photo"><img src="track-blocks-640.webp" srcset="track-blocks-640.webp 640w, track-blocks-1600.webp 1600w" sizes="(max-width: 740px) 90vw, 28vw" width="640" height="427" alt=""></span>
-      <span class="story-topic">Athletics</span>
-      <h3>Racing the 400 and 800 meters</h3>
+    <a href="#internship">
+      <span class="story-photo processor"><img src="gpu-package.webp?v=2" width="1120" height="800" alt=""></span>
+      <span class="story-topic">Chip design</span>
+      <h3>From chip specifications to simulation with agentEDA</h3>
     </a>
   </div>
 </section>
@@ -368,8 +375,12 @@
 </div></details>
 </div>
 </section>
-<section id="selected" aria-labelledby="projects-heading"><div class="readhead"><h2 id="projects-heading">Selected projects</h2><span>Engineering, research and startups</span><button type="button" class="bulk" data-bulk="projects" hidden><i class="sign" aria-hidden="true"></i><span>Expand all</span></button></div>
-<div class="milestones"><a href="#kernels"><span>RSI-Kernel-Tune</span><b>36.1% lower decode latency on GB300</b><span class="shortcut-action">View details ↓</span></a><a href="#internship"><span>Verda AI Lab</span><b>Automated verification for a 7 nm chip</b><span class="shortcut-action">View details ↓</span></a><a href="#research"><span>PKU-DAIR Lab</span><b>Overlapping generation and training</b><span class="shortcut-action">View details ↓</span></a><a href="#zhulu"><span>Zhulu AI</span><b>96% lower video production costs</b><span class="shortcut-action">View details ↓</span></a><a href="#toys"><span>Super ZaiZai</span><b>RMB 1.5M investment from iFLYTEK</b><span class="shortcut-action">View details ↓</span></a></div>
+<section id="selected" aria-labelledby="projects-heading"><div class="readhead"><h2 id="projects-heading">Selected projects</h2><span>GPU kernels, chip verification and AI training</span><button type="button" class="bulk" data-bulk="projects" hidden><i class="sign" aria-hidden="true"></i><span>Expand all</span></button></div>
+<div class="milestones">
+  <a href="#kernels"><span>RSI-Kernel-Tune</span><b>36.1% lower decode latency on GB300</b><span class="shortcut-action">View details ↓</span></a>
+  <a href="#internship"><span>agentEDA · Verda AI Lab</span><b>Automated verification for a 7 nm chip</b><span class="shortcut-action">View details ↓</span></a>
+  <a href="#research"><span>DynaMOPD · PKU-DAIR Lab</span><b>Overlapping generation and training</b><span class="shortcut-action">View details ↓</span></a>
+</div>
 </section>
 <section id="systems"><div class="wrap"><h2>GPU engineering</h2>
 <article id="kernels" class="project">
@@ -417,7 +428,7 @@
   <div class="gpu-tag">GPU package <span>Concept model</span></div>
   <figure class="package" aria-label="Illustrative GPU package">
     <div class="gpu-stage">
-      <img class="gpu-still" src="gpu-package.webp" width="1120" height="800" alt="Exploded view of a GPU package. The compute die and six stacks of memory sit above an interposer and a package substrate." loading="lazy">
+      <img class="gpu-still" src="gpu-package.webp?v=2" width="1120" height="800" alt="Exploded view of a GPU package. The compute die and six stacks of memory sit above an interposer and a package substrate." loading="lazy">
       <canvas class="gpu-canvas" tabindex="0" role="group" aria-label="Interactive 3D GPU package" aria-describedby="orbit-help" hidden></canvas>
       <span id="orbit-help" hidden>Drag or use the arrow keys to rotate. Select a part to inspect it. Press Space to pause or resume rotation. Press Home to reset the view.</span>
     </div>
@@ -623,8 +634,8 @@
 <section id="about">
 <div class="wrap">
 <h2>About me</h2>
-<p>I majored in accounting at the Central University of Finance and Economics and minored in economics at Peking University. While studying, I helped build a conversational toy and later led the engineering team at Zhulu AI.</p>
-<p>At PKU-DAIR, I work on training language models while longer answers are still being generated. At Verda AI Lab, I built agentEDA to generate circuits and verify them in simulation.</p>
+<p>My work connects AI and chip design. At PKU-DAIR, I help train language models while longer answers are still being generated. At Verda AI Lab, I built agentEDA to generate circuits and verify them in simulation.</p>
+<p>I majored in accounting at the Central University of Finance and Economics and minored in economics at Peking University. I also co-founded two AI companies.</p>
 <div class="actions"><a class="primary" href="#cv">View CV ↓</a><a href="#education">Education</a><a href="#skills">Skills</a><a href="#athletics">Athletics</a></div>
 </div>
 <article id="education"><h3>Education</h3>
@@ -902,11 +913,11 @@
     <h2 id="search-title">Explore the portfolio</h2>
     <form method="dialog"><button type="submit" class="search-close" aria-label="Close search">×</button></form>
   </div>
-  <label class="search-field"><span class="search-icon" aria-hidden="true"></span><input type="search" id="portfolio-query" aria-label="Search papers, projects, and CV" placeholder="Try Blackwell, continual learning, or education" autocomplete="off" autofocus></label>
+  <label class="search-field"><span class="search-icon" aria-hidden="true"></span><input type="search" id="portfolio-query" aria-label="Search papers, projects, and CV" placeholder="Try Blackwell, reasoning, or chip design" autocomplete="off" autofocus></label>
   <div class="search-topics" role="group" aria-label="Suggested searches">
     <button type="button" data-query="GPU">GPU architecture</button>
     <button type="button" data-query="LLM">Language models</button>
-    <button type="button" data-query="Startups">Startups</button>
+    <button type="button" data-query="chip design">Chip design</button>
     <button type="button" data-query="CV">CV</button>
   </div>
   <p class="search-count" role="status"></p>
@@ -933,7 +944,7 @@
   <a href="#publications">Papers ↑</a><a href="#selected">Projects ↑</a>
   <a href="mailto:zhangchengzhucufe@gmail.com">Email ↗</a><a href="https://github.com/ChaseZhang-ai?tab=repositories" target="_blank" rel="noopener">GitHub ↗</a>
   <a href="#cv">CV ↑</a><a href="#home">Back to top ↑</a>
-  <small>Wafer photograph by <a href="https://commons.wikimedia.org/wiki/File:IMaGe_30988_%E2%80%93_Silicon_Wafer.jpg">.RGB.</a> · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a> · Cropped and animated</small>
+  <small>Wafer photograph by <a href="https://commons.wikimedia.org/wiki/File:IMaGe_30988_%E2%80%93_Silicon_Wafer.jpg">.RGB.</a> · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a> · Cropped, tinted and animated</small>
 </footer>
 <dialog id="race-viewer" aria-label="Athletics gallery">
   <div class="viewer-toolbar">
