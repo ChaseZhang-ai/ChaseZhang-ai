@@ -86,7 +86,7 @@ function focusStart(el){
 }
 // A link can expand an earlier item and change the document height. Save the
 // item at the top of the viewport and its offset, not just a global pixel count.
-let restoring=false;
+let restoring=false,playing=false;
 function remember(){
   if(restoring || location.hash==='#gpu-viewer')return;
   const first=document.elementFromPoint(innerWidth*.45,header.offsetHeight+28);
@@ -95,7 +95,47 @@ function remember(){
     expanded:!!ref?.closest('details.fold[open]')};
   history.replaceState({...history.state,portfolio:true,pos},'');
 }
-function route(el,hash){
+// Only the opening arrow plays the whole transition. Native scrolling always
+// takes precedence, including touch gestures, keyboard navigation and Back.
+function playOpening(el){
+  const from=scrollY;
+  const end=from+el.getBoundingClientRect().top-header.offsetHeight;
+  const stop=end*.782;
+  if(reduced.matches || from>=end*.2 || document.querySelector('#home.motion-still')){
+    move(el,false);
+    return;
+  }
+  const control=new AbortController();
+  const options={passive:true,signal:control.signal};
+  playing=true;
+  const cancel=()=>{
+    playing=false;
+    control.abort();
+  };
+  for(const name of ['wheel','pointerdown','touchstart','keydown','popstate','hashchange']){
+    window.addEventListener(name,cancel,options);
+  }
+  window.addEventListener('resize',()=>{
+    // A phone's address bar can resize the window without moving the target.
+    if(Math.abs(scrollY+el.getBoundingClientRect().top-header.offsetHeight-end)>1)cancel();
+  },options);
+  reduced.addEventListener('change',cancel,options);
+  document.addEventListener('visibilitychange',cancel,options);
+  const ease=x=>x*x*(3-2*x);
+  let start;
+  function step(now){
+    if(control.signal.aborted)return;
+    if(start===undefined)start=now;
+    const elapsed=now-start;
+    const y=elapsed<1850 ? from+(stop-from)*ease(elapsed/1850)
+      : stop+(end-stop)*ease(Math.max(0,Math.min(1,(elapsed-2130)/610)));
+    window.scrollTo({top:y,behavior:'instant'});
+    if(elapsed<2740)requestAnimationFrame(step);
+    else cancel();
+  }
+  requestAnimationFrame(step);
+}
+function route(el,hash,play){
   if(location.hash!==hash){
     history.scrollRestoration='manual';
     remember();
@@ -104,7 +144,8 @@ function route(el,hash){
   restoring=false;
   reveal(el);
   focusStart(el);
-  move(el);
+  if(play)playOpening(el);
+  else move(el);
 }
 document.addEventListener('click',event=>{
   const link=event.target.closest('a[href^="#"]');
@@ -115,7 +156,7 @@ document.addEventListener('click',event=>{
   event.preventDefault();
   const viewer=link.closest('dialog[open]');
   if(viewer) viewer.close();
-  route(el,link.hash);
+  route(el,link.hash,link.matches('#home .next-section'));
 });
 for(const master of masters){
   const items=groups[master.dataset.bulk];
@@ -176,7 +217,7 @@ window.addEventListener('popstate',event=>{
     schedule();
   });
 });
-window.addEventListener('scrollend',()=>{if(history.state?.portfolio)remember()});
+window.addEventListener('scrollend',()=>{if(!playing && history.state?.portfolio)remember()});
 window.addEventListener('pageshow',schedule);
 
 // The labels, measurements and explanatory text live next to each figure.
