@@ -10,21 +10,22 @@
 <link rel="preload" href="fonts/newsreader-display.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css?v=scroll1">
-<link rel="stylesheet" href="diagrams.css?v=2">
+<link rel="stylesheet" href="diagrams.css?v=3">
 <link rel="stylesheet" href="evidence.css?v=3">
 <link rel="stylesheet" href="zai.css?v=network2">
 <link rel="stylesheet" href="athletics.css?v=results2">
 <link rel="stylesheet" href="package.css?v=5">
-<script src="package.js?v=5" defer></script>
+<script src="package.js?v=6" defer></script>
 <script src="zai.js?v=network1" defer></script>
-<script src="plush.js?v=network1" defer></script>
+<script src="plush.js?v=network2" defer></script>
 <link rel="stylesheet" href="reader.css?v=scroll1">
 <link rel="stylesheet" href="papers.css?v=scroll1">
 <link rel="stylesheet" href="work.css?v=scroll1">
 <link rel="stylesheet" href="resume.css?v=scroll1">
-<link rel="stylesheet" href="editorial.css?v=4">
+<link rel="stylesheet" href="editorial.css?v=5">
+<link rel="stylesheet" href="entrances.css?v=1">
 <script src="explore.js?v=3" defer></script>
-<script src="signals.js?v=2" defer></script>
+<script src="signals.js?v=3" defer></script>
 <script src="opening.js?v=3" defer></script>
 </head>
 <body>
@@ -107,7 +108,25 @@
 <div class="subject hardware">
 <h3>GPU architecture</h3>
 <details class="fold paper-fold" id="translation">
-<summary><span class="paper-number">01</span><b class="paper-question">Why does GPU throughput drop just past 16 GiB?</b><span class="paper-result">At 32 GiB, larger pages sped up three workloads by <strong>16.6–33.9×</strong>.</span><span class="fold-action"><i class="sign" aria-hidden="true"></i><span class="more">Expand</span><span class="less">Collapse</span></span></summary>
+<summary>
+  <span class="paper-number">
+    <svg class="paper-icon" aria-hidden="true" focusable="false" width="48" height="48" viewBox="0 0 48 48" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <g class="icon-base">
+        <path d="m4 32 20 10 20-10-20-10Z" fill-opacity=".14" fill="currentColor" stroke-opacity=".6"/>
+        <path d="m4 24 20 10 20-10-20-10Z" fill="#113c3c"/>
+      </g>
+      <g class="icon-trace">
+        <path d="m4 16 20 10 20-10L24 6Z" fill="#174c47"/>
+        <path d="m14 11 20 10m0-10L14 21" stroke-width="1.35"/>
+      </g>
+      <path class="icon-signal" d="m24 16 10-5 10 5-10 5Z" fill="#98ffe2"/>
+    </svg>
+    <span>01</span>
+  </span>
+  <b class="paper-question">Why does GPU throughput drop just past 16 GiB?</b>
+  <span class="paper-result">At 32 GiB, larger pages sped up three workloads by <strong>16.6–33.9×</strong>.</span>
+  <span class="fold-action"><i class="sign" aria-hidden="true"></i><span class="more">Expand</span><span class="less">Collapse</span></span>
+</summary>
 <div class="fold-body paper-body"><div class="paper-topic">Grace–Blackwell · Memory systems</div>
 <p class="lead">On Grace–Blackwell, random GPU reads slow sharply as a table grows past 16 GiB, even with bandwidth to spare on the interconnect. I traced the bottleneck to <strong>address translation</strong> and built a roofline model to predict which tables benefit from large pages.</p>
 <div class="paper-tools"><div class="links"><a href="16-GiB-Translation-Cliff.pdf?v=c713b52697" target="_blank" rel="noopener">Read paper ↗</a><a href="16-GiB-Translation-Cliff.pdf?v=c713b52697" download>Download PDF ↓</a><a href="https://github.com/ChaseZhang-ai/grace-blackwell-ats-tlb-page-walk-regimes" target="_blank" rel="noopener">Code and data ↗</a><a href="https://github.com/ChaseZhang-ai/grace-blackwell-ats-tlb-page-walk-regimes/blob/main/docs/reproduce.md" target="_blank" rel="noopener">Reproduction guide ↗</a></div><details><summary>Full title and byline</summary><p lang="en">The 16 GiB Translation Cliff: Dissecting ATS vs. GMMU Reach, 64 KB/512 MB Page Regimes, and the Translation Roofline on Grace-Blackwell</p><p><strong>Chengzhu Zhang</strong>, Zixin Jia, and Qianyi Zhou</p></details></div>
@@ -152,7 +171,28 @@
 <div class="fold-end"><button type="button" class="fold-close" hidden aria-label="Collapse paper 1"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 11 5-5 5 5"/></svg>Collapse paper</button></div>
 </div></details>
 <details class="fold paper-fold" id="tensor">
-<summary><span class="paper-number">02</span><b class="paper-question">Why do reads and writes to separate addresses compete?</b><span class="paper-result">Doubling the consumer warps raised attention proxy throughput by <strong>40%</strong>.</span><span class="fold-action"><i class="sign" aria-hidden="true"></i><span class="more">Expand</span><span class="less">Collapse</span></span></summary>
+<summary>
+  <span class="paper-number">
+    <svg class="paper-icon" aria-hidden="true" focusable="false" width="48" height="48" viewBox="0 0 48 48" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <g class="icon-base">
+        <path d="M6 16v-4h5m5 0h18m8 20v4h-5m-5 0H14" stroke-opacity=".55"/>
+        <rect x="14" y="7" width="20" height="34" rx="4" fill="currentColor" fill-opacity=".1"/>
+        <path d="M19 12h10M19 36h10" stroke-opacity=".8"/>
+      </g>
+      <g class="icon-trace" stroke-width="2.25">
+        <path d="M3 19h26m-4-4 4 4-4 4"/>
+        <path d="M45 29H19m4-4-4 4 4 4" stroke="#acf1ff"/>
+      </g>
+      <g class="icon-signal" fill="currentColor" stroke="none">
+        <circle cx="5" cy="19" r="2.8"/><circle cx="43" cy="29" r="2.8"/>
+      </g>
+    </svg>
+    <span>02</span>
+  </span>
+  <b class="paper-question">Why do reads and writes to separate addresses compete?</b>
+  <span class="paper-result">Doubling the consumer warps raised attention proxy throughput by <strong>40%</strong>.</span>
+  <span class="fold-action"><i class="sign" aria-hidden="true"></i><span class="more">Expand</span><span class="less">Collapse</span></span>
+</summary>
 <div class="fold-body paper-body"><div class="paper-topic">Blackwell Ultra · GPU microarchitecture</div>
 <p class="lead">On Blackwell Ultra, matrix operations and result loads compete for internal tensor memory (TMEM) paths even at distinct addresses. I wrote inline PTX microbenchmarks to isolate <strong>pipeline contention and stalls between paired thread blocks</strong>. I then used the CTAP model to decide when to cooperate and tested the schedules on a full GPU.</p>
 <div class="paper-tools"><div class="links"><a href="Blackwell-Tensor-Memory-Pipeline.pdf?v=648bb8fffb" target="_blank" rel="noopener">Read paper ↗</a><a href="Blackwell-Tensor-Memory-Pipeline.pdf?v=648bb8fffb" download>Download PDF ↓</a><a href="https://github.com/ChaseZhang-ai/blackwell-ctap" target="_blank" rel="noopener">Code and data ↗</a><a href="https://github.com/ChaseZhang-ai/blackwell-ctap/blob/main/docs/experiments.md" target="_blank" rel="noopener">Reproduction guide ↗</a></div><details><summary>Full title and byline</summary><p lang="en">Anatomy of Blackwell Ultra’s Asynchronous Tensor Memory Pipeline: Modeling TMEM Port Contention and 2-CTA Cooperative Stall Amplification</p><p><strong>Chengzhu Zhang</strong>, Linzhi Mao, and Nanmeng Wang</p></details></div>
@@ -199,7 +239,25 @@
 <div class="fold-end"><button type="button" class="fold-close" hidden aria-label="Collapse paper 2"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 11 5-5 5 5"/></svg>Collapse paper</button></div>
 </div></details>
 <details class="fold paper-fold" id="overlap">
-<summary><span class="paper-number">03</span><b class="paper-question">Why can data transfers slow down matrix multiplication?</b><span class="paper-result">C4 cut prediction error from <strong>10.09% to 2.11%</strong> on 60 held-out cases.</span><span class="fold-action"><i class="sign" aria-hidden="true"></i><span class="more">Expand</span><span class="less">Collapse</span></span></summary>
+<summary>
+  <span class="paper-number">
+    <svg class="paper-icon" aria-hidden="true" focusable="false" width="48" height="48" viewBox="0 0 48 48" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <g class="icon-base">
+        <path d="M18 7h23v23M23 12h13v13" stroke-opacity=".6"/>
+        <path d="M6 17h25v25H6z" fill="currentColor" fill-opacity=".13"/>
+      </g>
+      <path class="icon-trace" d="M14.4 17v25m8.2-25v25M6 25.4h25M6 33.6h25" stroke-width="1.5"/>
+      <g class="icon-signal">
+        <path d="M6 33.6h8.4V42H6zm8.4-8.2h8.2v8.2h-8.2zM22.6 17H31v8.4h-8.4z" fill="currentColor"/>
+        <path d="M30.5 17.5 42 6M33 6h9v9" stroke="#cddfff" stroke-width="2.2"/>
+      </g>
+    </svg>
+    <span>03</span>
+  </span>
+  <b class="paper-question">Why can data transfers slow down matrix multiplication?</b>
+  <span class="paper-result">C4 cut prediction error from <strong>10.09% to 2.11%</strong> on 60 held-out cases.</span>
+  <span class="fold-action"><i class="sign" aria-hidden="true"></i><span class="more">Expand</span><span class="less">Collapse</span></span>
+</summary>
 <div class="fold-body paper-body"><div class="paper-topic">Four NVIDIA GB300 GPUs · Performance modeling</div>
 <p class="lead">Even when communication uses no compute units, <strong>receiving data can slow matrix multiplication more than four times as much as sending it</strong> at the same bandwidth. I ran over 2,800 controlled experiments on four GB300 GPUs to build C4-Roofline, which uses direction, cache pressure and power to predict runtime and select a communication path.</p>
 <div class="paper-tools"><div class="links"><a href="Beyond-SM-Isolation.pdf?v=a0829a7f5a" target="_blank" rel="noopener">Read paper ↗</a><a href="Beyond-SM-Isolation.pdf?v=a0829a7f5a" download>Download PDF ↓</a><a href="https://github.com/ChaseZhang-ai/gb300-sm-isolation" target="_blank" rel="noopener">Code and data ↗</a><a href="https://github.com/ChaseZhang-ai/gb300-sm-isolation/blob/main/docs/hardware.md" target="_blank" rel="noopener">Reproduction guide ↗</a></div><details><summary>Full title and byline</summary><p lang="en">Beyond SM Isolation: Dissecting Non-SM Compute–Communication Interference Across Memory, L2 Cache, Dual-Die Topology, and Module Power on 4× NVIDIA GB300</p><p><strong>Chengzhu Zhang</strong> and Linzhi Mao</p></details></div>
@@ -250,7 +308,26 @@
 <div class="subject models">
 <h3>LLM reasoning and continual learning</h3>
 <details class="fold paper-fold" id="readout">
-<summary><span class="paper-number">04</span><b class="paper-question">Do direct answers and reasoning use the same heads?</b><span class="paper-result">Ablating 5% of heads cut direct-answer accuracy from <strong>95.2% to 8.4%</strong>.</span><span class="fold-action"><i class="sign" aria-hidden="true"></i><span class="more">Expand</span><span class="less">Collapse</span></span></summary>
+<summary>
+  <span class="paper-number">
+    <svg class="paper-icon" aria-hidden="true" focusable="false" width="48" height="48" viewBox="0 0 48 48" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <g class="icon-base" stroke-opacity=".65" stroke-width="1.5">
+        <path d="M6 15 24 40 42 15M6 33 24 8l18 25M6 15l18-7 18 7M6 33l18 7 18-7"/>
+      </g>
+      <path class="icon-trace" d="m6 15 18 9 18-9M6 33l18-9 18 9"/>
+      <g class="icon-signal" fill="#302447">
+        <circle cx="6" cy="15" r="3"/><circle cx="6" cy="33" r="3"/>
+        <circle cx="24" cy="8" r="3"/><circle cx="24" cy="40" r="3"/>
+        <circle cx="42" cy="15" r="3"/><circle cx="42" cy="33" r="3"/>
+        <circle cx="24" cy="24" r="4" fill="#e3d5ff"/>
+      </g>
+    </svg>
+    <span>04</span>
+  </span>
+  <b class="paper-question">Do direct answers and reasoning use the same heads?</b>
+  <span class="paper-result">Ablating 5% of heads cut direct-answer accuracy from <strong>95.2% to 8.4%</strong>.</span>
+  <span class="fold-action"><i class="sign" aria-hidden="true"></i><span class="more">Expand</span><span class="less">Collapse</span></span>
+</summary>
 <div class="fold-body paper-body"><div class="paper-topic">Language models · Mechanistic interpretability</div>
 <p class="lead">I selected the top 5% of attention heads by their contribution to answers in reasoning mode. Silencing them when Qwen3-32B answered directly cut ARC-Challenge accuracy from 95.2% to 8.4%. <strong>Silencing the same number of random heads left accuracy at 94.0%</strong>. This points to a shared path for reading out the answer.</p>
 <div class="paper-tools"><div class="links"><a href="shared-readout-bottleneck-v02.pdf?v=8ee4bbeb7b" target="_blank" rel="noopener">Read paper ↗</a><a href="shared-readout-bottleneck-v02.pdf?v=8ee4bbeb7b" download>Download PDF ↓</a><a href="https://github.com/ChaseZhang-ai/shared-readout-bottleneck" target="_blank" rel="noopener">Code and data ↗</a></div><details><summary>Full title and byline</summary><p lang="en">One Bottleneck, Two Modes: Shared Answer-Readout Circuits and Post-&lt;/think&gt; Attention Routing Across 50× Scale in Reasoning Models</p><p><strong>Chengzhu Zhang</strong> and Haoyuan Zheng</p></details></div>
@@ -292,7 +369,25 @@
 <div class="fold-end"><button type="button" class="fold-close" hidden aria-label="Collapse paper 4"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 11 5-5 5 5"/></svg>Collapse paper</button></div>
 </div></details>
 <details class="fold paper-fold" id="optimizer">
-<summary><span class="paper-number">05</span><b class="paper-question">Why does a model forget earlier tasks?</b><span class="paper-result">At the same learning rate, JM-Adam raised mean accuracy from <strong>38.6% to 65.7%</strong>.</span><span class="fold-action"><i class="sign" aria-hidden="true"></i><span class="more">Expand</span><span class="less">Collapse</span></span></summary>
+<summary>
+  <span class="paper-number">
+    <svg class="paper-icon" aria-hidden="true" focusable="false" width="48" height="48" viewBox="0 0 48 48" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <g class="icon-base" fill="currentColor" stroke="none">
+        <circle cx="8" cy="31" r="1.1" opacity=".45"/><circle cx="12.5" cy="37.3" r="1.5" opacity=".65"/><circle cx="19.5" cy="40.6" r="1.9"/>
+      </g>
+      <path class="icon-trace" d="M26 41A17 17 0 1 0 7 24m-4-7 4 7 7-4" stroke-width="2.2"/>
+      <g class="icon-signal">
+        <path d="M18 24a6 6 0 1 0 12 0 6 6 0 1 0-12 0Z" fill="currentColor" fill-opacity=".2"/>
+        <path d="M24 24V13m0 11 8 6" stroke="#ffd6e6"/>
+        <circle cx="24" cy="24" r="1.7" fill="currentColor"/>
+      </g>
+    </svg>
+    <span>05</span>
+  </span>
+  <b class="paper-question">Why does a model forget earlier tasks?</b>
+  <span class="paper-result">At the same learning rate, JM-Adam raised mean accuracy from <strong>38.6% to 65.7%</strong>.</span>
+  <span class="fold-action"><i class="sign" aria-hidden="true"></i><span class="more">Expand</span><span class="less">Collapse</span></span>
+</summary>
 <div class="fold-body paper-body"><div class="paper-topic">Language models · Continual reinforcement learning</div>
 <p class="lead">Some parameters barely affect a new task but matter a great deal to an earlier one. AdamW can move too far along those directions. I proposed <strong>JM-Adam, which uses past gradients to scale each update</strong>. At the same learning rate, Qwen2.5-3B’s mean accuracy after four successive tasks rose from 38.6% to 65.7%.</p>
 <div class="paper-tools"><div class="links"><a href="optimizer-kl-blindspot-continual-rl-v03.pdf?v=298a62fdcf" target="_blank" rel="noopener">Read paper ↗</a><a href="optimizer-kl-blindspot-continual-rl-v03.pdf?v=298a62fdcf" download>Download PDF ↓</a></div><details><summary>Full title and byline</summary><p lang="en">The Adaptive-Optimizer Blindspot in Continual Self-Improvement: Theory and Joint-Metric Preconditioning</p><p><strong>Chengzhu Zhang</strong> and Zixin Jia</p></details></div>
@@ -334,7 +429,26 @@
 <div class="fold-end"><button type="button" class="fold-close" hidden aria-label="Collapse paper 5"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 11 5-5 5 5"/></svg>Collapse paper</button></div>
 </div></details>
 <details class="fold paper-fold" id="isothermal">
-<summary><span class="paper-number">06</span><b class="paper-question">Can a model learn math and keep exploring other solutions?</b><span class="paper-result">L-IPG improved pass@1 by <strong>5.24–9.77 points</strong> over GRPO across three models.</span><span class="fold-action"><i class="sign" aria-hidden="true"></i><span class="more">Expand</span><span class="less">Collapse</span></span></summary>
+<summary>
+  <span class="paper-number">
+    <svg class="paper-icon" aria-hidden="true" focusable="false" width="48" height="48" viewBox="0 0 48 48" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <g class="icon-base">
+        <path d="M6 35c12 0 10-23 22-23h5M6 35h11c8 0 10-4 12-10" stroke-opacity=".65"/>
+        <circle cx="29" cy="25" r="2.6" fill="#392816"/><circle cx="33" cy="12" r="2.6" fill="#392816"/>
+      </g>
+      <path class="icon-trace" d="M6 35c9 0 10-12 16-12s6 13 15 13" stroke="#ffe2ae" stroke-width="2.3"/>
+      <g class="icon-signal" fill="currentColor">
+        <circle cx="6" cy="35" r="3.1"/>
+        <path d="M37 28q1 7 7.5 8Q38 37 37 44q-1-7-7.5-8Q36 35 37 28Z"/>
+        <path d="M8 7v9M3.5 11.5h9"/>
+      </g>
+    </svg>
+    <span>06</span>
+  </span>
+  <b class="paper-question">Can a model learn math and keep exploring other solutions?</b>
+  <span class="paper-result">L-IPG improved pass@1 by <strong>5.24–9.77 points</strong> over GRPO across three models.</span>
+  <span class="fold-action"><i class="sign" aria-hidden="true"></i><span class="more">Expand</span><span class="less">Collapse</span></span>
+</summary>
 <div class="fold-body paper-body"><div class="paper-topic">Language models · Policy gradients</div>
 <p class="lead">As a model settles on a narrower set of math solutions, it may also try fewer ways to write code. I proposed <strong>layerwise isothermal policy gradients (L-IPG)</strong> to limit how much each layer’s update sharpens the output distribution. All three models trained with L-IPG improved their first-attempt success rate over standard GRPO after sequential training.</p>
 <div class="paper-tools"><div class="links"><a href="isothermal-policy-gradient-v01.pdf?v=20198b9c89" target="_blank" rel="noopener">Read paper ↗</a><a href="isothermal-policy-gradient-v01.pdf?v=20198b9c89" download>Download PDF ↓</a></div><details><summary>Full title and byline</summary><p lang="en">Isothermal Policy Gradients: Eliminating Cross-Task Mode-Sharpening Collapse in Continual LLM Self-Improvement</p><p><strong>Chengzhu Zhang</strong> and Zixin Jia</p></details></div>
@@ -959,6 +1073,7 @@
   <button type="button" data-step="1" aria-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5L16.5 12L9.5 19"/></svg></button>
 </dialog>
 <script src="athletics.js?v=en1" defer></script>
-<script src="diagrams.js?v=2" defer></script>
-<script src="reader.js?v=scroll2" defer></script>
+<script src="diagrams.js?v=3" defer></script>
+<script src="reader.js?v=scroll3" defer></script>
+<script src="entrances.js?v=1" defer></script>
 </body></html>

@@ -20,18 +20,24 @@ const ns='http://www.w3.org/2000/svg';
 function draw(root,id){
  const svg=root.querySelector('svg'), anim=[];
  svg.replaceChildren();
- svg.setAttribute('viewBox','0 0 560 '+(id==='zhulu'?217:id==='kernels'?307:328));
+ // Reserve the same area for both GB300 modes so the controls stay put.
+ svg.setAttribute('viewBox',id==='kernels'?'0 -10 560 328':id==='zhulu'?'0 0 560 217':'0 0 560 328');
  function el(name,attrs,content){
   const node=document.createElementNS(ns,name);
   for(const k in attrs)node.setAttribute(k,attrs[k]);
   if(content!==undefined)node.textContent=content;
   svg.append(node);return node;
  }
+ // A short wave of arrivals across the drawing, separate from playback.
+ function stage(node,x,y){
+  node.style.setProperty('--step',Math.round(x*.4+y*.8)+'ms');
+  return node;
+ }
  function rect(x,y,w,h,fill,r=8,stroke='none'){
-  return el('rect',{x,y,width:w,height:h,rx:r,fill,stroke,'stroke-width':1.4});
+  return stage(el('rect',{x,y,width:w,height:h,rx:r,fill,stroke,'stroke-width':1.4}),x,y);
  }
  function text(x,y,str,color=white,size=20,anchor='middle',weight=600){
-  return el('text',{x,y,fill:color,'font-size':size,'font-weight':weight,'text-anchor':anchor,'dominant-baseline':'central'},str);
+  return stage(el('text',{x,y,fill:color,'font-size':size,'font-weight':weight,'text-anchor':anchor,'dominant-baseline':'central'},str),x,y);
  }
  function at(a,b,fn){anim.push(t=>fn(cut((t-a)/(b-a))))}
  function block(x,y,w,str,c=reference,start=0,h=46){
@@ -44,12 +50,12 @@ function draw(root,id){
    const [x,y]=points[j-1],[u,v]=points[j],m=(x+u)/2;
    d+=' C'+m+' '+y+' '+m+' '+v+' '+u+' '+v;
   }
-  const path=el('path',{d,fill:'none',stroke:'#646875','stroke-width':2.4});
+  const path=stage(el('path',{d,pathLength:1,fill:'none',stroke:'#646875','stroke-width':2.4}),...points[0]);
   const length=path.getTotalLength();
   if(length>14){
    const tip=path.getPointAtLength(length-3),base=path.getPointAtLength(length-13);
    const angle=Math.atan2(tip.y-base.y,tip.x-base.x)*180/Math.PI;
-   el('path',{d:'M-8 -4 L0 0 L-8 4',fill:'none',stroke:c,'stroke-opacity':.85,'stroke-width':2.2,transform:'translate('+tip.x+' '+tip.y+') rotate('+angle+')'});
+   stage(el('path',{d:'M-8 -4 L0 0 L-8 4',fill:'none',stroke:c,'stroke-opacity':.85,'stroke-width':2.2,transform:'translate('+tip.x+' '+tip.y+') rotate('+angle+')'}),...points[0]);
   }
   const dots=Array.from({length:n},(_,j)=>el('circle',{r:j===0?5:3.2,fill:c}));
   at(a,b,t=>dots.forEach((dot,j)=>{
@@ -179,14 +185,17 @@ function player(host,key){
  root.className='viz';
  root.innerHTML='<div class="vizrow"><span class="vizname"></span><span class="viztag"></span></div><div class="headline"><strong></strong><span></span></div><div class="compare"></div><div class="vizdesc"></div><svg role="img"></svg><div class="vizfoot"><button class="vizplay"></button><input type="range" min="0" max="1000" aria-label="Animation progress"><button class="vizreset">Replay ↻</button></div>';
  const q=s=>root.querySelector(s);
- const slider=q('input'),button=q('.vizplay');
+ const slider=q('input'),button=q('.vizplay'),drawing=q('svg');
  host.append(root);
- let id,render,progress,playing=!reduced.matches,visible=false,frame=0,last=0;
+ let id,render,progress,playing=!reduced.matches,visible=false,frame=0,last=0,hold=0;
  const paint=()=>{slider.value=Math.round(progress*1000);render(progress)};
  function tick(now){
   frame=0;
   if(!playing||!visible||document.hidden)return;
-  if(last)progress+=Math.min(80,now-last)/7000;
+  // Let the blocks settle before sending the first signal along a wire.
+  if(!last){last=now+hold;hold=0}
+  if(now<last){start();return}
+  progress+=Math.min(80,now-last)/7000;
   last=now;
   if(progress>1.24)progress=0;
   if(progress<=1.02)paint();
@@ -194,6 +203,16 @@ function player(host,key){
  }
  function start(){if(!frame&&playing&&visible&&!document.hidden)frame=requestAnimationFrame(tick)}
  function play(value){playing=value;button.textContent=playing?'Pause':'Play';last=0;start()}
+ function introduce(){
+  hold=playing&&!reduced.matches?660:0;
+  last=0;
+  root.dispatchEvent(new Event('illustrate'));
+ }
+ function seek(value){
+  hold=0;play(false);progress=value;paint();
+  // Scrubbing and pausing should immediately show the selected frame.
+  root.getAnimations?.({subtree:true}).forEach(animation=>animation.finish());
+ }
  function set(next){
   if(next===id)return;
   id=next;root.dataset.scene=id;
@@ -209,7 +228,8 @@ function player(host,key){
    a.setAttribute('aria-label','Expand project details · '+name);
    nameSlot.replaceChildren(a);
   }
-  q('.viztag').textContent=id==='zhulu'?'Base cost = 100':pair.length?'Geometric mean':'';
+  const selectable=id==='kernels'||id==='prefill';
+  if(!selectable)q('.viztag').textContent=id==='zhulu'?'Base cost = 100':pair.length?'Geometric mean':'';
   q('.headline strong').textContent=result;
   q('.headline span').textContent=meaning;
   q('svg').setAttribute('aria-label',meaning+'. '+description+' Animation timing is illustrative.');
@@ -226,24 +246,37 @@ function player(host,key){
    });
   }
 
-  if(['kernels','prefill'].includes(id)){
+  if(selectable&&!q('.mode')){
    const modes=document.createElement('div');modes.className='mode';
    ['kernels','prefill'].forEach((mode,i)=>{
-    const b=document.createElement('button');b.textContent=i?'Prefill':'Decode';b.setAttribute('aria-pressed',mode===id);
+    const b=document.createElement('button');b.textContent=i?'Prefill':'Decode';b.dataset.mode=mode;
     b.onclick=()=>{set(mode)};
     modes.append(b)
    });
    q('.viztag').replaceChildren(modes);
   }
-  progress=playing ? .08 : 1;last=0;render=draw(root,id);paint();play(playing)
+  root.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===id));
+  progress=playing?0:1;render=draw(root,id);paint();introduce();play(playing)
  }
  set(key);
- slider.oninput=()=>{play(false);progress=+slider.value/1000;paint()};
- button.onclick=()=>{if(!playing&&progress>=1)progress=0;play(!playing)};
- q('.vizreset').onclick=()=>{progress=0;paint();play(true)};
- new IntersectionObserver(([e])=>{visible=e.isIntersecting;last=0;if(visible){render=draw(root,id);paint();start()}}).observe(root);
+ slider.oninput=()=>seek(+slider.value/1000);
+ button.onclick=()=>{
+  if(playing)return seek(Math.min(progress,1));
+  if(progress>=1)progress=0;
+  play(true)
+ };
+ q('.vizreset').onclick=()=>{progress=0;paint();play(true);introduce()};
+ // A large card can appear several seconds before its drawing enters view.
+ new IntersectionObserver(changes=>{
+  // A direct link can queue the initial offscreen and final onscreen state together.
+  const e=changes[changes.length-1];
+  if(!e.isIntersecting){visible=false;last=0;return}
+  if(visible||e.intersectionRatio<.12)return;
+  visible=true;
+  render=draw(root,id);paint();start();
+ },{threshold:[0,.12]}).observe(drawing);
  document.addEventListener('visibilitychange',()=>{last=0;start()});
- reduced.addEventListener('change',()=>{if(reduced.matches){play(false);progress=1;paint()}});
+ reduced.addEventListener('change',()=>{if(reduced.matches)seek(1)});
  return set
 }
 document.querySelectorAll('[data-project]').forEach(slot=>player(slot,slot.dataset.project));

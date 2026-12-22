@@ -1,0 +1,198 @@
+/* Research marks share the colors of the opening neural network. */
+#translation { --mark: #66f0cd; }
+#tensor      { --mark: #57dbfa; }
+#overlap     { --mark: #7baaff; }
+#readout     { --mark: #bc9aff; }
+#optimizer   { --mark: #ff95bf; }
+#isothermal  { --mark: #ffc278; }
+
+.paper-fold > summary {
+  grid-template-columns: auto minmax(0, 1.2fr) minmax(0, 1fr) 7em;
+  column-gap: clamp(16px, 1.9vw, 38px);
+}
+.paper-number {
+  display: flex;
+  align-items: center;
+  align-self: center;
+  gap: clamp(12px, 1.2vw, 22px);
+  font: 500 clamp(12px, .88vw, 15px)/1.4 var(--copy);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .055em;
+  color: #98a6ba;
+}
+.paper-icon {
+  display: block;
+  width: clamp(42px, 3.35vw, 58px);
+  height: auto;
+  flex: none;
+  overflow: visible;
+  color: var(--mark);
+  pointer-events: none;
+}
+.paper-fold:is([open], :focus-within) .paper-number,
+.paper-fold > summary:hover .paper-number {
+  color: var(--mark);
+}
+@media (max-width: 1050px) {
+  .paper-fold > summary { grid-template-columns: auto minmax(0, 1fr) auto; column-gap: 16px; }
+  .paper-number { grid-row: 1 / span 2; }
+  .paper-fold[open] .paper-number { grid-row: 1; }
+}
+@media (max-width: 740px) {
+  .paper-number > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .paper-fold > summary { column-gap: 12px; }
+  .paper-number { grid-row: 1; }
+  .paper-icon { width: clamp(34px, 9.5vw, 42px); }
+  .paper-fold .fold-action { grid-column: 3; grid-row: 1; width: 36px; justify-content: center; }
+  .paper-fold .fold-action span { position: absolute; width: 1px; overflow: hidden; clip-path: inset(50%); }
+  .paper-fold[open] > summary .paper-question { grid-column: 2; }
+  .paper-result { grid-column: 2 / -1; }
+}
+@media (max-width: 424px) {
+  .paper-fold > summary { column-gap: 10px; row-gap: 12px; }
+  .paper-result { grid-column: 1 / -1; }
+}
+@media (forced-colors: active) {
+  .paper-icon { color: CanvasText; }
+}
+
+/* Only apply entrance styles during playback. All measurements, labels and
+   stills stay visible without JS, when printing, and with reduced motion. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  :root {
+    --settle: cubic-bezier(.18,.78,.2,1);
+    --sweep: cubic-bezier(.5,.08,.15,1);
+  }
+  @keyframes rise-in {
+    from { opacity: 0; translate: 0 14px; }
+  }
+  @keyframes ink-in {
+    from { opacity: 0; }
+  }
+  @keyframes snap-in {
+    from { opacity: 0; scale: .65; }
+    72% { scale: 1.06; }
+  }
+  @keyframes draw-line {
+    from { opacity: 0; stroke-dasharray: 1; stroke-dashoffset: 1; }
+    18% { opacity: 1; }
+    to { stroke-dasharray: 1; stroke-dashoffset: 0; }
+  }
+  @keyframes grow-bar {
+    from { scale: 0 1; }
+  }
+  .paper-icon, .paper-number { transition: color .28s, scale .35s var(--settle), filter .35s; }
+  .paper-fold > summary:is(:hover, :focus-visible) .paper-icon,
+  .paper-fold[open] .paper-icon {
+    filter: drop-shadow(0 0 8px color-mix(in srgb, currentColor 42%, transparent));
+    scale: 1.09;
+  }
+  .paper-icon g, .paper-icon path { transform-box: fill-box; transform-origin: center; }
+  .paper-icon.entered .icon-base { animation: rise-in .55s var(--settle) var(--step) backwards; }
+  .paper-icon.entered .icon-trace { animation: ink-in .42s ease-out calc(var(--step) + .08s) backwards; }
+  .paper-icon.entered :is(path.icon-trace, .icon-trace path) {
+    animation: draw-line .64s var(--settle) calc(var(--step) + .09s) backwards;
+  }
+  .paper-icon.entered .icon-signal {
+    animation: snap-in .45s var(--settle) calc(var(--step) + .32s) backwards;
+  }
+
+  /* Build up a comparison before the running diagram takes over. Each
+     component has a separate viewport trigger, even on a short screen. */
+  .vizrow.entered .vizname {
+    animation: rise-in .48s var(--settle) backwards;
+  }
+  .vizrow.entered .viztag, .vizfoot.entered, .gpu-tag.entered,
+  .paper-chart figcaption.entered, .paper-chart .legend.entered, .paper-chart .explanation.entered {
+    animation: ink-in .45s ease-out .12s backwards;
+  }
+  .headline.entered strong {
+    animation: rise-in .56s var(--settle) .08s backwards;
+  }
+  .headline.entered span {
+    animation: rise-in .49s var(--settle) .18s backwards;
+  }
+  .compare > div { --step: .18s; }
+  .compare > div + div { --step: .29s; }
+  .compare.entered > div, .datum.entered .datum-label, .datum.entered .bar-group {
+    animation: ink-in .33s ease-out var(--step) backwards;
+  }
+  .compare.entered i, .datum.entered .fill {
+    transform-origin: left;
+    animation: grow-bar .59s var(--settle) calc(var(--step) + .05s) backwards;
+  }
+  .datum.entered .series-1 { --second: .09s; }
+  .datum.entered .series-1 .fill { animation-delay: calc(var(--step) + .14s); }
+  .compare.entered b, .datum.entered .value {
+    animation: rise-in .38s var(--settle) calc(var(--step) + var(--second, 0s) + .24s) backwards;
+  }
+  .vizdesc.entered { animation: ink-in .52s ease-out .26s backwards; }
+  .viz svg.entered text { animation: rise-in .39s var(--settle) calc(.16s + var(--step)) backwards; }
+  .viz svg.entered rect {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: snap-in .34s var(--settle) calc(.21s + var(--step)) backwards;
+  }
+  .viz svg.entered path[pathLength] {
+    animation: draw-line .38s var(--sweep) calc(.16s + var(--step)) backwards;
+  }
+  .viz svg.entered path[transform] {
+    animation: ink-in .16s ease-out calc(.46s + var(--step)) backwards;
+  }
+  .viz svg.entered circle { animation: ink-in .2s ease-out .55s backwards; }
+  .scoreline.entered > div, .stats.entered > div,
+  .measure tbody.entered > tr, .wave-grid.entered label {
+    animation: rise-in .5s var(--settle) var(--step, 0s) backwards;
+  }
+  .wave-grid.entered g path {
+    animation: draw-line .8s var(--sweep) calc(.14s + var(--step)) backwards;
+  }
+  .wave-grid.entered .selection { animation: ink-in .52s ease-out .46s backwards; }
+
+  /* Five offset shutters uncover a single, uncut image. Its own zoom and
+     hover transform stay independent of the crop on the frame. */
+  @keyframes shutters {
+    from {
+      clip-path: polygon(0 100%, 20% 100%, 20% 100%, 40% 100%, 40% 100%, 60% 100%, 60% 100%, 80% 100%, 80% 100%, 100% 100%, 100% 100%, 0 100%);
+    }
+    42% {
+      clip-path: polygon(0 38%, 20% 38%, 20% 24%, 40% 24%, 40% 34%, 60% 34%, 60% 46%, 80% 46%, 80% 58%, 100% 58%, 100% 100%, 0 100%);
+    }
+    to {
+      clip-path: polygon(0 0, 20% 0, 20% 0, 40% 0, 40% 0, 60% 0, 60% 0, 80% 0, 80% 0, 100% 0, 100% 100%, 0 100%);
+    }
+  }
+  @keyframes settle-photo {
+    from { scale: 1.13; }
+  }
+  @keyframes iris-in {
+    from { clip-path: inset(48% 12%); opacity: .2; }
+    to { clip-path: inset(0); }
+  }
+  .stories a.entered .story-photo {
+    animation: shutters .78s cubic-bezier(.33,.05,.23,1) var(--step) backwards;
+  }
+  .stories a.entered img, .race-shot.entered img {
+    animation: settle-photo 1.12s var(--settle) var(--step) backwards;
+  }
+  .stories a.entered .story-topic, .race-shot.entered .shot-label, .notice-scan.entered span {
+    animation: rise-in .55s var(--settle) calc(var(--step, 0s) + .26s) backwards;
+  }
+  .stories a.entered h3 {
+    animation: rise-in .57s var(--settle) calc(var(--step) + .34s) backwards;
+  }
+  .race-shot.entered .frame, .notice-scan.entered img,
+  .gpu-stage.entered :is(.gpu-still, .gpu-canvas), .zz-stage.entered canvas {
+    animation: iris-in .72s var(--settle) var(--step, 0s) backwards;
+  }
+  .viewer-stage img { animation: ink-in .28s ease-out backwards; }
+  .gpu-tools.entered button, .zz-stage.entered .zz-node,
+  .school.entered .course {
+    animation: rise-in .54s var(--settle) var(--step, 0s) backwards;
+  }
+  .zz-stage.entered .zz-connections path { animation: draw-line .62s var(--sweep) .26s backwards; }
+  .investment.entered img, .zz-brand.entered img,
+  .school.entered .campus img, .cv-school.entered img {
+    animation: snap-in .54s var(--settle) var(--step, 0s) backwards;
+  }
+}

@@ -764,8 +764,8 @@ reduced.addEventListener('change',()=>{
 document.addEventListener('visibilitychange',()=>document.hidden ? stop() : queue());
 if (window.ResizeObserver) new ResizeObserver(resize).observe(stage);
 else window.addEventListener('resize',resize);
-new IntersectionObserver(([entry])=>{
-  visible=entry.isIntersecting;
+new IntersectionObserver(changes=>{
+  visible=changes[changes.length-1].isIntersecting;
   if (!visible) {stop();return;}
   if (!gl) setup();
   else resize();

@@ -52,4 +52,13 @@
 
 .vizname a{color:inherit;text-decoration:none}.vizname a:hover{color:var(--acid);text-decoration:underline}
 .viz[data-scene=zhulu] svg{max-height:24vh}
+/* Keep the GB300 scale and playback controls aligned when switching modes. */
+#kernels .compare>div{grid-template-columns:6.9em 1fr 5em}
+#kernels .vizdesc{min-height:calc(2lh + 17px)}
+@media(max-width:480px){
+ #kernels .vizdesc{min-height:calc(2lh + 13px)}
+}
+@media(max-width:359px){
+ #kernels .vizdesc{min-height:calc(3lh + 13px)}
+}
 @media(max-width:480px){.headline span{font-size:14px}.vizname{font-size:12px}}

@@ -711,8 +711,8 @@
   document.addEventListener('visibilitychange', motion);
   reduce.addEventListener('change', motion);
   new MutationObserver(motion).observe(hero, {attributes: true, attributeFilter: ['class']});
-  new IntersectionObserver(([entry]) => {
-    visible = entry.isIntersecting;
+  new IntersectionObserver(changes => {
+    visible = changes[changes.length - 1].isIntersecting;
     motion();
   }).observe(hero);
   const sizes = new ResizeObserver(resize);

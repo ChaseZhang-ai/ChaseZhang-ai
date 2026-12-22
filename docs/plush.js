@@ -1356,7 +1356,7 @@ function setVisible(next){
   visible=next;
   if(visible)wake();
 }
-new IntersectionObserver(([entry])=>setVisible(entry.isIntersecting)).observe(card);
+new IntersectionObserver(changes=>setVisible(changes[changes.length-1].isIntersecting)).observe(card);
 document.addEventListener('visibilitychange',wake);
 reduced.addEventListener?.('change',()=>{motion=null;clearTimeout(hold);queue()});
 
@@ -1403,8 +1403,8 @@ function prepare(){
   if('requestIdleCallback' in window)requestIdleCallback(setup,{timeout:550});
   else requestAnimationFrame(setup);
 }
-const nearby=new IntersectionObserver(([entry])=>{
-  if(entry.isIntersecting)prepare();
+const nearby=new IntersectionObserver(changes=>{
+  if(changes[changes.length-1].isIntersecting)prepare();
 },{rootMargin:'760px 0px'});
 // A jump to a fragment can complete between layout and the first observer delivery.
 function checkViewport(){

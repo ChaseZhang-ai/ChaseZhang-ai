@@ -115,6 +115,9 @@ function playOpening(el){
   for(const name of ['wheel','pointerdown','touchstart','keydown','popstate','hashchange']){
     window.addEventListener(name,cancel,options);
   }
+  // Links activated by assistive software may have no pointer or key event.
+  // Capture only future clicks, before a new destination starts scrolling.
+  window.addEventListener('click',cancel,{...options,capture:true});
   window.addEventListener('resize',()=>{
     // A phone's address bar can resize the window without moving the target.
     if(Math.abs(scrollY+el.getBoundingClientRect().top-header.offsetHeight-end)>1)cancel();
