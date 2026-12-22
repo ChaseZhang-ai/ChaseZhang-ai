@@ -3,7 +3,6 @@
 'use strict';
 const header=document.querySelector('body>header');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-const groups={papers:[...document.querySelectorAll('.paper-fold')],projects:[...document.querySelectorAll('.project-fold')]};
 const folds=[...document.querySelectorAll('details.fold')];
 const masters=[...document.querySelectorAll('button[data-bulk]')];
 const shortcuts=Array.from(document.querySelectorAll('#selected .milestones a'),link=>{
@@ -11,6 +10,7 @@ const shortcuts=Array.from(document.querySelectorAll('#selected .milestones a'),
   link.setAttribute('aria-controls',fold.id);
   return {fold,label:link.querySelector('.shortcut-action')};
 });
+const groups={papers:[...document.querySelectorAll('.paper-fold')],projects:shortcuts.map(item=>item.fold)};
 const toc=[...header.querySelectorAll('a[href^="#"]')];
 const sections=[...document.querySelectorAll('main>section')];
 const meter=header.querySelector('.reading-progress');

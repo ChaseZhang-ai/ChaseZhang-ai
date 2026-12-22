@@ -318,28 +318,15 @@ main #home {
   border-right: 0;
 }
 
-/* Image-led stories lead into the full research archive. */
+/* Each image links to a research area in the paper archive. */
 main #highlights {
   scroll-margin-top: var(--header);
   padding-block: clamp(28px, 2.9vw, 52px) clamp(62px, 6.5vw, 128px);
   border: 0;
 }
-.highlights-heading {
-  display: grid;
-  z-index: 2;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(28px, 2.3vw, 54px);
-  align-items: center;
-  position: relative;
-  padding-bottom: clamp(28px, 2.5vw, 50px);
+#highlights-title {
+  padding-bottom: clamp(26px, 2.4vw, 48px);
   border-bottom: clamp(3px, .22vw, 5px) solid var(--ink);
-}
-.highlights-heading p {
-  margin: 0;
-  color: var(--ink);
-  font-size: clamp(16px, 1.06vw, 20px);
-  line-height: 1.55;
-  text-wrap: pretty;
 }
 .stories {
   display: grid;
@@ -363,22 +350,18 @@ main #highlights {
   transition: transform .65s cubic-bezier(.16, .8, .3, 1);
 }
 .silicon img { filter: saturate(.76) hue-rotate(22deg); }
-.story-topic {
+.stories h3 {
   display: flex;
   align-items: center;
-  gap: .65rem;
-  margin: clamp(22px, 1.8vw, 36px) 0 13px;
-  color: var(--muted);
-  font-size: clamp(16px, 1.08vw, 20px);
-  font-weight: 550;
-}
-.story-topic::before { content: ""; width: 18px; height: 2px; background: #62e3ca; }
-.attention + .story-topic::before { background: #86adff; }
-.stories h3 {
-  font: 500 clamp(30px, 2.25vw, 44px)/1.14 var(--serif);
+  justify-content: space-between;
+  gap: .5em;
+  margin: clamp(20px, 1.7vw, 34px) 0 0;
+  font: 500 clamp(28px, 2.45vw, 46px)/1.14 var(--serif);
   letter-spacing: -.02em;
-  text-wrap: pretty;
+  text-wrap: balance;
 }
+.stories h3 svg { flex: none; width: .8em; height: .8em; color: #62e3ca; }
+.attention + h3 svg { color: #86adff; }
 .stories a:is(:hover, :focus-visible) { color: white; }
 .stories a:is(:hover, :focus-visible) h3 {
   text-decoration: underline;
@@ -426,10 +409,66 @@ main #highlights h2, .readhead h2 { margin: 0; }
   border-radius: 3px;
 }
 .grades dd { color: var(--iris); }
+@media (min-width: 620px) and (max-width: 1150px) {
+  #selected .readhead { display: grid; grid-template-columns: 1fr auto; gap: 8px 20px; }
+  #selected .readhead > span { grid-column: 1; grid-row: 2; }
+  #selected .readhead .bulk { grid-column: 2; grid-row: 1/3; }
+}
 #selected .milestones a { margin-top: 2rem; }
 #selected .milestones b { font-weight: 500; color: var(--ink); line-height: 1.55; }
 #selected .milestones a span { line-height: 1.5; }
-#selected .milestones a .shortcut-action { margin-top: 1.4em; }
+#selected .milestones a .shortcut-action { margin-top: 1.15em; }
+/* Two rows leave room for the project links and the full diagrams below. */
+.project-chart {
+  --signal: #80beff;
+  display: grid;
+  width: 100%;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-rows: 22px 22px;
+  gap: 7px clamp(9px, .75vw, 14px);
+  align-items: center;
+  margin-top: clamp(14px, 1.09vw, 21px);
+  font-size: clamp(13px, .86vw, 16px);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+#selected .project-chart span { font-size: inherit; color: var(--muted); }
+.project-chart svg {
+  width: 100%;
+  height: 9px;
+  display: block;
+  background: #202733;
+  border-radius: 2px;
+  fill: var(--iris);
+}
+.project-chart svg:last-of-type { fill: var(--signal); }
+.mini-latency { grid-template-columns: auto minmax(0,1fr) auto; }
+#selected .mini-latency span:nth-child(3n) { text-align: end; font-weight: 550; }
+#selected .mini-latency span:last-child, #selected .bits span:nth-child(3) { color: var(--signal); }
+.mini-wave { --signal: #60e5cf; }
+.bits { display: grid; grid-template-columns: repeat(4, 1fr); text-align: center; }
+.mini-wave svg { height: 22px; background: none; }
+.mini-wave rect { opacity: .13; }
+.mini-wave path { stroke: #44536b; stroke-dasharray: 2 3; fill: none; }
+.mini-wave .signal-trace { stroke: var(--signal); stroke-width: 2; stroke-dasharray: none; }
+.mini-schedule { --signal: #b9a4ff; }
+.mini-schedule svg { height: 12px; }
+.mini-schedule rect { rx: 1px; }
+@media (max-width: 900px) {
+  .project-chart { grid-column: 1/-1; grid-row: 3; margin-top: 12px; max-width: 430px; }
+}
+@media (min-width: 710px) and (max-width: 900px) {
+  #selected .milestones a, #selected .milestones a + a {
+    grid-template-columns: 1.12fr 1fr auto;
+    column-gap: 24px;
+  }
+  .project-chart { grid-column: 2; grid-row: 1/3; margin: 0; }
+  #selected .milestones .shortcut-action { grid-column: 3; }
+}
+@media (forced-colors: active) {
+  .project-chart rect { fill: CanvasText; }
+  .mini-wave .signal-trace { stroke: CanvasText; }
+}
 .project .copy > small { font-family: var(--copy); font-weight: 500; }
 .project .copy > h3, #experience .copy > h3, #about article > h3, .race-heading h3, .cv-body h3 {
   color: var(--ink);
@@ -460,11 +499,41 @@ main #highlights h2, .readhead h2 { margin: 0; }
   font: inherit;
 }
 #experience .copy .lab-title span { font-size: max(16px, .45em); letter-spacing: -.01em; }
-#zhulu .admission {
+#zhulu .admission, .funding-highlight {
   margin-block: clamp(26px, 2.4vw, 44px);
   border-left: 3px solid var(--acid);
   padding-left: clamp(18px, 1.55vw, 32px);
 }
+.funding-highlight {
+  display: grid;
+  gap: 10px;
+  color: var(--muted);
+  font-size: clamp(16px, 1.12vw, 20px);
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+.funding-source {
+  display: flex;
+  gap: .65em;
+  align-items: center;
+  color: var(--ink);
+  font-weight: 550;
+  font-size: clamp(17px, 1.22vw, 23px);
+}
+.funding-source img { width: 5.75em; height: auto; filter: brightness(0) invert(1); }
+.funding-source [lang] { border-left: 1px solid #52637a; padding-left: .65em; line-height: 1.14; }
+.funding-source [aria-hidden] { color: var(--acid); }
+.funding-highlight strong {
+  font: 600 clamp(28px, 2.6vw, 52px)/1.18 var(--copy);
+  letter-spacing: -.035em;
+  color: var(--acid);
+}
+.funding-highlight:is(:hover, :focus-visible) strong {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .12em;
+}
+.stats.audience { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 #zhulu .admission > b {
   font-size: clamp(17px, 1.14vw, 22px);
   color: var(--ink);
@@ -600,10 +669,9 @@ body > footer small a { text-decoration: underline; text-underline-offset: 3px; 
   #home p { font-size: clamp(16px, 3.7vw, 19px); max-width: min(35ch, 86vw); line-height: 1.58; }
   .next-section, .motion-toggle { bottom: 22px; }
   main #highlights { padding-top: 28px; }
-  .highlights-heading { grid-template-columns: 1fr; gap: 14px; padding-bottom: 28px; }
+  #highlights #highlights-title { font-size: min(10vw, var(--section-title)); }
   .stories { grid-template-columns: 1fr; gap: 42px; margin-top: 36px; }
-  .story-topic { margin: 19px 0 9px; }
-  .stories h3 { font-size: clamp(27px, 6.2vw, 34px); }
+  .stories h3 { font-size: clamp(23px, 6.7vw, 34px); }
   .readhead { display: flex; flex-wrap: wrap; gap: 12px 18px; }
   .readhead h2 { flex-basis: 100%; }
   .readhead .bulk, .readhead .cv-pdf { margin-left: 0; }
@@ -661,6 +729,8 @@ body > footer small a { text-decoration: underline; text-underline-offset: 3px; 
   #home h1 > span > span { animation: converge 1.35s cubic-bezier(.2,.65,.21,1) backwards; }
   #home p { animation: arrive .95s .38s ease-out backwards; }
   .stories a:is(:hover, :focus-visible) img { transform: scale(1.055); }
+  .stories h3 svg { transition: translate .28s ease-out; }
+  .stories a:is(:hover, :focus-visible) svg { translate: 3px 3px; }
   .next-section span { transition: transform .25s; }
   .next-section:hover span { transform: translateY(5px); }
   #portfolio-menu[open] nav, .portfolio-search[open] { animation: arrive .3s ease-out backwards; }

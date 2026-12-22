@@ -20,9 +20,9 @@
 <link rel="stylesheet" href="papers.css?v=2">
 <link rel="stylesheet" href="work.css?v=scroll1">
 <link rel="stylesheet" href="resume.css?v=scroll1">
-<link rel="stylesheet" href="editorial.css?v=6">
-<link rel="stylesheet" href="entrances.css?v=2">
-<script src="explore.js?v=4" defer></script>
+<link rel="stylesheet" href="editorial.css?v=7">
+<link rel="stylesheet" href="entrances.css?v=3">
+<script src="explore.js?v=5" defer></script>
 <link rel="preload" href="cortex.webp" as="image" type="image/webp">
 </head>
 <body>
@@ -83,20 +83,15 @@
   <button class="motion-toggle" type="button" hidden aria-label="Pause background animation" title="Pause background animation"><span aria-hidden="true"></span></button>
 </section>
 <section id="highlights" aria-labelledby="highlights-title">
-  <div class="highlights-heading">
-    <h2 id="highlights-title">Research in focus</h2>
-    <p>At PKU-DAIR, I work on training language models across multiple GPUs. At Verda AI Lab, I built agentEDA to generate and test digital circuits.</p>
-  </div>
+  <h2 id="highlights-title">Research in focus</h2>
   <div class="stories">
-    <a href="#translation">
+    <a href="#architecture">
       <span class="story-photo silicon"><img src="wafer-rgb.jpg" decoding="async" width="1280" height="853" alt=""></span>
-      <span class="story-topic">Computer architecture</span>
-      <h3>Why GPU throughput drops past 16 GiB</h3>
+      <h3>Computer Architecture <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 4l16 16M5 20h15V5"/></svg></h3>
     </a>
-    <a href="#readout">
+    <a href="#ai">
       <span class="story-photo attention"><img src="attention.webp" decoding="async" width="1200" height="800" alt=""></span>
-      <span class="story-topic">AI</span>
-      <h3>Which attention heads shape a model’s answer?</h3>
+      <h3>AI <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 4l16 16M5 20h15V5"/></svg></h3>
     </a>
   </div>
 </section>
@@ -488,9 +483,45 @@
 </section>
 <section id="selected" aria-labelledby="projects-heading"><div class="readhead"><h2 id="projects-heading">Engineering projects</h2><span>GPU kernels, chip verification and AI training</span><button type="button" class="bulk" data-bulk="projects" hidden><i class="sign" aria-hidden="true"></i><span>Expand all</span></button></div>
 <div class="milestones">
-  <a href="#kernels"><span>RSI-Kernel-Tune</span><b>36.1% lower decode latency on GB300</b><span class="shortcut-action">View details ↓</span></a>
-  <a href="#internship"><span>agentEDA · Verda AI Lab</span><b>Automated verification for a 7&nbsp;nm chip</b><span class="shortcut-action">View details ↓</span></a>
-  <a href="#research"><span>DynaMOPD · PKU-DAIR Lab</span><b>Overlapping generation and training</b><span class="shortcut-action">View details ↓</span></a>
+  <a href="#kernels">
+    <span>RSI-Kernel-Tune</span>
+    <b>36.1% lower decode latency on GB300</b>
+    <span class="project-chart mini-latency" role="img" aria-label="GB300 decode latency fell from 25.02 to 15.99 microseconds.">
+      <span>Baseline</span>
+      <svg viewBox="0 0 25.02 1" preserveAspectRatio="none" aria-hidden="true"><rect width="25.02" height="1"/></svg>
+      <span>25.02 μs</span>
+      <span>Tuned</span>
+      <svg viewBox="0 0 25.02 1" preserveAspectRatio="none" aria-hidden="true"><rect width="15.99" height="1"/></svg>
+      <span>15.99 μs</span>
+    </span>
+    <span class="shortcut-action">View details ↓</span>
+  </a>
+  <a href="#internship">
+    <span>agentEDA · Verda AI Lab</span>
+    <b>Automated verification for a 7&nbsp;nm chip</b>
+    <span class="project-chart mini-wave" role="img" aria-label="Decoder example. Output Y2 goes high only for input 10.">
+      <span>Input</span>
+      <span class="bits"><span>00</span><span>01</span><span>10</span><span>11</span></span>
+      <span>Y2</span>
+      <svg viewBox="0 0 100 24" preserveAspectRatio="none" aria-hidden="true">
+        <rect x="50" width="25" height="24"/>
+        <path class="divisions" d="M25 0v24M50 0v24M75 0v24" vector-effect="non-scaling-stroke"/>
+        <path class="signal-trace" pathLength="1" d="M0 21H50V3H75V21H100" vector-effect="non-scaling-stroke"/>
+      </svg>
+    </span>
+    <span class="shortcut-action">View details ↓</span>
+  </a>
+  <a href="#research">
+    <span>DynaMOPD · PKU-DAIR Lab</span>
+    <b>Overlapping generation and training</b>
+    <span class="project-chart mini-schedule" role="img" aria-label="Illustrative schedule. Training on completed batches begins while generation continues.">
+      <span>Generate</span>
+      <svg viewBox="0 0 73 1" preserveAspectRatio="none" aria-hidden="true"><rect width="15" height="1"/><rect x="16" width="13" height="1"/><rect x="30" width="14" height="1"/></svg>
+      <span>Train</span>
+      <svg viewBox="0 0 73 1" preserveAspectRatio="none" aria-hidden="true"><rect x="27" width="13" height="1"/><rect x="41" width="13" height="1"/><rect x="55" width="18" height="1"/></svg>
+    </span>
+    <span class="shortcut-action">View details ↓</span>
+  </a>
 </div>
 </section>
 <section id="systems"><div class="wrap"><h2>GPU engineering</h2>
@@ -675,11 +706,15 @@
 </details>
 </article>
 <article id="toys" class="project">
-<div class="copy"><small>Co-founder &amp; CTO / Dec 2023–Jul 2024</small><h3>Super ZaiZai · A plush toy that talks back</h3>
-<div class="role">Beijing Jiegou Weilai Technology Co., Ltd.</div>
+<div class="copy"><small>Co-founder &amp; CTO / Dec 2023–Jul 2024</small><h3>Super ZaiZai&nbsp;· A plush toy that talks back</h3>
+<a href="#iflytek" class="funding-highlight">
+  <span class="funding-source"><img src="iflytek.svg" loading="lazy" width="168" height="33" alt="iFLYTEK"><span lang="zh-Hans">科大讯飞</span><span aria-hidden="true">↓</span></span>
+  <strong>RMB 1.5 million</strong>
+  <span>iFLYTEK invested in Beijing Jiegou Weilai Technology Co., Ltd., the company I co-founded.</span>
+</a>
 <p>The phone, the plush toy and Qiandai, a cloud language model, each communicate with the other two. Choose a character in the WeChat Mini Program and ask the toy a question. It answers aloud in character.</p>
 <p>I led the integration of the controller, the cloud model and the Mini Program, and designed and launched the interactive characters.</p>
-<div class="stats funding"><div><b>20+</b>Characters launched</div><div><b>30,000</b>Mini Program users</div><div><a href="#iflytek"><b>RMB 1.5M</b>From iFLYTEK ↓</a></div></div>
+<div class="stats audience"><div><b>20+</b>Characters launched</div><div><b>30,000</b>Mini Program users</div></div>
 </div>
 <div data-zai id="super-zaizai" role="group" aria-label="Super ZaiZai · Two-way connections" data-stage="0">
   <div class="zz-head">
@@ -736,7 +771,7 @@
 </div>
 <div class="investment" id="iflytek" role="group" aria-label="Funding and investor background">
 <div><img src="iflytek.svg" loading="lazy" width="168" height="33" alt="iFLYTEK">
-<div class="fund-title">iFLYTEK invested in the company behind Super ZaiZai</div>
+<div class="fund-title"><span lang="zh-Hans">科大讯飞</span> (iFLYTEK) invested in the company I co-founded</div>
 <strong><span>RMB</span> 1.5M</strong></div>
 <div class="investor"><p>iFLYTEK develops speech recognition and speech synthesis technology. It trades on the Shenzhen Stock Exchange (002230). More than 10 million developer teams have joined its open platform.</p>
 <p class="valuation">At the close of trading on <time datetime="2026-12-11">December 11, 2026</time>, iFLYTEK’s market capitalization was approximately <b>RMB 84.4 billion</b>.</p>
@@ -1073,8 +1108,8 @@
 </dialog>
 <script src="athletics.js?v=en1" defer></script>
 <script src="diagrams.js?v=4" defer></script>
-<script src="reader.js?v=scroll4" defer></script>
-<script src="entrances.js?v=2" defer></script>
+<script src="reader.js?v=scroll5" defer></script>
+<script src="entrances.js?v=3" defer></script>
 <script src="package.js?v=6" defer fetchpriority="low"></script>
 <script src="zai.js?v=network1" defer fetchpriority="low"></script>
 <script src="plush.js?v=network2" defer fetchpriority="low"></script>

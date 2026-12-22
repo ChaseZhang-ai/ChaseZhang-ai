@@ -50,7 +50,8 @@
     { id: 'kernels', title: 'RSI-Kernel-Tune', label: 'Project', keywords: 'GPU engineering Triton attention GB300 Blackwell performance' },
     ...paperEntries,
     { id: 'zhulu', title: 'Zhulu AI', label: 'Startup', keywords: 'startups companies cofounder product video customer reviews Hunan Equity Exchange 310045HN' },
-    { id: 'toys', title: 'Super ZaiZai', label: 'Startup', keywords: 'startups companies cofounder toys plush iFLYTEK' },
+    { id: 'toys', title: 'Super ZaiZai', label: 'Startup', keywords: 'startups companies cofounder toys plush' },
+    { id: 'iflytek', title: 'iFLYTEK (科大讯飞) investment', label: 'Super ZaiZai', keywords: 'startup funding RMB 1.5 million Jiegou Weilai' },
     { id: 'cv', title: 'Curriculum vitae', label: 'CV', keywords: 'resume download experience education publication skills' },
     { id: 'education', title: 'Education', label: 'About', keywords: 'CV CUFE New York University NYU Tandon computer science bridge' },
     { id: 'skills', title: 'Technical skills', label: 'About', keywords: 'CV programming Python C++ CUDA Triton' },
@@ -63,7 +64,7 @@
   const stopWords = new Set(['a', 'an', 'and', 'do', 'for', 'in', 'me', 'my', 'of', 'on', 'show', 'the', 'to', 'what', 'where', 'why', 'with']);
 
   function normalize(value) {
-    return value.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+    return value.toLowerCase().replaceAll('科大讯飞', ' iflytek ').replace(/[^a-z0-9]+/g, ' ').trim();
   }
 
   function render() {

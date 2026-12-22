@@ -24,7 +24,19 @@
     from { scale: 0 1; }
   }
   @keyframes grow-column { from { scale: 1 0; } }
-  .study-plot.entered .plot-title, .lab-name.entered img, .equity-code.entered strong {
+  .project-chart.entered:not(.mini-wave) rect {
+    transform-box: fill-box;
+    transform-origin: left;
+    animation: grow-bar .55s var(--settle) backwards;
+  }
+  .mini-latency.entered svg:last-of-type rect,
+  .mini-schedule.entered svg:last-of-type rect:first-child { animation-delay: .14s; }
+  .mini-schedule.entered rect:nth-child(2) { animation-delay: .14s; }
+  .mini-schedule.entered rect:nth-child(3) { animation-delay: .28s; }
+  .mini-schedule.entered svg:last-of-type rect:nth-child(2) { animation-delay: .34s; }
+  .mini-schedule.entered svg:last-of-type rect:nth-child(3) { animation-delay: .48s; }
+  .mini-wave.entered .signal-trace { animation: draw-line .85s var(--sweep) backwards; }
+  .study-plot.entered .plot-title, .lab-name.entered img, .equity-code.entered strong, .funding-highlight.entered strong {
     animation: rise-in .56s var(--settle) backwards;
   }
   .study-plot.entered .plot-value {
@@ -128,7 +140,7 @@
   .stories a.entered img, .race-shot.entered img {
     animation: settle-photo 1.12s var(--settle) var(--step) backwards;
   }
-  .stories a.entered .story-topic, .race-shot.entered .shot-label, .notice-scan.entered span {
+  .race-shot.entered .shot-label, .notice-scan.entered span {
     animation: rise-in .55s var(--settle) calc(var(--step, 0s) + .26s) backwards;
   }
   .stories a.entered h3 {

@@ -2,7 +2,7 @@
   if (!('IntersectionObserver' in window)) return;
   const motion = matchMedia('(prefers-reduced-motion: no-preference)');
   const pieces = [
-    '.paper-icon', '.study-plot', '.lab-name', '.equity-code', '.stories a', '.scoreline', '.stats', '.measure tbody',
+    '.paper-icon', '.study-plot', '.project-chart', '.lab-name', '.equity-code', '.funding-highlight', '.stories a', '.scoreline', '.stats', '.measure tbody',
     '.paper-chart figcaption', '.legend', '.datum', '.explanation',
     '.vizrow', '.headline', '.compare', '.vizdesc', '.viz svg', '.vizfoot',
     '.wave-grid', '.gpu-tag', '.gpu-stage', '.gpu-tools', '.notice-scan',
