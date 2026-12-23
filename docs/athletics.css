@@ -47,16 +47,6 @@
 }
 .race-copy p{font-size:clamp(16px,1.16vw,23px);line-height:1.6;text-wrap:pretty;margin:0;padding-top:clamp(14px,1.35vw,28px);border-top:1px solid var(--rule)}
 .race-strip{grid-area:strip;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--race-gap);margin-top:clamp(22px,2.16vw,44px)}
-#track-story{grid-area:story;margin-top:clamp(24px,2.5vw,48px)}
-#track-story>summary{
-  justify-content:center;gap:.75em;padding:1em;background:var(--panel);
-  color:var(--acid);font-size:clamp(16px,1.28vw,22px);font-weight:550;
-  text-wrap:balance;text-align:center;border-radius:3px
-}
-#track-story>summary:is(:hover,:focus-visible){color:var(--ink);background:var(--tint)}
-#track-story .fold-body{max-width:66ch;margin-inline:auto;padding:1em 0 0;font-size:clamp(17px,1.24vw,21px)}
-#track-story p{max-width:none;font-size:inherit;line-height:1.78;margin-top:1em}
-#track-story strong{font-weight:650}
 .race-shot{display:block;position:relative;cursor:zoom-in}
 .race-shot .frame{display:block;width:100%;overflow:hidden;background:#19191e;border-radius:clamp(10px,1vw,20px)}
 .race-shot img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .32s}
@@ -115,4 +105,184 @@ html:has(#race-viewer[open]){overflow:hidden}
  #race-viewer button{width:44px;height:44px}
  #race-viewer [data-step]{grid-row:2;grid-column:1;align-self:end;z-index:1;margin-bottom:17px}
  #race-viewer [data-step="1"]{justify-self:end}
+}
+
+/* The cover uses the display cut. The essay uses Newsreader at text size. */
+@font-face {
+  font-family: "Newsreader Text";
+  src: url("fonts/newsreader-text.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: Newsreader;
+  src: url("fonts/newsreader-italic.woff2") format("woff2");
+  font-weight: 500;
+  font-style: italic;
+  font-display: swap;
+}
+#track-story {
+  grid-area: story;
+  margin-top: clamp(28px, 2.8vw, 54px);
+  scroll-margin-top: var(--landing);
+  --sunset: #ffd0a6;
+  --focus: var(--sunset);
+}
+#track-story > summary {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: clamp(8.5rem, 11.25vw, 12.5rem);
+  padding: 1.5rem clamp(1.75rem, 3.1vw, 4rem);
+  background: #0d1121;
+  border: 1px solid #444058;
+  border-radius: clamp(10px, 1vw, 20px);
+  color: #fffaf4;
+}
+#track-story > summary::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: url("track-dusk.svg") right center / auto 100% no-repeat;
+  transform-origin: 74% 60%;
+}
+.story-label { min-width: 0; }
+.story-action {
+  display: flex;
+  align-items: center;
+  gap: 1em;
+  font: 600 clamp(.72rem, .83vw, .91rem)/1.4 var(--copy);
+  text-transform: uppercase;
+  letter-spacing: .17em;
+  color: var(--sunset);
+}
+.story-action::before {
+  content: "";
+  width: 2.6em;
+  height: 1px;
+  background: currentColor;
+}
+.story-name {
+  display: block;
+  margin-top: .34em;
+  font: 500 clamp(2rem, 3.35vw, 3.7rem)/1.06 var(--serif);
+  letter-spacing: -.03em;
+  text-wrap: balance;
+}
+.story-name em { font-style: italic; color: var(--sunset); }
+.story-toggle {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: clamp(3rem, 4.1vw, 4.5rem);
+  aspect-ratio: 1;
+  font-size: clamp(1.15rem, 1.45vw, 1.65rem);
+  border: 1px solid #ffe0ccbf;
+  border-radius: 50%;
+  background: #12152f80;
+}
+#track-story > summary:is(:hover, :focus-visible) { border-color: #ffca9c; }
+#track-story > summary:is(:hover, :focus-visible) .story-toggle {
+  color: #151629;
+  background: #ffe1bd;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  #track-story > summary::before { transition: transform .65s cubic-bezier(.2,.65,.3,1); }
+  #track-story > summary:hover::before { transform: scale(1.045); }
+  .story-toggle { transition: color .24s, background .24s, transform .32s; }
+  #track-story:not([open]) > summary:hover .story-toggle { transform: rotate(90deg); }
+}
+#track-story .fold-body {
+  max-width: 34em;
+  margin-inline: auto;
+  padding: clamp(2.25rem, 4vw, 4.75rem) 0 0;
+  font: 420 clamp(1.25rem, 1.15rem + .4vw, 1.625rem)/1.6 "Newsreader Text", Georgia, serif;
+}
+#track-story p {
+  max-width: none;
+  font: inherit;
+  margin-top: 1.03em;
+  color: #d9dce4;
+  overflow-wrap: break-word;
+}
+#track-story .compound { display: inline-block; max-width: 100%; }
+#track-story p:first-child {
+  margin-top: 0;
+  font-size: 1.11em;
+  line-height: 1.52;
+  color: #fffaf4;
+}
+@supports (initial-letter: 2) or (-webkit-initial-letter: 2) {
+  @media (min-width: 381px) {
+    #track-story p:first-child::first-letter {
+      font-family: var(--serif);
+      font-weight: 500;
+      color: var(--sunset);
+      -webkit-initial-letter: 2;
+      initial-letter: 2;
+      margin-right: .25em;
+    }
+  }
+}
+#track-story strong {
+  display: block;
+  margin-block: 1.45em;
+  border-left: 2px solid #ec9d78;
+  padding: .12em 0 .12em 1em;
+  font-weight: 580;
+  font-size: 1.12em;
+  line-height: 1.48;
+  color: #fff3df;
+}
+#track-story .fold-end {
+  justify-content: center;
+  align-items: center;
+  gap: 1em;
+}
+#track-story .fold-end::before, #track-story .fold-end::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--rule);
+}
+#track-story .fold-close {
+  font: 500 clamp(.925rem, 1.08vw, 1.08rem)/1.4 var(--copy);
+  margin: 0;
+  border-radius: 3em;
+  border-color: #70574c;
+  color: var(--sunset);
+}
+#track-story .fold-close:is(:hover, :focus-visible) { color: var(--bg); background: var(--sunset); }
+@media (min-width: 43.75em) and (max-width: 60em) {
+  #track-story > summary::before {
+    background-position: right -3.5rem center;
+    mask-image: linear-gradient(90deg, transparent 30%, #000 64%);
+  }
+}
+@media (max-width: 43.75em) {
+  #track-story > summary {
+    --scene-height: clamp(7rem, 24vw, 8rem);
+    min-height: 0;
+    align-items: start;
+    padding: 1.2rem 5% calc(var(--scene-height) * .96);
+    gap: .5rem;
+  }
+  #track-story > summary::before {
+    top: auto;
+    height: var(--scene-height);
+    background-position: right -4.5rem bottom;
+    mask-image: linear-gradient(transparent, #000 24%);
+  }
+  .story-name { font-size: clamp(1.25rem, 7.25vw - .15rem, 2.05rem); }
+  .story-action { font-size: .67rem; letter-spacing: .14em; gap: .7em; }
+  .story-action::before { width: 1.8em; }
+  .story-toggle { width: 2.45rem; font-size: 1rem; }
+  #track-story .fold-body { padding-top: 1.7em; }
+  #track-story strong { font-size: 1.06em; padding-left: .8em; }
+}
+@media (max-width: 380px) {
+  #track-story p:first-child { font-size: 1.04em; }
 }
