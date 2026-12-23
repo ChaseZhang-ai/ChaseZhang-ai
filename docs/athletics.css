@@ -60,7 +60,9 @@
 .finish img{object-position:51% 50%}
 .finish .shot-label{position:absolute;bottom:var(--race-gap);right:var(--race-gap);gap:.75em;padding:.55em .88em .55em 1em;color:white;border-radius:3em;background:#09090de3;font-size:clamp(14px,1vw,21px);margin:0}
 .thumb .frame{aspect-ratio:1.54}
-[data-shot=relay] img{object-position:52% 47%}
+.thumb[data-shot="pack"] img { object-position: 50% 57%; }
+.thumb .shot-label { line-height: 1.4; text-wrap: balance; }
+.thumb .shot-label::after { flex: none; }
 @media(hover:hover) and (prefers-reduced-motion:no-preference){.race-shot:hover img{transform:scale(1.036)}}
 @media(max-width:900px){
  #athletics{grid-template-columns:minmax(0,1fr);grid-template-areas:"heading" "photo" "results" "strip" "story";grid-template-rows:auto}
@@ -206,8 +208,33 @@ html:has(#race-viewer[open]){overflow:hidden}
   color: #d9dce4;
   overflow-wrap: break-word;
 }
+#track-story h3 {
+  display: flex;
+  align-items: center;
+  gap: .48em;
+  margin: 0 0 .55em;
+  font: 500 clamp(1.94rem, 1.45rem + 1.45vw, 3.35rem)/1.12 var(--serif);
+  letter-spacing: -.025em;
+  color: #fffaf4;
+}
+#track-story h3 span {
+  font: 600 clamp(.94rem, .7rem + .56vw, 1.35rem)/1 var(--copy);
+  letter-spacing: .075em;
+  color: var(--sunset);
+}
+#track-story h3::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, #a87a5c, #a87a5c24);
+}
+#track-story h3 + p { margin-top: 0; }
+#track-story .story-highlight {
+  font-weight: 620;
+  color: var(--sunset);
+}
 #track-story .compound { display: inline-block; max-width: 100%; }
-#track-story p:first-child {
+#track-story .fold-body > p:first-of-type {
   margin-top: 0;
   font-size: 1.11em;
   line-height: 1.52;
@@ -215,7 +242,7 @@ html:has(#race-viewer[open]){overflow:hidden}
 }
 @supports (initial-letter: 2) or (-webkit-initial-letter: 2) {
   @media (min-width: 381px) {
-    #track-story p:first-child::first-letter {
+    #track-story .fold-body > p:first-of-type::first-letter {
       font-family: var(--serif);
       font-weight: 500;
       color: var(--sunset);
@@ -225,7 +252,7 @@ html:has(#race-viewer[open]){overflow:hidden}
     }
   }
 }
-#track-story strong {
+#track-story .story-reflection {
   display: block;
   margin-block: 1.45em;
   border-left: 2px solid #ec9d78;
@@ -262,7 +289,7 @@ html:has(#race-viewer[open]){overflow:hidden}
   color: #e7d5c9;
   cursor: zoom-in;
 }
-#track-story .fold-body > .story-print, .story-memory, .story-pair {
+#track-story .fold-body > .story-print, .story-memory, .story-college, .story-pair {
   margin-block: clamp(1.4em, 3vw, 2.1em);
 }
 .story-print .frame {
@@ -282,11 +309,12 @@ html:has(#race-viewer[open]){overflow:hidden}
 .story-print .shot-label::before { content: ""; width: 1.6em; height: 1px; background: #deab85; }
 .story-print .shot-label::after { margin-left: auto; flex: none; width: .85em; height: .85em; }
 .story-print:is(:hover, :focus-visible) { color: var(--sunset); outline-color: currentColor; }
-[data-shot="pack"] .frame { aspect-ratio: 2.02; }
-[data-shot="pack"] img { object-position: 50% 57%; }
+[data-shot="blocks"] .frame { aspect-ratio: 1.92; }
+[data-shot="blocks"] img { object-position: 50% 59%; }
+[data-shot="relay"] img { object-position: 52% 44%; }
 [data-shot="home-straight"] .frame { aspect-ratio: 2.05; }
 [data-shot="home-straight"] img { object-position: 50% 54%; }
-.story-memory, .story-pair {
+.story-memory, .story-college, .story-pair {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--race-gap);
@@ -297,6 +325,13 @@ html:has(#race-viewer[open]){overflow:hidden}
   align-items: center;
   gap: clamp(28px, 4vw, 82px);
 }
+.story-college {
+  grid-template-columns: minmax(0, 45%) 1fr;
+  align-items: center;
+  gap: clamp(28px, 3vw, 62px);
+}
+.story-college .frame { aspect-ratio: 799 / 555; }
+#track-story .story-college p { margin-top: 0; }
 .story-memory .frame { aspect-ratio: 864 / 647; }
 #track-story .story-memory p, #track-story .story-memory strong { margin: 0; }
 #track-story .story-memory strong {
@@ -304,7 +339,13 @@ html:has(#race-viewer[open]){overflow:hidden}
   line-height: 1.38;
   text-wrap: pretty;
 }
+@media (max-width: 1020px) {
+  .story-college { grid-template-columns: 1fr; gap: 1.15em; }
+  .story-college .story-print { width: min(100%, 799px); justify-self: center; }
+}
 @media (max-width: 740px) {
+  #track-story h3 { gap: .38em; }
+  #track-story h3::after { display: none; }
   #track-story > summary {
     min-height: clamp(210px, 53vw, 268px);
     padding: 1.6rem 3%;
@@ -317,14 +358,14 @@ html:has(#race-viewer[open]){overflow:hidden}
                 linear-gradient(0deg, #1009178c 0%, transparent 80%);
   }
   #track-story .fold-body { padding-top: 1.55em; }
-  #track-story strong { font-size: 1.06em; padding-left: .8em; }
+  #track-story .story-reflection { font-size: 1.06em; padding-left: .8em; }
   .story-pair, .story-memory { grid-template-columns: 1fr; gap: 1.35em; }
   #track-story .story-memory strong { font-size: 1.12em; }
   .story-print .shot-label { font-size: 1.1rem; gap: .52em; }
   .story-print .shot-label::before { width: 1em; flex-shrink: 0; }
-  [data-shot="pack"] .frame { aspect-ratio: 1.34; }
+  [data-shot="blocks"] .frame { aspect-ratio: 1.5; }
   [data-shot="home-straight"] .frame { aspect-ratio: 1.36; }
 }
 @media (max-width: 380px) {
-  #track-story p:first-child { font-size: 1.04em; }
+  #track-story .fold-body > p:first-of-type { font-size: 1.04em; }
 }

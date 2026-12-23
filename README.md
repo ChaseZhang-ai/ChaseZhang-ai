@@ -19,41 +19,51 @@
 <details>
 <summary><strong>My running story · Click to read</strong></summary>
 
-Whenever my elementary school held its annual track meet, I always signed up for the 60-meter sprint. The reason was simple. It was the shortest and easiest race, and I could consistently finish second.
+### 01 · The shortest race
 
-Then, as part of China's preparations for the 2022 Beijing Winter Olympics, a national talent scouting program came to my hometown to select prospective short-track speed skaters. Once again, I finished second. This time, however, only the winner would be selected.
+Whenever my elementary school held its annual track meet, I signed up for the 60-meter sprint. It was the shortest race, and I could count on finishing second.
 
-Missing that opportunity taught me that settling for what came easily could leave me with lasting regrets when it mattered most. I never wanted to miss another opportunity because I had failed to give my best.
+As China prepared for the 2022 Beijing Winter Olympics, scouts from a national program came to my hometown looking for short-track speed skaters. I finished second again. **This time, only the winner would be selected.**
 
-At the time, most of my classmates shied away from long-distance running. Completing 1,500 meters was exhausting enough, and becoming competitive meant putting yourself through that discomfort day after day. But I wanted to win, and I was willing to endure what others preferred to avoid. And so, the boy who had once chosen the 60-meter sprint because it was the easiest race voluntarily signed up for the 1,500 meters.
+Until then, I’d been happy with second place. Now I couldn’t stop wondering how much faster I might have been if I’d pushed myself harder. I didn’t want to walk away from another race with that question.
 
-In middle school, during a qualifying race to represent my school at the county championships, I finished nearly a full lap behind the winner.
+Most of my classmates avoided the 1,500 meters. Just finishing was exhausting. I figured that if I was willing to train day after day for a race so many of us dreaded, I might have a chance to win it. So the kid who’d always picked the shortest race signed up for the 1,500.
 
-I was determined to beat him. From then on, I took every opportunity to train. I ran several laps before lunch each day, stayed behind to train alone after the rest of the track team had finished, and even used the few minutes between classes to practice jumping exercises in the school hallways.
+### 02 · Nearly a lap behind
 
-Finally, at the county championships, the race that mattered most to me, I beat him and every other competitor to win the boys' 1,500-meter title.
+In middle school, I ran a qualifying race to represent my school at the county championships. When the winner crossed the finish line, I still had nearly a full lap to go.
+
+I was determined to beat him. I ran several laps before lunch every day and stayed on the track to train alone after my teammates left. Between classes, I squeezed in a few minutes of jumping exercises in the school hallways.
+
+**Finally, at the county championships, the race that mattered most to me, I beat him and every other competitor to win the boys' 1,500-meter title.**
 
 <p align="center"><a href="docs/track-pack-1276.webp"><img width="35%" src="docs/track-pack-768.webp" alt="A pack of runners setting off together on a red track"></a> <a href="docs/track-medals-864.webp"><img width="62%" src="docs/track-medals-864.webp" alt="Four runners posing together with their medals between their teeth"></a></p>
 
-**The gap of nearly an entire lap, which had once seemed insurmountable, was something I could close, little by little, through consistent effort and perseverance.**
+**I’d made up nearly a lap, a few minutes of practice at a time.**
 
-Even as my academic workload intensified in high school, I continued running because I had grown to love the process of challenging myself and pushing my limits. In my first year, I broke the record for my grade. In my second, I broke a school record that had stood for 27 years. In my final year, I broke my own record.
+### 03 · Chasing my own record
 
-That passion stayed with me throughout college. Between 2022 and 2025, I won both the men's 400-meter and 800-meter titles at the Central University of Finance and Economics for three consecutive years. At Peking University's track and field championships, I won the men's 400 meters and placed third in the 100 meters in both 2024 and 2025. I also earned China's National Second-Class Athlete designation.
+By high school, I loved finding out how much faster I could get. Even as my schoolwork grew more demanding, I kept training. In my first year, I broke the record for my grade. In my second year, **I broke a school record that had stood for 27 years.** In my final year, I broke my own record.
+
+<p align="center"><a href="docs/track-full-stride.jpg"><img src="docs/track-full-stride.jpg" alt="A runner in red and blue at full stride as teammates cheer by the track at CUFE"></a></p>
+
+At the Central University of Finance and Economics, I won the men’s 400 and 800 meters three years in a row between 2022 and 2025. At Peking University’s track and field championships, I won the men’s 400 meters and finished third in the 100 meters in both 2024 and 2025. I also earned China’s National Second-Class Athlete designation.
 
 <p align="center"><a href="docs/track-exchange-1600.webp"><img width="49%" src="docs/track-exchange-768.webp" alt="Two teammates exchanging a blue baton at full speed"></a> <a href="docs/track-lane-six-1600.webp"><img width="49%" src="docs/track-lane-six-768.webp" alt="A runner in a Peking University singlet driving out of the blocks in lane six"></a></p>
 
-During my undergraduate years, when my entrepreneurial venture failed and I faced the disappointment of seeing something I had poured my heart into fall short, I often found myself thinking back to that one-lap deficit in middle school and those afternoons spent training alone.
+### 04 · One more lap
 
-Back then, I had no way of knowing whether my daily efforts would eventually earn me a championship. All I knew was that I could run one more lap that day.
+When a business I’d poured my heart into failed during college, I kept thinking about that qualifying race in middle school. I could still picture how much track lay ahead of me when the winner crossed the line.
 
-Whenever I find myself at a low point, I draw strength from that experience. Years of competitive running have given me the courage to take on formidable challenges, the patience to work toward distant goals, and the ambition to keep improving even when I am already ahead. Above all, they have taught me how to begin again after failure without losing my enthusiasm for what lies ahead.
+I thought about the afternoons I’d spent training alone. Back then, I had no way of knowing whether I’d ever win a county championship. **All I knew was that I could run one more lap that day.**
 
-Today, I feel confident entering an unfamiliar field, even when I start far behind those around me. I have experienced firsthand just how great the distance can be between where a person begins and how far they can ultimately go.
+That memory helped me start again. When a goal feels out of reach, I ask myself what I can do today. The same question kept me training in high school, even after the record I was chasing was my own.
+
+Whenever I’m new to a field, I can usually see how far ahead other people are. Then I remember how little that first race told me about where I’d finish at the county championships.
 
 <p align="center"><a href="docs/track-home-straight-1600.webp"><img width="100%" src="docs/track-home-straight-1600.webp" alt="A runner in red, bib 1203, raising both arms on the home straight"></a></p>
 
-**Perhaps this is the greatest gift running has given me. It has taught me to pursue ambitious goals with courage and to embrace the quiet, daily work they demand. Even when I cannot yet see a path to success, I am willing to keep running toward what I believe in.**
+**I used to choose races because I knew where I’d finish. Running has given me the courage to start without knowing.**
 
 </details>
 
