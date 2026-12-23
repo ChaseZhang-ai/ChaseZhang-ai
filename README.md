@@ -69,7 +69,9 @@ Long after my name is gone from the record book, I hope that belief keeps passin
 
 <p align="center"><a href="docs/track-home-straight-1600.webp"><img width="100%" src="docs/track-home-straight-1600.webp" alt="A runner in red, bib 1203, raising both arms on the home straight"></a></p>
 
-**Determination brought me back to the track when I was nearly a lap behind. Curiosity brought me back when the record was mine. The boy who once chose the shortest race now wants to spend a lifetime finding out how far he can go.**
+**The boy who once chose the shortest race now wants to spend a lifetime finding out how far he can go.**
+
+Some dreams take more than one lifetime. I want to run my leg of the relay with everything I have, so that what once seemed beyond our reach becomes the next generation’s starting line.
 
 </details>
 

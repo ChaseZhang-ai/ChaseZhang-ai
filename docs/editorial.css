@@ -419,7 +419,27 @@ main #highlights h2, .readhead h2 { margin: 0; }
   color: var(--bg);
 }
 .paper-chart, .example .wave-example, .note { border-radius: 6px; }
-.fold-body h4, .paper-chart figcaption { font-weight: 550; }
+.fold-body h4 { font-weight: 550; }
+
+/* A bold term names the mechanism. Color calls out the finding. */
+:is(.paper-body, .project-body) {
+  --tint: color-mix(in srgb, var(--focus) 7%, var(--bg));
+}
+:is(.paper-body, .project-body) :is(h4, figcaption) { font-weight: 680; }
+:is(.paper-body, .project-body) p b { font-weight: 670; color: var(--ink); }
+:is(.paper-body, .project-body) :is(p, td) strong {
+  font-weight: 700;
+  color: var(--focus);
+}
+.paper-body .insight p, .paper-body .takeaway p, .project-body .steps p {
+  color: var(--muted);
+}
+.paper-body .paper-tools .links a:first-child {
+  background: var(--focus);
+  color: var(--bg);
+  font-weight: 680;
+}
+.paper-body .paper-tools .links a:first-child:hover { background: var(--ink); }
 .project-fold > summary, .cv-body .jump, .grades {
   background: var(--panel);
   border-color: var(--rule);
@@ -588,7 +608,7 @@ article .investment p, .race-copy p, .course p {
 .project .copy p b, #zhulu .admission p b, .cv-body b { font-weight: 660; color: var(--ink); }
 .project .copy p strong, .cv-body li strong { font-weight: 680; color: var(--acid); }
 #about p a { font-weight: 600; }
-.project-hint b, .steps b, .note > b { font-size: var(--subhead-size); }
+.project-hint b, .steps li > b, .note > b { font-size: var(--subhead-size); }
 .course .dates, .overall, .grades, .readhead > span, #selected .milestones a > span:first-child,
 .project .copy > small, #experience .lab-meta, .project-hint > span, .connections,
 .exchange-doc label, .notice-scan span, .record dt, .source-links a, article .investment .valuation,

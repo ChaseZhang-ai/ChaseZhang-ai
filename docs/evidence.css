@@ -6,7 +6,8 @@
 .investment strong span{font-size:.34em;letter-spacing:0;white-space:nowrap}
 article .investment p{color:#27455e;margin:0 0 .7em;font-size:clamp(16px,1.08vw,22px);line-height:1.7;letter-spacing:0}
 article .investment .valuation{font-size:clamp(15px,1.03vw,20px);color:#254964}
-article .investment p b{color:#0d3552;white-space:nowrap}
+article .investment p b{color:#0d3552}
+article .investment .valuation b{white-space:nowrap}
 .source-links{border-top:1px solid #bfcfdb;display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:1.2em;padding-top:1em}
 .source-links a{color:#174e74;text-decoration:underline;text-underline-offset:4px;font-size:clamp(14px,.94vw,18px);line-height:1.55}
 .source-links a:hover{color:#195298}

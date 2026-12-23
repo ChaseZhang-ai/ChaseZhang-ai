@@ -13,15 +13,15 @@
 <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css?v=profile1">
 <link rel="stylesheet" href="diagrams.css?v=3">
-<link rel="stylesheet" href="evidence.css?v=4">
+<link rel="stylesheet" href="evidence.css?v=5">
 <link rel="stylesheet" href="zai.css?v=network2">
-<link rel="stylesheet" href="athletics.css?v=chapters5">
+<link rel="stylesheet" href="athletics.css?v=chapters6">
 <link rel="stylesheet" href="package.css?v=5">
 <link rel="stylesheet" href="reader.css?v=fold2">
-<link rel="stylesheet" href="papers.css?v=3">
-<link rel="stylesheet" href="work.css?v=scroll1">
+<link rel="stylesheet" href="papers.css?v=4">
+<link rel="stylesheet" href="work.css?v=scroll2">
 <link rel="stylesheet" href="resume.css?v=spread2">
-<link rel="stylesheet" href="editorial.css?v=13">
+<link rel="stylesheet" href="editorial.css?v=14">
 <link rel="stylesheet" href="entrances.css?v=3">
 <script src="explore.js?v=9" defer></script>
 <link rel="preload" href="cortex.webp" as="image" type="image/webp">
@@ -149,7 +149,7 @@
   <span class="fold-action"><i class="sign" aria-hidden="true"></i><span class="more">Expand</span><span class="less">Collapse</span></span>
 </summary>
 <div class="fold-body paper-body"><div class="paper-topic">Language models · Mechanistic interpretability</div>
-<p class="lead">I selected the top 5% of attention heads by their contribution to answers in reasoning mode. Silencing them when Qwen3-32B answered directly cut ARC-Challenge accuracy from 95.2% to 8.4%. <strong>Silencing the same number of random heads left accuracy at 94.0%</strong>. This points to a shared path for reading out the answer.</p>
+<p class="lead">I selected the <b>top 5% of attention heads</b> by their contribution to answers in reasoning mode. Silencing them when Qwen3-32B answered directly cut ARC-Challenge accuracy from <strong>95.2% to 8.4%</strong>. Silencing the same number of <b>random heads</b> left accuracy at <strong>94.0%</strong>. This points to a shared path for reading out the answer.</p>
 <div class="paper-tools"><div class="links"><a href="shared-readout-bottleneck-v02.pdf?v=8ee4bbeb7b" target="_blank" rel="noopener">Read paper ↗</a><a href="shared-readout-bottleneck-v02.pdf?v=8ee4bbeb7b" download>Download PDF ↓</a><a href="https://github.com/ChaseZhang-ai/shared-readout-bottleneck" target="_blank" rel="noopener">Code and data ↗</a></div><details><summary>Full title and byline</summary><p lang="en">One Bottleneck, Two Modes: Shared Answer-Readout Circuits and Post-&lt;/think&gt; Attention Routing Across 50× Scale in Reasoning Models</p><p><strong>Chengzhu Zhang</strong> and Haoyuan Zheng</p></details></div>
 
 <dl class="scoreline" aria-label="Key results">
@@ -159,10 +159,10 @@
 </dl>
 <div class="work-row primary">
 <div class="insight"><h4>What if we silence 5% of heads at random?</h4>
-<p>If the loss came simply from removing too many heads, a random set of equal size should cause a similar drop. On the same 250 held-out questions, the intact model answered 238 correctly. It got 235 right with a random set silenced and just 21 with the selected heads silenced.</p>
-<p>I zeroed the outputs of those heads only at the answer readout position. Selecting heads in reasoning mode and testing them in direct mode makes this a cross-mode test of shared readout components.</p>
+<p>If the loss came simply from removing too many heads, a random set of equal size should cause a similar drop. On the same <b>250 held-out questions</b>, the intact model answered 238 correctly. It got <b>235 right</b> with a random set silenced and <strong>just 21</strong> with the selected heads silenced.</p>
+<p>I zeroed the outputs of those heads <b>only at the answer readout position</b>. Selecting heads in reasoning mode and testing them in direct mode makes this a <strong>cross-mode test</strong> of shared readout components.</p>
 <h4>Does the effect generalize?</h4>
-<p>Accuracy fell in the same direction across five Qwen3 sizes and a DeepSeek-R1 distilled Llama model. The size of the effect varied considerably across models.</p></div>
+<p>Accuracy fell in the same direction across <b>five Qwen3 sizes</b> and a <b>DeepSeek-R1 distilled Llama model</b>. The size of the effect varied considerably across models.</p></div>
 <figure class="paper-chart" data-labels="Intact model|Random 5% off|Selected 5% off" data-values="95.2|94.0|8.4" data-max="100" data-unit="%" data-initial="2" data-hints="Qwen3-32B answers 238 of 250 questions correctly without intervention.|Silencing one random sample of the same size leaves 235 correct answers, three fewer than the intact model.|Silencing the 205 heads selected in reasoning mode leaves just 21 correct direct answers, 214 fewer than the random control.">
 <figcaption>Direct-answer accuracy</figcaption>
 <p>ARC-Challenge, 250 held-out questions. Select an intervention to compare the number of correct answers.</p>
@@ -172,20 +172,20 @@
 </div>
 <div class="work-row evidence-row">
 <div class="insight"><h4>What if we only block access to the reasoning trace?</h4>
-<p>I prevented tokens after the reasoning trace from reading it through the selected heads, leaving their other functions intact. I then compared the effect with the same intervention across all heads.</p>
+<p>I prevented tokens after the reasoning trace from reading it through the selected heads, <b>leaving their other functions intact</b>. I then compared the effect with the same intervention across all heads.</p>
 <p>On Qwen3-32B, the mean logit change was 7.04 for the selected heads and 7.06 for all heads, a ratio of <strong>99.7%</strong>. Reusing the heads selected on ARC gave ratios of 86.2% on GPQA and 96.9% on MMLU-Pro.</p>
-<p>The ratio did not grow consistently with model size. On ARC it fell from 68.8% at 4B to 64.9% at 8B.</p></div>
+<p>The ratio <b>did not grow consistently with model size</b>. On ARC it fell from 68.8% at 4B to 64.9% at 8B.</p></div>
 <div class="paper-data"><h4>How much of the logit change do 5% of heads capture?</h4>
 <table class="measure" aria-label="Fraction of the logit change captured by 5% of heads"><thead><tr><th scope="col">Qwen3</th><th scope="col">Selected heads</th><th scope="col">All heads</th><th scope="col">Ratio</th></tr></thead>
 <tbody><tr><th scope="row">0.6B</th><td>4.91</td><td>13.91</td><td>35.3%</td></tr>
 <tr><th scope="row">1.7B</th><td>7.86</td><td>18.07</td><td>43.5%</td></tr>
 <tr><th scope="row">4B</th><td>12.04</td><td>17.50</td><td>68.8%</td></tr>
 <tr><th scope="row">8B</th><td>8.15</td><td>12.56</td><td>64.9%</td></tr>
-<tr><th scope="row">32B</th><td>7.04</td><td>7.06</td><td>99.7%</td></tr></tbody></table>
+<tr><th scope="row">32B</th><td>7.04</td><td>7.06</td><td><strong>99.7%</strong></td></tr></tbody></table>
 <a class="citation" href="shared-readout-bottleneck-v02.pdf?v=8ee4bbeb7b#page=9" target="_blank" rel="noopener">Paper, p. 9 · Table 2, mean logit change on ARC ↗</a></div>
 </div>
 
-<div class="takeaway"><h4>Does the end-of-reasoning token carry the answer?</h4><p>For the selected 5% of heads, I first blocked only the end-of-reasoning token from reading the trace. I then extended the block to every readout position after reasoning. Across all 18 model–task combinations, the first effect was less than 0.6% of the second. The answer prefix and final readout position can still access the trace directly. This experiment identifies how the model retrieves information. It leaves open how much reasoning it needs to produce that information.</p></div>
+<div class="takeaway"><h4>Does the end-of-reasoning token carry the answer?</h4><p>For the selected 5% of heads, I first blocked only the end-of-reasoning token from reading the trace. I then extended the block to every readout position after reasoning. Across <b>all 18 model–task combinations</b>, the first effect was <strong>less than 0.6%</strong> of the second. The answer prefix and final readout position can still access the trace directly. This experiment identifies <b>how the model retrieves information</b>. It leaves open how much reasoning it needs to produce that information.</p></div>
 <div class="fold-end"><button type="button" class="fold-close" hidden aria-label="Collapse paper 1"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 11 5-5 5 5"/></svg>Collapse paper</button></div>
 </div></details>
 <details class="fold paper-fold" id="optimizer">
@@ -209,20 +209,20 @@
   <span class="fold-action"><i class="sign" aria-hidden="true"></i><span class="more">Expand</span><span class="less">Collapse</span></span>
 </summary>
 <div class="fold-body paper-body"><div class="paper-topic">Language models · Continual reinforcement learning</div>
-<p class="lead">Some parameters barely affect a new task but matter a great deal to an earlier one. AdamW can move too far along those directions. I proposed <strong>JM-Adam, which uses past gradients to scale each update</strong>. At the same learning rate, Qwen2.5-3B’s mean accuracy after four successive tasks rose from 38.6% to 65.7%.</p>
+<p class="lead">Some parameters barely affect a new task but <b>matter a great deal to an earlier one</b>. AdamW can move too far along those directions. I proposed <strong>JM-Adam</strong>, which uses <b>past gradients</b> to scale each update. At the same learning rate, Qwen2.5-3B’s mean accuracy after four successive tasks rose from <strong>38.6% to 65.7%</strong>.</p>
 <div class="paper-tools"><div class="links"><a href="optimizer-kl-blindspot-continual-rl-v03.pdf?v=298a62fdcf" target="_blank" rel="noopener">Read paper ↗</a><a href="optimizer-kl-blindspot-continual-rl-v03.pdf?v=298a62fdcf" download>Download PDF ↓</a></div><details><summary>Full title and byline</summary><p lang="en">The Adaptive-Optimizer Blindspot in Continual Self-Improvement: Theory and Joint-Metric Preconditioning</p><p><strong>Chengzhu Zhang</strong> and Zixin Jia</p></details></div>
 
 <dl class="scoreline" aria-label="Key results">
 <div><dt>Four-task accuracy gain at the same learning rate</dt><dd>+27.1 <span>pp</span></dd></div>
-<div><dt>Mean loss on earlier tasks, percentage points</dt><dd>23.1 → 0.2</dd></div>
+<div><dt>Mean loss on earlier tasks, percentage points</dt><dd><span class="prior">23.1 → </span>0.2</dd></div>
 <div><dt>Extra reference-model forward passes</dt><dd>0</dd></div>
 </dl>
 <div class="work-row primary">
 <div class="insight"><h4>What does the current task miss?</h4>
-<p>If a task is insensitive to a parameter, both the moving average of its gradient and the moving average of its squared gradient can be small. AdamW scales the update using the latter, so even weak noise can move the parameter substantially. An earlier skill that relies on it can then deteriorate.</p>
-<p>A constraint on changes in the current task’s output distribution, measured by KL divergence, can miss this damage.</p>
+<p>If a task is insensitive to a parameter, both the moving average of its gradient and the <b>moving average of its squared gradient</b> can be small. AdamW scales the update using the latter, so <strong>even weak noise can move the parameter substantially</strong>. An earlier skill that relies on it can then deteriorate.</p>
+<p>A constraint on changes in the current task’s output distribution, measured by <b>KL divergence</b>, can miss this damage.</p>
 <h4>One buffer for past gradients</h4>
-<p>After each task, JM-Adam merges the second moments of its gradients into a running record. On the next task, parameters that mattered to earlier ones take smaller steps. The optimizer stores one extra statistic per parameter and needs neither old examples nor a frozen copy of the model.</p></div>
+<p>After each task, JM-Adam merges the <b>second moments of its gradients</b> into a running record. On the next task, parameters that mattered to earlier ones <strong>take smaller steps</strong>. The optimizer stores <b>one extra statistic per parameter</b> and needs neither old examples nor a frozen copy of the model.</p></div>
 <figure class="paper-chart" data-labels="AdamW|JM-Adam" data-values="38.6|65.7" data-max="100" data-unit="%" data-initial="1" data-hints="AdamW averages 38.6% accuracy with a standard deviation of 12.0 percentage points. Earlier tasks lose 23.1 points on average.|JM-Adam uses the per-parameter maximum with α = 1. Mean accuracy is 65.7%, with a standard deviation of 7.0 percentage points. Earlier tasks lose 0.2 points on average.">
 <figcaption>Mean accuracy after four tasks</figcaption>
 <p>Qwen2.5-3B-Instruct at a learning rate of 2 × 10⁻⁵, with seeds 42, 101 and 202. Select a method to inspect variation and forgetting.</p>
@@ -232,20 +232,20 @@
 </div>
 <div class="work-row evidence-row">
 <div class="insight"><h4>Can the model still learn the new task?</h4>
-<p>In a separate experiment, the model learned GSM8K math followed by MBPP code. At the same learning rate, JM-Adam retained <strong>75.0%</strong> accuracy on math, versus 46.7% for AdamW. Accuracy on the new coding task also rose from 68.3% to 72.5%.</p>
-<p>The four-task experiment added Countdown and ARC-Challenge. With seed 42, simply lowering AdamW’s learning rate to 5 × 10⁻⁶ brought final accuracy to 64.6%. GRPO-KL with a reference model reached 69.2%, and JM-Adam with sum aggregation reached 70.0%.</p>
-<p>Against these stronger baselines, one practical advantage of JM-Adam is that it avoids storing and running a reference model.</p></div>
+<p>In a separate experiment, the model learned GSM8K math followed by MBPP code. At the same learning rate, JM-Adam retained <strong>75.0%</strong> accuracy on math, versus <b>46.7% for AdamW</b>. Accuracy on the new coding task also rose from <strong>68.3% to 72.5%</strong>.</p>
+<p>The four-task experiment added Countdown and ARC-Challenge. <b>With seed 42</b>, simply lowering AdamW’s learning rate to 5 × 10⁻⁶ brought final accuracy to 64.6%. GRPO-KL with a reference model reached 69.2%, and JM-Adam with sum aggregation reached 70.0%.</p>
+<p>Against these stronger baselines, one practical advantage of JM-Adam is that it <strong>avoids storing and running a reference model</strong>.</p></div>
 <div class="paper-data"><h4>Four-task results with seed 42</h4>
 <table class="measure" aria-label="Four-task results at seed 42"><thead><tr><th scope="col">Configuration</th><th scope="col">Reference model</th><th scope="col">Mean accuracy</th></tr></thead>
 <tbody><tr><th scope="row">AdamW</th><td>No</td><td>43.3%</td></tr>
 <tr><th scope="row">Lower-rate AdamW</th><td>No</td><td>64.6%</td></tr>
-<tr><th scope="row">JM-Adam · maximum</th><td>No</td><td>67.7%</td></tr>
+<tr><th scope="row">JM-Adam · maximum</th><td>No</td><td><strong>67.7%</strong></td></tr>
 <tr><th scope="row">GRPO-KL</th><td>Yes</td><td>69.2%</td></tr>
-<tr><th scope="row">JM-Adam · sum</th><td>No</td><td>70.0%</td></tr></tbody></table>
+<tr><th scope="row">JM-Adam · sum</th><td>No</td><td><strong>70.0%</strong></td></tr></tbody></table>
 <a class="citation" href="optimizer-kl-blindspot-continual-rl-v03.pdf?v=298a62fdcf#page=9" target="_blank" rel="noopener">Paper, p. 9 · Table 3, single-run comparison ↗</a></div>
 </div>
 
-<div class="takeaway"><h4>Which gains held up across runs?</h4><p>The gain of 27.1 percentage points comes from three runs of the 3B model at a matched learning rate. The 0.8-point gap between 70.0% and 69.2% comes from one seed. Some 1.5B and 7B runs were unstable on the first task, so the magnitude of the gain at other scales remains open.</p></div>
+<div class="takeaway"><h4>Which gains held up across runs?</h4><p>The gain of <strong>27.1 percentage points</strong> comes from <b>three runs</b> of the 3B model at a matched learning rate. The 0.8-point gap between 70.0% and 69.2% comes from <b>one seed</b>. Some 1.5B and 7B runs were unstable on the first task, so the magnitude of the gain at other scales remains open.</p></div>
 <div class="fold-end"><button type="button" class="fold-close" hidden aria-label="Collapse paper 2"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 11 5-5 5 5"/></svg>Collapse paper</button></div>
 </div></details>
 <details class="fold paper-fold" id="isothermal">
@@ -270,7 +270,7 @@
   <span class="fold-action"><i class="sign" aria-hidden="true"></i><span class="more">Expand</span><span class="less">Collapse</span></span>
 </summary>
 <div class="fold-body paper-body"><div class="paper-topic">Language models · Policy gradients</div>
-<p class="lead">As a model settles on a narrower set of math solutions, it may also try fewer ways to write code. I proposed <strong>layerwise isothermal policy gradients (L-IPG)</strong> to limit how much each layer’s update sharpens the output distribution. All three models trained with L-IPG improved their first-attempt success rate over standard GRPO after sequential training.</p>
+<p class="lead">As a model settles on <b>a narrower set of math solutions</b>, it may also try fewer ways to write code. I proposed <strong>layerwise isothermal policy gradients (L-IPG)</strong> to limit how much each layer’s update sharpens the output distribution. <strong>All three models</strong> trained with L-IPG improved their first-attempt success rate over standard GRPO after sequential training.</p>
 <div class="paper-tools"><div class="links"><a href="isothermal-policy-gradient-v01.pdf?v=20198b9c89" target="_blank" rel="noopener">Read paper ↗</a><a href="isothermal-policy-gradient-v01.pdf?v=20198b9c89" download>Download PDF ↓</a></div><details><summary>Full title and byline</summary><p lang="en">Isothermal Policy Gradients: Eliminating Cross-Task Mode-Sharpening Collapse in Continual LLM Self-Improvement</p><p><strong>Chengzhu Zhang</strong> and Zixin Jia</p></details></div>
 
 <dl class="scoreline" aria-label="Key results">
@@ -280,10 +280,10 @@
 </dl>
 <div class="work-row primary">
 <div class="insight"><h4>How can a math problem affect code generation?</h4>
-<p>I computed entropy gradients for arithmetic search, math problems, science questions and Python programming. Entropy measures how broadly the model spreads probability over possible outputs. The closer two tasks’ entropy gradients are, the more readily an update that sharpens one distribution can sharpen the other.</p>
-<p>Across four models, cross-task gradient similarity was 1.05–2.63× as high in the later layers as in the earlier ones. That observation led me to intervene one layer at a time.</p>
+<p>I computed <b>entropy gradients</b> for arithmetic search, math problems, science questions and Python programming. Entropy measures how broadly the model spreads probability over possible outputs. The closer two tasks’ entropy gradients are, the more readily an update that sharpens one distribution can sharpen the other.</p>
+<p>Across four models, cross-task gradient similarity was <strong>1.05–2.63×</strong> as high in the later layers as in the earlier ones. That observation led me to intervene <b>one layer at a time</b>.</p>
 <h4>Preserving directions that improve reward</h4>
-<p>For an already generated prefix, L-IPG removes the component of the policy gradient along the entropy gradient in each layer. It keeps the remaining directions. Training requires no separate reference model or entropy-bonus weight.</p></div>
+<p>For an already generated prefix, L-IPG removes the component of the policy gradient along the entropy gradient in each layer. It keeps the remaining directions. Training requires <b>no separate reference model</b> or entropy-bonus weight.</p></div>
 <figure class="paper-chart" data-labels="Qwen2.5-1.5B|Qwen2.5-3B|Llama-3.2-3B" data-values="59.28|54.95|61.23" data-max="100" data-unit="%" data-initial="1" data-hints="Gain of 9.44 percentage points. The paired bootstrap 95% confidence interval over questions is 7.19 to 11.75 points.|Gain of 9.77 percentage points, with a 95% confidence interval of 7.03 to 12.50 points.|Gain of 5.24 percentage points, with a 95% confidence interval of 3.29 to 7.26 points." data-baseline="49.84|45.18|55.99" data-series="Standard GRPO|L-IPG">
 <figcaption>Mean pass@1 after three tasks</figcaption>
 <p>The models learned Countdown-3, GSM8K and ARC-Challenge in sequence. Each test used 128 held-out questions. Select a model to inspect the gain.</p>
@@ -293,18 +293,18 @@
 </div>
 <div class="work-row evidence-row">
 <div class="insight"><h4>What changes with eight attempts?</h4>
-<p>On Qwen2.5-1.5B, L-IPG beat KL-regularized GRPO on pass@1 by <strong>6.09 percentage points</strong>. With eight attempts and just one correct answer needed for success, the KL-regularized method scored higher.</p>
-<p>I also checked the distribution on unseen MBPP coding problems. Entropy started at 0.56 and fell to 0.35 with standard GRPO, compared with 0.54 with L-IPG. Keeping entropy close to its initial value does not guarantee an improvement on every metric.</p></div>
+<p>On Qwen2.5-1.5B, L-IPG beat KL-regularized GRPO on pass@1 by <strong>6.09 percentage points</strong>. With <b>eight attempts</b> and just one correct answer needed for success, the KL-regularized method scored higher.</p>
+<p>I also checked the distribution on unseen MBPP coding problems. Entropy started at 0.56 and fell to <b>0.35 with standard GRPO</b>, compared with <strong>0.54 with L-IPG</strong>. Keeping entropy close to its initial value does not guarantee an improvement on every metric.</p></div>
 <div class="paper-data"><h4>One model, two answer budgets</h4>
 <table class="measure" aria-label="One model with two answer budgets"><thead><tr><th scope="col">Training method</th><th scope="col">pass@1</th><th scope="col">Pass@8</th></tr></thead>
 <tbody><tr><th scope="row">Standard GRPO</th><td>49.84%</td><td>68.49%</td></tr>
 <tr><th scope="row">GRPO + KL</th><td>53.19%</td><td>84.90%</td></tr>
-<tr><th scope="row">L-IPG</th><td>59.28%</td><td>79.43%</td></tr>
-<tr><th scope="row">L-IPG + KL</th><td>56.77%</td><td>86.72%</td></tr></tbody></table>
+<tr><th scope="row">L-IPG</th><td><strong>59.28%</strong></td><td>79.43%</td></tr>
+<tr><th scope="row">L-IPG + KL</th><td>56.77%</td><td><strong>86.72%</strong></td></tr></tbody></table>
 <a class="citation" href="isothermal-policy-gradient-v01.pdf?v=20198b9c89#page=7" target="_blank" rel="noopener">Paper, p. 7 · Table 2, Qwen2.5-1.5B ↗</a></div>
 </div>
 
-<div class="takeaway"><h4>What does the constraint guarantee?</h4><p>The guarantee holds to first order for a single update at a fixed prefix. As the model generates new prefixes during training, the distribution on unseen tasks can still change. The chart’s confidence intervals capture variation across resampled test questions. They do not measure variation across training seeds.</p></div>
+<div class="takeaway"><h4>What does the constraint guarantee?</h4><p>The guarantee holds to <strong>first order for a single update</strong> at a fixed prefix. As the model generates new prefixes during training, the distribution on unseen tasks can still change. The chart’s confidence intervals capture variation across resampled test questions. They do not measure <b>variation across training seeds</b>.</p></div>
 <div class="fold-end"><button type="button" class="fold-close" hidden aria-label="Collapse paper 3"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 11 5-5 5 5"/></svg>Collapse paper</button></div>
 </div></details>
 </div>
@@ -331,7 +331,7 @@
   <span class="fold-action"><i class="sign" aria-hidden="true"></i><span class="more">Expand</span><span class="less">Collapse</span></span>
 </summary>
 <div class="fold-body paper-body"><div class="paper-topic">Grace–Blackwell · Memory systems</div>
-<p class="lead">On Grace–Blackwell, random GPU reads slow sharply as a table grows past 16 GiB, even with bandwidth to spare on the interconnect. I traced the bottleneck to <strong>address translation</strong> and built a roofline model to predict which tables benefit from large pages.</p>
+<p class="lead">On Grace–Blackwell, random GPU reads slow sharply as a table grows <strong>past 16 GiB</strong>, even with bandwidth to spare on the interconnect. I traced the bottleneck to <strong>address translation</strong> and built a <b>roofline model</b> to predict which tables benefit from large pages.</p>
 <div class="paper-tools"><div class="links"><a href="16-GiB-Translation-Cliff.pdf?v=c713b52697" target="_blank" rel="noopener">Read paper ↗</a><a href="16-GiB-Translation-Cliff.pdf?v=c713b52697" download>Download PDF ↓</a><a href="https://github.com/ChaseZhang-ai/grace-blackwell-ats-tlb-page-walk-regimes" target="_blank" rel="noopener">Code and data ↗</a><a href="https://github.com/ChaseZhang-ai/grace-blackwell-ats-tlb-page-walk-regimes/blob/main/docs/reproduce.md" target="_blank" rel="noopener">Reproduction guide ↗</a></div><details><summary>Full title and byline</summary><p lang="en">The 16 GiB Translation Cliff: Dissecting ATS vs. GMMU Reach, 64 KB/512 MB Page Regimes, and the Translation Roofline on Grace-Blackwell</p><p><strong>Chengzhu Zhang</strong>, Zixin Jia, and Qianyi Zhou</p></details></div>
 
 <dl class="scoreline" aria-label="Key results">
@@ -341,10 +341,10 @@
 </dl>
 <div class="work-row primary">
 <div class="insight"><h4>Separating translation from data transfer</h4>
-<p>I increased the size of a table in Grace memory and measured random reads from a GB300 GPU. With 64 KiB pages, throughput held near 3.6 billion reads per second up to 16 GiB. At 16.25 GiB, it dropped to 1.863 billion.</p>
-<p>With 512 MiB pages on the same interconnect, a 96 GiB working set sustained 3.734 Gops/s, compared with 0.0290 Gops/s on small pages. Changing the mapping granularity eliminated the drop.</p>
+<p>I increased the size of a table in Grace memory and measured random reads from a GB300 GPU. With <b>64 KiB pages</b>, throughput held near 3.6 billion reads per second up to 16 GiB. At 16.25 GiB, it dropped to <b>1.863 billion</b>.</p>
+<p>With <b>512 MiB pages</b> on the same interconnect, a 96 GiB working set sustained <strong>3.734 Gops/s</strong>, compared with <b>0.0290 Gops/s</b> on small pages. Changing the mapping granularity eliminated the drop.</p>
 <h4>Does pinning host memory help?</h4>
-<p>I compared ordinary memory mappings, CUDA-registered host buffers and CUDA-allocated host memory. With 64 KiB pages, all three reached the cliff at roughly the same table size. Beyond it, they served translation requests at different rates.</p></div>
+<p>I compared ordinary memory mappings, CUDA-registered host buffers and CUDA-allocated host memory. With 64 KiB pages, all three reached the cliff at <strong>roughly the same table size</strong>. Beyond it, they served translation requests at different rates.</p></div>
 <figure class="paper-chart" data-labels="16 GiB|16.125 GiB|16.25 GiB|16.5 GiB|17 GiB|20 GiB|64 GiB|96 GiB" data-values="3.599|3.508|1.863|0.940|0.437|0.124|0.0324|0.0290" data-max="3.599" data-unit="" data-initial="2" data-hints="16 GiB spans 262,144 pages of 64 KiB each. This is the measured effective reach.|Adding 128 MiB retains about 97.5% of the throughput at 16 GiB.|Increasing table size by just 1.56% cuts throughput to about 52% of its level at 16 GiB.|Another 256 MiB brings throughput down from 1.863 to 0.940 Gops/s.|One GiB beyond the cliff, throughput is about 12% of its level at 16 GiB.|About one in five reads requires a page walk. Throughput is about 1/29 of its level at 16 GiB.|The same 64 GiB table reaches 3.762 Gops/s with 512 MiB pages.|With 512 MiB pages, throughput reaches 3.734 Gops/s, about 129× the small-page result.">
 <figcaption>Random reads by table size</figcaption>
 <p>GB300 reads from host memory with 64 KiB pages, in billions of operations per second. Select a table size to inspect the result.</p>
@@ -354,23 +354,23 @@
 </div>
 <div class="work-row evidence-row">
 <div class="insight"><h4>Inferring the page-walk limit</h4>
-<p>The translation lookaside buffer (TLB) caches recent mappings. Assume it covers 16 GiB and accesses are uniformly random. For a table of W GiB beyond that point, the approximate miss rate is <strong>1 − 16/W</strong>.</p>
-<p>At 20 GiB, about 20% of reads miss. Multiplying 124 million reads per second by 20% gives 24.8 million page walks per second. The eight points from 20 to 96 GiB used to fit the model average 24.68 million.</p>
-<p>At 64 GiB with small pages, two GPUs on the same CPU socket delivered 1.99× the throughput of one GPU. That result argues against a single fixed throughput limit shared by all GPUs in this test.</p></div>
+<p>The <b>translation lookaside buffer (TLB)</b> caches recent mappings. Assume it covers 16 GiB and accesses are uniformly random. For a table of W GiB beyond that point, the approximate miss rate is <strong>1 − 16/W</strong>.</p>
+<p>At 20 GiB, <b>about 20% of reads miss</b>. Multiplying 124 million reads per second by 20% gives <strong>24.8 million page walks per second</strong>. The eight points from 20 to 96 GiB used to fit the model average 24.68 million.</p>
+<p>At 64 GiB with small pages, <b>two GPUs on the same CPU socket</b> delivered <strong>1.99×</strong> the throughput of one GPU. That result argues against a single fixed throughput limit shared by all GPUs in this test.</p></div>
 <div class="in-reader" data-project="translation"></div>
 </div>
 <div class="work-row evidence-row">
 <div class="insight"><h4>Which tables deserve large pages?</h4>
-<p>I tested embedding lookups for recommendations, neighbor aggregation for graph neural networks and candidate reranking for nearest-neighbor search. The first two read 1 KiB per row and the third read 256 B. At 16 GiB, the two page sizes performed almost identically. At 32 GiB, large pages helped all three workloads.</p>
-<p>In a workload with one large table and 100 small tensors, enabling large pages everywhere raised resident memory from 70.4 to 115.2 GiB. Using them only for the large table kept the footprint at 70.4 GiB.</p></div>
+<p>I tested embedding lookups for recommendations, neighbor aggregation for graph neural networks and candidate reranking for nearest-neighbor search. The first two read 1 KiB per row and the third read 256 B. At 16 GiB, the two page sizes performed almost identically. <b>At 32 GiB</b>, large pages helped all three workloads.</p>
+<p>In a workload with one large table and 100 small tensors, enabling large pages everywhere raised resident memory from <b>70.4 to 115.2 GiB</b>. Using them only for the large table <strong>kept the footprint at 70.4 GiB</strong>.</p></div>
 <div class="paper-data"><h4>Runtime at 32 GiB</h4>
 <table class="measure" aria-label="Runtime for a 32 GiB working set"><thead><tr><th scope="col">Workload</th><th scope="col">64 KiB pages</th><th scope="col">512 MiB pages</th><th scope="col">Speedup</th></tr></thead>
-<tbody><tr><th scope="row">Embedding lookup</th><td>86.71 ms</td><td>2.556 ms</td><td>33.9×</td></tr>
-<tr><th scope="row">Neighbor aggregation</th><td>82.68 ms</td><td>2.550 ms</td><td>32.4×</td></tr>
-<tr><th scope="row">Candidate reranking</th><td>10.66 ms</td><td>0.644 ms</td><td>16.6×</td></tr></tbody></table>
+<tbody><tr><th scope="row">Embedding lookup</th><td>86.71 ms</td><td>2.556 ms</td><td><strong>33.9×</strong></td></tr>
+<tr><th scope="row">Neighbor aggregation</th><td>82.68 ms</td><td>2.550 ms</td><td><strong>32.4×</strong></td></tr>
+<tr><th scope="row">Candidate reranking</th><td>10.66 ms</td><td>0.644 ms</td><td><strong>16.6×</strong></td></tr></tbody></table>
 <a class="citation" href="16-GiB-Translation-Cliff.pdf?v=c713b52697#page=8" target="_blank" rel="noopener">Paper, p. 8 · Tables 3 and 4, uniform access ↗</a></div>
 </div>
-<div class="takeaway"><h4>Diagnosing a sudden slowdown</h4><p>Hold the access pattern fixed and sweep both table size and page size. If the cliff shifts with mapping granularity, check translation first. The 16 GiB figure measures effective reach for this machine, page size and access pattern. It cannot reveal the physical number of TLB entries on its own.</p></div>
+<div class="takeaway"><h4>Diagnosing a sudden slowdown</h4><p>Hold the access pattern fixed and sweep both table size and page size. If the cliff shifts with mapping granularity, <strong>check translation first</strong>. The 16 GiB figure measures <b>effective reach</b> for this machine, page size and access pattern. It cannot reveal the physical number of TLB entries on its own.</p></div>
 <div class="fold-end"><button type="button" class="fold-close" hidden aria-label="Collapse paper 4"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 11 5-5 5 5"/></svg>Collapse paper</button></div>
 </div></details>
 <details class="fold paper-fold" id="tensor">
@@ -397,19 +397,19 @@
   <span class="fold-action"><i class="sign" aria-hidden="true"></i><span class="more">Expand</span><span class="less">Collapse</span></span>
 </summary>
 <div class="fold-body paper-body"><div class="paper-topic">Blackwell Ultra · GPU microarchitecture</div>
-<p class="lead">On Blackwell Ultra, matrix operations and result loads compete for internal tensor memory (TMEM) paths even at distinct addresses. I wrote inline PTX microbenchmarks to isolate <strong>pipeline contention and stalls between paired thread blocks</strong>. I then used the CTAP model to decide when to cooperate and tested the schedules on a full GPU.</p>
+<p class="lead">On Blackwell Ultra, matrix operations and result loads compete for <b>internal tensor memory (TMEM) paths</b> even at <strong>distinct addresses</strong>. I wrote inline PTX microbenchmarks to isolate <b>pipeline contention</b> and stalls between paired thread blocks. I then used the <strong>CTAP model</strong> to decide when to cooperate and tested the schedules on a full GPU.</p>
 <div class="paper-tools"><div class="links"><a href="Blackwell-Tensor-Memory-Pipeline.pdf?v=648bb8fffb" target="_blank" rel="noopener">Read paper ↗</a><a href="Blackwell-Tensor-Memory-Pipeline.pdf?v=648bb8fffb" download>Download PDF ↓</a><a href="https://github.com/ChaseZhang-ai/blackwell-ctap" target="_blank" rel="noopener">Code and data ↗</a><a href="https://github.com/ChaseZhang-ai/blackwell-ctap/blob/main/docs/experiments.md" target="_blank" rel="noopener">Reproduction guide ↗</a></div><details><summary>Full title and byline</summary><p lang="en">Anatomy of Blackwell Ultra’s Asynchronous Tensor Memory Pipeline: Modeling TMEM Port Contention and 2-CTA Cooperative Stall Amplification</p><p><strong>Chengzhu Zhang</strong>, Linzhi Mao, and Nanmeng Wang</p></details></div>
 
 <dl class="scoreline" aria-label="Key results">
-<div><dt>Extra load cycles with four consumer warps</dt><dd>33.80% → 9.72%</dd></div>
+<div><dt>Extra load cycles with four consumer warps</dt><dd><span class="prior">33.80% → </span>9.72%</dd></div>
 <div><dt>Unseen configurations on a separate tray</dt><dd>15</dd></div>
 <div><dt>Throughput gain on a full-GPU attention proxy</dt><dd>+40.0%</dd></div>
 </dl>
 <div class="work-row primary">
 <div class="insight"><h4>Separating the addresses</h4>
-<p>I timed Tensor Core matrix multiply-accumulate (MMA) operations and result loads by consumer warps, first separately and then together. Loads slowed down even when each operation used a disjoint half of TMEM. Address conflicts alone cannot explain this slowdown.</p>
+<p>I timed Tensor Core matrix multiply-accumulate (MMA) operations and result loads by consumer warps, first separately and then together. Loads slowed down even when each operation used <b>a disjoint half of TMEM</b>. Address conflicts alone cannot explain this slowdown.</p>
 <h4>An extra TMEM read reduced contention</h4>
-<p>I fixed the precision at BF16, the tile width at N = 128 and the load instruction at x32. Switching the source of operand A from shared memory to TMEM reduced the extra load cost for four consumer warps by <strong>24.08 percentage points</strong>.</p>
+<p>I fixed the precision at BF16, the tile width at N = 128 and the load instruction at x32. Switching the source of operand A <b>from shared memory to TMEM</b> reduced the extra load cost for four consumer warps by <strong>24.08 percentage points</strong>.</p>
 <p>This makes the path that operands take through the hardware a factor in data placement alongside storage capacity.</p></div>
 <figure class="paper-chart" data-labels="4 warps · SMEM|4 warps · TMEM|12 warps · SMEM|12 warps · TMEM" data-values="33.80|9.72|39.22|18.10" data-max="42" data-unit="%" data-initial="1" data-hints="With four consumer warps reading TMEM while MMA takes A from shared memory (SMEM), loads take 33.80% more cycles.|Taking A from TMEM cuts the extra load cost from 33.80% to 9.72%, about 29% of the previous overhead.|With 12 consumer warps and A in shared memory, concurrent loads cost 39.22% more cycles.|With 12 warps, switching the source of A to TMEM reduces overhead by 21.12 percentage points.">
 <figcaption>Extra load cycles during concurrent MMA</figcaption>
@@ -420,24 +420,24 @@
 </div>
 <div class="work-row evidence-row">
 <div class="insight"><h4>Why can two blocks stall together?</h4>
-<p>When two cooperative thread arrays (CTAs) work as a pair, each must wait for the other to be ready. An occasional long stall can outweigh the benefit of lower average memory traffic.</p>
-<p>Suppose each block independently stalls for a fixed duration with probability p. The chance that at least one stalls is <strong>2p − p²</strong>. At a 10% stall probability per block, a pair has a 19% chance of stalling.</p>
-<p>CTAP combines this waiting penalty with pipeline contention. On two GB300 trays, the mean absolute percentage errors for the ratio of cycles per tile between single- and dual-CTA schedules were 0.47% and 0.56%.</p></div>
+<p>When two cooperative thread arrays (CTAs) work as a pair, <b>each must wait for the other</b> to be ready. An occasional long stall can outweigh the benefit of lower average memory traffic.</p>
+<p>Suppose each block independently stalls for a fixed duration with probability p. The chance that at least one stalls is <strong>2p − p²</strong>. At a 10% stall probability per block, a pair has a <b>19% chance of stalling</b>.</p>
+<p>CTAP combines this waiting penalty with pipeline contention. On two GB300 trays, the mean absolute percentage errors for the ratio of cycles per tile between single- and dual-CTA schedules were <strong>0.47% and 0.56%</strong>.</p></div>
 <div class="in-reader" data-project="tensor"></div>
 </div>
 <div class="work-row evidence-row">
 <div class="insight"><h4>From microbenchmarks to a full GPU</h4>
-<p>I ran back-to-back matrix operations as an attention proxy on 152 streaming multiprocessors (SMs). With operand A in shared memory and x32 loads, raising the consumer count from four to eight warps increased throughput from 1,137 to 1,592 TFLOP/s.</p>
-<p>Once consumers keep up with the Tensor Cores, wider loads can increase register pressure without improving throughput.</p></div>
+<p>I ran back-to-back matrix operations as an attention proxy on <b>152 streaming multiprocessors</b> (SMs). With operand A in shared memory and x32 loads, raising the consumer count from four to eight warps increased throughput from <strong>1,137 to 1,592 TFLOP/s</strong>.</p>
+<p>Once consumers keep up with the Tensor Cores, wider loads can increase <b>register pressure</b> without improving throughput.</p></div>
 <div class="paper-data"><h4>Scheduling the attention proxy</h4>
 <table class="measure" aria-label="Scheduling the attention proxy"><thead><tr><th scope="col">Load width</th><th scope="col">Consumer warps</th><th scope="col">Throughput</th></tr></thead>
 <tbody><tr><th scope="row">x16</th><td>4</td><td>941 TFLOP/s</td></tr>
 <tr><th scope="row">x32</th><td>4</td><td>1,137 TFLOP/s</td></tr>
 <tr><th scope="row">x64</th><td>4</td><td>1,238 TFLOP/s</td></tr>
-<tr><th scope="row">x32</th><td>8</td><td>1,592 TFLOP/s</td></tr></tbody></table>
+<tr><th scope="row">x32</th><td>8</td><td><strong>1,592 TFLOP/s</strong></td></tr></tbody></table>
 <a class="citation" href="Blackwell-Tensor-Memory-Pipeline.pdf?v=648bb8fffb#page=6" target="_blank" rel="noopener">Paper, p. 6 · Figure 4, tray 10, A in shared memory ↗</a></div>
 </div>
-<div class="takeaway"><h4>How close were the predictions?</h4><p>Across 15 unseen configurations on another tray, mean errors were 0.048% for MMA and 4.08% for concurrent loads. The largest load error was about 19.24%. The 40% throughput gain applies to this attention proxy. End-to-end model speedup remains unmeasured here.</p></div>
+<div class="takeaway"><h4>How close were the predictions?</h4><p>Across 15 unseen configurations on another tray, mean errors were 0.048% for MMA and 4.08% for concurrent loads. The largest load error was about 19.24%. The <strong>40% throughput gain</strong> applies to this attention proxy. <b>End-to-end model speedup remains unmeasured</b> here.</p></div>
 <a class="connections" href="#kernels">Related project · Two Triton attention kernels across 86 workloads ↓</a>
 <div class="fold-end"><button type="button" class="fold-close" hidden aria-label="Collapse paper 5"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 11 5-5 5 5"/></svg>Collapse paper</button></div>
 </div></details>
@@ -462,20 +462,20 @@
   <span class="fold-action"><i class="sign" aria-hidden="true"></i><span class="more">Expand</span><span class="less">Collapse</span></span>
 </summary>
 <div class="fold-body paper-body"><div class="paper-topic">Four NVIDIA GB300 GPUs · Performance modeling</div>
-<p class="lead">Even when communication uses no compute units, <strong>receiving data can slow matrix multiplication more than four times as much as sending it</strong> at the same bandwidth. I ran over 2,800 controlled experiments on four GB300 GPUs to build C4-Roofline, which uses direction, cache pressure and power to predict runtime and select a communication path.</p>
+<p class="lead">Even when communication uses no compute units, <b>receiving data</b> can slow matrix multiplication <strong>more than four times as much</strong> as sending it at the same bandwidth. I ran over <b>2,800 controlled experiments</b> on four GB300 GPUs to build <strong>C4-Roofline</strong>, which uses direction, cache pressure and power to predict runtime and select a communication path.</p>
 <div class="paper-tools"><div class="links"><a href="Beyond-SM-Isolation.pdf?v=a0829a7f5a" target="_blank" rel="noopener">Read paper ↗</a><a href="Beyond-SM-Isolation.pdf?v=a0829a7f5a" download>Download PDF ↓</a><a href="https://github.com/ChaseZhang-ai/gb300-sm-isolation" target="_blank" rel="noopener">Code and data ↗</a><a href="https://github.com/ChaseZhang-ai/gb300-sm-isolation/blob/main/docs/hardware.md" target="_blank" rel="noopener">Reproduction guide ↗</a></div><details><summary>Full title and byline</summary><p lang="en">Beyond SM Isolation: Dissecting Non-SM Compute–Communication Interference Across Memory, L2 Cache, Dual-Die Topology, and Module Power on 4× NVIDIA GB300</p><p><strong>Chengzhu Zhang</strong> and Linzhi Mao</p></details></div>
 
 <dl class="scoreline" aria-label="Key results">
 <div><dt>Controlled experiments on four GB300 GPUs</dt><dd>2,800+</dd></div>
-<div><dt>Runtime prediction error on 60 held-out cases</dt><dd>10.09% → 2.11%</dd></div>
+<div><dt>Runtime prediction error on 60 held-out cases</dt><dd><span class="prior">10.09% → </span>2.11%</dd></div>
 <div><dt>Layer tests faster than unpartitioned NCCL</dt><dd>13 / 15</dd></div>
 </dl>
 <div class="work-row primary">
 <div class="insight"><h4>Reversing the transfer direction</h4>
-<p>I moved data through dedicated copy engines so communication kernels occupied no SMs. For cold-cache NVFP4 matrix multiplication with M = 256, send and receive bandwidth differed by less than 0.1%. Sending added 3.04% to the cycle count and receiving added 13.64%, a gap of <strong>10.6 percentage points</strong>.</p>
+<p>I moved data through dedicated copy engines so communication kernels occupied no SMs. For cold-cache NVFP4 matrix multiplication with M = 256, send and receive bandwidth differed by <b>less than 0.1%</b>. Sending added 3.04% to the cycle count and receiving added 13.64%, a gap of <strong>10.6 percentage points</strong>.</p>
 <h4>What made the model more accurate?</h4>
-<p>I calibrated C4-Roofline on matrices outside the LLM workload and tested it on five unseen matrix shapes, three precisions and four batch sizes. Across these 60 cases, mean absolute percentage error fell by about 79% relative to a linear bandwidth model.</p>
-<p>Removing transfer direction alone pushed error back up to 8.71%. This ablation isolates the factor that explained the largest share of the improvement.</p></div>
+<p>I calibrated C4-Roofline on matrices outside the LLM workload and tested it on five unseen matrix shapes, three precisions and four batch sizes. Across <b>these 60 cases</b>, mean absolute percentage error fell by <strong>about 79%</strong> relative to a linear bandwidth model.</p>
+<p><b>Removing transfer direction alone</b> pushed error back up to <strong>8.71%</strong>. This ablation isolates the factor that explained the largest share of the improvement.</p></div>
 <figure class="paper-chart" data-labels="Linear bandwidth|C4 v1|C4 v2|No direction term|No per-die cache term|No frequency term" data-values="10.09|4.26|2.11|8.71|3.16|3.13" data-max="11" data-unit="%" data-initial="2" data-hints="A linear memory-bandwidth model cannot distinguish opposite transfer directions at similar traffic volumes.|The first C4 version lowers mean error but still struggles to explain the variation in slowdown across matrices.|The full C4 v2 model has 2.11% mean error, 7.98 percentage points below the linear bandwidth model.|Removing transfer direction raises error by 6.60 percentage points, the largest increase here.|Ignoring per-die cache reloads raises error by 1.05 percentage points.|Ignoring dynamic voltage and frequency scaling raises error by 1.02 percentage points.">
 <figcaption>Which terms matter most?</figcaption>
 <p>Runtime prediction error on 60 held-out cases. Lower is better. Select a model or remove one term to see the effect.</p>
@@ -485,25 +485,25 @@
 </div>
 <div class="work-row evidence-row">
 <div class="insight"><h4>Cache capacity, die placement and power</h4>
-<p><strong>Cache capacity.</strong> Incoming traffic moved the L2 performance cliff earlier by 15.22 MiB. With bidirectional traffic the shift reached 16.57 MiB, enough to push an unchanged compute workload past the capacity limit.</p>
-<p><strong>Placement across two dies.</strong> With 48 SMs, the gap between a balanced placement and one skewed toward a single die grew from 0.92% in isolation to 7.55% during concurrent copies.</p>
-<p><strong>Module power.</strong> I recorded cycles and clock frequency separately. Loading the Grace CPU on the same module reduced GPU frequency by 4.58%. On the other module the change was only 0.09%.</p></div>
+<p><strong>Cache capacity.</strong> Incoming traffic moved the L2 performance cliff earlier by <strong>15.22 MiB</strong>. With bidirectional traffic the shift reached 16.57 MiB, enough to push an unchanged compute workload past the capacity limit.</p>
+<p><strong>Placement across two dies.</strong> With 48 SMs, the gap between a balanced placement and one skewed toward a single die grew from <strong>0.92% in isolation to 7.55%</strong> during concurrent copies.</p>
+<p><strong>Module power.</strong> I recorded cycles and clock frequency separately. Loading the Grace CPU on the same module reduced GPU frequency by <strong>4.58%</strong>. On the other module the change was only 0.09%.</p></div>
 <div class="in-reader" data-project="overlap"></div>
 </div>
 <div class="work-row evidence-row">
 <div class="insight"><h4>Do better predictions lead to better schedules?</h4>
-<p>I applied the communication policy to a Llama-3-70B layer benchmark with four-way tensor parallelism. Three precisions and five matrix sizes gave 15 comparisons.</p>
-<p>C4 delivered a geometric mean speedup of 1.350× over a naive copy-engine schedule. Against a schedule that already overlapped work using NVLink Switch, the gain narrowed to 1.003×. The opportunity lies in choosing the right path for each workload.</p></div>
+<p>I applied the communication policy to a <b>Llama-3-70B layer benchmark</b> with four-way tensor parallelism. Three precisions and five matrix sizes gave 15 comparisons.</p>
+<p>C4 delivered a geometric mean speedup of <strong>1.350×</strong> over a naive copy-engine schedule. Against a schedule that already overlapped work using NVLink Switch, the gain narrowed to <strong>1.003×</strong>. The opportunity lies in choosing the right path for each workload.</p></div>
 <div class="paper-data"><h4>One policy against five baselines</h4>
 <table class="measure" aria-label="One policy against five scheduling baselines"><thead><tr><th scope="col">Baseline</th><th scope="col">C4 geometric mean speedup</th></tr></thead>
-<tbody><tr><th scope="row">Naive copy engine</th><td>1.350×</td></tr>
+<tbody><tr><th scope="row">Naive copy engine</th><td><strong>1.350×</strong></td></tr>
 <tr><th scope="row">Sequential execution</th><td>1.167×</td></tr>
 <tr><th scope="row">Static SM partitioning</th><td>1.141×</td></tr>
 <tr><th scope="row">Unpartitioned NCCL</th><td>1.012×</td></tr>
-<tr><th scope="row">NVLink Switch overlap</th><td>1.003×</td></tr></tbody></table>
+<tr><th scope="row">NVLink Switch overlap</th><td><strong>1.003×</strong></td></tr></tbody></table>
 <a class="citation" href="Beyond-SM-Isolation.pdf?v=a0829a7f5a#page=9" target="_blank" rel="noopener">Paper, pp. 9–10 · Table 7 and policy comparisons ↗</a></div>
 </div>
-<div class="takeaway"><h4>When should the communication path change?</h4><p>Copy engines free up SMs, but memory bandwidth, cache capacity and power can still be shared. The 2.11% figure measures runtime prediction error on held-out cases. Layer speedups depend on the baseline and do not establish a whole-model speedup.</p></div>
+<div class="takeaway"><h4>When should the communication path change?</h4><p>Copy engines free up SMs, but memory bandwidth, cache capacity and power can still be shared. The <strong>2.11%</strong> figure measures runtime prediction error on held-out cases. Layer speedups depend on the baseline and <b>do not establish a whole-model speedup</b>.</p></div>
 <a class="connections" href="#research">Related project · How DynaMOPD overlaps generation and training across GPUs ↓</a>
 <div class="fold-end"><button type="button" class="fold-close" hidden aria-label="Collapse paper 6"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 11 5-5 5 5"/></svg>Collapse paper</button></div>
 </div></details>
@@ -565,22 +565,22 @@
 <div class="fold-body project-body"><div class="method">
 <h4>One attention mechanism, two bottlenecks</h4>
 <ol class="steps">
-<li><b>Split the sequence during decoding</b><p>Generating one token involves few queries but many past keys and values. Assigning the whole history to one block leaves other compute units idle. I distributed the sequence across blocks, then used two warps to merge 16 partial results per tile.</p></li>
-<li><b>Reuse keys and values during prefill</b><p>Multiple query heads use the same keys and values. I placed those heads in one block so they could share a single read. A causal mask keeps each token from attending to later positions.</p></li>
-<li><b>Check speed and accuracy together</b><p>My Python tuning pipeline resumes from checkpoints. It finds the fastest baseline, runs paired cold-cache tests and verifies both the output and the log-sum-exp normalization term for each workload.</p></li>
+<li><b>Split the sequence during decoding</b><p>Generating one token involves few queries but many past keys and values. Assigning the whole history to one block leaves other compute units idle. I distributed the sequence <b>across blocks</b>, then used <strong>two warps to merge 16 partial results</strong> per tile.</p></li>
+<li><b>Reuse keys and values during prefill</b><p>Multiple query heads use the same keys and values. I placed those heads in one block so they could share a <b>single read</b>. A causal mask keeps each token from attending to later positions.</p></li>
+<li><b>Check speed and accuracy together</b><p>My Python tuning pipeline resumes from checkpoints. It finds the fastest baseline, runs <b>paired cold-cache tests</b> and verifies both the output and the <strong>log-sum-exp normalization term</strong> for each workload.</p></li>
 </ol>
 </div>
 <div class="work-row evidence-row">
 <div>
 <h4>Measured latency on GB300</h4>
-<p>I compared decode against the AKO4X kernel and prefill against direct launch on matched workloads. Each value is the geometric mean latency per kernel call with a cold cache. Lower is faster.</p>
+<p>I compared decode against the AKO4X kernel and prefill against direct launch on matched workloads. Each value is the <b>geometric mean latency</b> per kernel call with a cold cache. Lower is faster.</p>
 <table class="measure" aria-label="Paired cold-cache GB300 latency in microseconds">
 <thead><tr><th>Stage</th><th>Cases</th><th>Baseline</th><th>Tuned</th></tr></thead>
 <tbody><tr><th>Decode</th><td>48</td><td>25.02 μs</td><td>15.99 μs</td></tr>
 <tr><th>Prefill</th><td>38</td><td>12.36 μs</td><td>8.21 μs</td></tr></tbody></table>
 </div>
 <div class="note"><b>Independent B200 benchmark</b>
-<p>My paged causal prefill kernel for multi-head latent attention completed all 38 SOL-ExecBench v1.1 workloads. It scored <strong>0.970082</strong> on operator 019, submission 107558. The GB300 measurements cover paged grouped-query attention, a different workload.</p></div>
+<p>My paged causal prefill kernel for multi-head latent attention completed <b>all 38 SOL-ExecBench v1.1 workloads</b>. It scored <strong>0.970082</strong> on operator 019, submission 107558. The GB300 measurements cover paged grouped-query attention, a different workload.</p></div>
 </div>
 <div class="links"><a href="https://github.com/ChaseZhang-ai/RSI-Kernel-Tune" target="_blank" rel="noopener">Source code ↗</a><a href="https://github.com/ChaseZhang-ai/RSI-Kernel-Tune/blob/main/flashinfer-bench/rsi-preservation/operator-handoffs-2026-12-08.md" target="_blank" rel="noopener">Kernel experiment records ↗</a></div>
 <a class="connections" href="#tensor">Related paper · Why do tensor operations and reads compete on Blackwell? ↑</a>
@@ -625,9 +625,9 @@
 <div>
 <h4>How a verification run works</h4>
 <ol class="steps">
-<li><b>Generate the circuit and its testbench</b><p>I wrote a generator that reads a hierarchical specification and produces two kinds of SystemVerilog code. The design modules describe the circuit. The testbench drives its inputs and checks the outputs.</p></li>
-<li><b>Locate the first incorrect signal</b><p>I integrated compilation and simulation in Cadence Xcelium. Regression tests identify which cases broke after a change. The waveform shows when a signal first deviated from its expected value.</p></li>
-<li><b>Keep a record of the inputs</b><p>Each report stores the versions of the register-transfer level (RTL) design and testbench. An agent in a later session can compare the inputs and decide which tests to rerun.</p></li>
+<li><b>Generate the circuit and its testbench</b><p>I wrote a generator that reads a <b>hierarchical specification</b> and produces two kinds of <strong>SystemVerilog</strong> code. The design modules describe the circuit. The testbench drives its inputs and checks the outputs.</p></li>
+<li><b>Locate the first incorrect signal</b><p>I integrated compilation and simulation in <b>Cadence Xcelium</b>. Regression tests identify which cases broke after a change. The waveform shows when a signal <strong>first deviated from its expected value</strong>.</p></li>
+<li><b>Keep a record of the inputs</b><p>Each report stores the <b>versions of the register-transfer level (RTL) design and testbench</b>. An agent in a later session can compare the inputs and decide which tests to rerun.</p></li>
 </ol>
 </div>
 <div class="example">
@@ -652,11 +652,11 @@
 </g></svg>
 <output aria-live="polite"><span class="read0">For input <b>00</b>, only <b>Y0</b> is high. The expected output from Y3 to Y0 is <b>0001</b>.</span><span class="read1">For input <b>01</b>, only <b>Y1</b> is high. The expected output from Y3 to Y0 is <b>0010</b>.</span><span class="read2">For input <b>10</b>, only <b>Y2</b> is high. The expected output from Y3 to Y0 is <b>0100</b>.</span><span class="read3">For input <b>11</b>, only <b>Y3</b> is high. The expected output from Y3 to Y0 is <b>1000</b>.</span></output>
 </div></figure>
-<p>For example, once input 10 settles, Y2 should go high. The test fails if Y1 stays high. This teaching example uses a simple decoder and no project data.</p>
+<p>For example, once <b>input 10</b> settles, <strong>Y2 should go high</strong>. The test fails if Y1 stays high. This teaching example uses a simple decoder and no project data.</p>
 </div></div>
 <div class="work-row evidence-row">
 <div><h4>Does the previous result still apply?</h4>
-<p>Suppose the previous run tested circuit R1 only with test A. A new boundary case B needs a separate run even if the circuit stays the same. If the circuit changes to R2, test A needs to run again too.</p>
+<p>Suppose the previous run tested circuit R1 only with test A. A new boundary case B needs <b>a separate run</b> even if the circuit stays the same. If the circuit changes to R2, test A needs to run again too.</p>
 <table class="measure" aria-label="Example of tracking simulation versions">
 <thead><tr><th>Design</th><th>Tests</th><th>What the report establishes</th></tr></thead>
 <tbody><tr><th>R1</th><td>A</td><td>A passed</td></tr>
@@ -680,17 +680,17 @@
 <div class="fold-body project-body"><div class="method">
 <h4>How to free a whole GPU group</h4>
 <ol class="steps">
-<li><b>Score responses as they finish</b><p>The student uses SGLang to generate responses. As soon as one batch finishes, multiple teacher models can score it while generation continues elsewhere.</p></li>
-<li><b>Move unfinished requests between chunks</b><p>A single unfinished request on each GPU group can prevent the scheduler from freeing any complete group. At generation chunk boundaries, the scheduler consolidates remaining requests on fewer groups.</p></li>
-<li><b>Accumulate now, update once</b><p>FSDP2 accumulates gradients as each batch receives its scores. All groups synchronize the weight update at the end of the round, so every response comes from the same student policy.</p></li>
+<li><b>Score responses as they finish</b><p>The student uses SGLang to generate responses. As soon as one batch finishes, <b>multiple teacher models</b> can score it <strong>while generation continues elsewhere</strong>.</p></li>
+<li><b>Move unfinished requests between chunks</b><p>A single unfinished request on each GPU group can prevent the scheduler from freeing any complete group. At <b>generation chunk boundaries</b>, the scheduler consolidates remaining requests <strong>on fewer groups</strong>.</p></li>
+<li><b>Accumulate now, update once</b><p><b>FSDP2</b> accumulates gradients as each batch receives its scores. All groups synchronize the weight update at the <b>end of the round</b>, so every response comes from the <strong>same student policy</strong>.</p></li>
 </ol>
 </div>
 <div class="work-row evidence-row">
-<div><h4>Why wait to update the weights?</h4><p>Imagine a long answer is halfway through when the short answers finish. A weight update at that point could cause the student to generate the rest of the answer under a different policy. Separating gradient computation from the update lets training start early and keeps the policy fixed.</p></div>
+<div><h4>Why wait to update the weights?</h4><p>Imagine a long answer is halfway through when the short answers finish. A weight update at that point could cause the student to generate the rest of the answer under a different policy. Separating gradient computation from the update lets training start early and <strong>keeps the policy fixed</strong>.</p></div>
 <div><table class="measure" aria-label="Two training schedules compared">
 <thead><tr><th>Stage</th><th>Full-batch schedule</th><th>DynaMOPD</th></tr></thead>
 <tbody><tr><th>Teacher scoring</th><td>After generation ends</td><td>As batches finish</td></tr><tr><th>Gradients</th><td>After all scoring</td><td>As scores arrive</td></tr><tr><th>Weights</th><td>End of round</td><td>One shared update</td></tr></tbody></table>
-<p>Moving requests also takes time. The larger the gap between short and long generation times, the more opportunity there is for earlier scoring to offset migration costs.</p></div>
+<p>Moving requests also takes time. The larger the gap between short and long generation times, the more opportunity there is for earlier scoring to offset <b>migration costs</b>.</p></div>
 </div>
 <div class="links"><a href="https://hsword.github.io/" target="_blank" rel="noopener">Advisor’s website ↗</a></div>
 <a class="connections" href="#overlap">Related paper · What limits the benefit of overlapping computation and communication? ↑</a>
@@ -721,9 +721,9 @@
 <div>
 <h4>How a review shapes a video</h4>
 <ol class="steps">
-<li><b>Find a need in customer feedback</b><p>I used open-source language models to analyze trends and reviews in real time. For example, if portable bottles are gaining attention and customers keep mentioning leaks in their bags, a merchant can prioritize a secure seal when choosing a product.</p></li>
-<li><b>Turn a verified feature into copy</b><p>I connected the analysis to the copywriting tool. Once the merchant verifies the seal, the script can show a commuter packing a bottle in a backpack and explain how the lid prevents leaks.</p></li>
-<li><b>Produce a demonstration with a virtual presenter</b><p>I integrated image and video generation with virtual presenters. Merchants could use the same product details for still images and narrated clips. Video production costs fell by <strong>96%</strong>. On a scale where the original cost was 100, the new cost was 4.</p></li>
+<li><b>Find a need in customer feedback</b><p>I used open-source language models to analyze <b>trends and reviews in real time</b>. For example, if portable bottles are gaining attention and customers keep mentioning leaks in their bags, a merchant can prioritize <strong>a secure seal</strong> when choosing a product.</p></li>
+<li><b>Turn a verified feature into copy</b><p>I connected the analysis to the copywriting tool. Once the <b>merchant verifies the seal</b>, the script can show a commuter packing a bottle in a backpack and explain <strong>how the lid prevents leaks</strong>.</p></li>
+<li><b>Produce a demonstration with a virtual presenter</b><p>I integrated image and video generation with <b>virtual presenters</b>. Merchants could use the same product details for still images and narrated clips. Video production costs fell by <strong>96%</strong>. On a scale where the original cost was 100, the new cost was 4.</p></li>
 </ol>
 </div>
 <div class="in-reader" data-project="zhulu"></div>
@@ -792,16 +792,16 @@
 <div class="fold-body project-body"><div class="method">
 <h4>How the three parts work together</h4>
 <ul class="steps">
-<li><b>Phone</b><p>I built character selection into the WeChat Mini Program. It exchanges data with both the toy and the cloud model, so users can change characters on the same toy.</p></li>
-<li><b>Smart toy</b><p>The embedded controller communicates with the phone and Qiandai. It sends a spoken question to the model and plays the reply through the toy.</p></li>
-<li><b>Cloud language model</b><p>Qiandai communicates with both the phone and the toy. It uses the selected character and the question to generate a reply, keeping the model’s computing and storage needs off the toy.</p></li>
+<li><b>Phone</b><p>I built character selection into the <b>WeChat Mini Program</b>. It exchanges data with both the toy and the cloud model, so users can <strong>change characters on the same toy</strong>.</p></li>
+<li><b>Smart toy</b><p>The <b>embedded controller</b> communicates with the phone and Qiandai. It sends a spoken question to the model and <strong>plays the reply through the toy</strong>.</p></li>
+<li><b>Cloud language model</b><p>Qiandai communicates with both the phone and the toy. It uses the <b>selected character</b> and the question to generate a reply, keeping the model’s computing and storage needs <strong>off the toy</strong>.</p></li>
 </ul>
 </div>
 <div class="investment" id="iflytek" role="group" aria-label="Funding and investor background">
 <div><img src="iflytek.svg" loading="lazy" width="168" height="33" alt="iFLYTEK">
 <div class="fund-title"><span lang="zh-Hans">科大讯飞</span> (iFLYTEK) invested in the company I co-founded</div>
 <strong><span>RMB</span> 1.5M</strong></div>
-<div class="investor"><p>iFLYTEK develops speech recognition and speech synthesis technology. It trades on the Shenzhen Stock Exchange (002230). More than 10 million developer teams have joined its open platform.</p>
+<div class="investor"><p>iFLYTEK develops <b>speech recognition and speech synthesis</b> technology. It trades on the Shenzhen Stock Exchange (002230). More than 10 million developer teams have joined its open platform.</p>
 <p class="valuation">At the close of trading on <time datetime="2026-12-11">December 11, 2026</time>, iFLYTEK’s market capitalization was approximately <b>RMB 84.4 billion</b>.</p>
 <div class="source-links"><a href="https://challenge.xfyun.cn/about" target="_blank" rel="noopener">iFLYTEK platform figures ↗</a><a href="https://finance.sina.com.cn/money/fund/aiassistant/zcgyd/2026-12-11/doc-inkctvit6381062.shtml" target="_blank" rel="noopener">Market data ↗</a></div></div>
 </div>
@@ -961,7 +961,7 @@
         width="1600" height="988" loading="lazy" decoding="async" alt="A runner in red, bib 1203, raising both arms on the home straight"></span>
       <span class="shot-label">Arms high on the home straight</span>
     </a>
-    <p><strong class="story-reflection">Determination brought me back to the track when I was nearly a lap behind. Curiosity brought me back when the record was mine. <span class="story-highlight">The boy who once chose the shortest race now wants to spend a lifetime finding out how far he can go.</span></strong></p>
+    <p><strong class="story-reflection"><span class="story-highlight">The boy who once chose the shortest race now wants to spend a lifetime finding out how far he can go.</span> Some dreams take more than one lifetime. I want to run my leg of the relay with everything I have, so that what once seemed beyond our reach becomes the next generation’s starting line.</strong></p>
     <div class="fold-end"><button type="button" class="fold-close" hidden aria-label="Collapse story">Collapse story ↑</button></div>
   </div>
 </details>

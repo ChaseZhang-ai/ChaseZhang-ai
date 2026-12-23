@@ -285,7 +285,7 @@ html:has(#race-viewer[open]){overflow:hidden}
 }
 #track-story .story-reflection .story-highlight {
   display: block;
-  margin-top: .35em;
+  margin-bottom: .4em;
 }
 #track-story .fold-end {
   justify-content: center;
