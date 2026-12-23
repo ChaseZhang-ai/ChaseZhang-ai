@@ -1,7 +1,9 @@
 (() => {
   const viewer = document.querySelector('#race-viewer');
   if (!viewer?.showModal) return;
-  const shots = [...document.querySelectorAll('#athletics [data-shot]')];
+  // The strip and the essay share a viewer, but have separate reading orders.
+  const photos = [...document.querySelectorAll('#athletics [data-shot]')];
+  let shots = [];
   const stage = viewer.querySelector('.viewer-stage');
   const caption = viewer.querySelector('figcaption');
   const counter = viewer.querySelector('.viewer-count');
@@ -29,13 +31,14 @@
     counter.textContent = String(current + 1).padStart(2, '0') + ' / ' + String(shots.length).padStart(2, '0');
     caption.textContent = shot.dataset.caption || shot.querySelector('.shot-label').textContent;
   }
-  shots.forEach((shot, i) => {
+  photos.forEach(shot => {
     shot.setAttribute('aria-haspopup', 'dialog');
     shot.addEventListener('click', event => {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button) return;
       event.preventDefault();
+      shots = photos.filter(photo => photo.closest('details') === shot.closest('details'));
       viewer.showModal();
-      show(i);
+      show(shots.indexOf(shot));
     });
   });
   viewer.querySelectorAll('[data-step]').forEach(button => {

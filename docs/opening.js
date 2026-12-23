@@ -7,6 +7,7 @@
   const words = [...hero.querySelectorAll('h1 > span')];
   const targets = header.querySelectorAll('.byline span');
   const intro = hero.querySelector('p');
+  const portrait = hero.querySelector('.hero-portrait');
   const field = hero.querySelector('.exposure');
   const pause = hero.querySelector('.motion-toggle');
   const down = hero.querySelector('.next-section');
@@ -71,6 +72,7 @@
     words[0].style.transform = translate(x - source[0].left, y, scale);
     words[1].style.transform = translate(secondX - source[1].left, secondY, scale);
     discipline.style.opacity = 1 - phase(progress, 0, .28);
+    portrait.style.opacity = 1 - phase(progress, 0, .15);
     intro.style.opacity = 1 - phase(progress, .015, stacked ? .24 : .20);
     const follow = stacked ? secondY + (scale - 1) * rowHeight / 2 : scroll * .53;
     intro.style.translate = '0 ' + follow + 'px';
@@ -126,7 +128,7 @@
         word.style.opacity = '';
       }
       header.classList.remove('arrived');
-      for (const el of [discipline, intro, field]) el.style.opacity = '';
+      for (const el of [discipline, portrait, intro, field]) el.style.opacity = '';
       fadeControl(down, 1);
       fadeControl(pause, 1);
       intro.style.translate = '';

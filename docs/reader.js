@@ -14,12 +14,50 @@ const groups={papers:[...document.querySelectorAll('.paper-fold')],projects:shor
 const toc=[...header.querySelectorAll('a[href^="#"]')];
 const sections=[...document.querySelectorAll('main>section')];
 const meter=header.querySelector('.reading-progress');
+const floatingClose=header.querySelector('.fold-float');
+const ring=floatingClose.querySelector('.fold-progress');
 const aliases={papers:'publications',projects:'selected',work:'selected',startups:'ventures',resume:'cv'};
 const byHash=hash=>document.getElementById(aliases[hash.slice(1)] || hash.slice(1));
 const primary=fold=>fold.querySelector('summary');
 const body=fold=>fold.querySelector('.fold-body');
 
 let active,frame=0;
+let readingFold=null;
+function followDisclosure(atEnd){
+  const top=header.offsetHeight;
+  const bottom=innerHeight;
+  let next=null,most=0,remaining=0;
+  // More than one paper can be open. Follow the one occupying the most
+  // reading space, giving a just-activated, visible summary priority.
+  for(const fold of folds){
+    if(!fold.open)continue;
+    const box=fold.getBoundingClientRect();
+    const visible=Math.min(bottom,box.bottom)-Math.max(top,box.top);
+    if(visible<=0)continue;
+    // At the end of the page the final CV has its own visible close button.
+    if(atEnd && box.top<top && box.bottom<=bottom)continue;
+    const trigger=primary(fold);
+    const chosen=trigger===document.activeElement && trigger.getBoundingClientRect().bottom>top;
+    if(!chosen && visible<=most)continue;
+    next=fold;
+    most=visible;
+    const travel=box.height-(bottom-top);
+    remaining=travel>0?Math.min(1,Math.max(0,(box.bottom-bottom)/travel)):0;
+    if(chosen)break;
+  }
+  if(next!==readingFold){
+    readingFold=next;
+    floatingClose.hidden=!next;
+    if(next){
+      const label=next.querySelector('.fold-close').getAttribute('aria-label');
+      floatingClose.setAttribute('aria-label',label);
+      floatingClose.setAttribute('aria-controls',next.id);
+    }else{
+      floatingClose.removeAttribute('aria-controls');
+    }
+  }
+  if(next)ring.style.strokeDashoffset=(remaining*100).toFixed(1);
+}
 function track(){
   frame=0;
   const limit=document.documentElement.scrollHeight-innerHeight;
@@ -31,7 +69,14 @@ function track(){
     id=section.id;
   }
   if(id==='systems')id='selected';
-  if(limit>0 && y>=limit-3)id=sections[sections.length-1].id;
+  const atEnd=limit>0 && y>=limit-2;
+  if(atEnd){
+    const target=byHash(location.hash);
+    // A tall viewport can reach the bottom while landing on About me.
+    if(!target?.closest('#about') || target.getBoundingClientRect().top<header.offsetHeight-1)
+      id=sections[sections.length-1].id;
+    else id='about';
+  }
   if(id!==active){
     active=id;
     for(const link of toc){
@@ -42,6 +87,7 @@ function track(){
     }
   }
   meter.style.transform='scaleX('+Math.max(0,Math.min(1,y/(limit||1)))+')';
+  followDisclosure(atEnd);
 }
 function schedule(){if(!frame)frame=requestAnimationFrame(track)}
 window.addEventListener('scroll',schedule,{passive:true});
@@ -171,14 +217,17 @@ for(const master of masters){
     refresh();
   });
 }
+function collapse(fold){
+  if(!fold?.open)return;
+  fold.open=false;
+  focusStart(fold);
+  move(fold,false);
+}
+floatingClose.addEventListener('click',()=>collapse(readingFold));
 for(const fold of folds){
   const close=fold.querySelector('.fold-close');
   close.hidden=false;
-  close.addEventListener('click',()=>{
-    fold.open=false;
-    focusStart(fold);
-    move(fold,false);
-  });
+  close.addEventListener('click',()=>collapse(fold));
   const trigger=primary(fold);
   // Leave headings in place when there is room to read. If the button was
   // near the bottom, bring the start of the newly exposed text into view.

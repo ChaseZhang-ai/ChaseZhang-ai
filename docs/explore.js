@@ -46,17 +46,17 @@
     { id: 'selected', title: 'Engineering projects', label: 'Section', keywords: 'engineering demos systems portfolio' },
     { id: 'internship', title: 'agentEDA · Chip design and verification', label: 'Verda AI Lab', keywords: 'AI design internship hardware RTL simulation testbench SystemVerilog Cadence Xcelium' },
     { id: 'gpu', title: 'Interactive 3D GPU package', label: 'Computer architecture', keywords: 'chip model GPU Blackwell HBM interposer hardware Verda AI Lab' },
-    { id: 'about', title: 'About Chengzhu Zhang', label: 'Profile', keywords: 'contact email github bio' },
     { id: 'research', title: 'PKU-DAIR Lab · DynaMOPD', label: 'Experience', keywords: 'Peking University AI research distillation inference LLM language models' },
     { id: 'kernels', title: 'RSI-Kernel-Tune', label: 'Project', keywords: 'GPU engineering Triton attention GB300 Blackwell performance' },
     ...paperEntries,
     { id: 'zhulu', title: 'Zhulu AI', label: 'Startup', keywords: 'startups companies cofounder product video customer reviews Hunan Equity Exchange 310045HN' },
     { id: 'toys', title: 'Super ZaiZai', label: 'Startup', keywords: 'startups companies cofounder toys plush' },
     { id: 'iflytek', title: 'iFLYTEK (科大讯飞) investment', label: 'Super ZaiZai', keywords: 'startup funding RMB 1.5 million Jiegou Weilai' },
-    { id: 'cv', title: 'Curriculum vitae', label: 'CV', keywords: 'resume download experience education publication skills' },
-    { id: 'skills', title: 'Technical skills', label: 'About', keywords: 'CV programming Python C++ CUDA Triton' },
     { id: 'athletics', title: 'Athletics', label: 'Section', keywords: 'track field running sprint swimming sports medals photos gallery' },
-    { id: 'track-story', title: 'My track and field story', label: 'Athletics', keywords: 'running 1500 meters 1,500 race championship training one lap' }
+    { id: 'track-story', title: 'My running story', label: 'Athletics', keywords: 'track and field story 1500 meters 1,500 race championship training one lap' },
+    { id: 'about', title: 'About Chengzhu Zhang', label: 'Profile', keywords: 'contact email github bio' },
+    { id: 'skills', title: 'Technical skills', label: 'About', keywords: 'CV programming Python C++ CUDA Triton' },
+    { id: 'cv', title: 'Curriculum vitae', label: 'CV', keywords: 'resume download experience education publication skills' }
   ].map(entry => ({
     ...entry,
     heading: normalize(entry.title),
@@ -66,7 +66,7 @@
 
   function normalize(value) {
     return value.toLowerCase().replaceAll('科大讯飞', ' iflytek ').replaceAll('教育', ' education ')
-      .replaceAll('田径', ' athletics ').replaceAll('运动', ' athletics ').replaceAll('故事', ' story ')
+      .replaceAll('跑步', ' running ').replaceAll('田径', ' athletics ').replaceAll('运动', ' athletics ').replaceAll('故事', ' story ')
       .replace(/[^a-z0-9]+/g, ' ').trim();
   }
 
