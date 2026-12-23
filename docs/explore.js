@@ -41,8 +41,6 @@
 
   const entries = [
     { id: 'education', title: 'Education', label: 'Section', keywords: 'CV CUFE New York University NYU Tandon computer science bridge Central University of Finance and Economics accounting Peking University PKU' },
-    { id: 'athletics', title: 'Athletics', label: 'Section', keywords: 'track field running sprint swimming sports medals photos gallery' },
-    { id: 'track-story', title: 'My track and field story', label: 'Athletics', keywords: 'running 1500 meters 1,500 race championship training one lap' },
     { id: 'highlights', title: 'Research in focus', label: 'Highlights', keywords: 'featured highlights' },
     { id: 'publications', title: 'My first-author research papers', label: 'Section', keywords: 'manuscripts publications GPU architecture LLM language models' },
     { id: 'selected', title: 'Engineering projects', label: 'Section', keywords: 'engineering demos systems portfolio' },
@@ -56,7 +54,9 @@
     { id: 'toys', title: 'Super ZaiZai', label: 'Startup', keywords: 'startups companies cofounder toys plush' },
     { id: 'iflytek', title: 'iFLYTEK (科大讯飞) investment', label: 'Super ZaiZai', keywords: 'startup funding RMB 1.5 million Jiegou Weilai' },
     { id: 'cv', title: 'Curriculum vitae', label: 'CV', keywords: 'resume download experience education publication skills' },
-    { id: 'skills', title: 'Technical skills', label: 'About', keywords: 'CV programming Python C++ CUDA Triton' }
+    { id: 'skills', title: 'Technical skills', label: 'About', keywords: 'CV programming Python C++ CUDA Triton' },
+    { id: 'athletics', title: 'Athletics', label: 'Section', keywords: 'track field running sprint swimming sports medals photos gallery' },
+    { id: 'track-story', title: 'My track and field story', label: 'Athletics', keywords: 'running 1500 meters 1,500 race championship training one lap' }
   ].map(entry => ({
     ...entry,
     heading: normalize(entry.title),

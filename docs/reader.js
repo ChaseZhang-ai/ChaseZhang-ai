@@ -31,7 +31,7 @@ function track(){
     id=section.id;
   }
   if(id==='systems')id='selected';
-  if(limit>0 && y>=limit-3)id='cv';
+  if(limit>0 && y>=limit-3)id=sections[sections.length-1].id;
   if(id!==active){
     active=id;
     for(const link of toc){
