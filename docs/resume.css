@@ -3,7 +3,7 @@
 .cv-fold>summary{justify-content:space-between;padding-block:clamp(18px,1.5vw,32px)}
 .cv-by b{font-size:clamp(20px,1.6vw,33px);color:var(--iris)}
 .cv-by>span{font-size:clamp(15px,1.16vw,22px);color:var(--muted)}
-.cv-body{max-width:1380px;margin:auto;line-height:1.65;font-size:clamp(16px,1.18vw,22px);overflow-wrap:anywhere}
+.cv-body{width:100%;line-height:1.65;font-size:clamp(16px,1.18vw,22px);overflow-wrap:anywhere}
 .cv-body p,.cv-body dl{font-size:1em;max-width:unset;margin-top:.35em}
 .cv-body h3{border-bottom:1px solid #605b72;padding-bottom:.38em;color:var(--iris);font-size:clamp(24px,2vw,41px);line-height:1.3;margin:1.5em 0 0;letter-spacing:-.03em}
 .cv-body h4{font-size:1.13em;line-height:1.42;letter-spacing:-.015em;margin:0}
