@@ -16,8 +16,8 @@
 
 <a href="https://chasezhang-ai.github.io/ChaseZhang-ai/#athletics"><picture><source media="(max-width: 800px)" srcset="panels/athletics-compact.webp?v=results2"><img width="100%" src="panels/athletics.webp?v=results2" alt="Athletics · From 2022 to 2025 I won both the 400 m and 800 m at three consecutive CUFE track meets. At Peking University I won the 400 m and finished third in the 100 m in both 2024 and 2025. View competition photos."></picture></a>
 
-<details>
-<summary><strong>My running story · Click to read</strong></summary>
+<details open>
+<summary><strong>My running story</strong></summary>
 
 ### 01 · From getting by to demanding more of myself
 
@@ -39,7 +39,7 @@ I was determined to beat him. I ran several laps before lunch every day and stay
 
 <p align="center"><a href="docs/track-pack-1276.webp"><img width="35%" src="docs/track-pack-768.webp" alt="A pack of runners setting off together on a red track"></a> <a href="docs/track-medals-864.webp"><img width="62%" src="docs/track-medals-864.webp" alt="Four runners posing together with their medals between their teeth"></a></p>
 
-**I’d made up nearly a lap, a few minutes of practice at a time.**
+**That gap of nearly a lap once seemed impossible to close. I closed it in the spare minutes of ordinary days. Ever since, I’ve refused to let a single day’s result tell me how far I can go in a lifetime.**
 
 ### 03 · Becoming my own toughest competitor
 
