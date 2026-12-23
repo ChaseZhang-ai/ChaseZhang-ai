@@ -318,9 +318,10 @@ main #home {
   border-right: 0;
 }
 
+main #education, main #highlights { scroll-margin-top: var(--header); }
+
 /* Each image links to a research area in the paper archive. */
 main #highlights {
-  scroll-margin-top: var(--header);
   padding-block: clamp(28px, 2.9vw, 52px) clamp(62px, 6.5vw, 128px);
   border: 0;
 }
@@ -470,14 +471,14 @@ main #highlights h2, .readhead h2 { margin: 0; }
   .mini-wave .signal-trace { stroke: CanvasText; }
 }
 .project .copy > small { font-family: var(--copy); font-weight: 500; }
-.project .copy > h3, #experience .copy > h3, #about article > h3, .race-heading h3, .cv-body h3 {
+.project .copy > h3, #experience .copy > h3, #about article > h3, .cv-body h3 {
   color: var(--ink);
   font: 500 clamp(30px, 2.4vw, 46px)/1.16 var(--serif);
   letter-spacing: -.022em;
 }
 #experience .copy > h3 { font-size: clamp(35px, 3vw, 52px); }
 #experience .copy > h3 span { color: var(--muted); font: 450 .47em var(--copy); }
-#experience .copy h4, .project-hint b, .course h4 { font-weight: 550; }
+#experience .copy h4, .project-hint b, .course h3 { font-weight: 550; }
 #experience .copy > h3.lab-name {
   flex-wrap: nowrap;
   align-items: center;

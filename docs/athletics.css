@@ -1,13 +1,12 @@
 /* Athletics */
 #athletics{
-  grid-column:1/-1;display:grid;grid-template-columns:minmax(0,42%) minmax(0,1fr);
-  grid-template-areas:"heading photo" "results photo" "strip strip";
-  grid-template-rows:min-content 1fr auto;column-gap:var(--gutter);
-  padding-top:clamp(28px,3vw,60px);border-top:1px solid var(--rule);
+  display:grid;grid-template-columns:minmax(0,42%) minmax(0,1fr);
+  grid-template-areas:"heading photo" "results photo" "strip strip" "story story";
+  grid-template-rows:min-content 1fr auto auto;column-gap:var(--gutter);
   --race-gap:clamp(14px,1.5vw,32px)
 }
 .race-heading{grid-area:heading;display:flex;gap:8px 18px;justify-content:space-between;align-items:baseline;flex-wrap:wrap}
-.race-heading h3{font-size:clamp(32px,3.05vw,60px);letter-spacing:-.04em}
+.race-heading h2{margin:0}
 .race-heading>span{font-size:clamp(15px,1.22vw,26px);color:var(--muted)}
 .race-heading b{color:var(--acid)}
 .race-copy{grid-area:results;container:meet / inline-size;display:flex;flex-direction:column;justify-content:space-between}
@@ -48,6 +47,16 @@
 }
 .race-copy p{font-size:clamp(16px,1.16vw,23px);line-height:1.6;text-wrap:pretty;margin:0;padding-top:clamp(14px,1.35vw,28px);border-top:1px solid var(--rule)}
 .race-strip{grid-area:strip;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--race-gap);margin-top:clamp(22px,2.16vw,44px)}
+#track-story{grid-area:story;margin-top:clamp(24px,2.5vw,48px)}
+#track-story>summary{
+  justify-content:center;gap:.75em;padding:1em;background:var(--panel);
+  color:var(--acid);font-size:clamp(16px,1.28vw,22px);font-weight:550;
+  text-wrap:balance;text-align:center;border-radius:3px
+}
+#track-story>summary:is(:hover,:focus-visible){color:var(--ink);background:var(--tint)}
+#track-story .fold-body{max-width:66ch;margin-inline:auto;padding:1em 0 0;font-size:clamp(17px,1.24vw,21px)}
+#track-story p{max-width:none;font-size:inherit;line-height:1.78;margin-top:1em}
+#track-story strong{font-weight:650}
 .race-shot{display:block;position:relative;cursor:zoom-in}
 .race-shot .frame{display:block;width:100%;overflow:hidden;background:#19191e;border-radius:clamp(10px,1vw,20px)}
 .race-shot img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .32s}
@@ -64,7 +73,7 @@
 [data-shot=relay] img{object-position:52% 47%}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){.race-shot:hover img{transform:scale(1.036)}}
 @media(max-width:900px){
- #athletics{grid-template-columns:1fr;grid-template-areas:"heading" "photo" "results" "strip";grid-template-rows:auto}
+ #athletics{grid-template-columns:minmax(0,1fr);grid-template-areas:"heading" "photo" "results" "strip" "story";grid-template-rows:auto}
  #skills{padding-bottom:28px}
  .race-heading{margin-bottom:16px}
  .results{margin-top:3px}
@@ -76,7 +85,6 @@
  .race-strip{grid-template-columns:1fr 1fr;gap:16px 12px}
  .race-shot .shot-label{font-size:14px}
  .thumb .frame{aspect-ratio:1.4}
- .race-heading h3{font-size:clamp(25px,7vw,32px)}
  .race-heading>span{font-size:14px}
  .finish:before{padding-top:65%}
  .finish .shot-label{padding:.4em .78em;bottom:10px;right:10px;font-size:12px}

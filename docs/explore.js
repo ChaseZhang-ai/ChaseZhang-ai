@@ -40,6 +40,9 @@
   });
 
   const entries = [
+    { id: 'education', title: 'Education', label: 'Section', keywords: 'CV CUFE New York University NYU Tandon computer science bridge Central University of Finance and Economics accounting Peking University PKU' },
+    { id: 'athletics', title: 'Athletics', label: 'Section', keywords: 'track field running sprint swimming sports medals photos gallery' },
+    { id: 'track-story', title: 'My track and field story', label: 'Athletics', keywords: 'running 1500 meters 1,500 race championship training one lap' },
     { id: 'highlights', title: 'Research in focus', label: 'Highlights', keywords: 'featured highlights' },
     { id: 'publications', title: 'My first-author research papers', label: 'Section', keywords: 'manuscripts publications GPU architecture LLM language models' },
     { id: 'selected', title: 'Engineering projects', label: 'Section', keywords: 'engineering demos systems portfolio' },
@@ -53,9 +56,7 @@
     { id: 'toys', title: 'Super ZaiZai', label: 'Startup', keywords: 'startups companies cofounder toys plush' },
     { id: 'iflytek', title: 'iFLYTEK (科大讯飞) investment', label: 'Super ZaiZai', keywords: 'startup funding RMB 1.5 million Jiegou Weilai' },
     { id: 'cv', title: 'Curriculum vitae', label: 'CV', keywords: 'resume download experience education publication skills' },
-    { id: 'education', title: 'Education', label: 'About', keywords: 'CV CUFE New York University NYU Tandon computer science bridge' },
-    { id: 'skills', title: 'Technical skills', label: 'About', keywords: 'CV programming Python C++ CUDA Triton' },
-    { id: 'athletics', title: 'Athletics', label: 'About', keywords: 'track sprint swimming sports medals photos gallery' }
+    { id: 'skills', title: 'Technical skills', label: 'About', keywords: 'CV programming Python C++ CUDA Triton' }
   ].map(entry => ({
     ...entry,
     heading: normalize(entry.title),
@@ -64,7 +65,9 @@
   const stopWords = new Set(['a', 'an', 'and', 'do', 'for', 'in', 'me', 'my', 'of', 'on', 'show', 'the', 'to', 'what', 'where', 'why', 'with']);
 
   function normalize(value) {
-    return value.toLowerCase().replaceAll('科大讯飞', ' iflytek ').replace(/[^a-z0-9]+/g, ' ').trim();
+    return value.toLowerCase().replaceAll('科大讯飞', ' iflytek ').replaceAll('教育', ' education ')
+      .replaceAll('田径', ' athletics ').replaceAll('运动', ' athletics ').replaceAll('故事', ' story ')
+      .replace(/[^a-z0-9]+/g, ' ').trim();
   }
 
   function render() {
