@@ -181,17 +181,29 @@ html:has(#race-viewer[open]){overflow:hidden}
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: .65em;
-  padding: .76em 1.44em;
-  min-height: 44px;
+  max-width: 100%;
+  gap: .56em;
+  padding: .56em 1.32em .56em 1.04em;
+  min-height: 2.9em;
   border-radius: 3em;
-  background: var(--sunset);
-  box-shadow: 0 4px 18px #170e2259;
-  color: #22151c;
-  font: 650 clamp(1rem, 1.08vw, 1.25rem)/1.2 var(--copy);
-  letter-spacing: -.01em;
+  background: #ffd09c;
+  box-shadow: inset 0 0 0 2px #ffe6c7, 0 4px 18px #13091485;
+  color: #1e1016;
+  font: 700 clamp(1.5rem, 1.8vw, 1.875rem)/1.2 var(--copy);
+  letter-spacing: -.02em;
 }
-#track-story > summary:is(:hover, :focus-visible) .story-action { background: #ffebd7; }
+.story-action .sign {
+  width: 1.44em;
+  height: 1.44em;
+  border-radius: 50%;
+  background: #25151c;
+  color: #ffe1bc;
+}
+.story-action .sign::before, .story-action .sign::after {
+  inset: calc(50% - .052em) 22%;
+  border-radius: .1em;
+}
+#track-story > summary:is(:hover, :focus-visible) .story-action { background: #fff1db; }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .story-cover { transition: transform .6s cubic-bezier(.2,.65,.3,1); }
   #track-story > summary:hover .story-cover { transform: scale(1.035); }
@@ -220,8 +232,11 @@ html:has(#race-viewer[open]){overflow:hidden}
   font: 500 clamp(1.94rem, 1.45rem + 1.45vw, 3.35rem)/1.12 var(--serif);
   letter-spacing: -.025em;
   color: #fffaf4;
+  text-wrap: balance;
 }
 #track-story h3 span {
+  flex: none;
+  white-space: nowrap;
   font: 600 clamp(.94rem, .7rem + .56vw, 1.35rem)/1 var(--copy);
   letter-spacing: .075em;
   color: var(--sunset);
@@ -263,6 +278,7 @@ html:has(#race-viewer[open]){overflow:hidden}
   border-left: 2px solid #ec9d78;
   padding: .12em 0 .12em 1em;
   font-weight: 580;
+  text-wrap: balance;
   font-size: 1.12em;
   line-height: 1.48;
   color: #fff3df;
@@ -360,6 +376,7 @@ html:has(#race-viewer[open]){overflow:hidden}
   text-wrap: pretty;
 }
 @media (max-width: 1020px) {
+  #track-story h3 span { align-self: flex-start; margin-top: .47em; }
   .story-college { grid-template-columns: 1fr; gap: 1.15em; }
   .story-college [data-shot="full-stride"] { grid-row: auto; width: min(100%, 680px); justify-self: center; }
 }
@@ -371,6 +388,7 @@ html:has(#race-viewer[open]){overflow:hidden}
     padding: 1.6rem 3%;
     gap: 14px;
   }
+  .story-action { font-size: clamp(1.25rem, 5.45vw, 1.5rem); padding-inline: .85em 1em; }
   .story-name { font-size: clamp(1.75rem, 8.35vw, 2.85rem); }
   .story-cover { object-position: 67% 18%; }
   #track-story > summary::before {

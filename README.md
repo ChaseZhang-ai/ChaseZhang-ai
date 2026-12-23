@@ -19,17 +19,17 @@
 <details>
 <summary><strong>My running story · Click to read</strong></summary>
 
-### 01 · The shortest race
+### 01 · From getting by to demanding more of myself
 
 Whenever my elementary school held its annual track meet, I signed up for the 60-meter sprint. It was the shortest race, and I could count on finishing second.
 
 As China prepared for the 2022 Beijing Winter Olympics, scouts from a national program came to my hometown looking for short-track speed skaters. I finished second again. **This time, only the winner would be selected.**
 
-Until then, I’d been happy with second place. Now I couldn’t stop wondering how much faster I might have been if I’d pushed myself harder. I didn’t want to walk away from another race with that question.
+Until then, I’d been happy with second place. Now I couldn’t stop wondering how fast I might have run if I’d trained harder. I’d spent years choosing races by how little they asked of me. **I decided to find out how much I could ask of myself.**
 
 Most of my classmates avoided the 1,500 meters. Just finishing was exhausting. I figured that if I was willing to train day after day for a race so many of us dreaded, I might have a chance to win it. So the kid who’d always picked the shortest race signed up for the 1,500.
 
-### 02 · Nearly a lap behind
+### 02 · Making every spare minute count
 
 In middle school, I ran a qualifying race to represent my school at the county championships. When the winner crossed the finish line, I still had nearly a full lap to go.
 
@@ -41,7 +41,7 @@ I was determined to beat him. I ran several laps before lunch every day and stay
 
 **I’d made up nearly a lap, a few minutes of practice at a time.**
 
-### 03 · Chasing my own record
+### 03 · Becoming my own toughest competitor
 
 By high school, I loved finding out how much faster I could get. Even as my schoolwork grew more demanding, I kept training. In my first year, I broke the record for my grade. In my second year, **I broke a school record that had stood for 27 years.** **In my final year, I broke my own record.**
 
@@ -55,21 +55,21 @@ I also earned China’s **National Second-Class Athlete** designation.
 
 <p align="center"><a href="docs/track-exchange-1600.webp"><img width="49%" src="docs/track-exchange-768.webp" alt="Two teammates exchanging a blue baton at full speed"></a> <a href="docs/track-lane-six-1600.webp"><img width="49%" src="docs/track-lane-six-768.webp" alt="A runner in a Peking University singlet driving out of the blocks in lane six"></a></p>
 
-### 04 · One more lap
+### 04 · From testing my limits to pushing ours
 
 When a business I’d poured my heart into failed during college, I kept thinking about that qualifying race in middle school. I could still picture how much track lay ahead of me when the winner crossed the line.
 
 I thought about the afternoons I’d spent training alone. Back then, I had no way of knowing whether I’d ever win a county championship. **All I knew was that I could run one more lap that day.**
 
-That memory helped me start again. I also think about the year after I broke the school record. For years, I’d chased a time someone else had set. Once the record was mine, I kept showing up for practice because there was still a question no one could answer for me. How much faster could I go?
+I couldn’t have told you which of those laps made me faster. Looking back, I could see that even the days when I felt I was getting nowhere had counted. Remembering that helped me start again.
 
-That same curiosity draws me to a PhD in computer science. How do language models learn to reason, and how much computing power do they need to do it? I want to design more efficient computer systems so that more people can explore questions like these. For a student in a small lab, that could mean the difference between an idea that stays in a notebook and an experiment they get to run.
+Sometimes I think about the runner who set our school record 27 years before I broke it. We were a generation apart, yet the time they ran gave me a goal to chase. I like to imagine a student at my old school looking at my time and thinking, “I can go faster.”
 
-I want to spend my life expanding what we can discover together. Those laps before lunch taught me to keep working long before I could see any progress. In research, I’ll need that same patience to stay with a hard question for years, and the humility to let go of a favorite answer when the evidence points elsewhere.
+That’s what I love about a record. It can take one runner years to find out what’s possible. The next runner starts with that knowledge.
 
 <p align="center"><a href="docs/track-home-straight-1600.webp"><img width="100%" src="docs/track-home-straight-1600.webp" alt="A runner in red, bib 1203, raising both arms on the home straight"></a></p>
 
-**I once measured progress by how close I came to the runner ahead of me. As a scientist, I want to measure it by how much farther others can go because of what I helped discover.**
+**Determination brought me back to the track when I was nearly a lap behind. Curiosity brought me back when the record was mine. I want to spend my life pursuing questions no one has answered yet and doing the quiet, daily work that turns one generation’s limits into the next generation’s starting line.**
 
 </details>
 
