@@ -319,7 +319,7 @@ html:has(#race-viewer[open]){overflow:hidden}
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--race-gap);
 }
-.story-pair .frame { aspect-ratio: 1.5; }
+.story-pair .frame { aspect-ratio: 799 / 555; }
 .story-memory {
   grid-template-columns: minmax(0, 36%) 1fr;
   align-items: center;
@@ -330,8 +330,24 @@ html:has(#race-viewer[open]){overflow:hidden}
   align-items: center;
   gap: clamp(28px, 3vw, 62px);
 }
-.story-college .frame { aspect-ratio: 799 / 555; }
-#track-story .story-college p { margin-top: 0; }
+.story-college .frame { aspect-ratio: 1600 / 1067; }
+#track-story .story-college p { margin: 0; }
+#track-story .college-results p + p { margin-top: .8em; }
+#track-story .college-results strong { font-weight: 620; }
+#track-story .athlete-honor {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: .9em;
+  text-align: center;
+  text-wrap: balance;
+}
+.athlete-honor::before, .athlete-honor::after {
+  content: "";
+  height: 1px;
+  flex: 1;
+  background: var(--rule);
+}
 .story-memory .frame { aspect-ratio: 864 / 647; }
 #track-story .story-memory p, #track-story .story-memory strong { margin: 0; }
 #track-story .story-memory strong {
@@ -345,7 +361,7 @@ html:has(#race-viewer[open]){overflow:hidden}
 }
 @media (max-width: 740px) {
   #track-story h3 { gap: .38em; }
-  #track-story h3::after { display: none; }
+  #track-story h3::after, .athlete-honor::before, .athlete-honor::after { display: none; }
   #track-story > summary {
     min-height: clamp(210px, 53vw, 268px);
     padding: 1.6rem 3%;

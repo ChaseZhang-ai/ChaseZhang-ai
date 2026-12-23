@@ -257,7 +257,7 @@ main #home {
 .hero-portrait {
   display: block;
   margin: 0 auto clamp(20px, 2.75svh, 36px);
-  width: clamp(156px, min(16.2vw, 23.5svh), 274px);
+  width: clamp(204px, min(22vw, 32svh), 374px);
   height: auto;
   border: 1px solid #b3cfe875;
   border-radius: 50%;
@@ -667,7 +667,7 @@ body > footer small a { text-decoration: underline; text-underline-offset: 3px; 
   .menu-links { border-top: 1px solid var(--rule); padding-top: 16px; }
   #portfolio-menu .menu-links a { font-size: 16px; }
   main #home {
-    --illustration: clamp(136px, min(48vw, 28svh), 288px);
+    --illustration: clamp(128px, min(48vw, 50svh - 230px), 288px);
     min-height: clamp(530px, 78svh, 920px);
     padding-block: calc(var(--illustration) + var(--header) + 14px) 92px;
   }
@@ -677,7 +677,7 @@ body > footer small a { text-decoration: underline; text-underline-offset: 3px; 
   .field-handle { top: calc(86% - 22px); width: 22%; }
   .field-handle.neural { left: 15%; }
   .field-handle.chip { right: 15%; }
-  .hero-portrait { width: clamp(116px, min(36vw, 18svh), 168px); margin-bottom: 16px; }
+  .hero-portrait { width: clamp(152px, min(49vw, 24.5svh), 228px); margin-bottom: 16px; }
   #home h1 { font-size: clamp(50px, min(16.8vw, 11svh), 102px); line-height: 1.04; }
   #home p { font-size: clamp(16px, 3.7vw, 19px); max-width: min(35ch, 86vw); line-height: 1.58; }
   .next-section, .motion-toggle { bottom: 22px; }
@@ -693,8 +693,8 @@ body > footer small a { text-decoration: underline; text-underline-offset: 3px; 
   body > footer { font-size: 15px; }
 }
 @media (max-width: 740px) and (max-height: 700px) {
-  main #home { --illustration: clamp(132px, 24svh, 168px); padding-block: calc(var(--illustration) + var(--header) + 6px) 72px; }
-  .hero-portrait { width: clamp(96px, 17svh, 119px); margin-bottom: 12px; }
+  main #home { --illustration: clamp(104px, 50svh - 180px, 168px); padding-block: calc(var(--illustration) + var(--header) + 6px) 72px; }
+  .hero-portrait { width: clamp(126px, 22.5svh, 158px); margin-bottom: 12px; }
   #home p { margin-top: 16px; font-size: 15.5px; line-height: 1.45; }
   .next-section, .motion-toggle { bottom: 12px; }
 }

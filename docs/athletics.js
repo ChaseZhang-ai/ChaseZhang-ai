@@ -66,6 +66,8 @@
     if (Math.abs(dx) > Math.max(45, Math.abs(dy) * 1.5)) show(current + (dx > 0 ? -1 : 1));
   }, {passive:true});
   viewer.addEventListener('close', () => {
+    // A queued close can arrive after the next photo has already opened.
+    if (viewer.open) return;
     touch = null;
     stage.replaceChildren();
   });

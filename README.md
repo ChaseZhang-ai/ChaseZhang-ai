@@ -2,9 +2,9 @@
 
 <a href="https://chasezhang-ai.github.io/ChaseZhang-ai/#education"><picture><source media="(max-width: 800px)" srcset="panels/education-compact.svg?v=full1"><img width="100%" src="panels/education.svg?v=full1" alt="Education · New York University · Tandon School of Engineering · Computer Science Bridge (nondegree), 96.37% overall. Bachelor of Management in accounting at the Central University of Finance and Economics and a minor in economics at Peking University."></picture></a>
 
-<a href="https://chasezhang-ai.github.io/ChaseZhang-ai/papers.html#translation"><picture><source media="(max-width: 800px)" srcset="panels/translation-compact.svg?v=en1"><img width="100%" src="panels/translation.svg?v=en1" alt="The 16 GiB translation cliff · With 64 KiB pages on GB300, random-read throughput fell from 3.508 to 0.124 Gops/s as the working set grew from 16.125 to 20 GiB."></picture></a>
-
 <a href="https://chasezhang-ai.github.io/ChaseZhang-ai/papers.html#readout"><picture><source media="(max-width: 800px)" srcset="panels/readout-compact.svg?v=en1"><img width="100%" src="panels/readout.svg?v=en1" alt="Shared answer readout · Silencing 5% of Qwen3-32B attention heads selected during reasoning reduced direct-answer accuracy on ARC-Challenge from 95.2% to 8.4%."></picture></a>
+
+<a href="https://chasezhang-ai.github.io/ChaseZhang-ai/papers.html#translation"><picture><source media="(max-width: 800px)" srcset="panels/translation-compact.svg?v=en1"><img width="100%" src="panels/translation.svg?v=en1" alt="The 16 GiB translation cliff · With 64 KiB pages on GB300, random-read throughput fell from 3.508 to 0.124 Gops/s as the working set grew from 16.125 to 20 GiB."></picture></a>
 
 <a href="https://chasezhang-ai.github.io/ChaseZhang-ai/work.html#kernels"><picture><source media="(max-width: 800px)" srcset="panels/kernels-compact.svg?v=en1"><img width="100%" src="panels/kernels.svg?v=en1" alt="RSI-Kernel-Tune · All 48 decode and 38 prefill workloads on GB300 passed checks of the output and log-sum-exp normalization term."></picture></a>
 
@@ -47,7 +47,11 @@ By high school, I loved finding out how much faster I could get. Even as my scho
 
 <p align="center"><a href="docs/track-full-stride.jpg"><img src="docs/track-full-stride.jpg" alt="A runner in red and blue at full stride as teammates cheer by the track at CUFE"></a></p>
 
-At the Central University of Finance and Economics, I won the men’s 400 and 800 meters three years in a row between 2022 and 2025. At Peking University’s track and field championships, I won the men’s 400 meters and finished third in the 100 meters in both 2024 and 2025. I also earned China’s National Second-Class Athlete designation.
+At the **Central University of Finance and Economics**, I won the men’s 400 and 800 meters **three years in a row** between 2022 and 2025.
+
+At **Peking University**’s track and field championships, I **won the men’s 400 meters** and **finished third in the 100 meters** in both 2024 and 2025.
+
+I also earned China’s **National Second-Class Athlete** designation.
 
 <p align="center"><a href="docs/track-exchange-1600.webp"><img width="49%" src="docs/track-exchange-768.webp" alt="Two teammates exchanging a blue baton at full speed"></a> <a href="docs/track-lane-six-1600.webp"><img width="49%" src="docs/track-lane-six-768.webp" alt="A runner in a Peking University singlet driving out of the blocks in lane six"></a></p>
 
@@ -59,11 +63,11 @@ I thought about the afternoons I’d spent training alone. Back then, I had no w
 
 That memory helped me start again. When a goal feels out of reach, I ask myself what I can do today. The same question kept me training in high school, even after the record I was chasing was my own.
 
-Whenever I’m new to a field, I can usually see how far ahead other people are. Then I remember how little that first race told me about where I’d finish at the county championships.
+When I enter a new field, I still notice how far ahead other people are. A research paper I can read in an afternoon may represent years of someone else’s work. The very people I’m trying to catch up with have given me a head start.
 
 <p align="center"><a href="docs/track-home-straight-1600.webp"><img width="100%" src="docs/track-home-straight-1600.webp" alt="A runner in red, bib 1203, raising both arms on the home straight"></a></p>
 
-**I used to choose races because I knew where I’d finish. Running has given me the courage to start without knowing.**
+**I once chose the shortest race because I knew where I’d finish. Now I want to spend my life working on questions no one can answer alone. I hope that what takes me years to reach will become someone else’s starting line.**
 
 </details>
 
