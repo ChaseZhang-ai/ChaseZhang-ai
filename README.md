@@ -43,9 +43,9 @@ I was determined to beat him. I ran several laps before lunch every day and stay
 
 ### 03 · Chasing my own record
 
-By high school, I loved finding out how much faster I could get. Even as my schoolwork grew more demanding, I kept training. In my first year, I broke the record for my grade. In my second year, **I broke a school record that had stood for 27 years.** In my final year, I broke my own record.
+By high school, I loved finding out how much faster I could get. Even as my schoolwork grew more demanding, I kept training. In my first year, I broke the record for my grade. In my second year, **I broke a school record that had stood for 27 years.** **In my final year, I broke my own record.**
 
-<p align="center"><a href="docs/track-full-stride.jpg"><img src="docs/track-full-stride.jpg" alt="A runner in red and blue at full stride as teammates cheer by the track at CUFE"></a></p>
+<p align="center"><a href="docs/track-full-stride.jpg"><img width="72%" src="docs/track-full-stride.jpg" alt="A runner in red and blue at full stride as teammates cheer by the track at CUFE"></a></p>
 
 At the **Central University of Finance and Economics**, I won the men’s 400 and 800 meters **three years in a row** between 2022 and 2025.
 
@@ -61,13 +61,15 @@ When a business I’d poured my heart into failed during college, I kept thinkin
 
 I thought about the afternoons I’d spent training alone. Back then, I had no way of knowing whether I’d ever win a county championship. **All I knew was that I could run one more lap that day.**
 
-That memory helped me start again. When a goal feels out of reach, I ask myself what I can do today. The same question kept me training in high school, even after the record I was chasing was my own.
+That memory helped me start again. I also think about the year after I broke the school record. For years, I’d chased a time someone else had set. Once the record was mine, I kept showing up for practice because there was still a question no one could answer for me. How much faster could I go?
 
-When I enter a new field, I still notice how far ahead other people are. A research paper I can read in an afternoon may represent years of someone else’s work. The very people I’m trying to catch up with have given me a head start.
+That same curiosity draws me to a PhD in computer science. How do language models learn to reason, and how much computing power do they need to do it? I want to design more efficient computer systems so that more people can explore questions like these. For a student in a small lab, that could mean the difference between an idea that stays in a notebook and an experiment they get to run.
+
+I want to spend my life expanding what we can discover together. Those laps before lunch taught me to keep working long before I could see any progress. In research, I’ll need that same patience to stay with a hard question for years, and the humility to let go of a favorite answer when the evidence points elsewhere.
 
 <p align="center"><a href="docs/track-home-straight-1600.webp"><img width="100%" src="docs/track-home-straight-1600.webp" alt="A runner in red, bib 1203, raising both arms on the home straight"></a></p>
 
-**I once chose the shortest race because I knew where I’d finish. Now I want to spend my life working on questions no one can answer alone. I hope that what takes me years to reach will become someone else’s starting line.**
+**I once measured progress by how close I came to the runner ahead of me. As a scientist, I want to measure it by how much farther others can go because of what I helped discover.**
 
 </details>
 
