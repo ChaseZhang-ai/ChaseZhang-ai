@@ -21,13 +21,13 @@
 
 ### 01 · From getting by to demanding more of myself
 
-Whenever my elementary school held its annual track meet, I signed up for the 60-meter sprint. It was the shortest race, and I could count on finishing second.
+Every year at my elementary school track meet, I signed up for the 60-meter sprint. It was the shortest race on the program, and I could usually finish second without training very hard.
 
-As China prepared for the 2022 Beijing Winter Olympics, scouts from a national program came to my hometown looking for short-track speed skaters. I finished second again. **This time, only the winner would be selected.**
+Ahead of the 2022 Beijing Winter Olympics, scouts from a national program came to my hometown looking for young short-track speed skaters. I finished second again. **This time, only the winner would be selected.**
 
-Until then, I’d been happy with second place. Now I couldn’t stop wondering how fast I might have run if I’d trained harder. I’d spent years choosing races by how little they asked of me. **I decided to find out how much I could ask of myself.**
+Until then, I’d been happy with second place. Now I couldn’t stop wondering whether I could have won if I’d trained harder. **I wanted to stand on the next starting line knowing I’d done everything I could to win.**
 
-Most of my classmates avoided the 1,500 meters. Just finishing was exhausting. I figured that if I was willing to train day after day for a race so many of us dreaded, I might have a chance to win it. So the kid who’d always picked the shortest race signed up for the 1,500.
+In a race as short as the 60-meter sprint, I felt too much depended on the speed I was born with. So I started thinking about the 1,500 meters, the race most of my classmates dreaded. Just finishing it was exhausting. But over that distance, could I train hard enough to beat someone who was naturally faster than I was? I signed up to find out.
 
 ### 02 · Making every spare minute count
 
@@ -51,11 +51,11 @@ At the **Central University of Finance and Economics**, I won the men’s 400 an
 
 At **Peking University**’s track and field championships, I **won the men’s 400 meters** and **finished third in the 100 meters** in both 2024 and 2025.
 
-I also earned China’s **National Second-Class Athlete** designation.
+I'm **China's National Second-Class Athlete**.
 
 <p align="center"><a href="docs/track-exchange-1600.webp"><img width="49%" src="docs/track-exchange-768.webp" alt="Two teammates exchanging a blue baton at full speed"></a> <a href="docs/track-lane-six-1600.webp"><img width="49%" src="docs/track-lane-six-768.webp" alt="A runner in a Peking University singlet driving out of the blocks in lane six"></a></p>
 
-### 04 · From testing my limits to pushing ours
+### 04 · The courage to start again
 
 When a business I’d poured my heart into failed during college, I kept thinking about that qualifying race in middle school. I could still picture how much track lay ahead of me when the winner crossed the line.
 
@@ -65,11 +65,11 @@ I couldn’t have told you which of those laps made me faster. Looking back, I c
 
 Sometimes I think about the runner who set our school record 27 years before I broke it. We were a generation apart, yet the time they ran gave me a goal to chase. I like to imagine a student at my old school looking at my time and thinking, “I can go faster.”
 
-That’s what I love about a record. It can take one runner years to find out what’s possible. The next runner starts with that knowledge.
+Long after my name is gone from the record book, I hope that belief keeps passing from one runner to the next.
 
 <p align="center"><a href="docs/track-home-straight-1600.webp"><img width="100%" src="docs/track-home-straight-1600.webp" alt="A runner in red, bib 1203, raising both arms on the home straight"></a></p>
 
-**Determination brought me back to the track when I was nearly a lap behind. Curiosity brought me back when the record was mine. I want to spend my life pursuing questions no one has answered yet and doing the quiet, daily work that turns one generation’s limits into the next generation’s starting line.**
+**Determination brought me back to the track when I was nearly a lap behind. Curiosity brought me back when the record was mine. The boy who once chose the shortest race now wants to spend a lifetime finding out how far he can go.**
 
 </details>
 

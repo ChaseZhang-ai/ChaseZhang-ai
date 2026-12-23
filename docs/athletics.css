@@ -283,6 +283,10 @@ html:has(#race-viewer[open]){overflow:hidden}
   line-height: 1.48;
   color: #fff3df;
 }
+#track-story .story-reflection .story-highlight {
+  display: block;
+  margin-top: .35em;
+}
 #track-story .fold-end {
   justify-content: center;
   align-items: center;
@@ -362,6 +366,7 @@ html:has(#race-viewer[open]){overflow:hidden}
   text-align: center;
   text-wrap: balance;
 }
+#track-story .athlete-honor strong { font-weight: 700; }
 .athlete-honor::before, .athlete-honor::after {
   content: "";
   height: 1px;
